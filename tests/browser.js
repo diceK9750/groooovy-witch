@@ -192,6 +192,7 @@ try {
   await page('Object.defineProperty(document, "hidden", {configurable: true, value: true}); document.dispatchEvent(new Event("visibilitychange"))');
   assert.ok((await snap()).reasons.includes('hidden'));
   await page('delete document.hidden; document.dispatchEvent(new Event("visibilitychange"))');
+  await when('!document.querySelector("#resume").disabled', 'resume button reflects restored visibility');
   await click('resume');
   await when('gwDiagnostics.snapshot().phase === "running"', 'resume from lifecycle pause');
   await page('(() => { const end = performance.now() + 310; while (performance.now() < end) {} })()');
@@ -215,7 +216,7 @@ try {
   await wait(70);
   assert.ok((await snap()).reasons.includes('disconnect'));
   await page('__pads = [__makePad()]');
-  await when('!gwDiagnostics.snapshot().reasons.includes("disconnect")', 'neutral reconnection');
+  await when('!gwDiagnostics.snapshot().reasons.includes("disconnect") && !document.querySelector("#resume").disabled', 'neutral reconnection');
   await click('resume');
   await when('gwDiagnostics.snapshot().phase === "running"', 'pad resume');
   assert.equal((await snap()).attackHeld, 0);
@@ -293,7 +294,7 @@ try {
   assert.equal(await page('document.querySelector("#resume").disabled'), true);
   await screenshot('05-portrait.png');
   await pixels(1100, 330, 1, true);
-  await when('!gwDiagnostics.snapshot().reasons.includes("portrait")', 'landscape reason removed');
+  await when('!gwDiagnostics.snapshot().reasons.includes("portrait") && !document.querySelector("#resume").disabled', 'landscape reason removed');
   assert.equal((await snap()).phase, 'paused');
   assert.deepEqual((await snap()).position, afterCancel);
   const expanded = (await snap()).layout;
