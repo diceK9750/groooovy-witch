@@ -449,7 +449,7 @@ try {
   console.log('rAF diagnostics (ms): ' + JSON.stringify(stats));
   pass('Reset/title confirmation, fullscreen exit (' + fullscreen + '), 120 frame intervals sampled');
 
-  await send('Page.navigate', { url: origin + '/' });
+  await send('Page.navigate', { url: origin + '/?fixture=trial' });
   await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().fixtureId === "trial" && !document.querySelector("#start").disabled', 'combat title');
   assert.match(await page('document.querySelector(".edition").textContent'), /Step 03 戦闘検証版／本番ステージ・完成素材未実装/);
   await page('document.documentElement.requestFullscreen = () => Promise.reject(new Error("fixture denial"));');

@@ -103,7 +103,7 @@ export function ellipseLaserContact(a, b, start, endX, width, hit) {
 export function shotTime(shot, segment, enemy) {
   const a = relative(segment.from, lerp(enemy.from, enemy, segment.start));
   const b = relative(segment.to, lerp(enemy.from, enemy, segment.end));
-  if (enemy.type === 'obstacle') {
+  if (enemy.type === 'obstacle' || enemy.boss) {
     if (shot.band) {
       return rectTime(a, b, -(enemy.width + shot.band[0]) / 2, (enemy.width + shot.band[0]) / 2,
         -(enemy.height + shot.band[1]) / 2, (enemy.height + shot.band[1]) / 2);

@@ -1,0 +1,150 @@
+import { bosses, stageRules, stageSchedule, stages } from '../../data/stages.js';
+import { canEnterStageTwo } from './combat-rules.js';
+import { createCombat } from './combat.js';
+import { updateBoss, updateEnemy } from './stage-actors.js';
+
+function createStageDirector(rules) {
+  let index = 0;
+  let phase = 'road';
+  let phaseStart = 0;
+  let phaseTick = 0;
+  let transfer = 0;
+  let cursor = 0;
+  let pending = [];
+  let schedule = stageSchedule(index, rules);
+  let announced = scheduleByWarning(schedule);
+  const cleared = [false, false];
+  const visited = [true, false];
+  let maxRate = rules.rate.minimum;
+  let bossView = null;
+
+  function scheduleByWarning(actors) {
+    return [...actors].sort((a, b) => a.due - a.warningTicks - b.due + b.warningTicks);
+  }
+
+  function bossActor({ spawn, emit, tick }) {
+    const spec = bosses[index];
+    const born = tick + rules.entryTicks;
+    const actor = spawn({ ...spec, type: 'enemy', boss: true, phase: 0, phaseStart: born,
+      scheduledId: (index + 1) + '-' + spec.kind, maxHp: spec.hp,
+      radius: Math.max(spec.width, spec.height) / 2, invulnerable: rules.entryTicks,
+      dangerFrom: born, lifetime: rules.bossTicks });
+    if (actor) {
+      bossView = actor;
+      emit('stage-spawn', { scheduledId: actor.scheduledId, objectId: actor.id, kind: actor.kind, x: actor.x, y: actor.y });
+    }
+  }
+
+  function prepare(context) {
+    const { tick, position, emit, spawn } = context;
+    phaseTick = tick - phaseStart;
+    if (phase === 'boss') {
+      if (phaseTick === 1) bossActor(context);
+      return;
+    }
+    while (cursor < announced.length) {
+      const spec = announced[cursor];
+      if (phaseTick < spec.due - spec.warningTicks) break;
+      cursor++;
+      pending.push({ spec, due: spec.due, delays: 0 });
+      emit('spawn-warning', { scheduledId: spec.scheduledId, kind: spec.kind, due: spec.due, x: spec.x, y: spec.y });
+    }
+    pending = pending.filter(entry => {
+      const { spec } = entry;
+      if (phaseTick < entry.due) return true;
+      const fixed = spec.direction === 'fixed';
+      if (fixed && Math.hypot(position.x - spec.x, position.y - spec.y) < rules.warning.safeDistance) {
+        if (entry.delays === rules.warning.delayLimit || entry.due + rules.warning.fixed > rules.roadTicks) {
+          emit('spawn-cancelled', { scheduledId: spec.scheduledId, reason: 'unsafe' });
+          return false;
+        }
+        entry.delays++;
+        entry.due += rules.warning.fixed;
+        emit('spawn-delayed', { scheduledId: spec.scheduledId, due: entry.due, delays: entry.delays });
+        return true;
+      }
+      const last = spec.kind === 'E07' ? schedule.findLast(actor => actor.wave === spec.wave) : null;
+      const actor = spawn({ ...spec, type: spec.type ?? 'enemy', originY: spec.y,
+        dangerFrom: fixed ? tick : tick + rules.warning.edge,
+        invulnerable: spec.kind === 'E11' ? 72 : 0, lifetime: fixed ? rules.lifetime.fixed : rules.lifetime.enemy,
+        formationEntry: last && last.due - spec.due + Math.ceil((960 - rules.motion.squadStop) * 60 / spec.speed) });
+      if (actor) emit('stage-spawn', { scheduledId: spec.scheduledId, objectId: actor.id, kind: spec.kind,
+        due: entry.due, x: spec.x, y: spec.y, direction: spec.direction, drop: spec.drop });
+      return false;
+    });
+  }
+
+  function complete({ tick, state, emit, finish, clear }) {
+    maxRate = Math.max(maxRate, state.rate);
+    if (state.result) {
+      phase = 'result';
+      return;
+    }
+    if (phase === 'road' && phaseTick === rules.roadTicks) {
+      state.quickChain = 0;
+      clear('boss');
+      phaseStart = tick;
+      phaseTick = 0;
+      phase = 'boss';
+      emit('stage-phase', { stage: index + 1, phase });
+    } else if (phase === 'boss' && state.bossDefeated) {
+      cleared[index] = true;
+      if (index === 0 && canEnterStageTwo(state)) {
+        phase = 'transition';
+        clear('transition');
+        emit('stage-phase', { stage: 1, phase, duration: rules.transferTicks });
+        return true;
+      }
+      phase = 'result';
+      finish(index === 0 ? 'stage-one-clear' : 'all-clear');
+    } else if (phase === 'boss' && phaseTick === rules.bossTicks) {
+      phase = 'result';
+      finish('boss-timeout');
+    }
+    return false;
+  }
+
+  function displayTick(tick, nextStage) {
+    transfer++;
+    if (transfer < rules.transferTicks) return false;
+    index = 1;
+    visited[index] = true;
+    phase = 'road';
+    phaseStart = tick;
+    phaseTick = 0;
+    cursor = 0;
+    pending = [];
+    schedule = stageSchedule(index, rules);
+    announced = scheduleByWarning(schedule);
+    bossView = null;
+    nextStage(stages[index].seed);
+    return true;
+  }
+
+  return {
+    get phase() { return phase; },
+    prepare, complete, displayTick,
+    update(actor, context) { if (actor.boss) updateBoss(actor, context); else updateEnemy(actor, context); },
+    resultState: () => ({ stage: index + 1, visited: [...visited], cleared: [...cleared], maxRate }),
+    snapshot: () => ({
+      stage: index + 1, name: stages[index].name, phase, phaseTick, phaseStart, maxRate,
+      visited: [...visited], cleared: [...cleared], transfer, transferTicks: rules.transferTicks, cursor,
+      seed: stages[index].seed,
+      boss: bossView && { name: bossView.name, hp: bossView.hp, maxHp: bossView.maxHp, phase: bossView.phase + 1 },
+      warnings: pending.map(({ spec, due, delays }) => ({
+        scheduledId: spec.scheduledId, kind: spec.kind, x: spec.x, y: spec.y, due, direction: spec.direction,
+        width: spec.width ?? spec.diameter, height: spec.height ?? spec.diameter, delays,
+      })),
+    }),
+  };
+}
+
+// Production always starts at the first road with the shared default ledger.
+export const createStageRun = () => createStageSimulation();
+
+// Rules are a developer-side seam for boundary tests and archived balance runs.
+// The title and browser diagnostics expose only the zero-argument constructor.
+export function createStageSimulation(rules = stageRules, testInitial) {
+  return createCombat({ id: 'stages', initial: testInitial, spawns: [] },
+    stages[0].seed, rules, createStageDirector(rules));
+}

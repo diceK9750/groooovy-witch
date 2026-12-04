@@ -10,9 +10,9 @@
 <body>
   <main id="surface">
     <div id="view">
-      <canvas id="canvas" aria-label="自機と衝突判定を表示する論理960×540の検証画面"></canvas>
+      <canvas id="canvas" aria-label="ゲーム画面"></canvas>
       <div id="field" aria-hidden="true"></div>
-      <div id="hud" aria-label="入力とエンジンの診断"></div>
+      <div id="hud" aria-label="ゲーム情報"></div>
     </div>
     <div id="touch-controls" hidden>
       <div id="pad" class="touch-control" aria-label="移動パッド">✛</div>
@@ -25,7 +25,7 @@
     <section id="menu" aria-labelledby="heading">
       <div class="panel">
         <h1 id="heading">GROOOOVY WITCH!!!</h1>
-        <p class="edition">Step 03 戦闘検証版／本番ステージ・完成素材未実装</p>
+        <p class="edition">Step 04 ステージ検証版</p>
         <p id="status" role="status"></p>
         <label for="mode">入力方式</label>
         <select id="mode">
@@ -33,11 +33,12 @@
           <option value="touch">タッチ</option>
         </select>
         <p id="fixture-setting">
-          <label for="fixture">試験シナリオ</label>
+          <label for="fixture">モード</label>
           <select id="fixture">
-            <option value="trial">戦闘・取得</option>
-            <option value="arsenal">Lv3・ボム</option>
-            <option value="hazards">被弾・凍結</option>
+            <option value="stages">本番 2面</option>
+            <option value="trial">Step 03 戦闘・取得</option>
+            <option value="arsenal">Step 03 Lv3・ボム</option>
+            <option value="hazards">Step 03 被弾・凍結</option>
             <option value="engine">Step 02 入力・判定</option>
           </select>
         </p>
@@ -48,7 +49,7 @@
         </fieldset>
         <p id="instructions"></p>
         <div class="actions">
-          <button id="start" type="button">検証を開始</button>
+          <button id="start" type="button">ゲームを開始</button>
           <button id="resume" type="button" hidden>再開</button>
           <button id="reset" type="button" hidden>最初から</button>
           <button id="back" type="button" hidden>タイトルへ</button>

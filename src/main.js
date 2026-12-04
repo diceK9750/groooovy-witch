@@ -4,6 +4,7 @@ import { createClock } from './core/clock.js';
 import { attackName, createEngine } from './core/engine.js';
 import { createRunState } from './core/run-state.js';
 import { createCombat } from './game/combat.js';
+import { createStageRun } from './game/stage-run.js';
 import { controlKeys, createGamepad, createKeyboard, resolveInput } from './input/pc.js';
 import { createTouch } from './input/touch.js';
 import { createRenderer } from './render/canvas.js';
@@ -37,13 +38,14 @@ const gamepad = createGamepad();
 const touch = createTouch();
 const captured = new Set();
 const state = createRunState(clearInputs);
-const clock = createClock({ tick, draw, onStall: () => state.setReason('stall', true) });
-const currentEdition = combatMode => combatMode
+const clock = createClock({ tick, draw, onStall: () => setReason('stall', true) });
+const currentEdition = snapshot => snapshot.stage ? 'Step 04 ステージ検証版' : snapshot.combat
   ? 'Step 03 戦闘検証版／本番ステージ・完成素材未実装'
   : 'Step 02 エンジン検証版／戦闘・素材未実装';
 const selectedFixture = new URLSearchParams(location.search).get('fixture');
 if ([...fixture.options].some(option => option.value === selectedFixture)) fixture.value = selectedFixture;
-const createSelected = () => fixture.value === 'engine' ? createEngine() : createCombat(combatFixtures[fixture.value]);
+const createSelected = () => fixture.value === 'stages' ? createStageRun()
+  : fixture.value === 'engine' ? createEngine() : createCombat(combatFixtures[fixture.value]);
 let simulation = createSelected();
 let layout;
 let pad;
@@ -61,6 +63,18 @@ mode.value = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').mat
 opacity.value = engine.touch.defaultOpacity;
 const useTouch = () => mode.value === 'touch';
 const running = () => state.phase === 'running';
+
+function setReason(reason, active) {
+  const wasRunning = running();
+  state.setReason(reason, active);
+  if (wasRunning && state.phase === 'paused') simulation.setPaused?.(true, state.reasons);
+}
+
+function resumeRun() {
+  const reasons = state.reasons;
+  state.resume();
+  if (running()) simulation.setPaused?.(false, reasons);
+}
 
 function clearInputs() {
   keyboard.clear();
@@ -97,8 +111,8 @@ function resize() {
   place(pause, p.left, p.top, p.right - p.left, p.bottom - p.top);
   for (const range of [size, opacity]) byId(range.id + '-value').value = range.value + '%';
   touches.style.opacity = Number(opacity.value) / 100;
-  state.setReason('portrait', useTouch() && innerHeight > innerWidth);
-  state.setReason('layout', useTouch() && !layout.fits);
+  setReason('portrait', useTouch() && innerHeight > innerWidth);
+  setReason('layout', useTouch() && !layout.fits);
   surface.dataset.touch = String(useTouch());
 }
 
@@ -115,12 +129,21 @@ function tick() {
   const input = resolveInput(keyboard.snapshot(), pad, touchInput, mode.value, bombPending);
   attackHeld = input.attack;
   bombPending = false;
-  if (simulation.advance(input) === false) {
+  const progress = simulation.advance(input);
+  if (progress === false) {
     state.end();
+    return false;
+  }
+  if (progress === 'boundary') {
+    clearInputs();
     return false;
   }
 }
 
+const endings = {
+  'game-over': 'ゲームオーバー', 'trial-complete': '試行完了', 'boss-timeout': 'ボス戦の時間切れ',
+  'stage-one-clear': '第1面クリア・第2面未進出', 'all-clear': '全クリア',
+};
 const reasonNames = {
   manual: '手動停止', blur: 'フォーカス喪失', hidden: 'バックグラウンド', pagehide: 'ページ離脱',
   portrait: '端末を横向きにしてください', layout: '操作部を配置できる画面サイズが必要です',
@@ -156,6 +179,7 @@ function draw() {
   const coordinates = 'tick ' + snapshot.tick + '  ·  ' + x.toFixed(1) + ', ' + y.toFixed(1) +
     '  ·  ' + bits.toString(2).padStart(3, '0') + ' ' + attackName(bits) + '  ·  ★ ' + snapshot.bombCount;
   const stats = snapshot.combat;
+  const stage = snapshot.stage;
   const timers = stats && !result ? [
     ['BOMB', stats.bombUntil], ['無敵', stats.hurtUntil], ['凍結', stats.freezeUntil],
   ].filter(([, end]) => end > snapshot.tick).map(([name, end]) => name + ' ' + (end - snapshot.tick) + 't') : [];
@@ -163,7 +187,13 @@ function draw() {
   const events = stats ? snapshot.latest.map(event =>
     [event.type, event.kind ?? event.source ?? event.weapon ?? event.reason, '#' + event.id].filter(Boolean).join(' '),
   ).join(' / ') : snapshot.latest.map(event => event.eventId).join(' ');
-  const hud = stats
+  const hud = stage
+    ? 'LIFE ' + stats.life + '  RATE ' + stats.rateText + '  ENE ' + stats.enePercent + '%  SCORE ' + stats.score +
+      '\nF' + stats.levels.F + ' R' + stats.levels.R + ' V' + stats.levels.V + '  被弾 ' + stats.hits +
+      '  ' + (stage.phase === 'boss' && stage.boss ? 'BOSS HP ' + stage.boss.hp + '/' + stage.boss.maxHp :
+        stage.phase === 'road' ? '第' + stage.stage + '面 道中 ' + Math.ceil((9000 - stage.phaseTick) / 60) + '秒' : '') +
+      '  ' + timers.join(' ')
+    : stats
     ? 'LIFE ' + stats.life + '   RATE ' + stats.rateText + '   ENE ' + stats.enePercent + '%   SCORE ' + stats.score +
       '\nF' + stats.levels.F + ' R' + stats.levels.R + ' V' + stats.levels.V + '   ' +
       bits.toString(2).padStart(3, '0') + ' ' + attackName(bits) + '   ' +
@@ -171,8 +201,10 @@ function draw() {
     : coordinates;
   const hudElement = byId('hud');
   hudElement.dataset.combat = String(Boolean(stats));
+  hudElement.dataset.stages = String(Boolean(stage));
   if (hudElement.textContent !== hud) hudElement.textContent = hud;
-  if (edition.textContent !== currentEdition(Boolean(stats))) edition.textContent = currentEdition(Boolean(stats));
+  if (edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);
+  start.textContent = stage ? 'ゲームを開始' : '検証を開始';
   attackElements.forEach((element, index) => { element.dataset.active = Boolean(bits & layout.attacks[index].bit); });
 
   menu.hidden = active;
@@ -192,7 +224,7 @@ function draw() {
   start.disabled = blocked;
   if (!active) {
     const messages = [...state.reasons.map(reason => reasonNames[reason]), fullscreenWarning].filter(Boolean);
-    const message = result ? (stats.result.reason === 'game-over' ? 'ゲームオーバー' : '試行完了')
+    const message = result ? endings[stats.result.reason]
       : messages.join(' ／ ') || (title ? '' : '入力を離してから再開できます。');
     if (status.textContent !== message) status.textContent = message;
     byId('instructions').textContent = useTouch()
@@ -200,7 +232,10 @@ function draw() {
       : 'WASD / 矢印で移動。J/Z 後、K/X 上下、L/C 前、Space/V ボム、Esc ポーズ。';
     const details = byId('details');
     details.hidden = title;
-    details.textContent = (stats ? hud + '\n' + coordinates + '\nENE内部値 ' + stats.ene + '/300\n' : hud + '\n') +
+    details.textContent = stage
+      ? hud + '\n第' + stage.stage + '面　' + stage.name +
+        '\n最大RATE ' + (stage.maxRate / 6000).toFixed(2) + '　通常敵撃破 ' + stats.kills + '　ボム ' + stats.bombCount
+      : (stats ? hud + '\n' + coordinates + '\nENE内部値 ' + stats.ene + '/300\n' : hud + '\n') +
       '判定楕円 10×6 / 取得半径 18（暫定）\nイベント ' + snapshot.eventCount +
       ' 件　' + events + '\n状態ハッシュ ' + snapshot.hash;
   }
@@ -217,7 +252,7 @@ function navigatePad(edges) {
   const selectors = 'button:not(:disabled), select, input';
   const controls = [...(confirmation ? confirm : menu).querySelectorAll(selectors)].filter(element => element.getClientRects().length);
   const focused = controls.indexOf(document.activeElement);
-  if (edges.includes(9) && !resume.disabled && state.phase === 'paused' && !confirmation) state.resume();
+  if (edges.includes(9) && !resume.disabled && state.phase === 'paused' && !confirmation) resumeRun();
   else if (edges.includes(1)) goBack();
   else if (edges.includes(0)) {
     const control = controls[focused];
@@ -239,10 +274,10 @@ function navigatePad(edges) {
 
 function frame(now) {
   pad = useTouch() ? null : padSnapshot();
-  state.setReason('disconnect', Boolean(pad?.disconnected));
+  setReason('disconnect', Boolean(pad?.disconnected));
   if (pad?.edges.length) {
     if (running()) {
-      if (pad.edges.includes(9)) state.setReason('manual', true);
+      if (pad.edges.includes(9)) setReason('manual', true);
       else if (pad.edges.includes(2)) bombPending = true;
     } else navigatePad(pad.edges);
   }
@@ -253,6 +288,7 @@ function frame(now) {
 function startTrial() {
   simulation = createSelected();
   state.start();
+  if (!running()) simulation.setPaused?.(true, state.reasons);
   clock.reset(true);
 }
 
@@ -267,8 +303,8 @@ start.addEventListener('click', () => {
   }
   startTrial();
 });
-resume.addEventListener('click', () => { if (!confirmation) state.resume(); });
-pause.addEventListener('click', () => { if (running()) state.setReason('manual', true); });
+resume.addEventListener('click', () => { if (!confirmation) resumeRun(); });
+pause.addEventListener('click', () => { if (running()) setReason('manual', true); });
 selectPad.addEventListener('click', () => {
   if (state.phase === 'paused' && !confirmation && padChoice.value !== '') gamepad.select(Number(padChoice.value));
 });
@@ -336,7 +372,7 @@ window.addEventListener('keydown', event => {
   if (useTouch() && event.code !== 'Escape') return;
   event.preventDefault();
   const action = keyboard.down(event.code, event.repeat);
-  if (action === 'pause') state.setReason('manual', true);
+  if (action === 'pause') setReason('manual', true);
   if (action === 'bomb') bombPending = true;
 });
 window.addEventListener('keyup', event => keyboard.up(event.code));
@@ -352,7 +388,7 @@ surface.addEventListener('pointerdown', event => {
   event.preventDefault();
   const role = touch.start(event.pointerId, pointerPoint(event), layout);
   if (role === 'pause') {
-    state.setReason('manual', true);
+    setReason('manual', true);
     return;
   }
   if (role === 'bomb') bombPending = true;
@@ -372,14 +408,14 @@ surface.addEventListener('contextmenu', event => {
   if (running() && useTouch() && (event.target === field || touches.contains(event.target))) event.preventDefault();
 });
 
-window.addEventListener('blur', () => state.setReason('blur', true));
-window.addEventListener('focus', () => state.setReason('blur', false));
-window.addEventListener('pagehide', () => state.setReason('pagehide', true));
-window.addEventListener('pageshow', () => state.setReason('pagehide', false));
-document.addEventListener('visibilitychange', () => state.setReason('hidden', document.hidden));
+window.addEventListener('blur', () => setReason('blur', true));
+window.addEventListener('focus', () => setReason('blur', false));
+window.addEventListener('pagehide', () => setReason('pagehide', true));
+window.addEventListener('pageshow', () => setReason('pagehide', false));
+document.addEventListener('visibilitychange', () => setReason('hidden', document.hidden));
 document.addEventListener('fullscreenchange', () => {
   const fullscreen = Boolean(document.fullscreenElement);
-  if (!fullscreen && previousFullscreen && state.phase !== 'title') state.setReason('fullscreen', true);
+  if (!fullscreen && previousFullscreen && state.phase !== 'title') setReason('fullscreen', true);
   previousFullscreen = fullscreen;
   resize();
 });

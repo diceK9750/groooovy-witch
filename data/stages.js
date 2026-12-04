@@ -1,0 +1,153 @@
+import { combat } from './combat.js';
+
+const enemy = (name, stages, base, ene, hp, diameter, speed, route, attack = 'none') =>
+  ({ name, stages, base, ene, hp, diameter, speed, route, attack });
+
+export const enemies = {
+  E01: enemy('蜜晶蜂', '1/2', 80, 4, 12, 20, 135, 'straight'),
+  E02: enemy('螺旋蛾', '1/2', 100, 5, 16, 22, 125, 'sine'),
+  E03: enemy('星嚢コウモリ', '1/2', 10, 8, 10, 22, 100, 'carrier'),
+  E04: enemy('月羽フクロウ', '1/2', 120, 6, 24, 30, 125, 'dive', 'aimed'),
+  E05: enemy('朱晶ハヤブサ', '1/2', 160, 8, 30, 32, 170, 'brake', 'rockBurst'),
+  E06: enemy('風鈴鳥', '1/2', 100, 5, 14, 20, 145, 'split'),
+  E07: enemy('鈴翼群', '1/2', 100, 5, 12, 18, 150, 'formation'),
+  E08: enemy('煙晶クラゲ', '1/2', 200, 10, 36, 36, 105, 'reverse', 'rocks'),
+  E09: enemy('影追い霧', '1/2', 800, 18, 72, 44, 145, 'pursuit', 'aimedRepeat'),
+  E10: enemy('火冠インプ', '1/2', 1400, 24, 120, 48, 95, 'standoff', 'fireWarning'),
+  E11: enemy('潮紋スキッド', '1/2', 400, 12, 48, 40, 140, 'verticalEntry'),
+  E12: enemy('紅光レイ', '2', 1000, 20, 84, 52, 100, 'laserStop', 'laser'),
+  E13: enemy('金弧スキッド', '2', 200, 8, 28, 32, 215, 'arc'),
+  E14: enemy('星晶柱', '2', 100, 5, 30, 34, 0, 'fixed'),
+  E15: enemy('刃花衛兵', '2', 120, 6, 24, 28, 260, 'verticalCharge'),
+};
+
+// Decimal strings preserve the source intervals through independent data audits.
+const waves = table => table.trim().split('\n').map(row => {
+  const [number, start, kind, count, interval, drop] = row.split(' ');
+  return { number: Number(number), start, kind, count: Number(count), interval, drop: drop === '-' ? null : drop };
+});
+
+export const stages = [
+  { name: '天空の魔法庭園', seed: 0x47573101, waves: waves(`
+1 3 E01 6 0.45 -
+2 10 E02 6 0.5 -
+3 17 E03 1 0 F
+4 23 E06 6 0.45 -
+5 29 E03 1 0 V
+6 34 E04 4 0.65 -
+7 41 E03 1 0 R
+8 46 E07 8 0.35 -
+9 53 E08 4 0.65 -
+10 59 E03 1 0 RATE
+11 64 E05 4 0.6 -
+12 70 E03 1 0 F
+13 76 E09 2 1.2 -
+14 81 E03 1 0 V
+15 87 E11 4 0.7 -
+16 94 E03 1 0 R
+17 100 E10 1 0 -
+18 105 E03 1 0 ENE
+19 110 E08 5 0.5 -
+20 115 E03 1 0 RATE
+21 120 E09 3 0.85 -
+22 126 E11 4 0.7 -
+23 131 E10 2 1.1 -
+24 137 E03 1 0 RATE
+25 142 E05 4 0.5 -
+`) },
+  { name: '星晶の魔城', seed: 0x47573102, waves: waves(`
+1 3 E02 8 0.3 -
+2 8 E03 1 0 ENE
+3 13 E13 6 0.4 -
+4 18 E15 6 0.4 -
+5 23 E03 1 0 RATE
+6 28 E12 2 2 -
+7 34 E14 4 0.7 -
+8 39 E09 3 0.7 -
+9 45 E03 1 0 V
+10 49 E11 5 0.6 -
+11 54 E15 8 0.3 -
+12 60 E08 5 0.5 -
+13 65 E03 1 0 F
+14 69 E10 2 1.8 -
+15 75 E12 3 1.8 -
+16 82 E13 8 0.35 -
+17 88 E03 1 0 RATE
+18 92 E14 5 0.65 -
+19 98 E15 6 0.4 -
+20 104 E05 6 0.5 -
+21 110 E03 1 0 R
+22 114 E09 4 0.7 -
+23 120 E12 3 1.7 -
+24 127 E10 3 1.2 -
+25 133 E03 1 0 ENE
+26 137 E11 5 0.5 -
+27 143 E13 6 0.4 -
+`) },
+];
+
+export const bosses = [
+  { kind: 'B01', name: '骸翼の魔導騎士', hp: 780, base: 4000, width: 64, height: 64, x: 780, y: 290,
+    period: 480, fan: [90, 0, 72], radial: [0, 72, 72], special: [0, 240, 0] },
+  { kind: 'B02', name: '星蝕の古代竜', hp: 1500, base: 10000, width: 96, height: 76, x: 760, y: 290,
+    period: 540, fan: [84, 0, 78], radial: [0, 90, 0], special: [0, 360, 300] },
+];
+
+export const stageRules = {
+  ...combat,
+  balanceVersion: 'step04-stages-1',
+  source: 'STEP01_STAGE / STEP01_COMBAT / CODEX-GW-04',
+  roadTicks: 9000, bossTicks: 5400, transferTicks: 180, entryTicks: 60, phaseWarning: 42,
+  warning: { edge: 30, fixed: 45, delayLimit: 2, safeDistance: 80 },
+  lifetime: { enemy: 600, fixed: 300, hostile: 600, margin: 32 },
+  enemyShots: { ...combat.enemyShots, laser: { width: 18 }, rateScaling: false, distanceScaling: false },
+  obstacle: { kind: 'O01', name: '魔法石板', width: 48, height: 48, x: 760,
+    placements: [[40, 180], [90, 400], [135, 280]] },
+  motion: { owlStop: 125, hawkStop: 690, hawkCharge: 290, squadStop: 760, squadCharge: 300,
+    squidCharge: 240, standOff: 190, laserAnchor: 128, chargeX: 100 },
+};
+
+const hundredths = value => {
+  if (!/^\d+(?:\.\d{1,2})?$/.test(value)) throw new Error('Invalid decimal time: ' + value);
+  const [whole, fraction = ''] = value.split('.');
+  return Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+};
+export const spawnTick = (start, interval, index) => Math.floor(((hundredths(start) + index * hundredths(interval)) * 60 + 50) / 100);
+
+export function stageSchedule(index, rules = stageRules) {
+  const stage = stages[index];
+  const actors = stage.waves.flatMap(wave => {
+    const config = enemies[wave.kind];
+    if (!config?.stages.includes(String(index + 1)) || Boolean(wave.drop) !== (wave.kind === 'E03')) {
+      throw new Error('Invalid stage wave: ' + wave.number);
+    }
+    return Array.from({ length: wave.count }, (_, j) => {
+      const w = wave.number;
+      const fixed = config.route === 'fixed';
+      const vertical = ['dive', 'verticalEntry', 'verticalCharge'].includes(config.route);
+      const direction = fixed ? 'fixed' : vertical ? (j % 2 && config.route !== 'dive' ? 'B' : 'T')
+        : ['reverse', 'pursuit', 'laserStop'].includes(config.route) ? 'L' : 'R';
+      const x = fixed ? 620 + ((w + j) % 3) * 90 : vertical ? 120 + ((w * 5 + j * 3) % 9) * 85 : direction === 'L' ? 0 : 960;
+      const y = vertical ? (direction === 'T' ? 56 : 540) : 96 + ((w * 3 + j * 2) % 8) * 50;
+      const due = spawnTick(wave.start, wave.interval, j);
+      return { scheduledId: (index + 1) + '-' + w + '-' + j, wave: w, index: j, kind: wave.kind,
+        direction, x, y, due, drop: wave.drop, warningTicks: fixed ? rules.warning.fixed : rules.warning.edge,
+        ...config, radius: config.diameter / 2 };
+    });
+  });
+  if (index === 1) {
+    rules.obstacle.placements.forEach(([seconds, y], index) => {
+      const { kind, name, width, height, x } = rules.obstacle;
+      actors.push({ scheduledId: '2-O01-' + index, kind, name, direction: 'fixed', x, y, width, height,
+        type: 'obstacle', due: seconds * 60, warningTicks: rules.warning.fixed });
+    });
+  }
+  const ids = new Set();
+  for (const actor of actors) {
+    if (ids.has(actor.scheduledId) || actor.due <= actor.warningTicks || actor.due > rules.roadTicks) {
+      throw new Error('Invalid scheduled actor: ' + actor.scheduledId);
+    }
+    ids.add(actor.scheduledId);
+  }
+  return actors.sort((a, b) => a.due - b.due);
+}

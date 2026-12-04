@@ -51,11 +51,22 @@ export function createRenderer(canvas) {
       ctx.fillText(item.kind, item.x, item.y + 5);
     }
     for (const enemy of snapshot.enemies) {
-      if (enemy.indestructible) {
-        ctx.fillStyle = '#7c738c';
+      if (enemy.indestructible || enemy.boss) {
+        ctx.fillStyle = enemy.indestructible ? '#7c738c'
+          : snapshot.tick < enemy.invulnerableUntil ? '#9894ab' : '#a54770';
         ctx.fillRect(enemy.x - enemy.width / 2, enemy.y - enemy.height / 2, enemy.width, enemy.height);
+        ctx.strokeStyle = enemy.indestructible ? '#d1c5de' : '#ffc7ac';
+        ctx.strokeRect(enemy.x - enemy.width / 2, enemy.y - enemy.height / 2, enemy.width, enemy.height);
+        if (enemy.boss) {
+          ctx.fillStyle = '#f8e9ed';
+          ctx.font = '14px system-ui, sans-serif';
+          ctx.fillText(enemy.name, Math.min(width - 85, enemy.x), Math.max(hudHeight + 18, enemy.y - enemy.height / 2 - 8));
+        }
       } else {
         circle(enemy.x, enemy.y, enemy.radius, snapshot.tick < enemy.invulnerableUntil ? '#9894ab' : '#d8737f');
+        if (snapshot.stage && snapshot.tick < enemy.dangerFrom) {
+          ellipse(enemy.x, enemy.y, enemy.radius, enemy.radius, '#f9db9b');
+        }
         ctx.fillStyle = '#0e1825';
         ctx.font = '15px system-ui, sans-serif';
         ctx.fillText(enemy.hp, enemy.x, enemy.y + 5);
@@ -68,12 +79,53 @@ export function createRenderer(canvas) {
     for (const shot of snapshot.hostile) {
       const warning = snapshot.tick < shot.born + shot.warning;
       if (shot.kind === 'laser') {
+        if (snapshot.stage && warning) line(shot.x, shot.y, shot.endX, shot.width, '#ffd39a45');
         line(shot.x, shot.y, shot.endX, warning ? 2 : shot.width, warning ? '#ffd39a' : '#ff7e80', warning);
       } else {
         circle(shot.x, shot.y, shot.radius, colors[shot.kind]);
+        if (snapshot.stage) ellipse(shot.x, shot.y, shot.radius, shot.radius, '#492940');
         if (shot.kind !== 'normal') ellipse(shot.x, shot.y, shot.radius * .65, shot.radius * .65, '#172638');
       }
     }
+  }
+
+  function stageWarnings(snapshot) {
+    ctx.save();
+    ctx.strokeStyle = '#ffd59b';
+    ctx.fillStyle = '#ffda99';
+    ctx.lineWidth = 2;
+    for (const warning of snapshot.stage.warnings) {
+      const { x, y, width: w, height: h, direction } = warning;
+      if (direction === 'fixed') {
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(x - w / 2, y - h / 2, w, h);
+        ctx.setLineDash([]);
+      } else {
+        const dx = direction === 'R' ? -1 : direction === 'L' ? 1 : 0;
+        const dy = direction === 'T' ? 1 : direction === 'B' ? -1 : 0;
+        const half = (dx ? h : w) / 2;
+        ctx.beginPath();
+        ctx.moveTo(x + dx * 24, y + dy * 24);
+        ctx.lineTo(x + dy * half, y + dx * half);
+        ctx.lineTo(x - dy * half, y - dx * half);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    for (const enemy of snapshot.enemies) {
+      const warning = enemy.signal;
+      if (!warning) continue;
+      ctx.strokeStyle = '#ffbf6870';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = warning.width;
+      for (const end of warning.rays ?? [{ x: warning.endX, y: warning.endY }]) {
+        ctx.beginPath();
+        ctx.moveTo(warning.x, warning.y);
+        ctx.lineTo(end.x, end.y);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
   }
 
   return {
@@ -86,7 +138,7 @@ export function createRenderer(canvas) {
       ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
     },
     draw(snapshot) {
-      const { position, sweep, probe, combat } = snapshot;
+      const { position, sweep, probe, combat, stage } = snapshot;
       ctx.fillStyle = '#132234';
       ctx.fillRect(0, hudHeight, width, height - hudHeight);
       ctx.fillStyle = '#192b40';
@@ -99,13 +151,20 @@ export function createRenderer(canvas) {
       ctx.fillStyle = '#b4c8df';
       ctx.font = '18px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(combat ? 'Step 03 戦闘検証版／本番ステージ・完成素材未実装'
+      if (!stage) ctx.fillText(combat ? 'Step 03 戦闘検証版／本番ステージ・完成素材未実装'
         : 'Step 02 エンジン検証版／戦闘・素材未実装', width / 2, 82);
       ctx.lineWidth = 1;
       ctx.strokeStyle = '#45617a';
       ctx.strokeRect(bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top);
 
       const { x, y } = position;
+      if (stage) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, hudHeight, width, height - hudHeight);
+        ctx.clip();
+        stageWarnings(snapshot);
+      }
       if (combat) battleShapes(snapshot);
       ctx.strokeStyle = '#698ba6';
       ctx.strokeRect(x - sprite.anchorX, y - sprite.anchorY, sprite.width, sprite.height);
@@ -122,6 +181,8 @@ export function createRenderer(canvas) {
       ellipse(x, y, pickupRadius, pickupRadius, '#7ad4c1');
       ellipse(x, y, hit.rx, hit.ry, '#ffb4aa');
       if (combat) {
+        if (stage && snapshot.tick < combat.hurtUntil) ellipse(x, y, 23, 23, '#ffe6a0');
+        if (stage && snapshot.tick < combat.freezeUntil) ellipse(x, y, 20, 20, '#8fdbff');
         if (snapshot.tick < combat.bombUntil) {
           const ring = 22 + (snapshot.tick - combat.bombStart) % 30;
           ellipse(x, y, ring, ring, '#ffe599');
@@ -131,6 +192,19 @@ export function createRenderer(canvas) {
         ellipse(probe.x, probe.y, 7, 7, '#7ad4c1');
         ctx.fillStyle = '#ffc292';
         ctx.fillRect(sweep.x - 3, sweep.y - 3, 6, 6);
+      }
+      if (stage) {
+        ctx.restore();
+        ctx.fillStyle = '#c6daed';
+        ctx.font = '16px system-ui, sans-serif';
+        ctx.fillText('第' + stage.stage + '面　' + stage.name, width / 2, 78);
+        if (stage.phase === 'transition') {
+          ctx.fillStyle = '#0b1420dc';
+          ctx.fillRect(0, hudHeight, width, height - hudHeight);
+          ctx.fillStyle = '#e0f2ff';
+          ctx.font = '28px system-ui, sans-serif';
+          ctx.fillText('第2面へ　' + Math.ceil((stage.transferTicks - stage.transfer) / 60), width / 2, 290);
+        }
       }
     },
   };

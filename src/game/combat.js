@@ -3,7 +3,7 @@ import { combatFixtures } from '../../data/combat-fixtures.js';
 import { engine } from '../../data/engine.js';
 import { hash, xorshift } from '../core/determinism.js';
 import { movePlayer, zero } from './player.js';
-import { circleTime, ellipseCircleContact, ellipseLaserContact, ellipseRectContact } from './combat-collision.js';
+import { circleRectTime, circleTime, ellipseCircleContact, ellipseLaserContact, ellipseRectContact } from './combat-collision.js';
 import { beginCombatTick, createLedger, endCombatTick, enePercent, finishCombat, rateDisplay } from './combat-rules.js';
 import { beamContact, fireWeapon, moveShot, shotContact, weaponDamage } from './weapons.js';
 
@@ -16,13 +16,14 @@ function outOfField(entity, margin = entity.radius ?? 0) {
   return entity.x < -margin || entity.x > width + margin || entity.y < hudHeight - margin || entity.y > height + margin;
 }
 
-export function createCombat(fixture = combatFixtures.trial, seed = engine.diagnostics.seed, rules = combat) {
+export function createCombat(fixture = combatFixtures.trial, seed = engine.diagnostics.seed, rules = combat, stage = null) {
   const definition = structuredClone(fixture);
   const initialSeed = (seed >>> 0) || engine.diagnostics.seed;
   const state = createLedger(definition.initial);
   const spawnList = [...definition.spawns].sort((a, b) => a.tick - b.tick);
-  const phase = definition.phase ?? 'road';
+  const fixturePhase = definition.phase ?? 'road';
   const inputLog = [];
+  const runLog = [];
   const volleys = new Map();
   let enemies = [];
   let hostile = [];
@@ -40,6 +41,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
   let nextFireTick = 1;
   let position = { ...(definition.initial?.position ?? engine.player.initial) };
   let random = initialSeed;
+  let suspended = false;
   let rollingHash = hash(JSON.stringify([rules.balanceVersion, initialSeed, definition]));
   const nextId = () => ++id;
   const emit = (type, details = {}) => {
@@ -48,8 +50,12 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     events.push({ type, tick, id: nextId(), ...details });
   };
 
+  function suppressed(group, spec = {}) {
+    if (stage) emit('cap-suppressed', { group, kind: spec.kind, scheduledId: spec.scheduledId });
+  }
+
   function addItem(spec) {
-    if (items.length >= rules.caps.items) return;
+    if (items.length >= rules.caps.items) return suppressed('items', spec);
     items.push({ id: nextId(), kind: spec.kind, x: spec.x, y: spec.y, born: tick, radius: rules.item.radius });
   }
 
@@ -57,27 +63,49 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     if (spec.type === 'item') {
       addItem(spec);
     } else if (spec.type === 'hostile') {
-      if (hostile.length >= rules.caps.hostile) return;
+      if (hostile.length >= rules.caps.hostile) return suppressed('hostile', spec);
       const config = rules.enemyShots[spec.kind];
       if (spec.jitter) random = xorshift(random);
       const y = spec.y + (spec.jitter ? random % (2 * spec.jitter + 1) - spec.jitter : 0);
-      hostile.push({
+      const actor = {
         ...config, ...spec, y, id: nextId(), born: tick, vx: spec.vx ?? -config.speed, vy: spec.vy ?? 0,
         endTick: spec.kind === 'laser'
           ? tick + (spec.warning ?? config.warning) + (spec.duration ?? config.duration)
           : tick + (spec.lifetime ?? 600),
-      });
+      };
+      hostile.push(actor);
+      return actor;
     } else if (enemies.length < rules.caps.enemies) {
-      enemies.push({
+      const actor = {
         base: 0, ene: 0, hp: 1, radius: 16, vx: 0, vy: 0, ...spec,
         id: nextId(), born: tick, indestructible: spec.type === 'obstacle',
         invulnerableUntil: tick + (spec.invulnerable ?? 0),
         endTick: tick + (spec.lifetime ?? 600),
-      });
-    }
+      };
+      enemies.push(actor);
+      return actor;
+    } else suppressed('enemies', spec);
   }
 
   function updateEntities() {
+    if (stage) {
+      const context = { tick, position, rules, emit, spawn, eraseHostile(reason) {
+        if (hostile.length) emit('hostile-cleared', { reason, count: hostile.length });
+        hostile = [];
+      } };
+      stage.prepare(context);
+      for (const actor of enemies) {
+        actor.from = { x: actor.x, y: actor.y };
+        if (actor.born < tick) stage.update(actor, context);
+      }
+      for (const actor of [...hostile, ...items]) {
+        actor.from = { x: actor.x, y: actor.y };
+        if (actor.kind === 'laser' || actor.born === tick) continue;
+        actor.x += ('type' in actor ? actor.vx : -rules.item.speed) / hz;
+        actor.y += (actor.vy ?? 0) / hz;
+      }
+      return;
+    }
     while (nextSpawn < spawnList.length && spawnList[nextSpawn].tick <= tick) spawn(spawnList[nextSpawn++]);
     for (const actor of [...enemies, ...hostile, ...items]) {
       actor.from = { x: actor.x, y: actor.y };
@@ -92,7 +120,10 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     const weapon = family + state.levels[family];
     const config = rules.weapons[weapon];
     const count = (config.angles?.length ?? 0) + Number(Boolean(config.assist));
-    if (shots.length + count > rules.caps.shots) return null;
+    if (shots.length + count > rules.caps.shots) {
+      suppressed('shots', { kind: weapon });
+      return null;
+    }
     const volleyId = nextId();
     volleys.set(volleyId, new Map());
     const fired = fireWeapon(position, weapon, volleyId, nextId, config);
@@ -104,7 +135,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
 
   function resolveWeapons(fired) {
     const hit = (enemy, weapon, volleyId, amount) =>
-      weaponDamage(enemy, weapon, volleyId, amount, rules.weapons[weapon].cap, volleys, tick, emit);
+      weaponDamage(enemy, weapon, volleyId, amount, rules.weapons[weapon].cap, volleys, tick, emit, Boolean(stage));
     if (fired?.beam) {
       const beam = fired.beam;
       const { selected, time } = beamContact(beam, enemies);
@@ -118,7 +149,11 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       const pulse = fired.pulse;
       for (const enemy of enemies) {
         if (enemy.indestructible) continue;
-        if (circleTime(rel(enemy, pulse), rel(enemy, pulse), enemy.radius + pulse.radius) !== Infinity) {
+        const offset = rel(enemy, pulse);
+        const time = enemy.boss
+          ? circleRectTime(offset, offset, pulse.radius, enemy.width / 2, enemy.height / 2)
+          : circleTime(offset, offset, enemy.radius + pulse.radius);
+        if (time !== Infinity) {
           hit(enemy, pulse.weapon, pulse.volleyId, rules.weapons[pulse.weapon].damage);
         }
       }
@@ -148,8 +183,9 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     emit('bomb-pulse', { damage: pulse });
     for (const enemy of enemies) {
       if (enemy.hp <= 0 || enemy.indestructible || tick < enemy.invulnerableUntil || outOfField(enemy)) continue;
-      enemy.hp = Math.max(0, enemy.hp - pulse);
-      emit('damage', { objectId: enemy.id, weapon: 'bomb', damage: pulse });
+      const damage = stage ? Math.min(enemy.hp, pulse) : pulse;
+      enemy.hp = Math.max(0, enemy.hp - damage);
+      emit('damage', { objectId: enemy.id, weapon: 'bomb', damage });
     }
   }
 
@@ -165,11 +201,15 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       }
     }
     for (const enemy of enemies) {
-      const obstacle = enemy.indestructible;
-      if (obstacle ? ellipseRectContact(previous, position, enemy, enemy.width / 2, enemy.height / 2, hitbox)
+      if (tick < enemy.dangerFrom || (stage && !enemy.boss && tick >= enemy.endTick)) continue;
+      const rect = enemy.indestructible || enemy.boss;
+      const adjustedFrom = enemy.boss ? {
+        x: previous.x + enemy.x - enemy.from.x, y: previous.y + enemy.y - enemy.from.y,
+      } : previous;
+      if (rect ? ellipseRectContact(adjustedFrom, position, enemy, enemy.width / 2, enemy.height / 2, hitbox)
         : ellipseCircleContact(previous, position, enemy.from, enemy, enemy.radius, hitbox)) {
         // An enemy destroyed this tick retains its contact shape until settlement.
-        contacts.push({ id: enemy.id, kind: obstacle ? 'obstacle' : 'contact' });
+        contacts.push({ id: enemy.id, kind: enemy.indestructible ? 'obstacle' : 'contact' });
       }
     }
     contacts.sort((a, b) => a.id - b.id);
@@ -178,9 +218,51 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     return first;
   }
 
+  function remember(type, data) {
+    if (!stage) return;
+    const last = runLog.at(-1);
+    if (last?.[0] === type && data === undefined) last[1]++;
+    else runLog.push(data === undefined ? [type, 1] : [type, data]);
+  }
+
+  function setPaused(paused, reasons = []) {
+    if (!stage || state.result || suspended === paused) return;
+    suspended = paused;
+    remember(paused ? 'pause' : 'resume', [...reasons]);
+    rollingHash = hash(JSON.stringify([paused, reasons, tick, stage.snapshot().transfer]), rollingHash);
+  }
+
+  function clear(boundary) {
+    enemies = [];
+    hostile = [];
+    items = [];
+    if (boundary === 'boss') return;
+    shots = [];
+    effects = [];
+    volleys.clear();
+    Object.assign(state, { hurtUntil: 0, freezeUntil: 0, bombStart: null, bombUntil: 0, quickChain: 0 });
+    nextFireTick = tick + 1;
+    noticeUntil = 0;
+    bits = 0;
+  }
+
   function advance({ motion = zero, target = null, attack = 0, bomb = false } = {}) {
     if (state.result) return false;
+    if (suspended) return true;
+    if (stage?.phase === 'transition') {
+      remember('display');
+      const started = stage.displayTick(tick, seed => {
+        clear('transition');
+        state.bossDefeated = false;
+        position = { ...engine.player.initial };
+        random = seed;
+      });
+      rollingHash = hash(JSON.stringify([stage.snapshot(), random, position, readLedger()]), rollingHash);
+      return started ? 'boundary' : true;
+    }
+    remember('combat');
     tick++;
+    const phase = stage?.phase ?? fixturePhase;
     const raw = [motion.x, motion.y, target?.x ?? null, target?.y ?? null, attack, bomb];
     const encoded = JSON.stringify(raw);
     const last = inputLog.at(-1);
@@ -197,11 +279,17 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     resolveBomb();
     const hit = collision(previous);
     const kills = enemies.filter(enemy => enemy.hp === 0 && !enemy.indestructible);
-    const escapes = enemies.filter(enemy => enemy.hp > 0 && (tick >= enemy.endTick || outOfField(enemy, 32)));
+    const roadEnd = stage && phase === 'road' && stage.snapshot().phaseTick === rules.roadTicks;
+    const escapes = enemies.filter(enemy => enemy.hp > 0 && (!stage || !enemy.boss) &&
+      (roadEnd || tick >= enemy.endTick || outOfField(enemy, 32)));
     const pickups = items.filter(item => tick > item.born && tick - item.born < rules.item.ticks && !outOfField(item) &&
       circleTime(rel(item.from, previous), rel(item, position), item.radius + engine.player.pickupRadius) !== Infinity);
     endCombatTick(state, { tick, phase, rules, emit, hit, kills, escapes, pickups, x: position.x });
     if (!state.result) {
+      if (stage) {
+        for (const enemy of escapes) emit('actor-removed', { objectId: enemy.id, scheduledId: enemy.scheduledId,
+          reason: roadEnd ? 'road-end' : tick >= enemy.endTick ? 'lifetime' : 'left-field' });
+      }
       for (const enemy of kills) {
         if (!enemy.boss && enemy.drop) addItem({ kind: enemy.drop, x: enemy.x, y: enemy.y });
       }
@@ -209,15 +297,18 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     enemies = enemies.filter(enemy => !kills.includes(enemy) && !escapes.includes(enemy));
     hostile = hostile.filter(shot => tick < shot.endTick && (shot.kind === 'laser' || !outOfField(shot)));
     items = items.filter(item => tick - item.born < rules.item.ticks && !outOfField(item) && (!pickups.includes(item) || state.life === 0));
-    if (tick >= definition.maxTicks) finishCombat(state, tick, 'trial-complete', emit);
+    const boundary = stage?.complete({ tick, state, emit, clear, finish: reason => finishCombat(state, tick, reason, emit) });
+    if (stage && state.result) Object.assign(state.result, stage.resultState());
+    if (!stage && tick >= definition.maxTicks) finishCombat(state, tick, 'trial-complete', emit);
     if (events.length) latest = events;
     eventCount += events.length;
     const ledger = readLedger();
     rollingHash = hash(JSON.stringify([
       tick, raw, random, position, ledger, enemies, hostile, shots, items, effects, nextSpawn, id, events,
       [...volleys].map(([key, hits]) => [key, [...hits]]),
+      ...(stage ? [stage.snapshot(), state.processed.size, eventCount] : []),
     ]), rollingHash);
-    return !state.result;
+    return state.result ? false : boundary ? 'boundary' : true;
   }
 
   function readLedger() {
@@ -236,14 +327,17 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
 
   return {
     advance,
+    ...(stage && { setPaused, stagePhase: () => stage.phase }),
     snapshot: () => structuredClone({
       tick, position, bits, bombCount: state.bombCount, eventCount, latest, events,
       combat: readLedger(), fixtureId: definition.id, enemies, hostile, shots, items, effects, notice: tick < noticeUntil,
+      ...(stage && { stage: stage.snapshot(), balanceVersion: rules.balanceVersion }),
       hash: rollingHash.toString(16).padStart(8, '0'),
     }),
     replay: () => ({
       seed: initialSeed, balanceVersion: rules.balanceVersion, fixtureId: definition.id,
-      initial: structuredClone(definition.initial ?? {}), fixture: structuredClone(definition),
+      ...(stage ? { timeline: structuredClone(runLog) } :
+        { initial: structuredClone(definition.initial ?? {}), fixture: structuredClone(definition) }),
       inputs: inputLog.map(entry => ({ tick: entry.tick, count: entry.count, input: JSON.parse(entry.encoded) })),
     }),
   };

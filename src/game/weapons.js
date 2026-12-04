@@ -56,11 +56,11 @@ export function moveShot(shot) {
   };
 }
 
-export function weaponDamage(enemy, weapon, volleyId, amount, cap, volleys, tick, emit) {
+export function weaponDamage(enemy, weapon, volleyId, amount, cap, volleys, tick, emit, effective = false) {
   if (enemy.hp <= 0 || enemy.indestructible || tick < enemy.invulnerableUntil) return;
   const totals = volleys.get(volleyId);
   const past = totals.get(enemy.id) ?? 0;
-  const damage = Math.min(cap - past, amount);
+  const damage = Math.min(cap - past, amount, effective ? enemy.hp : Infinity);
   if (damage <= 0) return;
   totals.set(enemy.id, past + damage);
   enemy.hp = Math.max(0, enemy.hp - damage);
@@ -94,7 +94,7 @@ export function beamContact(beam, enemies) {
   const end = { x: beam.endX, y: beam.y };
   const r = beam.width / 2;
   return earliest(enemies, enemy => {
-    if (enemy.type === 'obstacle') {
+    if (enemy.type === 'obstacle' || enemy.boss) {
       return shotTime({ radius: r }, { from: start, to: end, start: 1, end: 1 }, enemy);
     }
     return circleTime({ x: start.x - enemy.x, y: start.y - enemy.y },
