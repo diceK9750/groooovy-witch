@@ -380,11 +380,36 @@ try {
   pass('Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position');
 
   await click('pause');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'pause before touch combat');
+  await click('back');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().phase === "title"', 'title before touch combat');
+  await pixels(844, 390, 2, true);
+  await page(`const scenario = document.querySelector('#fixture');
+    scenario.value = 'arsenal';
+    scenario.dispatchEvent(new Event('change'));`);
+  await when('!document.querySelector("#start").disabled', 'touch combat start enabled');
+  await click('start');
+  await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().fixtureId === "arsenal" && gwDiagnostics.snapshot().mode === "touch" && gwDiagnostics.snapshot().tick > 1', 'touch combat begins');
+  const touchCombat = (await snap()).layout;
+  await fingers('touchStart', [point(1, touchCombat.attacks[2])]);
+  await when('gwDiagnostics.snapshot().enemies.some(e => e.hp < 320)', 'touch F3 damages a real target');
+  assert.ok(await page('gwDiagnostics.replay().inputs.some(entry => entry.input[4] === 1)'));
+  await fingers('touchEnd');
+  await fingers('touchStart', [point(2, touchCombat.bomb)]);
+  await when('gwDiagnostics.snapshot().combat.bombCount === 1', 'touch combat bomb');
+  await screenshot('11-combat-touch.png');
+  await fingers('touchEnd');
+  pass('Step 03 touch combat uses the F3 beam and an independent bomb tap');
+
+  await click('pause');
   await when('gwDiagnostics.snapshot().phase === "paused"', 'pause before title');
   await click('back');
   await click('accept');
   await when('gwDiagnostics.snapshot().phase === "title"', 'title return');
-  await page(`document.querySelector('#mode').value = 'pc';
+  await page(`document.querySelector('#fixture').value = 'engine';
+    document.querySelector('#fixture').dispatchEvent(new Event('change'));
+    document.querySelector('#mode').value = 'pc';
     document.querySelector('#mode').dispatchEvent(new Event('change'));
     delete document.documentElement.requestFullscreen;`);
   await send('Emulation.setTouchEmulationEnabled', { enabled: false });
@@ -462,7 +487,12 @@ try {
   await when('gwDiagnostics.snapshot().combat.life === 3', 'real freeze hit');
   const frozen = await snap();
   assert.ok(frozen.combat.freezeUntil > frozen.tick);
+  await click('pause');
+  await when('gwDiagnostics.snapshot().phase === "paused" && !document.querySelector("#resume").disabled', 'paused freeze evidence');
   await screenshot('09-combat-freeze.png');
+  const stillFrozen = await snap();
+  assert.equal(stillFrozen.combat.freezeUntil, frozen.combat.freezeUntil);
+  await click('resume');
   await when('gwDiagnostics.snapshot().phase === "result"', 'four hits end the trial', 9000);
   const end = await snap();
   assert.equal(end.combat.life, 0);
@@ -478,31 +508,6 @@ try {
   assert.equal((await snap()).combat.score, 0);
   assert.equal((await snap()).combat.hits, 0);
   pass('Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset');
-
-  await click('pause');
-  await when('gwDiagnostics.snapshot().phase === "paused"', 'pause before touch combat');
-  await click('back');
-  await click('accept');
-  await when('gwDiagnostics.snapshot().phase === "title"', 'title before touch combat');
-  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
-  await pixels(844, 390, 2, true);
-  await page(`for (const [id,value] of [['fixture','arsenal'],['mode','touch']]) {
-    const control = document.getElementById(id);
-    control.value = value;
-    control.dispatchEvent(new Event('change'));
-  }`);
-  await click('start');
-  await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().tick > 1', 'touch combat begins');
-  const { attacks, bomb } = (await snap()).layout;
-  await fingers('touchStart', [point(7, attacks[2])]);
-  await when('gwDiagnostics.snapshot().effects.some(e => e.weapon === "F3")', 'touch F3 fires');
-  assert.equal((await snap()).attackHeld, 1);
-  await fingers('touchEnd');
-  await fingers('touchStart', [point(8, bomb)]);
-  await when('gwDiagnostics.snapshot().combat.bombCount === 1', 'touch combat bomb');
-  await screenshot('11-combat-touch.png');
-  await fingers('touchEnd');
-  pass('Step 03 touch combat uses the F3 beam and an independent bomb tap');
 
   assert.deepEqual(errors, [], 'console / page errors');
   assert.deepEqual(failedRequests, [], 'external page requests');
