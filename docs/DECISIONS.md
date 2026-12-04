@@ -31,3 +31,11 @@ CODEX-GW-00/v1.2.1、初期commit 33dbf2ae4ff792f2ae4793101bdcb10d4e2d22ee、Cha
 許可: Codexの同期・独立設計レビュー、エンジン・入力・移動・衝突・固定時間・基礎描画・検証UI、仮図形、テスト・改善・Private Git管理。未確認数値は暫定。完了素材・Step03以降・外部公開禁止。Step01のPARTIAL判定は保持する。
 ## D008 AIによるStep02実行方法の決定
 依頼 docs/requests/CODEX-GW-02_REQUEST.txt をmainに登録してCodexが直接読む。CODEX-GW-02の実装は feature/step-02-engine に分離、Private push・読戻し・RESULT後停止。mainへの統合はChat独立監査後とする。実行時依存なし、必要最小限の開発/検証用依存のみ、CI未承認。実装テストと物理端末検証を区別。GitHub内結果正本と実機ダウンロードRESULTで再入力を最小化する。承認済み117項目・上位操作は変更しない。
+
+## D009 Step02/02R1成果承認・Step03実行承認（2026-12-04）
+案件 GROOOOVY-WITCH-20261204 / CODEX-GW-03 / 同期v1.2.7。Step02統合基準 9ba5cf1e9026c21d31b5ffdf045efb27aed7a968。受入9 PASS/3 PARTIAL、R1-01模擬入力解消、物理機器NOT_RUN。Chat監査 docs/STEP02_CHAT_AUDIT.md。
+ユーザー承認文:
+> Step 02およびStep 02R1の実装・検証・独立監査・main統合結果を承認します。物理機器の未試験事項は後続工程へ繰り越します。Step 03のCodexによる戦闘システム制作・検証・改善・Git管理を承認します。Step 04以降、完成素材生成、外部公開は禁止します。
+許可: Step03戦闘ロジック・診断用有限fixture・仮図形・最小検証UI、実装検証改善、Private Git管理。物理試験繰越を承認済み。Step04以降、完成素材、CI、外部公開は禁止。
+## D010 AIによるStep03実行方法
+docs/requests/CODEX-GW-03_REQUEST.txt をmainに登録し、Codexは feature/step-03-combat で実装。既存Step02診断・操作の回帰を維持、STEP01_BALANCEの固定イベント15ケースを同じ戦闘得点reducerで照合し、物理プレイと混同しない。第2面進出/引継ぎの純粋なルール境界だけを試験し実ステージは作らない。物理端末/パッドはStep07、タイトル回復導線はStep06。仮値は根拠と版を記録。Private push・結果保存後停止、main統合はChat独立監査後。新たな素材・公開・権限変更・他repo変更なし。
