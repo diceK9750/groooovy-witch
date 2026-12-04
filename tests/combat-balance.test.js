@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { beginCombatTick, canEnterStageTwo, createLedger, endCombatTick } from '../src/game/combat-rules.js';
 
@@ -12,7 +13,7 @@ const waves = [
   [34, 4, 4, .65], [41, 3, 1, 0, 'R'], [46, 7, 8, .35], [53, 8, 4, .65], [59, 3, 1, 0, 'RATE'],
   [64, 5, 4, .6], [70, 3, 1, 0, 'F'], [76, 9, 2, 1.2], [81, 3, 1, 0, 'V'], [87, 11, 4, .7],
   [94, 3, 1, 0, 'R'], [100, 10, 1, 0], [105, 3, 1, 0, 'ENE'], [110, 8, 5, .5], [115, 3, 1, 0, 'RATE'],
-  [120, 9, 3, .85], [126, 11, 4, .5], [131, 10, 2, 1.1], [137, 3, 1, 0, 'RATE'], [142, 5, 4, .5],
+  [120, 9, 3, .85], [126, 11, 4, .7], [131, 10, 2, 1.1], [137, 3, 1, 0, 'RATE'], [142, 5, 4, .5],
 ];
 const after = { 9: 96, 10: 144, 11: 96 };
 const road = 9000;
@@ -30,29 +31,10 @@ const cases = [
   ['all',0,true,.7,42,150,25.300,142595,101200,[9000,0,6000,750,1000],260545,true],
   ['all',2,true,.7,42,150,12.850,78187,51400,[4000,2700,3000,750,1000],141037,false],
   ['plan',0,true,.7,33,34.967,32,230673,128000,[9000,0,7000,750,800],376223,true],
-  ['plan',2,true,.7,33,34.967,19.733,129705,78931,[4000,2700,3000,750,800],221886,true],
+  ['plan',2,true,.7,33,34.967,19.733,129705,78931,[4000,2700,5000,750,800],221886,true],
   ['plan',2,false,0,55,44.217,15.412,200721,61648,[4000,2700,4000,4500,1000],278569,true],
   ['plan',2,false,1,55,44.217,20.662,233398,82648,[4000,2700,5000,4500,1000],333246,true],
 ];
-
-// Observed output of the documented event schedule where it differs from the
-// archived Step 01 table above. Keep both sets until the historical source
-// inputs can be recovered. These assertions report a differential, not equality.
-// Columns: attack seconds, RATE, normal score, boss score, rank bonus, total.
-const documentedScheduleDifferences = {
-  2: [150, 25.300, 251539, 101200, 6000, 376839],
-  3: [43.617, 32, 398387, 128000, 7000, 547887],
-  5: [150, 12.850, 139557, 51400, 3000, 209757],
-  6: [43.617, 19.165, 223814, 76660, 5000, 317674],
-  8: [150, 10.550, 114050, 42200, 2000, 174050],
-  9: [43.617, 15.151, 179294, 60604, 4000, 256098],
-  10: [150, 25.300, 142563, 101200, 6000, 260513],
-  11: [150, 12.850, 78155, 51400, 3000, 141005],
-  12: [34.567, 32, 230673, 128000, 7000, 376223],
-  13: [34.567, 19.785, 129743, 79139, 5000, 222132],
-  14: [43.617, 15.490, 200939, 61960, 4000, 279099],
-  15: [43.617, 20.740, 233617, 82960, 5000, 333777],
-};
 
 const enemies = waves.flatMap(([sec, kind, count, interval, drop], wave) =>
   Array.from({ length: count }, (_, i) => ({
@@ -60,6 +42,94 @@ const enemies = waves.flatMap(([sec, kind, count, interval, drop], wave) =>
     base: catalog[kind][0], ene: catalog[kind][1],
   })),
 ).map((enemy, i) => ({ ...enemy, id: i + 1 }));
+
+// Read the approved design only in tests. Restrict each table to its section
+// so a row added elsewhere cannot compensate for a missing or duplicated row.
+const stageDesign = readFileSync(new URL('../docs/STEP01_STAGE.md', import.meta.url), 'utf8').split(/\r?\n/);
+function table(heading, columns, expectedRows) {
+  const sections = stageDesign.flatMap((line, index) => line.startsWith(heading) ? [index] : []);
+  assert.equal(sections.length, 1, heading);
+  const start = sections[0];
+  const next = stageDesign.findIndex((line, index) => index > start && line.startsWith('## '));
+  assert.ok(next > start, 'Missing section boundary: ' + heading);
+  const rows = stageDesign.slice(start + 1, next).filter(line => line.startsWith('|')).map(line => {
+    assert.ok(line.endsWith('|'), 'Malformed table row: ' + line);
+    return line.slice(1, -1).split('|').map(cell => cell.trim());
+  });
+  assert.equal(rows.length, expectedRows + 2, heading);
+  assert.deepEqual(rows[0], columns, heading);
+  assert.equal(rows[1].length, columns.length);
+  assert.ok(rows[1].every(cell => /^:?-{3,}:?$/.test(cell)), heading);
+  rows.slice(2).forEach(row => assert.equal(row.length, columns.length, heading));
+  return rows.slice(2);
+}
+
+function integer(cell) {
+  assert.match(cell, /^(0|[1-9]\d*)$/);
+  const value = Number(cell);
+  assert.ok(Number.isSafeInteger(value), cell);
+  return value;
+}
+
+function hundredths(cell) {
+  assert.match(cell, /^(0|[1-9]\d*)(\.\d{1,2})?$/);
+  const [seconds, fraction = ''] = cell.split('.');
+  return integer(seconds) * 100 + Number(fraction.padEnd(2, '0'));
+}
+
+function enemyId(cell) {
+  assert.match(cell, /^E(0[1-9]|1[0-5])$/);
+  return Number(cell.slice(1));
+}
+
+const designCatalog = Object.fromEntries(table('## 敵15種',
+  ['ID', '本作名', '原作参考', '面', '基礎点', 'ENE', 'HP', '径', '速度', '軌道', '射撃'], 15)
+  .map(([id, , , , base, ene], index) => {
+    const kind = enemyId(id);
+    assert.equal(kind, index + 1, 'Enemy IDs must be unique and in order');
+    return [kind, [integer(base), integer(ene)]];
+  }));
+
+const designWaves = table('## Stage 1 ', ['波', '開始秒', '敵ID', '数', '間隔秒', '取得物'], 25)
+  .map(([wave, seconds, id, count, interval, drop], index) => {
+    const order = integer(wave);
+    const kind = enemyId(id);
+    const size = integer(count);
+    const spacing = hundredths(interval);
+    assert.equal(order, index + 1, 'Wave numbers must be unique and in order');
+    assert.ok(Object.hasOwn(catalog, kind), 'Unknown Stage 1 enemy: ' + id);
+    assert.ok(size > 0 && (size === 1 || spacing > 0), 'Invalid wave count or interval: ' + wave);
+    assert.match(drop, /^(-|F|R|V|ENE|RATE)$/);
+    return { order, start: hundredths(seconds), kind, size, spacing, drop: drop === '-' ? undefined : drop };
+  });
+
+test('all six cells of every Stage 1 fixture wave match STEP01_STAGE.md', () => {
+  assert.equal(waves.length, designWaves.length);
+  for (const { order, start, kind, size, spacing, drop } of designWaves) {
+    const [seconds, enemy, count, interval, pickup] = waves[order - 1];
+    assert.deepEqual([order, seconds, enemy, count, interval, pickup],
+      [order, start / 100, kind, size, spacing / 100, drop], 'Stage 1 wave ' + order);
+  }
+});
+
+const designEnemies = designWaves.flatMap(({ order, start, kind, size, spacing, drop }) => {
+  const [base, ene] = designCatalog[kind];
+  return Array.from({ length: size }, (_, index) => ({
+    wave: order, kind, drop, base, ene,
+    // Half-up rounding using the design's original decimal precision.
+    born: Math.floor((60 * (start + index * spacing) + 50) / 100),
+  }));
+}).map((enemy, index) => ({ ...enemy, id: index + 1 }));
+
+test('all 11 Stage 1 enemy score and ENE entries match STEP01_STAGE.md', () => {
+  assert.deepEqual(catalog, Object.fromEntries(Object.entries(designCatalog).slice(0, 11)));
+});
+
+test('all 73 generated identities and spawn ticks match the rounded canonical schedule', () => {
+  assert.equal(designEnemies.length, 73);
+  assert.deepEqual(enemies, designEnemies);
+  assert.deepEqual(enemies.filter(enemy => enemy.wave === 22).map(enemy => enemy.born), [7560, 7602, 7644, 7686]);
+});
 
 function simulate(strategy, hits, half, ratio) {
   const s = createLedger();
@@ -94,11 +164,25 @@ function simulate(strategy, hits, half, ratio) {
     beginCombatTick(s, { tick, phase, attack: Boolean(held[tick]), emit });
     endCombatTick(s, { tick, phase, x: 960 * ratio, emit, ...events.get(tick) });
   }
-  const seconds = held.reduce((a,b) => a+b) / 60;
-  return [
-    s.kills, Number(seconds.toFixed(3)), Number((s.rate / 6000).toFixed(3)),
+  const heldTicks = held.reduce((sum, tick) => sum + tick);
+  const result = [
+    s.kills, Number((heldTicks / 60).toFixed(3)), Number((s.rate / 6000).toFixed(3)),
     s.enemyScore, s.bossScore, Object.values(s.bonuses), s.score, canEnterStageTwo(s),
   ];
+  assert.equal(s.score, s.enemyScore + s.bossScore + result[5].reduce((sum, points) => sum + points, 0));
+  return { result, held, heldTicks, rateUnits: s.rate };
+}
+
+function expectedInput(strategy, half) {
+  // The model numbers only non-E03 enemies for the half filter. Compare a
+  // membership test against the fixture's held.fill() implementation.
+  const ordinary = designEnemies.filter(enemy => enemy.kind !== 3);
+  const halfIds = new Set(ordinary.filter((_, index) => index % 2 === 0).map(enemy => enemy.id));
+  const planned = designEnemies.filter(enemy => ![1, 2, 4].includes(enemy.wave) &&
+    (!half || enemy.kind === 3 || halfIds.has(enemy.id)));
+  return Uint8Array.from({ length: road + 1 }, (_, tick) => Number(tick > 0 &&
+    (strategy === 'all' || (strategy === 'plan' && planned.some(enemy =>
+      tick >= enemy.born && tick <= enemy.born + (after[enemy.kind] ?? 48))))));
 }
 
 test('documented fixed model contains 25 waves, 73 enemies and 17540 base points', () => {
@@ -108,22 +192,17 @@ test('documented fixed model contains 25 waves, 73 enemies and 17540 base points
 });
 
 for (const [i, [strategy, hits, half, ratio, ...expected]] of cases.entries()) {
-  const mismatch = documentedScheduleDifferences[i + 1];
-  test('Step 01 balance case ' + (i + 1) + (mismatch ? ' / documented discrepancy' : ' / matches archive'), () => {
-    const actual = simulate(strategy, hits, half, ratio);
-    if (!mismatch) {
-      assert.deepEqual(actual, expected);
-      return;
-    }
-    const [seconds, rate, normal, boss, rank, total] = mismatch;
-    const [kills, , , , , bonuses, , qualifies] = expected;
-    const [noMiss, noDamage, , quick, eneMax] = bonuses;
-    assert.deepEqual(actual, [kills, seconds, rate, normal, boss, [noMiss, noDamage, rank, quick, eneMax], total, qualifies]);
-    assert.notDeepEqual(actual, expected);
+  test('Step 01 balance case ' + (i + 1) + ' / matches corrected archive', () => {
+    const { result, held, heldTicks } = simulate(strategy, hits, half, ratio);
+    assert.deepEqual(result, expected);
+    assert.deepEqual(held, expectedInput(strategy, half));
+    assert.equal(heldTicks, Math.round(expected[1] * 60));
   });
 }
 
-test('archived case 13 lists a rank breakdown 2000 points below its published subtotal', () => {
-  const [, , , , , , , normal, boss, bonuses, total] = cases[12];
-  assert.equal(total - normal - boss - bonuses.reduce((sum, points) => sum + points, 0), 2000);
+test('corrected case 13 matches exact RATE units, attack ticks and bonus subtotal', () => {
+  const { result, heldTicks, rateUnits } = simulate('plan', 2, true, .7);
+  assert.equal(heldTicks, 2098);
+  assert.equal(rateUnits, 118397);
+  assert.equal(result[5].reduce((sum, points) => sum + points, 0), 13250);
 });
