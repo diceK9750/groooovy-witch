@@ -39,3 +39,11 @@ CODEX-GW-00/v1.2.1、初期commit 33dbf2ae4ff792f2ae4793101bdcb10d4e2d22ee、Cha
 許可: Step03戦闘ロジック・診断用有限fixture・仮図形・最小検証UI、実装検証改善、Private Git管理。物理試験繰越を承認済み。Step04以降、完成素材、CI、外部公開は禁止。
 ## D010 AIによるStep03実行方法
 docs/requests/CODEX-GW-03_REQUEST.txt をmainに登録し、Codexは feature/step-03-combat で実装。既存Step02診断・操作の回帰を維持、STEP01_BALANCEの固定イベント15ケースを同じ戦闘得点reducerで照合し、物理プレイと混同しない。第2面進出/引継ぎの純粋なルール境界だけを試験し実ステージは作らない。物理端末/パッドはStep07、タイトル回復導線はStep06。仮値は根拠と版を記録。Private push・結果保存後停止、main統合はChat独立監査後。新たな素材・公開・権限変更・他repo変更なし。
+
+## D011 Step03/03R1成果承認・Step04実行承認（2026-12-04）
+案件 GROOOOVY-WITCH-20261204 / CODEX-GW-04 / 同期v1.2.10。戦闘統合基準 f4c78a7f6c5ae8818a559c3ac67ef223a2ef50ba、S03-09 PASS（全15ケース完全一致）、11 PASS/1 PARTIAL、物理機器NOT_RUN。Chat監査 docs/STEP03_CHAT_AUDIT.md。
+ユーザー承認文:
+> Step 03およびStep 03R1の実装・検証・独立監査・main統合結果を承認します。未検証事項は後続工程へ繰り越します。Step 04のCodexによる敵・ステージ・ボス制作、実ゲームのバランス検証・改善・Git管理を承認します。Step 05以降、完成素材生成、外部公開は禁止します。
+許可: 15敵・2面・2ボス・障害物・進行・実入力バランス検証と暫定値の根拠付き改善、仮図形・最小限の検証表示・リプレイ・Private Git管理。未検証繰越を承認、原作値は暫定。Step05以降、完成素材、CI、公開/配布は禁止。
+## D012 AIによるStep04実行方法
+docs/requests/CODEX-GW-04_REQUEST.txt をmainへ登録し、Codexは feature/step-04-stages で本番2面を実装。旧Step02/03/R1全回帰と固定モデル15件を保全。初期設計15敵/52波全列/178生成tick・ID・位置・ドロップを機械照合して転記ミスを防ぐ。実際の通常入力による20万点/被弾2回以下・両面クリアの再現ログを必須目標にし、外生イベント/試験fixtureと区別。仮値の調整は版・理由・前後比較・回帰を保存し上位仕様を変更しない。物理機器はStep07、タイトル回復はStep06。Private push/readback/RESULT後停止、main統合はChat独立監査後。完成素材・公開・権限・他repo変更なし。
