@@ -13,7 +13,18 @@
 
 ## 現在の状態
 
-Step 00完了・承認済み。Step 01の設計成果承認済み（原作実測/Codex新HEAD同期は未達）。Step 02エンジン制作のみ承認済み、Codexの実行待ち。実装・テスト・完成素材はまだ未制作。Step 03以降は別途承認が必要。現在の依頼: [CODEX-GW-02](docs/requests/CODEX-GW-02_REQUEST.txt)。
+Step 00は承認済み。Step 01は設計成果承認済み（原作実測は未取得）。Step 02のエンジン検証版は `feature/step-02-engine` に収録。Windows Chrome・Edgeの自動検証を実施し、スマートフォン実機と物理コントローラーの検証を残している。Step 03以降は別途承認が必要。
+
+## Step 02 エンジン検証版
+
+Windows PowerShell で `npm.cmd start` を実行し、表示された `http://127.0.0.1:<port>` を Chrome または Edge で開く。空きポートは自動選択。終了はサーバーを起動したターミナルで Ctrl+C。Node.js は v26.14.0 で検証済み。依存のインストールは不要。
+
+- タイトルで入力方式を選択し、「検証を開始」。PCはWASD／矢印で移動、J/Z・K/X・L/Cで後・上下・前の入力、Space/Vでボム入力、Escで停止。標準マッピングのパッドも利用可。
+- タッチは横画面で左の移動パッドか戦闘領域を使う。右の矢印と星は攻撃・ボムの入力確認用。停止中にサイズと不透明度を調整できる。
+- 停止理由が解消したら「再開」を選択。衝突ID・位置・ハッシュは停止画面、再現入力は開発者コンソールの `gwDiagnostics.replay()` で確認できる。
+- `npm.cmd test` でロジックと入力を検証。`npm.cmd run test:browser` はインストール済みChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeを使う場合は `GW_CHROMIUM` にEdgeの実行ファイルを指定する。
+
+仮図形は自機・衝突検証用。戦闘・素材は後続工程。検証の範囲と結果は [実装対応表・検証報告](docs/STEP02_VERIFICATION.md) と [CODEX-GW-02 RESULT](docs/results/CODEX-GW-02_RESULT.txt) を参照。
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 

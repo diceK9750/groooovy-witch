@@ -1,0 +1,66 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-02
+同期版：v1.2.4
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：02 ゲームエンジン制作・検証・改善・Git管理のみ
+ChatGPT Chat：Step00 SUCCESS承認済み、Step01 PARTIALの設計成果承認済み、D007でStep02承認済み
+Codex：最新承認main取得、S01-10独立レビュー、エンジン実装・Windows自動検証完了
+状態：PARTIAL（実装済み。物理スマートフォン・物理ゲームパッドはNOT_RUN）
+成果版：制作仕様v1.2（117項目）／詳細設計v1.2.3／Step02依頼・結果v1.2.4
+検証：Windows Chrome/Edge各8/8、Node 17/17、GitHub読戻しの証拠はWindows追記欄
+最先行AI：Codex（Step02検証対象 d102ab2d2348a2b012901e47ad7c3466203b0886）
+次担当・作業：ChatGPT Chat／Privateブランチ・結果の独立監査、物理試験とmain統合可否の判断
+同期判定：承認mainをWindowsで照合済み、作業ブランチはChat読戻し待ち
+
+【RESULT】PARTIAL / CODEX-GW-02 / v1.2.4
+
+Git
+- repo diceK9750/groooovy-witch（Private／Pages無効）、branch feature/step-02-engine。
+- 着手時ローカルmainは 33dbf2ae4ff792f2ae4793101bdcb10d4e2d22ee、clean。fast-forward後、承認main 2a3d5da3752d16933e09424434922437140630d3 とGitHub main一致。このSHAを作業ブランチの基点に使用。
+- 実装 b14050c035c1282ca3f92d235f8ebe6753d8a26a。テスト待機修正と最終検証対象 d102ab2d2348a2b012901e47ad7c3466203b0886。結果コミットの最終SHA、push／読戻し・最終cleanは、本報告のWindows版に別途追記する。
+- GitHub正本 feature/step-02-engine:docs/results/CODEX-GW-02_RESULT.txt。実装対応表・詳細証拠 docs/STEP02_VERIFICATION.md。main統合・PR・公開・CIの実行は0件。
+
+主な成果
+- 960×540のCanvas2D、1/60秒固定tickと描画分離、220論理px/s暫定上限、箒アンカーと移動境界、量子化の上限検証、seedと入力再現ログ・状態hash。
+- 2種類の移動キー配置、標準パッドと3系統の入力診断、ボムedge。タッチ8方向パッドと追従・複数指・攻撃スライド、アナログ再マップ、入力初期化。安全停止、手動再開、仮図形・衝突ID・タイトル導線・サイズ／不透明度。
+- 判定は楕円と取得円を分離し、高速横断を相対移動の線分で検出。円・矩形・接触境界を単体で検証。実戦の武器、ボム効果、LIFE/RATE/ENE、得点、敵、ステージ、素材、音声、永続保存は後続工程。
+- 変更は index.html、styles/engine.css、data/engine.js、src/{core,input,game,render}およびsrc/main.js、package.json、scripts/serve.js、tests/{engine.test.js,input.test.js,browser.js}、README.md、docs/{PROGRESS.md,STEP02_VERIFICATION.md,results/CODEX-GW-02_RESULT.txt}。
+
+受入
+- S01-10 PASS。Step01基準の設計、D007/D008、SPEC 117行と上位操作、追加承認文書、Windows同期を独立レビュー。原作速度・判定等はprovisional。Step01全体PARTIALを維持。15スコアケースは設計の証拠として保管。
+- S02-01 PASS。正しいPrivate repo、Pages無効、承認済み最新main、clean、基準と設計を照合。
+- S02-02 PASS。npm.cmd startでローカルHTTP 200、正しいタイトル・版表示、Windows Chrome／Edgeで致命的エラーと外部ページ通信ゼロ。
+- S02-03 PASS。30/60/120fpsと可変フレームで60tick/sと同じhash。1フレーム上限、停止中の不変、stallと復帰を確認。
+- S02-04 PASS。3600方向で速度と量子化誤差、全境界、パッド8方向・中心、アナログと追従を確認。
+- S02-05 PARTIAL。両キー配置・保持・戦闘マウス無効、模擬標準ゲームパッドを検証。物理PS/Xbox未試験。
+- S02-06 PASS。8攻撃組合せ、モード分離、長押し・スライド・同tickボムとrepeat無効を確認。
+- S02-07 PASS（合成タッチ）。4指、先行指・役割固定、pad優先、捕捉喪失・キャンセル・残存指を確認。
+- S02-08 PARTIAL。16:9、DPR、縦横、複数寸法、余白とoverlay、模擬全画面拒否、実API全画面解除を検証。物理端末のセーフエリアは未試験。
+- S02-09 PASS（Windows自動）。手動・stall・解除・回転・模擬blur/hidden/pagehide/切断、複数理由と再開ガード、残留ゼロを確認。
+- S02-10 PASS。境界接触・高速横断・固定イベント順、重複防止、seedと再現ログから同じ状態hash。
+- S02-11 PARTIAL。自動試験は下記のとおり。iOS Safari、Android Chrome、物理PS/XboxはNOT_RUN。
+- S02-12 ローカルPASS。差分・構文・検証報告、承認済み仕様保持と工程境界を確認。GitHub照合はWindows追記欄。
+
+試験の実測
+- Windows、Node v26.14.0、npm 11.21.3。npm.cmd test 17/17、node --check 15ファイル。
+- npm.cmd run test:browser は Windows Chrome 158.0.8127.107 と Edge 158.0.4370.45 のheadless各8/8。CDPの合成入力で検証。rAF中央値16.7ms、p95 16.8ms（各120区間）。フルゲーム性能は未測定。
+- 画面証拠は各6枚、%TEMP% の gw-step02-evidence-aLmZm0（Chrome）、gw-step02-evidence-mOu0R2（Edge）。Chromeの画面を目視確認。通常表示Chromeの別試行はタイトルのフォーカス待ちで未完了。
+- 再開直後だけ前の攻撃診断表示が残った問題を修正し、両ブラウザで回帰確認。テストの同tick入力・捕捉確立・描画待ちを安定化。
+
+次担当 ChatGPT Chat。作業ブランチの独立監査後に残る実機検証とmain統合可否を判断。CodexはStep 02で停止。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-02
+同期版：v1.2.4
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：02 ゲームエンジン制作・検証・改善・Git管理のみ
+ChatGPT Chat：Step00 SUCCESS承認済み、Step01 PARTIALの設計成果承認済み、D007でStep02承認済み
+Codex：最新承認main取得、S01-10独立レビュー、エンジン実装・Windows自動検証完了
+状態：PARTIAL（実装済み。物理スマートフォン・物理ゲームパッドはNOT_RUN）
+成果版：制作仕様v1.2（117項目）／詳細設計v1.2.3／Step02依頼・結果v1.2.4
+検証：Windows Chrome/Edge各8/8、Node 17/17、GitHub読戻しの証拠はWindows追記欄
+最先行AI：Codex（Step02検証対象 d102ab2d2348a2b012901e47ad7c3466203b0886）
+次担当・作業：ChatGPT Chat／Privateブランチ・結果の独立監査、物理試験とmain統合可否の判断
+同期判定：承認mainをWindowsで照合済み、作業ブランチはChat読戻し待ち
