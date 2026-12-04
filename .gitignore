@@ -1,0 +1,27 @@
+# Credentials / local-only data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*credentials*.json
+*secrets*.json
+
+# Dependencies / generated artifacts
+node_modules/
+coverage/
+playwright-report/
+test-results/
+dist/
+*.log
+*.tmp
+
+# OS/editor/local reports
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+local-results/
