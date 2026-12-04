@@ -1,5 +1,5 @@
 # 進行状況・再開点
-案件 GROOOOVY-WITCH-20261204 / 仕様v1.2（117行維持） / CODEX-GW-02R1 / 同期v1.2.5。
+案件 GROOOOVY-WITCH-20261204 / 仕様v1.2（117行維持） / CODEX-GW-03 / 同期v1.2.7。
 Step00 SUCCESS、ユーザー承認済み。基準commit 33dbf2ae4ff792f2ae4793101bdcb10d4e2d22ee、11/11 SHA一致、117/117、9/9受入。Windows J:\Codex\groooovy-witch。Private/Pages無効/cleanはStep00 Codex報告。
 Step01 PARTIAL（設計登録・数値モデル15ケース・静的検査、原作フレーム未計測、実ゲームと物理端末の未検証を維持）。設計成果はユーザー承認済み。設計基準 defc5bf764645363c28ca58ada5d4f36f958f3e0。S01-10のWindows同期・独立レビューはStep02で完了し、STEP02_VERIFICATION.mdに記録。原作未確認値は暫定のまま。
 Step02 PARTIAL。D007/D008、承認登録 main 2a3d5da3752d16933e09424434922437140630d3 から feature/step-02-engine に実装。検証対象 d102ab2d2348a2b012901e47ad7c3466203b0886。Node 17件、Windows Chrome・Edge各8グループ通過。スマートフォン実機・物理PS/Xboxパッドの検証は未取得。詳細は docs/STEP02_VERIFICATION.md および docs/results/CODEX-GW-02_RESULT.txt。
@@ -16,3 +16,7 @@ R1-01はWindowsで修正前の失敗を再現し、修正後の模擬入力で�
 
 ## Step02R1 Chat独立監査・統合判断（同期v1.2.6）
 R1最終feature a40e94774abb27516424f3d2fca79ee486768d85 と報告・SPEC・差分を照合。Chatの独立Node v22.16.0模擬入力試験10/10 PASS（GitHub取得3ファイルblob SHA一致）。R1-01解消、Windows通常表示10/10、既知のP0/P1再現なし（自動検証範囲）。受入9 PASS/3 PARTIAL、物理iOS/Android/PS/XboxはNOT_RUNのためStep02全体PARTIAL維持。物理試験はStep07へ繰越、タイトル画面のパッド回復導線の静的所見はStep06で確認。詳細 [STEP02_CHAT_AUDIT.md](STEP02_CHAT_AUDIT.md)（監査commit 0f92e7a2b6268b6e1fc33b5be6b86e429d20d495）。D007範囲で検証済みエンジン基盤をmainへfast-forward統合可と判断。最終SHA・統合結果は外部報告とGit履歴で確認。Windows側の新main同期は次回実行時に確認する。Step03以降は別承認まで開始禁止。完成素材、外部公開、友人配布、CI、他repo変更なし。
+
+## 最新状態：Step03承認・実行依頼（同期v1.2.7）
+Step00 SUCCESS、Step01設計成果承認済み（原作実測PARTIAL）、Step02/02R1基盤はユーザー成果承認済み、Private main 9ba5cf1e9026c21d31b5ffdf045efb27aed7a968 へ統合済み・Chat読戻し確認。Step02は9 PASS/3 PARTIAL、物理iOS/Android/PS/XboxはStep07へ繰越（ユーザー承認済み）、タイトル画面の回復導線はStep06、原作値は暫定。D009/D010でStep03実装・検証・改善・Git管理を承認済み。
+Step03: Codex実行待ち、コード/試験未実施。正式依頼 [CODEX-GW-03_REQUEST.txt](requests/CODEX-GW-03_REQUEST.txt)。次担当Codex、最新origin/mainを安全取得、feature/step-03-combat で戦闘のみ実装・回帰・Private push・RESULT保存・停止。Chat独立監査前のmain統合は禁止。Step04以降・完成素材・CI・外部公開・配布は別承認。承認登録commitの自己参照なし。基準工程到達3/9（工数・完成率ではない）。
