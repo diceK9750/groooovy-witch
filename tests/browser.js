@@ -1,0 +1,374 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
+import { startServer } from '../scripts/serve.js';
+
+const defaults = [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+];
+const executable = process.env.GW_CHROMIUM ?? defaults.find(existsSync);
+assert.ok(executable, 'Set GW_CHROMIUM to the path of an installed Chrome/Edge executable');
+const evidence = await mkdtemp(join(tmpdir(), 'gw-step02-evidence-'));
+console.log('Screenshots: ' + evidence);
+const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
+const server = await startServer();
+const origin = 'http://127.0.0.1:' + server.address().port;
+const browser = spawn(executable, [
+  ...(process.env.GW_HEADFUL === '1' ? ['--window-size=1280,800'] : ['--headless=new']),
+  '--disable-background-networking', '--disable-sync', '--no-proxy-server',
+  '--no-default-browser-check', '--no-first-run', '--remote-debugging-port=0',
+  '--user-data-dir=' + profile, 'about:blank',
+], { stdio: 'ignore', windowsHide: true });
+let spawnError;
+browser.on('error', error => { spawnError = error; });
+let socket;
+let messageId = 0;
+let passed = 0;
+const pending = new Map();
+const errors = [];
+const failedRequests = [];
+
+async function until(attempt, label, timeout = 6000) {
+  const end = Date.now() + timeout;
+  do {
+    if (spawnError) throw spawnError;
+    const result = await attempt();
+    if (result) return result;
+    await wait(35);
+  } while (Date.now() < end);
+  throw new Error('Timed out: ' + label);
+}
+
+function send(method, params = {}) {
+  const id = ++messageId;
+  return new Promise((done, reject) => {
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error('No CDP response: ' + method));
+    }, 8000);
+    pending.set(id, packet => {
+      clearTimeout(timer);
+      if (packet.error) reject(new Error(method + ': ' + packet.error.message));
+      else done(packet.result);
+    });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+}
+
+async function page(expression) {
+  const response = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+  if (response.exceptionDetails) throw new Error(response.exceptionDetails.exception?.description ?? response.exceptionDetails.text);
+  return response.result.value;
+}
+const snap = () => page('gwDiagnostics.snapshot()');
+const when = (expression, label) => until(() => page(expression), label);
+const click = id => page('document.getElementById(' + JSON.stringify(id) + ').click()');
+
+async function screenshot(name) {
+  const { data } = await send('Page.captureScreenshot', { format: 'png' });
+  await writeFile(join(evidence, name), Buffer.from(data, 'base64'), { flag: 'wx' });
+}
+
+async function pixels(width, height, deviceScaleFactor = 1, mobile = false) {
+  await send('Emulation.setDeviceMetricsOverride', {
+    width, height, deviceScaleFactor, mobile,
+    screenOrientation: { type: width > height ? 'landscapePrimary' : 'portraitPrimary', angle: width > height ? 90 : 0 },
+  });
+  await when('innerWidth === ' + width + ' && innerHeight === ' + height + ' && gwDiagnostics.snapshot().layout.view.width > 0', 'viewport');
+}
+
+const key = (type, code, label, autoRepeat = false) => send('Input.dispatchKeyEvent', { type, code, key: label, autoRepeat });
+async function press(code, label) {
+  await key('keyDown', code, label);
+  await key('keyUp', code, label);
+}
+async function mouse(x, y) {
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+}
+const fingers = (type, points = []) => send('Input.dispatchTouchEvent', {
+  type, touchPoints: points.map(({ id, x, y }) => ({ id, x, y, radiusX: 2, radiusY: 2 })),
+});
+const point = (id, coords) => ({ id, x: coords.x, y: coords.y });
+function pass(message) {
+  passed++;
+  console.log('PASS ' + message);
+}
+
+try {
+  const port = await until(async () => {
+    const contents = await readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
+    return Number(contents.split('\n')[0]);
+  }, 'installed browser launch', 15000);
+  const metadata = await (await fetch('http://127.0.0.1:' + port + '/json/version')).json();
+  const tabs = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
+  const tab = tabs.find(target => target.type === 'page');
+  assert.ok(tab);
+  socket = new WebSocket(tab.webSocketDebuggerUrl);
+  socket.addEventListener('message', event => {
+    const packet = JSON.parse(event.data);
+    if (packet.id) {
+      const reply = pending.get(packet.id);
+      pending.delete(packet.id);
+      reply?.(packet);
+    } else if (packet.method === 'Runtime.exceptionThrown') errors.push(packet.params.exceptionDetails.text);
+    else if (packet.method === 'Log.entryAdded' && packet.params.entry.level === 'error') errors.push(packet.params.entry.text);
+    else if (packet.method === 'Runtime.consoleAPICalled' && packet.params.type === 'error') errors.push(packet.params.args);
+    else if (packet.method === 'Network.requestWillBeSent' && !packet.params.request.url.startsWith(origin + '/') &&
+      !packet.params.request.url.startsWith('data:')) failedRequests.push(packet.params.request.url);
+  });
+  await new Promise((ready, reject) => {
+    socket.addEventListener('open', ready, { once: true });
+    socket.addEventListener('error', reject, { once: true });
+  });
+  await Promise.all(['Runtime.enable', 'Page.enable', 'Log.enable', 'Network.enable'].map(method => send(method)));
+  await send('Page.bringToFront');
+  console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
+  await send('Page.navigate', { url: origin + '/' });
+  await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
+  await pixels(1280, 800);
+  await when('document.activeElement.id === "start"', 'title focus');
+  assert.equal(await page('document.title'), 'GROOOOVY WITCH!!!');
+  assert.match(await page('document.querySelector(".edition").textContent'), /Step 02 エンジン検証版／戦闘・素材未実装/);
+  await screenshot('01-title.png');
+  const startBox = await page('(() => { const r = document.querySelector("#start").getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()');
+  await page('window.fullscreenAttempts = 0; document.documentElement.requestFullscreen = () => { fullscreenAttempts++; return Promise.reject(new Error("fixture denial")); }');
+  await mouse(startBox.x, startBox.y);
+  await when('gwDiagnostics.snapshot().tick > 5', 'running after fullscreen denial');
+  assert.equal(await page('fullscreenAttempts'), 1);
+  assert.equal(await page('document.querySelector("#touch-controls").hidden'), true);
+  await screenshot('02-pc-running.png');
+  pass('Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection');
+
+  const initial = (await snap()).position;
+  const view = (await snap()).layout.view;
+  await mouse(view.left + view.width * .6, view.top + view.height * .45);
+  assert.deepEqual((await snap()).position, initial);
+  await key('keyDown', 'KeyD', 'd');
+  await key('keyDown', 'ArrowRight', 'ArrowRight');
+  await when('gwDiagnostics.snapshot().position.x > 150', 'keyboard motion');
+  await key('keyUp', 'ArrowRight', 'ArrowRight');
+  const released = (await snap()).position.x;
+  await when('gwDiagnostics.snapshot().position.x > ' + (released + 5), 'another binding stays held');
+  await key('keyDown', 'KeyJ', 'j');
+  await key('keyDown', 'KeyL', 'l');
+  await when('gwDiagnostics.snapshot().attackHeld === 5', 'rear + front');
+  await page(`for (const code of ['Space', 'KeyV']) {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code }));
+  }`);
+  await when('gwDiagnostics.snapshot().bombCount === 1', 'same-tick bomb edges collapse');
+  const heldBombs = (await snap()).bombCount;
+  await key('keyDown', 'Space', ' ', true);
+  await wait(75);
+  assert.equal((await snap()).bombCount, heldBombs);
+  await press('Escape', 'Escape');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'Escape pause');
+  const paused = await snap();
+  assert.equal(paused.attackHeld, 0);
+  await wait(130);
+  assert.equal((await snap()).hash, paused.hash);
+  await click('resume');
+  await key('keyDown', 'KeyD', 'd', true);
+  await key('keyDown', 'KeyJ', 'j', true);
+  await key('keyDown', 'Space', ' ', true);
+  await when('gwDiagnostics.snapshot().tick > ' + (paused.tick + 3), 'manual resume');
+  assert.deepEqual((await snap()).position, paused.position);
+  assert.equal((await snap()).bombCount, heldBombs);
+  assert.equal((await snap()).attackHeld, 0);
+  for (const [code, label] of [['KeyD', 'd'], ['KeyJ', 'j'], ['KeyL', 'l'], ['Space', ' '], ['KeyV', 'v']]) await key('keyUp', code, label);
+  pass('Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume');
+
+  await page('window.dispatchEvent(new Event("blur")); window.dispatchEvent(new Event("pagehide"))');
+  await when('document.querySelector("#resume").disabled', 'multiple safety reasons');
+  assert.deepEqual((await snap()).reasons, ['blur', 'pagehide']);
+  await page('window.dispatchEvent(new Event("focus")); window.dispatchEvent(new Event("pageshow"))');
+  await when('!document.querySelector("#resume").disabled', 'reasons cleared');
+  assert.equal((await snap()).phase, 'paused');
+  await page('Object.defineProperty(document, "hidden", {configurable: true, value: true}); document.dispatchEvent(new Event("visibilitychange"))');
+  assert.ok((await snap()).reasons.includes('hidden'));
+  await page('delete document.hidden; document.dispatchEvent(new Event("visibilitychange"))');
+  await click('resume');
+  await when('gwDiagnostics.snapshot().phase === "running"', 'resume from lifecycle pause');
+  await page('(() => { const end = performance.now() + 310; while (performance.now() < end) {} })()');
+  await when('gwDiagnostics.snapshot().reasons.includes("stall")', 'real browser stall');
+  await screenshot('03-safety-pause.png');
+  pass('Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume');
+
+  await page(`window.__pads = []; Object.defineProperty(navigator, 'getGamepads', { value: () => __pads });
+    window.__makePad = (buttons = [], axes = [0,0]) => ({
+      mapping:'standard', index:0, connected:true, axes,
+      buttons:Array.from({length:16},(_, i) => ({pressed:buttons.includes(i)}))
+    });
+    __pads = [__makePad()];`);
+  await click('resume');
+  await wait(85);
+  await page('__pads = [__makePad([0], [.59,0])]');
+  await when('gwDiagnostics.snapshot().attackHeld === 4', 'standard pad recognized');
+  await page('__pads = []');
+  await when('gwDiagnostics.snapshot().reasons.includes("disconnect")', 'pad disconnect');
+  await page('__pads = [__makePad([2,3])]');
+  await wait(70);
+  assert.ok((await snap()).reasons.includes('disconnect'));
+  await page('__pads = [__makePad()]');
+  await when('!gwDiagnostics.snapshot().reasons.includes("disconnect")', 'neutral reconnection');
+  await click('resume');
+  await when('gwDiagnostics.snapshot().phase === "running"', 'pad resume');
+  assert.equal((await snap()).attackHeld, 0);
+  await click('pause');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'pause for mode change');
+  pass('Browser integration with mocked Gamepad API including held reconnection and neutral release');
+
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await pixels(844, 390, 2, true);
+  await page(`document.querySelector('#mode').value = 'touch';
+    document.querySelector('#mode').dispatchEvent(new Event('change'));
+    document.querySelector('#size').value = '150';
+    document.querySelector('#size').dispatchEvent(new Event('input'));
+    document.querySelector('#opacity').value = '45';
+    document.querySelector('#opacity').dispatchEvent(new Event('input'));`);
+  await click('reset');
+  await when('!document.querySelector("#confirm").hidden', 'reset confirmation');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().mode === "touch" && gwDiagnostics.snapshot().phase === "running"', 'touch reset');
+  const layout = (await snap()).layout;
+  assert.ok(Math.abs(layout.view.width / layout.view.height - 16 / 9) < 1e-9);
+  assert.equal(await page('document.querySelector("#canvas").width'), Math.round(layout.view.width * 2));
+  assert.equal(await page('getComputedStyle(document.querySelector("#touch-controls")).opacity'), '0.45');
+  const mover = point(1, { x: layout.view.left + layout.view.width * .45, y: layout.view.height * .45 });
+  const center = point(2, layout.pad);
+  const [vertical, rear, front] = layout.attacks;
+  const prior = (await snap()).position;
+  await page(`window.__pointerEvents = [];
+    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture']) {
+      document.querySelector('#surface').addEventListener(type, event => {
+        __pointerEvents.push([type, event.pointerId, event.target.id, event.clientX, event.clientY]);
+      }, true);
+    }`);
+  await page(`document.querySelector('#pad').addEventListener('pointerdown', event => {
+    window.__padPointer = event.pointerId;
+  }, {once:true});`);
+  await fingers('touchStart', [mover, center, point(3, rear), point(4, front)]);
+  await when('gwDiagnostics.snapshot().attackHeld === 5', 'four concurrent touch pointers');
+  assert.deepEqual((await snap()).position, prior);
+  await screenshot('04-touch-running.png');
+  const gap = { x: (rear.x + vertical.x) / 2, y: (rear.y + vertical.y) / 2 };
+  await fingers('touchMove', [point(1, front), center, point(3, gap), point(4, front)]);
+  await wait(60);
+  assert.equal((await snap()).attackHeld, 5);
+  await fingers('touchMove', [point(1, front), center, point(3, layout.bomb), point(4, front)]);
+  await when('gwDiagnostics.snapshot().attackHeld === 1', 'attack finger crosses bomb without firing');
+  assert.equal((await snap()).bombCount, 0);
+  // Move the pad finger inside its deadzone so Chromium processes pending capture.
+  await fingers('touchMove', [mover, { ...center, x: center.x + 1 }, point(3, vertical), point(4, front)]);
+  await when('gwDiagnostics.snapshot().attackHeld === 3', 'attack reentry');
+  assert.equal(await page('document.querySelector("#surface").hasPointerCapture(__padPointer)'), true);
+  await page('document.querySelector("#surface").releasePointerCapture(__padPointer)');
+  await fingers('touchMove', [mover, { ...center, x: center.x + 2 }, point(3, vertical), point(4, front)]);
+  try {
+    await when('gwDiagnostics.snapshot().position.x > 150', 'move finger resumes on lost capture of centered pad');
+  } catch (error) {
+    console.log(await page('__pointerEvents'), await snap());
+    throw error;
+  }
+  assert.equal((await snap()).attackHeld, 3);
+  await fingers('touchCancel');
+  await when('gwDiagnostics.snapshot().attackHeld === 0', 'capture cancellation');
+  const afterCancel = (await snap()).position;
+  await wait(90);
+  assert.deepEqual((await snap()).position, afterCancel);
+  await fingers('touchStart', [point(5, layout.bomb)]);
+  await when('gwDiagnostics.snapshot().bombCount === 1', 'independent touch bomb');
+  await wait(90);
+  assert.equal((await snap()).bombCount, 1);
+  await fingers('touchEnd');
+  pass('Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard');
+
+  await pixels(390, 844, 2, true);
+  await when('gwDiagnostics.snapshot().reasons.includes("portrait")', 'portrait stop');
+  assert.equal(await page('document.querySelector("#resume").disabled'), true);
+  await screenshot('05-portrait.png');
+  await pixels(1100, 330, 1, true);
+  await when('!gwDiagnostics.snapshot().reasons.includes("portrait")', 'landscape reason removed');
+  assert.equal((await snap()).phase, 'paused');
+  assert.deepEqual((await snap()).position, afterCancel);
+  const expanded = (await snap()).layout;
+  assert.ok(expanded.pad.x + expanded.pad.radius <= expanded.view.left);
+  assert.equal(await page('document.querySelector("#canvas").width'), Math.round(expanded.view.width));
+  await pixels(1100, 330, 2, true);
+  await when('document.querySelector("#canvas").width === ' + Math.round(expanded.view.width * 2), 'DPR-only change');
+  assert.deepEqual((await snap()).position, afterCancel);
+  await pixels(1100, 330, 1, true);
+  await click('resume');
+  await screenshot('06-touch-gutters.png');
+  pass('Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position');
+
+  await click('pause');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'pause before title');
+  await click('back');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().phase === "title"', 'title return');
+  await page(`document.querySelector('#mode').value = 'pc';
+    document.querySelector('#mode').dispatchEvent(new Event('change'));
+    delete document.documentElement.requestFullscreen;`);
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  await pixels(1280, 800);
+  await send('Runtime.evaluate', {
+    userGesture: true,
+    expression: `window.fullscreenError = null;
+      document.documentElement.requestFullscreen = function () {
+        const attempt = Element.prototype.requestFullscreen.call(this);
+        attempt.catch(error => { fullscreenError = error.message; });
+        return attempt;
+      };
+      document.querySelector('#start').click();`,
+  });
+  await when('gwDiagnostics.snapshot().phase === "running" || !!fullscreenError', 'native fullscreen attempt');
+  const fullscreen = await when('document.fullscreenElement ? "native" : fullscreenError ? "denied" : false', 'native fullscreen result');
+  if (fullscreen === 'native') await page('document.exitFullscreen()');
+  else {
+    console.log('NOT_RUN native fullscreen exit: ' + await page('fullscreenError') + '; testing fullscreenchange with a DOM fixture');
+    await page(`Object.defineProperty(document, 'fullscreenElement', { configurable:true, value:document.documentElement });
+      document.dispatchEvent(new Event('fullscreenchange'));
+      delete document.fullscreenElement;
+      document.dispatchEvent(new Event('fullscreenchange'));`);
+  }
+  await when('gwDiagnostics.snapshot().reasons.includes("fullscreen")', 'fullscreen exit stops');
+  await click('resume');
+  const stats = await page(`new Promise(resolve => {
+    const delta = []; let last;
+    const frame = now => {
+      if (last !== undefined) delta.push(now-last);
+      last = now;
+      if (delta.length < 120) return requestAnimationFrame(frame);
+      delta.sort((a,b)=>a-b); resolve({n:delta.length, median:delta[59], p95:delta[113]});
+    };
+    requestAnimationFrame(frame);
+  })`);
+  console.log('rAF diagnostics (ms): ' + JSON.stringify(stats));
+  pass('Reset/title confirmation, fullscreen exit (' + fullscreen + '), 120 frame intervals sampled');
+
+  assert.deepEqual(errors, [], 'console / page errors');
+  assert.deepEqual(failedRequests, [], 'external page requests');
+  pass('No console/page errors or external page network requests');
+  console.log(passed + ' browser groups passed; screenshots: ' + evidence);
+} finally {
+  if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ id: ++messageId, method: 'Browser.close' }));
+  server.closeAllConnections();
+  server.close();
+  if (browser.pid && browser.exitCode === null) {
+    const exited = new Promise(done => browser.once('exit', done));
+    await Promise.race([exited, wait(1000)]);
+    if (browser.exitCode === null) browser.kill();
+    await Promise.race([exited, wait(1000)]);
+  }
+  socket?.close();
+  // Only remove the dedicated temporary profile created by this invocation.
+  if (resolve(profile).startsWith(join(resolve(tmpdir()), 'gw-step02-browser-'))) {
+    await rm(profile, { recursive: true, force: true, maxRetries: 4, retryDelay: 100 }).catch(() => {});
+  }
+}

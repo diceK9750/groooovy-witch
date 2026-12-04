@@ -1,0 +1,10 @@
+{
+  "name": "groooovy-witch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/engine.test.js tests/input.test.js",
+    "test:browser": "node tests/browser.js"
+  }
+}

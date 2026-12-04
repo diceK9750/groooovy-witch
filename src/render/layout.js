@@ -1,0 +1,38 @@
+import { engine } from '../../data/engine.js';
+import { clamp } from '../game/player.js';
+
+export function layoutFor(width, height, size) {
+  const { world, touch } = engine;
+  const viewWidth = Math.min(width, height * world.width / world.height);
+  const viewHeight = viewWidth * world.height / world.width;
+  const view = { left: (width - viewWidth) / 2, top: (height - viewHeight) / 2, width: viewWidth, height: viewHeight };
+  const fit = ([min, factor, max]) => clamp(height * factor, min, max) * size / 100;
+  const margin = 8;
+  const gap = touch.separation;
+  const room = width - margin * 2 - gap;
+  // Give the outer controls room even when the safe viewport has no gutters.
+  const diameter = Math.max(44, Math.min(fit(touch.button), (room - 44 - gap * 2) / 3,
+    (height - margin * 2 - 44 - gap * 2) / 3));
+  const padSize = Math.max(44, Math.min(fit(touch.pad), room - 3 * diameter - gap * 2, height - margin * 2));
+  const radius = diameter / 2;
+  const offset = diameter + gap;
+  const centerX = width - margin - radius - offset;
+  const middleY = height - margin - radius - offset;
+  const fits = room >= padSize + 3 * diameter + gap * 2 &&
+    height >= margin * 2 + 44 + 3 * diameter + gap * 2;
+  return {
+    view, fits,
+    pad: { x: margin + padSize / 2, y: height - margin - padSize / 2, radius: padSize / 2 },
+    attacks: [
+      { x: centerX, y: middleY - offset, radius, bit: 2 },
+      { x: centerX - offset, y: middleY, radius, bit: 4 },
+      { x: centerX + offset, y: middleY, radius, bit: 1 },
+    ],
+    bomb: { x: centerX, y: middleY + offset, radius },
+    pause: { left: width - margin - 74, right: width - margin, top: margin, bottom: margin + 44 },
+    field: {
+      left: view.left, right: view.left + viewWidth, top: view.top + viewHeight * world.hudHeight / world.height,
+      bottom: view.top + viewHeight,
+    },
+  };
+}

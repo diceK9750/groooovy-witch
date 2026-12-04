@@ -1,0 +1,329 @@
+import { engine } from '../data/engine.js';
+import { createClock } from './core/clock.js';
+import { attackName, createEngine } from './core/engine.js';
+import { createRunState } from './core/run-state.js';
+import { controlKeys, createGamepad, createKeyboard, resolveInput } from './input/pc.js';
+import { createTouch } from './input/touch.js';
+import { createRenderer } from './render/canvas.js';
+import { layoutFor } from './render/layout.js';
+
+const byId = id => document.getElementById(id);
+const surface = byId('surface');
+const view = byId('view');
+const field = byId('field');
+const pause = byId('pause');
+const menu = byId('menu');
+const mode = byId('mode');
+const size = byId('size');
+const opacity = byId('opacity');
+const status = byId('status');
+const start = byId('start');
+const resume = byId('resume');
+const reset = byId('reset');
+const back = byId('back');
+const confirm = byId('confirm');
+const touches = byId('touch-controls');
+const attackElements = ['vertical', 'rear', 'front'].map(byId);
+const renderer = createRenderer(byId('canvas'));
+const keyboard = createKeyboard();
+const gamepad = createGamepad();
+const touch = createTouch();
+const captured = new Set();
+const state = createRunState(clearInputs);
+const clock = createClock({ tick, draw, onStall: () => state.setReason('stall', true) });
+let simulation = createEngine();
+let layout;
+let pad;
+let bombPending = false;
+let attackHeld = 0;
+let confirmation = null;
+let shownPhase;
+let fullscreenWarning = '';
+let previousFullscreen = false;
+let pixelRatio;
+
+mode.value = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches ? 'touch' : 'pc';
+[size.min, size.max] = engine.touch.size;
+[opacity.min, opacity.max] = engine.touch.opacity;
+opacity.value = engine.touch.defaultOpacity;
+const useTouch = () => mode.value === 'touch';
+const running = () => state.phase === 'running';
+
+function clearInputs() {
+  keyboard.clear();
+  gamepad.clear();
+  touch.clear();
+  for (const id of captured) {
+    if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
+  }
+  captured.clear();
+  bombPending = false;
+  attackHeld = 0;
+  clock.reset();
+}
+
+function place(element, left, top, width, height) {
+  Object.assign(element.style, { left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px' });
+}
+
+function placeCircle(element, { x, y, radius }) {
+  place(element, x - radius, y - radius, radius * 2, radius * 2);
+}
+
+function resize() {
+  const area = surface.getBoundingClientRect();
+  layout = layoutFor(area.width, area.height, Number(size.value));
+  const { left, top, width, height } = layout.view;
+  place(view, left, top, width, height);
+  pixelRatio = devicePixelRatio;
+  renderer.resize(layout.view, pixelRatio);
+  placeCircle(byId('pad'), layout.pad);
+  placeCircle(byId('bomb'), layout.bomb);
+  attackElements.forEach((element, index) => placeCircle(element, layout.attacks[index]));
+  const p = layout.pause;
+  place(pause, p.left, p.top, p.right - p.left, p.bottom - p.top);
+  for (const range of [size, opacity]) byId(range.id + '-value').value = range.value + '%';
+  touches.style.opacity = Number(opacity.value) / 100;
+  state.setReason('portrait', useTouch() && innerHeight > innerWidth);
+  state.setReason('layout', useTouch() && !layout.fits);
+  surface.dataset.touch = String(useTouch());
+}
+
+function padSnapshot() {
+  try {
+    return gamepad.poll(navigator.getGamepads?.() ?? []);
+  } catch {
+    return gamepad.poll([]);
+  }
+}
+
+function tick() {
+  const touchInput = useTouch() ? touch.snapshot(layout) : null;
+  const input = resolveInput(keyboard.snapshot(), pad, touchInput, mode.value, bombPending);
+  simulation.advance(input);
+  attackHeld = input.attack;
+  bombPending = false;
+}
+
+const reasonNames = {
+  manual: '手動停止', blur: 'フォーカス喪失', hidden: 'バックグラウンド', pagehide: 'ページ離脱',
+  portrait: '端末を横向きにしてください', layout: '操作部を配置できる画面サイズが必要です',
+  disconnect: '使用中のパッドを再接続し、入力を中立にしてください',
+  stall: '描画が250ms以上停止しました', fullscreen: '全画面を終了しました',
+};
+const clearable = ['manual', 'stall', 'fullscreen'];
+
+function draw() {
+  if (pixelRatio !== devicePixelRatio) {
+    pixelRatio = devicePixelRatio;
+    renderer.resize(layout.view, pixelRatio);
+  }
+  const snapshot = simulation.snapshot();
+  renderer.draw(snapshot);
+  const active = running();
+  const title = state.phase === 'title';
+  const bits = attackHeld;
+  const { x, y } = snapshot.position;
+  const hud = 'tick ' + snapshot.tick + '  ·  ' + x.toFixed(1) + ', ' + y.toFixed(1) +
+    '  ·  ' + bits.toString(2).padStart(3, '0') + ' ' + attackName(bits) + '  ·  ★ ' + snapshot.bombCount;
+  if (byId('hud').textContent !== hud) byId('hud').textContent = hud;
+  attackElements.forEach((element, index) => { element.dataset.active = Boolean(bits & layout.attacks[index].bit); });
+
+  menu.hidden = active;
+  touches.hidden = !active || !useTouch();
+  pause.hidden = !active;
+  start.hidden = !title;
+  resume.hidden = title;
+  reset.hidden = title;
+  back.hidden = title;
+  confirm.hidden = !confirmation;
+  byId('touch-settings').hidden = !useTouch();
+  byId('pad-warning').hidden = useTouch() || !pad?.warning;
+  const blocked = state.reasons.some(reason => !clearable.includes(reason));
+  resume.disabled = blocked;
+  start.disabled = blocked;
+  if (!active) {
+    const messages = [...state.reasons.map(reason => reasonNames[reason]), fullscreenWarning].filter(Boolean);
+    const message = messages.join(' ／ ') || (title ? '' : '入力を離してから再開できます。');
+    if (status.textContent !== message) status.textContent = message;
+    byId('instructions').textContent = useTouch()
+      ? 'パッドまたは画面をタッチして移動。↕・←・→は長押し、★はタップ。'
+      : 'WASD / 矢印で移動。J/Z 後、K/X 上下、L/C 前、Space/V ボム、Esc ポーズ。';
+    const details = byId('details');
+    details.hidden = title;
+    details.textContent = hud + '\n判定楕円 10×6 / 取得半径 18（暫定）\n衝突 ' + snapshot.eventCount +
+      ' 件　' + snapshot.latest.map(event => event.eventId).join(' ') + '\n状態ハッシュ ' + snapshot.hash;
+  }
+  if (state.phase !== shownPhase) {
+    shownPhase = state.phase;
+    if (active) document.activeElement?.blur();
+    else (blocked ? mode : title ? start : resume).focus({ preventScroll: true });
+  } else if (!active && !blocked && document.activeElement === document.body) {
+    (title ? start : resume).focus({ preventScroll: true });
+  }
+}
+
+function navigatePad(edges) {
+  const selectors = 'button:not(:disabled), select, input';
+  const controls = [...(confirmation ? confirm : menu).querySelectorAll(selectors)].filter(element => element.getClientRects().length);
+  const focused = controls.indexOf(document.activeElement);
+  if (edges.includes(9) && !resume.disabled && state.phase === 'paused' && !confirmation) state.resume();
+  else if (edges.includes(1)) goBack();
+  else if (edges.includes(0)) {
+    const control = controls[focused];
+    if (control?.tagName === 'BUTTON') control.click();
+    else if (control === mode) {
+      mode.selectedIndex = (mode.selectedIndex + 1) % mode.options.length;
+      mode.dispatchEvent(new Event('change'));
+    }
+  } else if (edges.some(index => index >= 12) && controls.length) {
+    const direction = edges.includes(12) || edges.includes(14) ? -1 : 1;
+    const current = controls[focused];
+    if (current?.type === 'range' && (edges.includes(14) || edges.includes(15))) {
+      if (direction === 1) current.stepUp();
+      else current.stepDown();
+      resize();
+    } else controls[(focused < 0 ? 0 : (focused + direction + controls.length) % controls.length)].focus();
+  }
+}
+
+function frame(now) {
+  pad = useTouch() ? null : padSnapshot();
+  state.setReason('disconnect', Boolean(pad?.disconnected));
+  if (pad?.edges.length) {
+    if (running()) {
+      if (pad.edges.includes(9)) state.setReason('manual', true);
+      else if (pad.edges.includes(2)) bombPending = true;
+    } else navigatePad(pad.edges);
+  }
+  clock.frame(now, running());
+  requestAnimationFrame(frame);
+}
+
+function startTrial() {
+  simulation = createEngine();
+  state.start();
+  clock.reset(true);
+}
+
+start.addEventListener('click', () => {
+  fullscreenWarning = '';
+  try {
+    const attempt = document.documentElement.requestFullscreen?.();
+    if (attempt) attempt.catch(() => { fullscreenWarning = '全画面にできなかったため、通常表示で続行します。'; });
+    else fullscreenWarning = 'このブラウザは全画面化に対応していません。';
+  } catch {
+    fullscreenWarning = '全画面にできなかったため、通常表示で続行します。';
+  }
+  startTrial();
+});
+resume.addEventListener('click', () => { if (!confirmation) state.resume(); });
+pause.addEventListener('click', () => { if (running()) state.setReason('manual', true); });
+
+function ask(action) {
+  confirmation = action;
+  byId('confirm-text').textContent = action === 'reset' ? 'この試行を破棄して最初から始めますか？' : 'この試行を破棄してタイトルへ戻りますか？';
+  confirm.hidden = false;
+  byId('cancel').focus();
+}
+
+function goBack() {
+  if (confirmation) {
+    confirmation = null;
+    confirm.hidden = true;
+    back.focus();
+  } else if (state.phase === 'paused') ask('back');
+}
+reset.addEventListener('click', () => ask('reset'));
+back.addEventListener('click', () => ask('back'));
+byId('cancel').addEventListener('click', goBack);
+byId('accept').addEventListener('click', () => {
+  const action = confirmation;
+  confirmation = null;
+  if (action === 'reset') startTrial();
+  if (action === 'back') {
+    state.title();
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+});
+mode.addEventListener('change', () => {
+  if (running()) return;
+  gamepad.release();
+  state.setReason('disconnect', false);
+  clearInputs();
+  resize();
+});
+size.addEventListener('input', resize);
+opacity.addEventListener('input', resize);
+
+window.addEventListener('keydown', event => {
+  if (!running()) {
+    if (event.code === 'Escape' && !event.repeat && state.phase === 'paused') {
+      event.preventDefault();
+      goBack();
+    }
+    return;
+  }
+  if (!controlKeys.has(event.code) || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (useTouch() && event.code !== 'Escape') return;
+  event.preventDefault();
+  const action = keyboard.down(event.code, event.repeat);
+  if (action === 'pause') state.setReason('manual', true);
+  if (action === 'bomb') bombPending = true;
+});
+window.addEventListener('keyup', event => keyboard.up(event.code));
+
+function pointerPoint(event) {
+  const rect = surface.getBoundingClientRect();
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+
+surface.addEventListener('pointerdown', event => {
+  if (!running() || !useTouch() || event.pointerType !== 'touch') return;
+  if (event.target !== field && event.target !== pause && !touches.contains(event.target)) return;
+  event.preventDefault();
+  const role = touch.start(event.pointerId, pointerPoint(event), layout);
+  if (role === 'pause') {
+    state.setReason('manual', true);
+    return;
+  }
+  if (role === 'bomb') bombPending = true;
+  surface.setPointerCapture(event.pointerId);
+  captured.add(event.pointerId);
+});
+surface.addEventListener('pointermove', event => {
+  if (captured.has(event.pointerId)) touch.move(event.pointerId, pointerPoint(event), layout);
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  surface.addEventListener(type, event => {
+    touch.end(event.pointerId);
+    captured.delete(event.pointerId);
+  });
+}
+surface.addEventListener('contextmenu', event => {
+  if (running() && useTouch() && (event.target === field || touches.contains(event.target))) event.preventDefault();
+});
+
+window.addEventListener('blur', () => state.setReason('blur', true));
+window.addEventListener('focus', () => state.setReason('blur', false));
+window.addEventListener('pagehide', () => state.setReason('pagehide', true));
+window.addEventListener('pageshow', () => state.setReason('pagehide', false));
+document.addEventListener('visibilitychange', () => state.setReason('hidden', document.hidden));
+document.addEventListener('fullscreenchange', () => {
+  const fullscreen = Boolean(document.fullscreenElement);
+  if (!fullscreen && previousFullscreen && state.phase !== 'title') state.setReason('fullscreen', true);
+  previousFullscreen = fullscreen;
+  resize();
+});
+window.addEventListener('resize', resize);
+new ResizeObserver(resize).observe(surface);
+resize();
+window.gwDiagnostics = Object.freeze({
+  snapshot: () => ({
+    ...simulation.snapshot(), phase: state.phase, reasons: state.reasons, mode: mode.value,
+    attackHeld, clock: clock.snapshot(),
+    layout: structuredClone(layout), hitbox: { ...engine.player.hit }, pickupRadius: engine.player.pickupRadius,
+  }),
+  replay: () => simulation.replay(),
+});
+requestAnimationFrame(frame);
