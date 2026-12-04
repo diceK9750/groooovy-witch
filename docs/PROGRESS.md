@@ -1,5 +1,5 @@
 # 進行状況・再開点
-案件 GROOOOVY-WITCH-20261204 / 仕様v1.2（117行維持） / CODEX-GW-03R1 / 同期v1.2.9。
+案件 GROOOOVY-WITCH-20261204 / 仕様v1.2（117行維持） / CODEX-GW-04 / 同期v1.2.10。
 Step00 SUCCESS、ユーザー承認済み。基準commit 33dbf2ae4ff792f2ae4793101bdcb10d4e2d22ee、11/11 SHA一致、117/117、9/9受入。Windows J:\Codex\groooovy-witch。Private/Pages無効/cleanはStep00 Codex報告。
 Step01 PARTIAL（設計登録・数値モデル15ケース・静的検査、原作フレーム未計測、実ゲームと物理端末の未検証を維持）。設計成果はユーザー承認済み。設計基準 defc5bf764645363c28ca58ada5d4f36f958f3e0。S01-10のWindows同期・独立レビューはStep02で完了し、STEP02_VERIFICATION.mdに記録。原作未確認値は暫定のまま。
 Step02 PARTIAL。D007/D008、承認登録 main 2a3d5da3752d16933e09424434922437140630d3 から feature/step-02-engine に実装。検証対象 d102ab2d2348a2b012901e47ad7c3466203b0886。Node 17件、Windows Chrome・Edge各8グループ通過。スマートフォン実機・物理PS/Xboxパッドの検証は未取得。詳細は docs/STEP02_VERIFICATION.md および docs/results/CODEX-GW-02_RESULT.txt。
@@ -35,3 +35,7 @@ Step03: 承認済みmain 08f67fb518f2d1d0b5bd34b46829c313179c7610 をWindowsで�
 ## 最新状態：Step03R1 Chat独立監査・統合判断（同期v1.2.9）
 R1最終feature 056e407a74b472bf20393b1e0e93354152d6f0f5、承認main 08f67fb518f2d1d0b5bd34b46829c313179c7610、検証対象 abc6b0a414ffa012b36dff8dd0e66e81ab80d6f6、Windows報告とGitHubを照合。既知13 blob一致、SPEC117行保全、初回実装コード・設定不変。Chat独立Node v22.16.0で原本6ファイルのblob SHA一致、R1テスト20/20 PASS、独立モデル15/15全項目、誤値変異2件の失敗検出と復元確認、Python両条件30総点一致。R1-01/02解消。Windows65/65、3ブラウザ各13/13はCodex報告。受入11 PASS/1 PARTIAL、S03-09 PASS、S03-11物理機器NOT_RUN。物理試験はStep07へ承認済み繰越、原作実測・本番難度は未検証。
 詳細 [STEP03_CHAT_AUDIT.md](STEP03_CHAT_AUDIT.md)、監査commit a6a4615b82bff6d5465a63c1d43bb0ad2ba95b74。D009/D010により戦闘検証版をmainへfast-forward統合可と判定。最終統合結果はGit履歴・Chat報告で照合。Windows新main同期未確認。Step03総合PARTIAL、実装と自動検証成果のユーザー最終承認・Step04開始承認待ち。次担当ユーザーの承認、その後Chatが依頼を登録。Step04以降・完成素材・CI・公開・配布禁止。基準工程到達4/9（統合成功時、工数完成率ではない）。
+
+## 最新状態：Step04承認・実行依頼（同期v1.2.10）
+Step00 SUCCESS、Step01設計成果・Step02/02R1基盤・Step03/03R1戦闘の実装/検証/独立監査/main統合成果はユーザー承認済み。戦闘基準main f4c78a7f6c5ae8818a559c3ac67ef223a2ef50ba、S03-09解消、受入11 PASS/1 PARTIAL、物理iOS/Android/PS/XboxはStep07へ承認済み繰越、原作未実測は暫定。本番命中/回避/難度/20万点到達性は今回の検証対象。D011/D012でStep04のみ承認。
+Step04: Codex実行待ち。正式依頼 [CODEX-GW-04_REQUEST.txt](requests/CODEX-GW-04_REQUEST.txt)。初期設計は15敵・52波・178体（1面25/73/17540点、2面27/105/34730点）、2ボス、障害物3箇所。Chatは正本表の件数/点/第22波0.7秒を静的照合。実装・試験は未実施。次担当Codex、最新origin/mainを安全取得、feature/step-04-stages で本番ステージ・ボス・実入力バランス・回帰・Private push/RESULT・停止。Chat独立監査前main統合なし。Step05以降・完成素材・CI・公開/配布は禁止。基準工程到達4/9（工数/完成率ではない）。
