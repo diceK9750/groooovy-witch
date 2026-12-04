@@ -11,7 +11,7 @@ export function createRunState(onClear) {
       }
       if (reasons.has(reason)) return;
       reasons.add(reason);
-      if (phase !== 'title') phase = 'paused';
+      if (phase === 'running') phase = 'paused';
       onClear();
     },
     start() {
@@ -29,6 +29,10 @@ export function createRunState(onClear) {
       reasons.clear();
       onClear();
       phase = 'running';
+    },
+    end() {
+      phase = 'result';
+      onClear();
     },
     title() {
       phase = 'title';

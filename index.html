@@ -25,13 +25,22 @@
     <section id="menu" aria-labelledby="heading">
       <div class="panel">
         <h1 id="heading">GROOOOVY WITCH!!!</h1>
-        <p class="edition">Step 02 エンジン検証版／戦闘・素材未実装</p>
+        <p class="edition">Step 03 戦闘検証版／本番ステージ・完成素材未実装</p>
         <p id="status" role="status"></p>
         <label for="mode">入力方式</label>
         <select id="mode">
           <option value="pc">キーボード・ゲームパッド</option>
           <option value="touch">タッチ</option>
         </select>
+        <p id="fixture-setting">
+          <label for="fixture">試験シナリオ</label>
+          <select id="fixture">
+            <option value="trial">戦闘・取得</option>
+            <option value="arsenal">Lv3・ボム</option>
+            <option value="hazards">被弾・凍結</option>
+            <option value="engine">Step 02 入力・判定</option>
+          </select>
+        </p>
         <fieldset id="touch-settings" hidden>
           <legend>タッチ操作</legend>
           <label>サイズ <input id="size" type="range" min="75" max="150" value="100"> <output id="size-value">100%</output></label>

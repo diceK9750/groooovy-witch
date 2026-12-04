@@ -34,7 +34,13 @@ export function createClock({ tick, onStall, draw }) {
         if (available > count || elapsed > maxDeltaMs) cappedFrames++;
         droppedMs += (available - count) * step;
         remainder = Math.max(0, remainder - available * step);
-        for (let i = 0; i < count; i++) tick();
+        for (let i = 0; i < count; i++) {
+          if (tick() === false) {
+            reset();
+            draw();
+            return;
+          }
+        }
       }
       last = running ? now : null;
       draw();

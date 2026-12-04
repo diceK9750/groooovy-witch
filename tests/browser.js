@@ -14,7 +14,7 @@ const defaults = [
 const executable = process.env.GW_CHROMIUM ?? defaults.find(existsSync);
 const headful = process.env.GW_HEADFUL === '1';
 assert.ok(executable, 'Set GW_CHROMIUM to the path of an installed Chrome/Edge executable');
-const evidence = await mkdtemp(join(tmpdir(), 'gw-step02-evidence-'));
+const evidence = await mkdtemp(join(tmpdir(), 'gw-step03-evidence-'));
 console.log('Screenshots: ' + evidence);
 const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
 const server = await startServer();
@@ -131,7 +131,7 @@ try {
   await Promise.all(['Runtime.enable', 'Page.enable', 'Log.enable', 'Network.enable'].map(method => send(method)));
   await send('Page.bringToFront');
   console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
-  await send('Page.navigate', { url: origin + '/' });
+  await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
     // Use the native content viewport for actual mouse coordinates.
@@ -423,6 +423,86 @@ try {
   })`);
   console.log('rAF diagnostics (ms): ' + JSON.stringify(stats));
   pass('Reset/title confirmation, fullscreen exit (' + fullscreen + '), 120 frame intervals sampled');
+
+  await send('Page.navigate', { url: origin + '/' });
+  await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().fixtureId === "trial" && !document.querySelector("#start").disabled', 'combat title');
+  assert.match(await page('document.querySelector(".edition").textContent'), /Step 03 戦闘検証版／本番ステージ・完成素材未実装/);
+  await page('document.documentElement.requestFullscreen = () => Promise.reject(new Error("fixture denial"));');
+  await click('start');
+  await key('keyDown', 'KeyL', 'l');
+  await when('gwDiagnostics.snapshot().combat.levels.F === 2 && gwDiagnostics.snapshot().combat.ene >= 100', 'combat F and ENE pickups');
+  await when('gwDiagnostics.snapshot().shots.some(s => s.weapon === "F2")', 'real F2 spread projectile');
+  await key('keyUp', 'KeyL', 'l');
+  assert.match(await page('document.querySelector("#hud").textContent'), /LIFE 4.*RATE.*ENE.*SCORE/);
+  const beforeBomb = await snap();
+  await press('Space', ' ');
+  await when('gwDiagnostics.snapshot().combat.bombCount === 1', 'real bomb starts');
+  assert.ok((await snap()).combat.ene <= beforeBomb.combat.ene - 100 + 8);
+  await screenshot('08-combat-trial.png');
+  await press('Escape', 'Escape');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'combat paused');
+  const battlePause = await snap();
+  await wait(100);
+  assert.equal((await snap()).hash, battlePause.hash);
+  await click('resume');
+  await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().tick > ' + battlePause.tick, 'combat resume');
+  await press('Escape', 'Escape');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'return to combat title');
+  await click('back');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().phase === "title"', 'combat title return');
+  pass('Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume');
+
+  await page(`document.querySelector('#fixture').value = 'hazards';
+    document.querySelector('#fixture').dispatchEvent(new Event('change'));`);
+  await click('start');
+  await press('Space', ' ');
+  await when('gwDiagnostics.snapshot().notice', 'ENE shortage notification');
+  assert.equal((await snap()).bombCount, 0);
+  await when('gwDiagnostics.snapshot().combat.life === 3', 'real freeze hit');
+  const frozen = await snap();
+  assert.ok(frozen.combat.freezeUntil > frozen.tick);
+  await screenshot('09-combat-freeze.png');
+  await when('gwDiagnostics.snapshot().phase === "result"', 'four hits end the trial', 9000);
+  const end = await snap();
+  assert.equal(end.combat.life, 0);
+  assert.equal(end.combat.hits, 4);
+  assert.equal(end.tick, end.combat.result.tick);
+  await wait(120);
+  assert.equal((await snap()).hash, end.hash);
+  await screenshot('10-combat-result.png');
+  await click('reset');
+  await when('!document.querySelector("#confirm").hidden', 'confirmed combat reset');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().combat.life === 4', 'fresh combat run');
+  assert.equal((await snap()).combat.score, 0);
+  assert.equal((await snap()).combat.hits, 0);
+  pass('Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset');
+
+  await click('pause');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'pause before touch combat');
+  await click('back');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().phase === "title"', 'title before touch combat');
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await pixels(844, 390, 2, true);
+  await page(`for (const [id,value] of [['fixture','arsenal'],['mode','touch']]) {
+    const control = document.getElementById(id);
+    control.value = value;
+    control.dispatchEvent(new Event('change'));
+  }`);
+  await click('start');
+  await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().tick > 1', 'touch combat begins');
+  const { attacks, bomb } = (await snap()).layout;
+  await fingers('touchStart', [point(7, attacks[2])]);
+  await when('gwDiagnostics.snapshot().effects.some(e => e.weapon === "F3")', 'touch F3 fires');
+  assert.equal((await snap()).attackHeld, 1);
+  await fingers('touchEnd');
+  await fingers('touchStart', [point(8, bomb)]);
+  await when('gwDiagnostics.snapshot().combat.bombCount === 1', 'touch combat bomb');
+  await screenshot('11-combat-touch.png');
+  await fingers('touchEnd');
+  pass('Step 03 touch combat uses the F3 beam and an independent bomb tap');
 
   assert.deepEqual(errors, [], 'console / page errors');
   assert.deepEqual(failedRequests, [], 'external page requests');
