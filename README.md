@@ -13,18 +13,20 @@
 
 ## 現在の状態
 
-Step00〜03R1の成果承認済み。Step03戦闘検証版はmain統合済み、固定イベント15/15、Windows全回帰・Chat独立監査合格（物理スマホ/パッドはStep07へ繰越）。現在はStep04の本番ステージ・敵・ボス・バランス検証のみ承認済み、Codex実行待ち。正式依頼 [CODEX-GW-04](docs/requests/CODEX-GW-04_REQUEST.txt)。現行mainのゲームはまだStep03戦闘検証版。Step05以降・完成素材・公開は禁止。
+Step 04の本番2面は `feature/step-04-stages` で動作する。通常入力のリプレイとWindows Chromeの通常速度の両方で全クリアを確認。ChatGPT Chatの独立監査待ち。物理スマホとパッドはStep 07へ繰越。 [検証記録](docs/STEP04_VERIFICATION.md)
 
-## Step 03 戦闘検証版
+## Step 04 ステージ検証版
 
 Windows PowerShell で `npm.cmd start` を実行し、表示された `http://127.0.0.1:<port>` を Chrome または Edge で開く。空きポートは自動選択。終了はサーバーを起動したターミナルで Ctrl+C。Node.js は v26.14.0 で検証済み。依存のインストールは不要。
 
-- タイトルで入力方式と試験シナリオを選択し、「検証を開始」。既定の「戦闘・取得」は武器とENE取得、「Lv3・ボム」は全系統Lv3とENE満タン、「被弾・凍結」は固定の被弾・終了試験。`/?fixture=engine` で従来のStep02入力・判定診断を開ける。
+- タイトルで入力方式を選び、「ゲームを開始」。最初は第1面「天空の魔法庭園」。第1面ボス撃破時に生存、20万点以上、被弾2回以下なら「星晶の魔城」へ進む。結果画面から「最初から」で再試行できる。
+- モード欄の「Step 03 戦闘・取得」「Step 03 Lv3・ボム」「Step 03 被弾・凍結」と「Step 02 入力・判定」で旧検証を起動できる。診断直通はそれぞれ `/?fixture=trial`、`/?fixture=arsenal`、`/?fixture=hazards`、`/?fixture=engine`。
 - PCはWASD／矢印で移動、J/Z・K/X・L/Cで後・上下・前の攻撃、Space/Vでボム、Escで停止。標準マッピングのパッドも利用可。横画面のタッチは左の移動パッドか戦闘領域を使い、右の矢印と星で攻撃・ボムを操作する。停止中にサイズと不透明度を調整できる。
-- 停止理由が解消したら「再開」を選択。イベントID・ENE内部値・位置・ハッシュは停止画面、試験シナリオと再現入力は開発者コンソールの `gwDiagnostics.replay()` で確認できる。
-- `npm.cmd test` でロジックと入力を検証。`npm.cmd run test:browser` はインストール済みChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeを使う場合は `GW_CHROMIUM` にEdgeの実行ファイルを指定する。
+- 停止理由が解消したら「再開」を選択。再現入力は開発者コンソールの `gwDiagnostics.replay()` で確認できる。
+- `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で保存済み本番9試行を再検証できる。
+- `npm.cmd run test:browser` はChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeは `GW_CHROMIUM` に実行ファイルを指定し、Chrome通常表示は `GW_HEADFUL=1` を指定する。本番の長時間走行は `GW_STAGE_LONG=1` を指定する。
 
-得点は各試験シナリオ内の診断用。画面は仮図形を使用。本番ステージ・完成素材は後続工程。結果は [CODEX-GW-03 RESULT](docs/results/CODEX-GW-03_RESULT.txt) を参照。
+画面は仮図形を使用。検証の根拠と承認待ちの事項は [CODEX-GW-04 RESULT](docs/results/CODEX-GW-04_RESULT.txt) を参照。
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 

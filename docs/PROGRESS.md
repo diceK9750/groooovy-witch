@@ -36,6 +36,12 @@ Step03: 承認済みmain 08f67fb518f2d1d0b5bd34b46829c313179c7610 をWindowsで�
 R1最終feature 056e407a74b472bf20393b1e0e93354152d6f0f5、承認main 08f67fb518f2d1d0b5bd34b46829c313179c7610、検証対象 abc6b0a414ffa012b36dff8dd0e66e81ab80d6f6、Windows報告とGitHubを照合。既知13 blob一致、SPEC117行保全、初回実装コード・設定不変。Chat独立Node v22.16.0で原本6ファイルのblob SHA一致、R1テスト20/20 PASS、独立モデル15/15全項目、誤値変異2件の失敗検出と復元確認、Python両条件30総点一致。R1-01/02解消。Windows65/65、3ブラウザ各13/13はCodex報告。受入11 PASS/1 PARTIAL、S03-09 PASS、S03-11物理機器NOT_RUN。物理試験はStep07へ承認済み繰越、原作実測・本番難度は未検証。
 詳細 [STEP03_CHAT_AUDIT.md](STEP03_CHAT_AUDIT.md)、監査commit a6a4615b82bff6d5465a63c1d43bb0ad2ba95b74。D009/D010により戦闘検証版をmainへfast-forward統合可と判定。最終統合結果はGit履歴・Chat報告で照合。Windows新main同期未確認。Step03総合PARTIAL、実装と自動検証成果のユーザー最終承認・Step04開始承認待ち。次担当ユーザーの承認、その後Chatが依頼を登録。Step04以降・完成素材・CI・公開・配布禁止。基準工程到達4/9（統合成功時、工数完成率ではない）。
 
-## 最新状態：Step04承認・実行依頼（同期v1.2.10）
+## Step04承認・実行依頼（同期v1.2.10）
 Step00 SUCCESS、Step01設計成果・Step02/02R1基盤・Step03/03R1戦闘の実装/検証/独立監査/main統合成果はユーザー承認済み。戦闘基準main f4c78a7f6c5ae8818a559c3ac67ef223a2ef50ba、S03-09解消、受入11 PASS/1 PARTIAL、物理iOS/Android/PS/XboxはStep07へ承認済み繰越、原作未実測は暫定。本番命中/回避/難度/20万点到達性は今回の検証対象。D011/D012でStep04のみ承認。
 Step04: Codex実行待ち。正式依頼 [CODEX-GW-04_REQUEST.txt](requests/CODEX-GW-04_REQUEST.txt)。初期設計は15敵・52波・178体（1面25/73/17540点、2面27/105/34730点）、2ボス、障害物3箇所。Chatは正本表の件数/点/第22波0.7秒を静的照合。実装・試験は未実施。次担当Codex、最新origin/mainを安全取得、feature/step-04-stages で本番ステージ・ボス・実入力バランス・回帰・Private push/RESULT・停止。Chat独立監査前main統合なし。Step05以降・完成素材・CI・公開/配布は禁止。基準工程到達4/9（工数/完成率ではない）。
+
+## 最新状態　Step 04 Codex検証・引き継ぎ（同期v1.2.10）
+
+承認main `eb604f8` をfast-forward同期し、`feature/step-04-stages` で実施。04Aのデータ照合、04Bの敵/ボス、04Cの本番進行、04Dの実入力9試行と調整、04Eの受入検証、04Fの検証記録・RESULTを作成。検証対象 `16d2566d9ffb0406eab483ba66bac2878084fb90`。04FのPrivate push・読戻し・最終HEADはWindows版RESULTに追記する。Step 04の実装工程6区分を検証・記録、独立監査待ち。
+
+総合 PARTIAL（11 PASS、1 PARTIAL）。Node 93/93、旧固定イベント15/15、Windows Chrome/Edge headless・Chrome通常表示各15/15。Nodeの通常入力で全クリア6試行、Chrome通常速度のキーボード試行で1,379,132点・被弾0。物理iOS/Android/PS/XboxはStep07繰越、原作内部値と人間の難度は未検証。次担当はChatGPT Chat。Private featureを独立監査し、main統合可否を判断する。 [RESULT](results/CODEX-GW-04_RESULT.txt) [検証記録](STEP04_VERIFICATION.md)
