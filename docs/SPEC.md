@@ -1,7 +1,7 @@
 # GROOOOVY WITCH!!! 制作仕様 v1.2（承認済み正本）
 
 案件ID: GROOOOVY-WITCH-20261204  
-承認: ユーザーが全117項目の監査修正・補強、追加監査事項、GitHub・Codex連携設計を承認済み。Step 00完了承認済み。Step 01の詳細設計・数値検証・登録成果承認済み（原作未確認は暫定のまま）。現在の実行許可はStep 02のゲームエンジン制作・検証・改善・Git管理のみ。  
+承認: ユーザーが全117項目の監査修正・補強、追加監査事項、GitHub・Codex連携設計を承認済み。Step 00完了承認済み。Step 01の詳細設計・数値検証・登録成果承認済み（原作未確認は暫定のまま）。Step 02/02R1の成果・main統合承認済み（物理機器の未試験は後続へ繰越）。現在の実行許可はStep 03の戦闘システム制作・検証・改善・Git管理のみ。  
 対象: `diceK9750/groooovy-witch`（Privateのみ）  
 正本化日時: 2026-12-04T10:14:42+09:00（ChatGPT側での文書作成時刻）
 
@@ -174,10 +174,13 @@ Step07: CI/自動/E2E/手動/実機検証・回帰、バランス確定。タグ
 Step08: 完成版ZIPと検証報告。外部公開/友人配布の具体手段は別承認。
 Git運用: mainは検証済み基準。各Stepは短命feature branchで作業し、開始HEAD・差分・テスト・レビュー・コミットを記録、承認された範囲のマージ/非公開push。秘密混入・競合・権利不明・対象外変更なら停止。force push/履歴改変/既存ファイル削除は禁止（別承認）。CIはテスト専用、公開デプロイなし。中断時は再開点を記録。
 
-Step 00完了・承認済み。Step 01設計成果承認済み、原作実測等の未確認は暫定維持。Step 02のゲームエンジン制作・検証・改善・Git管理を承認済み（D007、CODEX-GW-02）。詳細範囲は docs/requests/CODEX-GW-02_REQUEST.txt。Step 03以降、完成素材制作、公開、友人配布は未承認。Step02の実装は専用feature branchに限定し、main統合はChat独立監査後。
+Step00完了承認済み。Step01設計成果承認済み、原作未確認値は暫定維持。Step02/02R1成果・main統合を承認済み、物理試験は後続へ繰越。現在はStep03の戦闘システム制作・検証・改善・Git管理のみ承認（D009、CODEX-GW-03）。実行範囲 docs/requests/CODEX-GW-03_REQUEST.txt。Step04以降・完成素材・公開・友人配布・CI未承認。実装専用feature、main統合はChat独立監査後。
 
 ## 6. Step 01設計参照（同期v1.2.3）
 117行およびユーザー承認済み上位仕様は原文維持。実装候補は STEP01_COMBAT.md、STEP01_STAGE.md、STEP01_BALANCE.md、STEP01_TECH.md、STEP01_ASSET_DESIGN.md、STEP01_ACCEPTANCE.md。原作根拠追加は ORIGINAL_RESEARCH.md。数値は設計/暫定、原作実測・物理プレイ・端末検証未実施。上位仕様の変更は別承認。
 
-## 7. Step 02承認と依頼（同期v1.2.4）
+## 7. Step 02承認と依頼（同期v1.2.4・歴史記録）
 仕様v1.2の117項目と上位仕様を維持。Step01成果の受領承認は未検証事項のPASSを意味しない。実行範囲・受入・停止条件は docs/requests/CODEX-GW-02_REQUEST.txt、承認原文は DECISIONS.md D007。完成素材・Step03以降・外部公開禁止。
+
+## 8. Step 03承認と依頼（同期v1.2.7）
+D009のユーザー承認に基づき、Step03戦闘のみ実行。docs/requests/CODEX-GW-03_REQUEST.txt を参照。117項目・上位操作は不変。STEP01_COMBAT/STEP01_BALANCEは暫定設計、実測なし。物理端末/パッドNOT_RUNはStep07へ繰越、タイトル回復導線はStep06。Step04以降・完成素材・CI・外部公開は禁止。
