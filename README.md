@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00/01の成果とStep02/02R1の基盤は承認済み。Step03戦闘検証版・R1は固定イベント全15ケース一致・自動回帰合格・Chat独立監査済み、main統合可と判定（物理スマホ／パッドはStep07へ繰越のため全体PARTIAL）。[R1検証報告](docs/STEP03R1_VERIFICATION.md)・[Chat独立監査](docs/STEP03_CHAT_AUDIT.md) を参照。Step03成果の最終承認・Step04開始承認待ち。本番ステージ・完成素材・外部公開は未承認。利用基準ブランチは統合後のmain。
+Step00〜03R1の成果承認済み。Step03戦闘検証版はmain統合済み、固定イベント15/15、Windows全回帰・Chat独立監査合格（物理スマホ/パッドはStep07へ繰越）。現在はStep04の本番ステージ・敵・ボス・バランス検証のみ承認済み、Codex実行待ち。正式依頼 [CODEX-GW-04](docs/requests/CODEX-GW-04_REQUEST.txt)。現行mainのゲームはまだStep03戦闘検証版。Step05以降・完成素材・公開は禁止。
 
 ## Step 03 戦闘検証版
 
