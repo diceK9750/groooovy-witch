@@ -1,0 +1,92 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-04R1
+同期版：v1.2.11
+送信元→送信先：ChatGPT Chat→Codex
+対象Step：04R1（Step04内のボス挙動修正・決定論監査・再検証・Git管理のみ）
+ChatGPT Chat：Step00〜03R1成果承認済み、Step04報告読戻し、独立ボス試験で2件の設計差を確認、9入力リプレイ独立再生とハッシュ差の観測
+Codex：Step04実装・Windows自動検証・通常速度全面クリア・Private push完了、R1未実行
+状態：PARTIAL／ボス挙動修正とリプレイ回帰待ち／main統合保留
+成果版：SPEC v1.2／詳細設計v1.2.3＋訂正／Step04 step04-stages-2／R1依頼v1.2.11
+検証：初回Node93/93、ブラウザ3環境各15/15、全クリア6試行とChrome実時間1試行はCodex報告。ChatはGitHubの初回HEAD/RESULT/SPEC/差分・gzip SHA256を照合し、実コードのB01最終フェーズ周期480tickと第6弾幕の重複を再現。独立JS実行環境で9試行の得点/被弾/結果/イベント件数を再現したが状態hashは9/9で不一致（原因未分離、native Node比較ではない）。物理機器NOT_RUN
+最先行AI：ChatGPT Chat（Step04初回監査・実装差再現・改善指示）
+次担当・作業：Codex／最新feature安全同期→修正前再現→必要最小限修正→全回帰・実入力再評価・ハッシュ差調査→Private push/RESULT→停止
+同期判定：初回成果とGitHub正本一致、R1のWindows取得・実行未確認
+
+【承認境界】
+D011/D012に基づくStep04改善の範囲。既承認の「Step 04のCodexによる敵・ステージ・ボス制作、実ゲームのバランス検証・改善・Git管理」を使用。Step05以降、完成素材生成、音声素材、正式UI/保存/練習、外部公開・配布、CI、課金・権限/OS/ネットワーク変更、他repo変更は禁止。原作未実測値は暫定、物理iOS/Android/PS/XboxはStep07繰越、タイトル回復導線はStep06。初回成果・報告・設定版は保存し、旧結果を上書きしない。main統合はChat独立監査後のみ。
+
+【対象・同期】
+repo diceK9750/groooovy-witch（Private）、origin https://github.com/diceK9750/groooovy-witch.git
+Windows J:\Codex\groooovy-witch
+承認main固定 eb604f8ea8c012eded6bf053f60ffb7f19d4a64b
+初回検証対象 16d2566d9ffb0406eab483ba66bac2878084fb90
+初回最終feature 30c7741f0d0b4290ec24bb4cb30e06dfc5153154
+branch feature/step-04-stages
+依頼 docs/requests/CODEX-GW-04R1_REQUEST.txt、新規結果 docs/results/CODEX-GW-04R1_RESULT.txt、補足 docs/STEP04R1_VERIFICATION.md。
+Private/Pages無効・認証owner/origin・clean（未追跡含む）・最新HEAD・D011/D012を確認。初回最終HEADからの差分はChatの依頼/進捗文書2件の予定。ff-only、別作業/dirty/競合/予期せぬ差分/権限不足なら該当操作停止。force/reset/clean/履歴改変/旧branch削除禁止。
+
+【独立監査証拠／初回】
+GitHub mainは承認基準とidentical、featureはWindows最終報告SHAとidentical。承認mainからahead3/behind0、22変更ファイル、初回検証対象から最終はREADME・進捗・検証・RESULTの文書4件のみ。Private確認。SPEC blob 9cdfeaaea24dfaa147532c091252e315e25c54ab（117行）、STEP01_STAGE da566999391aae70cead715e8a1e2e3f92a54691、STEP03R1 RESULT df09090b94889da6cab77b58f1e5a148be35a7b4、旧固定テスト 063e712c392542801f825c32720165977ea14be1。初回RESULT b9d054e2415a328a2e9d9189256bfa692f3cb3e7、検証 fb75b662f5e172ce592bdb4bf10339e0de94302f はWindows報告と一致。Pages/clean/Windows試験はCodex報告を採用、ChatはWindows実機を直接操作していない。初回PNGは未取得。
+
+R1-01【確認済み設計差】B01（骸翼の魔導騎士）のHP30%以下（第3フェーズ）の8の字周期が6秒=360tickではなく8秒=480tick。
+R1-02【確認済み設計差】B01第3フェーズの72tick間隔の扇7発・放射8発の交互発射が6回目で崩れる。
+正本: STEP01_STAGE.md B01、CODEX-GW-04_REQUEST 04B。設計は終盤周期6秒、扇7/放射8交互1.2秒。初回の調整履歴にはこれらを変更する根拠/決定なし。
+原因コード: data/stages.js（blob 109be512aaff668d4bd88fa9a78e3716f9f2d056）B01 period=480。src/game/stage-actors.js（blob 41044c3117e66c3a2043955e635e8405cc8443cc）のpositionBossはphaseに関係なくactor.period使用。終盤弾幕の Math.floor((phaseAge - 1) / 72) % 5 % 2 は5組ごとに扇を連続させる。既存試験は最初の2組（7,8）までしかassertしていない。
+独立試験: GitHubから上記2ファイルとdata/combat.js、data/engine.js、src/game/player.jsを指定HEADで取得し、JS隔離実行環境内でES moduleのimport/exportだけを接続してupdateBossを直接実行。B01 actor: born=1, phase=0, phaseStart=61, maxHp=780, hp=234, id=1, dangerFrom=61, invulnerableUntil=61, radius=32、position=(470,300)、tick2..1300。Phase3開始後の座標 tick104=(798.6975967507173,420.87486623072976)、tick464=(646.9699396125629,159.1251337692703)、tick584=(798.6975967507173,420.8748662307297)。360tick後の距離302.5462px、480tick後は約5.7e-14px。最初の8発射組(tick/弾数)=175/7,247/8,319/7,391/8,463/7,535/7,607/8,679/7。期待7,8,7,8,7,8,7,8。双方とも不合格。これは物理機器試験ではない。
+
+R1-03【観測差・原因未確定】独立リプレイで得点・被弾数・終了結果・イベント件数が再現された一方、状態hashが一致しなかった。
+取得アーカイブ tests/evidence/step04-replays.json.gz、blob 6f5e36918588e61a30b29919037c4c08e41b8fc3、圧縮66,173 bytes、SHA256 82e1c45e44fe84a787043ebeaaa6f87ee23bb98ab77d88445dbea9e2a30bd3f4 をバイトから独立計算一致（gzip CRC/長さ確認）。実装13モジュールを同一HEADから直接取得し、JS隔離環境でimport/export接続・plain object/array等のclone代替を使い、アーカイブRLEの通常入力と停止/復帰/表示tickを本番createStageRun()/advance()へ供給した。初期LIFE4/Lv1/ENE0/RATE1確認、通常入力範囲確認。native Node v26.14.0 / Windows / 実ブラウザの同一実行条件ではなく、wrapper/clone/JSランタイムの影響を未分離。したがって現時点ではクロスプラットフォームの製品不具合と断定しない。旧のWindows同環境のhash再現報告は否定しない。
+|戦略|判断tick|得点|被弾|終tick|終了|event件数一致|Windows hash|独立JS hash|
+|---|---:|---:|---:|---:|---|---:|---|---|
+|idle|0|4300|4|3359|game-over|163|bf837b1e|6be5dc9b|
+|front|0|4632|4|3359|game-over|590|b34a53dc|e4d9b78f|
+|react|15|1249158|1|22530|all-clear|3659|79c57f29|0e322ca1|
+|held|15|1316026|0|21200|all-clear|5396|c6d736b0|8f6ed1d6|
+|plan|6|1421520|0|20762|all-clear|3420|c005c55c|d92205a6|
+|plan|12|1325351|1|21230|all-clear|3586|2bcfcecf|8f0a921f|
+|plan|15|1325677|1|22530|all-clear|3673|09563331|26b12990|
+|plan|21|1187065|2|21710|all-clear|3649|5b01fc7e|0570943e|
+|plan|35|241226|3|12385|stage-one-clear|1927|bb884764|9ce251f6|
+plan6進出458190点/0被弾（独立hash bfe687d1、旧cfea637a）、plan21進出305015点/2、plan35未進出241226点/3。独立検証は実コードの実入力再生であり人間操作ではない。全詳細telemetry同一・生hash一致はChatでは未確認。
+初回の独立読取モジュールSHA:
+data/combat.js 7cc27ce7ed48878754cb4d57d9f14260d9d6fb09
+data/combat-fixtures.js 35e4037dac6555192d99297a0eebe92888b530b9
+data/engine.js 06e8e4d294f4e176a2536eaf5b3f7462b057a7aa
+data/stages.js 109be512aaff668d4bd88fa9a78e3716f9f2d056
+src/core/determinism.js 2f8fa394f4bc62c0280cf5dbeb9487385048cd4b
+src/core/collision.js 8b16214390ba346afc404292c77e1994b6180843
+src/game/player.js f1c098bc59cdf39622aae2c58645ac49c388849f
+src/game/combat-collision.js 33ff0e9894b82e8fa465cba75e4c85397156f256
+src/game/combat-rules.js bbe15b9398b70578793bc8c816e0ed46c439718c
+src/game/combat.js 949ae9ee60898af172b939d1eecf99f4cb991c74
+src/game/weapons.js 3e10ea98746d66afe017f0c57d1c8be49dc45673
+src/game/stage-run.js de80ae89a3fca3c0b6617cd9e2433a42f6a83ee0
+src/game/stage-actors.js 41044c3117e66c3a2043955e635e8405cc8443cc
+
+【R1修正・受入】
+1. 修正前にR1-01/02をnative Windows Nodeで失敗再現。B01初/中盤480tick、最終360tickと72tick間隔の扇7/放射8の厳密交互を設定・実挙動双方で修正。フェーズ遷移の位置/位相の連続性と42tick警告・無敵/接触保護を確認（警告直後の座標飛び・回避不能な接触を防ぐ）。B01突進復帰、B02等他挙動の変更は必要最小限。仕様上の未知値は仮値として根拠を記録。3フェーズ全ての軌道周期、閾値、10組以上（6回目と11回目等の境界を含む）の発射時刻/種類/数、予兆・危険範囲・位相連続性を検証。B02・敵15種・特殊弾の全回帰。動作を変えずテストだけ弱体化することは禁止。上位条件/HP/得点/倍率/武器/ウェーブを差合わせのため変更しない。
+2. R1-03の切り分け: まず旧step04-stages-2を既存の同一Windows Node環境で同じアーカイブ9件再実行、旧hashと全telemetryを照合。別の既存JS実行環境（実ブラウザChrome/Edge、利用可能な別Node等、追加導入不要）でも同じ通常入力を実際のモジュールへ供給して、固定入力tickごとの結果・境界・状態hashを比較。壁時計CDPキーボード試行と固定入力注入のエンジン再生を別に報告。本番にテスト用状態改変APIを公開しない。最初のhash差のtick、状態/数値/順序/シリアライズ/実行環境差を調査。raw浮動値(Math.sin/cos/atan2等)の差、cloneや接続ラッパーの差は仮説で、原因と断定しない。生hashが異なる場合でも整数ledger・進行・イベント/判定・座標差を比較し、重大な決定論不整合は修正。必要なら論理状態の正規化/量子化・決定的順序を明記し、同版の安定ハッシュを検証。hashから都合の悪い状態を除外、採点結果だけで合格、根拠なく古いhashを書換えは禁止。旧診断の互換は維持、変更は版・根拠を記録。既存環境間で実証できない場合はPARTIAL、条件・未検証・残リスク明記しChat判断。物理機器繰越は維持。
+3. 挙動変更後は新しい本番balanceVersion（例 step04-stages-3）。初回コード/step04-stages-2/旧gzip（上記SHA256）・初回RESULT/VERIFICATIONをGit履歴および明確な版付き参照で保存。旧入力列で新旧結果差を測定し、必要なら正常な入力戦略を再生成。新リプレイは旧ファイルを黙って上書きせず新パス/版/ハッシュと実行コマンドを明示。初期LIFE4/Lv1/ENE0/RATE1、通常入力のみ、HP/スコア/無敵/生成強制等の注入禁止。再度本番の第2面進出（20万点・被弾2以下）と両面クリアを実証、同一入力再生で同じ状態/得点/イベント。旧9戦略相当の比較・進出境界、ボス3フェーズ、回避、敵/弾予算、生成抑制、ボム、5ボーナス、最大RATE・面間carryを再評価。既存のChrome通常速度の全クリア試行を再度実施、失敗時は理由・実測を正直に報告。自動攻略は人間難度の証明ではない。
+4. Node全件（旧93件相当＋新規）、旧固定15/15、第22波0.7秒・ケース13ランク5000、15敵全列/52波312セル/178個体、30/60/120Hz固定tick、Windows Chrome/Edge headlessとChrome通常表示の既存各15グループ＋必要追加、構文/差分/秘密検査。S04-05はR1-01/02修正・回帰後のみPASS、S04-08/09は新本番版で進出/全クリア・調整証拠を更新、S04-10はhash比較の条件と残課題を明記。S04-11物理未試験PARTIAL。P0/P1や本番進行重大FAILは統合不可。追加不具合は証拠と最小修正を区別して記録。追加購入、外部runtime、LAN/Firewall/USB設定/トンネル、CI禁止。HTTP127.0.0.1限定、自分の検証プロセスだけ終了。
+
+【Git・結果・停止】
+feature/step-04-stagesのみcommit/Private push、main統合禁止（Chat監査後）。SPEC117項目・上位操作・旧試験/旧報告・リプレイ版を保全。検証対象commit後の変更は文書/証拠のみ。最終HEAD/origin/ls-remote/clean/Private/Pages/main不変/RESULT blob/新旧リプレイSHAと取得を確認。全状態SUCCESS/PARTIAL/BLOCKED/FAILEDで docs/results/CODEX-GW-04R1_RESULT.txt、補足 docs/STEP04R1_VERIFICATION.md、PROGRESSを記録。実Windowsダウンロード既知フォルダを自動検出（J:\Download候補）、UTF-8、実保存JST yyyyMMdd_HHmmss_GROOOOVY-WITCH-20261204_CODEX-GW-04R1_v1.2.11_Codex-to-Chat_RESULT.txt。重複は連番、上書きなし。結果自身の最終SHAはWindows追記。GitHub不可ならローカル保全。冒頭末尾同期欄は同じ最新情報。Step04R1で停止、Step05以降は別承認。
+
+【ChatGPT Chatへのフィードバック】
+案件/依頼/同期版/状態、repo/branch/開始・検証・終了HEAD、R1-01/02の修正前失敗と修正後周期/発射10組以上/予兆・位置連続性、R1-03の比較環境・初回差tick・原因の確定/仮説・正規化の有無・実測/未確認、旧/新版と各リプレイSHA/起動・再生コマンド、進出/全クリア/被弾/得点内訳・敵/弾/武器/ボス時間・hash、旧新比較、S04-01〜12、実際の試験数・失敗/修正/全回帰、Chrome実時間結果、物理試験未実施、P0/P1・残課題、Private push/readback/clean/main不変、結果正本/Windows保存先、次担当/停止。秘密/不要個人情報なし。手動転記はGitHub不可時のみ。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-04R1
+同期版：v1.2.11
+送信元→送信先：ChatGPT Chat→Codex
+対象Step：04R1（Step04内のボス挙動修正・決定論監査・再検証・Git管理のみ）
+ChatGPT Chat：Step00〜03R1成果承認済み、Step04報告読戻し、独立ボス試験で2件の設計差を確認、9入力リプレイ独立再生とハッシュ差の観測
+Codex：Step04実装・Windows自動検証・通常速度全面クリア・Private push完了、R1未実行
+状態：PARTIAL／ボス挙動修正とリプレイ回帰待ち／main統合保留
+成果版：SPEC v1.2／詳細設計v1.2.3＋訂正／Step04 step04-stages-2／R1依頼v1.2.11
+検証：初回Node93/93、ブラウザ3環境各15/15、全クリア6試行とChrome実時間1試行はCodex報告。ChatはGitHubの初回HEAD/RESULT/SPEC/差分・gzip SHA256を照合し、実コードのB01最終フェーズ周期480tickと第6弾幕の重複を再現。独立JS実行環境で9試行の得点/被弾/結果/イベント件数を再現したが状態hashは9/9で不一致（原因未分離、native Node比較ではない）。物理機器NOT_RUN
+最先行AI：ChatGPT Chat（Step04初回監査・実装差再現・改善指示）
+次担当・作業：Codex／最新feature安全同期→修正前再現→必要最小限修正→全回帰・実入力再評価・ハッシュ差調査→Private push/RESULT→停止
+同期判定：初回成果とGitHub正本一致、R1のWindows取得・実行未確認
