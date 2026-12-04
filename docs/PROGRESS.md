@@ -22,3 +22,6 @@ Step00 SUCCESS、Step01設計成果承認済み（原作実測PARTIAL）、Step0
 Step03: 承認済みmain 08f67fb518f2d1d0b5bd34b46829c313179c7610 をWindowsで同期し、feature/step-03-combat に分岐。正式依頼 [CODEX-GW-03_REQUEST.txt](requests/CODEX-GW-03_REQUEST.txt)。
 進捗 A 戦闘実装・B 有限の検証版・C 受入試験実行を完了。D 報告を登録し、push／読み戻しの実測はWindows版RESULTへ記録。検証対象 3dd3f0d81b71b25f566633cda16aae3a57103def。Node 62/62、Windows Chrome・Edge headless各13/13、Chrome通常表示13/13。S03-09はPARTIAL（固定モデル全項目一致3/15、総点一致4/15、進出判定一致15/15）。物理スマホ／パッドはStep07へ繰越。
 総合 PARTIAL。正本は [CODEX-GW-03 RESULT](results/CODEX-GW-03_RESULT.txt)、対応・差分は [STEP03_VERIFICATION](STEP03_VERIFICATION.md)。次担当はChatGPT Chat。専用featureと総点差を独立監査し、mainの統合可否を判断する。実ステージ制作はStep04の別承認待ち。
+
+## 最新状態 Step03R1独立監査・訂正（同期v1.2.8）
+初回最終feature 65274ad087ec83e77dc4cb3d7212a2bf768cf859、承認main 08f67fb518f2d1d0b5bd34b46829c313179c7610 とRESULT blob・SPEC 117項目を照合。Codex報告62/62、ブラウザ13/13×3。S03-09の原因確定: 第22波テスト転記0.5秒→正本0.7秒、旧ケース13ランク内訳3000→5000（総点維持）。25波全列1セル差、11敵の点/ENE一致。Chat独立Python両条件各15/15総点再現、Node v22.16.0の原本4ファイルSHA照合・同一reducerで正条件15/15全項目一致。旧設計書には訂正追記済み。依頼 [CODEX-GW-03R1_REQUEST.txt](requests/CODEX-GW-03R1_REQUEST.txt)（登録commit e0b90aa9a3788532f9eca8270bcce527ee759b9e）、訂正commit b97a0f7a80c9c4796c82acdb33484972ffa27432。Step03全体PARTIAL、main統合保留、Codexによるテスト訂正とWindows全回帰待ち。ゲームコード・設定値・SPECは未変更。物理機器はStep07、Step04以降・完成素材・外部公開は未承認。
