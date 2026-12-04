@@ -41,55 +41,97 @@ export function createKeyboard() {
 export function createGamepad() {
   let active = null;
   let disconnected = false;
+  let ambiguous = false;
+  let selected = false;
+  let keyboardOnly = false;
+  let available = [];
   let previous = [];
-  const neutral = new Set();
+  const neutral = new Map();
+  const sameSlot = (pad, owner) => pad.index === owner.index && pad.id === owner.id;
+  const matching = (pads, owner) => pads.filter(pad => owner.id && pad.id === owner.id);
+
+  function own(pad) {
+    active = { index: pad.index, id: pad.id };
+    ambiguous = matching(available, active).length > 1;
+    previous = [];
+  }
+
+  function release() {
+    active = null;
+    disconnected = false;
+    ambiguous = false;
+    selected = false;
+    keyboardOnly = false;
+    neutral.clear();
+    previous = [];
+  }
+
   return {
     clear() { neutral.clear(); },
-    release() {
-      active = null;
-      disconnected = false;
+    release,
+    useKeyboard() {
+      release();
+      keyboardOnly = true;
+    },
+    select(index) {
+      const pad = available.find(candidate => candidate.index === index);
+      if (!disconnected || !pad) return;
+      own(pad);
+      selected = true;
       neutral.clear();
-      previous = [];
     },
     poll(pads) {
       const connected = Array.from(pads).filter(pad => pad && pad.connected !== false);
-      const standard = connected.filter(pad => pad.mapping === 'standard');
+      available = connected.filter(pad => pad.mapping === 'standard');
+      const warning = connected.some(candidate => candidate.mapping !== 'standard');
+      const idle = { motion: zero, dpad: zero, attack: 0, edges: [], warning, disconnected, choices: [] };
+      if (keyboardOnly) return idle;
+
       const engaged = pad => pad.buttons.some(button => button.pressed) ||
         valid(analog(pad.axes[0] || 0, pad.axes[1] || 0));
-      for (const index of neutral) {
-        if (!standard.some(pad => pad.index === index)) neutral.delete(index);
+      for (const [index, id] of neutral) {
+        if (!available.some(pad => pad.index === index && pad.id === id)) neutral.delete(index);
       }
-      for (const candidate of standard) {
-        if (!engaged(candidate)) neutral.add(candidate.index);
+      for (const candidate of available) {
+        if (!engaged(candidate)) neutral.set(candidate.index, candidate.id);
       }
-      if (active !== null && !standard.some(pad => pad.index === active)) disconnected = true;
-      const pad = active === null
-        ? standard.find(engaged)
-        : standard.find(candidate => candidate.index === active);
-      const warning = connected.some(candidate => candidate.mapping !== 'standard');
-      const idle = { motion: zero, dpad: zero, attack: 0, edges: [], warning, disconnected };
-      if (!pad) return idle;
 
-      if (active === null) {
-        active = pad.index;
-        // After a clear, the newly selected controller must also go neutral.
-        previous = [];
+      const current = active && available.find(pad => sameSlot(pad, active));
+      if (active) {
+        const matches = matching(available, active);
+        // A same-model peer seen during ownership may still be connected after
+        // the actual owner leaves; require an explicit choice in that case.
+        ambiguous ||= matches.length > 1;
+        disconnected ||= !current;
+        if (disconnected) {
+          if (!current) selected = false;
+          const candidate = selected ? current : !ambiguous && matches.length === 1 ? matches[0] : null;
+          if (candidate && !engaged(candidate)) {
+            own(candidate);
+            selected = false;
+            disconnected = false;
+            return { ...idle, disconnected: false };
+          }
+          return { ...idle, disconnected: true, choices: available.map(pad => pad.index) };
+        }
+      }
+
+      let pad = current;
+      if (!active) {
+        const candidates = available.filter(engaged);
+        if (candidates.length !== 1) return idle;
+        [pad] = candidates;
+        own(pad);
       }
       const pressed = pad.buttons.map(button => button.pressed);
-      if (!neutral.has(pad.index) || disconnected) {
-        if (!engaged(pad)) {
-          disconnected = false;
-        }
-        previous = pressed;
-        return { ...idle, disconnected };
-      }
+      if (!neutral.has(pad.index)) return idle;
       const edges = [0, 1, 2, 9, 12, 13, 14, 15].filter(index => pressed[index] && !previous[index]);
       previous = pressed;
       return {
         motion: analog(pad.axes[0] || 0, pad.axes[1] || 0),
         dpad: vector([14, 15, 12, 13].map(index => Boolean(pressed[index]))),
         attack: attackBits([pressed[0], pressed[3], pressed[1]]),
-        edges, warning, disconnected,
+        edges, warning, disconnected, choices: [],
       };
     },
   };

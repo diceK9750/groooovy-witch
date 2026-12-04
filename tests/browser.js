@@ -12,6 +12,7 @@ const defaults = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 ];
 const executable = process.env.GW_CHROMIUM ?? defaults.find(existsSync);
+const headful = process.env.GW_HEADFUL === '1';
 assert.ok(executable, 'Set GW_CHROMIUM to the path of an installed Chrome/Edge executable');
 const evidence = await mkdtemp(join(tmpdir(), 'gw-step02-evidence-'));
 console.log('Screenshots: ' + evidence);
@@ -19,11 +20,12 @@ const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
 const server = await startServer();
 const origin = 'http://127.0.0.1:' + server.address().port;
 const browser = spawn(executable, [
-  ...(process.env.GW_HEADFUL === '1' ? ['--window-size=1280,800'] : ['--headless=new']),
+  ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows',
+    '--disable-features=CalculateNativeWinOcclusion'] : ['--headless=new']),
   '--disable-background-networking', '--disable-sync', '--no-proxy-server',
   '--no-default-browser-check', '--no-first-run', '--remote-debugging-port=0',
   '--user-data-dir=' + profile, 'about:blank',
-], { stdio: 'ignore', windowsHide: true });
+], { stdio: 'ignore', windowsHide: !headful });
 let spawnError;
 browser.on('error', error => { spawnError = error; });
 let socket;
@@ -131,15 +133,31 @@ try {
   console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
   await send('Page.navigate', { url: origin + '/' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
-  await pixels(1280, 800);
-  await when('document.activeElement.id === "start"', 'title focus');
+  if (headful) {
+    // Use the native content viewport for actual mouse coordinates.
+    await mouse(48, 60);
+    await when('document.hasFocus() && !document.hidden && !document.querySelector("#start").disabled', 'visible native title page focus');
+    console.log('Native viewport: ' + await page('innerWidth + "x" + innerHeight'));
+  } else {
+    await pixels(1280, 800);
+    await when('document.activeElement.id === "start"', 'title focus');
+  }
   assert.equal(await page('document.title'), 'GROOOOVY WITCH!!!');
   assert.match(await page('document.querySelector(".edition").textContent'), /Step 02 エンジン検証版／戦闘・素材未実装/);
   await screenshot('01-title.png');
   const startBox = await page('(() => { const r = document.querySelector("#start").getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()');
   await page('window.fullscreenAttempts = 0; document.documentElement.requestFullscreen = () => { fullscreenAttempts++; return Promise.reject(new Error("fixture denial")); }');
   await mouse(startBox.x, startBox.y);
-  await when('gwDiagnostics.snapshot().tick > 5', 'running after fullscreen denial');
+  try {
+    await when('gwDiagnostics.snapshot().tick > 5', 'running after fullscreen denial');
+  } catch (error) {
+    console.log('Start diagnostics:', await page(`({
+      focus: document.hasFocus(), hidden: document.hidden, focused: document.activeElement.id,
+      hit: document.elementFromPoint(${startBox.x}, ${startBox.y})?.id, attempts: fullscreenAttempts,
+      phase: gwDiagnostics.snapshot().phase, reasons: gwDiagnostics.snapshot().reasons, tick: gwDiagnostics.snapshot().tick
+    })`));
+    throw error;
+  }
   assert.equal(await page('fullscreenAttempts'), 1);
   assert.equal(await page('document.querySelector("#touch-controls").hidden'), true);
   await screenshot('02-pc-running.png');
@@ -201,8 +219,8 @@ try {
   pass('Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume');
 
   await page(`window.__pads = []; Object.defineProperty(navigator, 'getGamepads', { value: () => __pads });
-    window.__makePad = (buttons = [], axes = [0,0]) => ({
-      mapping:'standard', index:0, connected:true, axes,
+    window.__makePad = (buttons = [], axes = [0,0], index = 0, id = 'same-controller') => ({
+      mapping:'standard', id, index, connected:true, axes,
       buttons:Array.from({length:16},(_, i) => ({pressed:buttons.includes(i)}))
     });
     __pads = [__makePad()];`);
@@ -220,9 +238,62 @@ try {
   await click('resume');
   await when('gwDiagnostics.snapshot().phase === "running"', 'pad resume');
   assert.equal((await snap()).attackHeld, 0);
+  pass('Browser integration with mocked Gamepad API including same-index reconnect and neutral release');
+
+  await wait(65); // Observe a neutral pad after the first explicit resume.
+  await page('__pads = []');
+  await when('gwDiagnostics.snapshot().reasons.includes("disconnect")', 'second disconnect');
+  const disconnected = await snap();
+  await page('__pads = [__makePad([0,2,9], [1,0], 1)]');
+  await wait(100);
+  assert.ok((await snap()).reasons.includes('disconnect'));
+  assert.equal((await snap()).hash, disconnected.hash);
+  await page('__pads = [__makePad([], [0,0], 1)]');
+  await when('!gwDiagnostics.snapshot().reasons.includes("disconnect") && !document.querySelector("#resume").disabled', 'neutral changed-index reconnection');
+  assert.equal((await snap()).phase, 'paused');
+  assert.equal((await snap()).hash, disconnected.hash);
+  await page('__pads = [__makePad([0,2,9], [1,0], 1)]');
+  await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().tick > ' + (disconnected.tick + 2), 'fresh START on recovered controller');
+  const resumed = await snap();
+  assert.deepEqual(resumed.position, disconnected.position);
+  assert.equal(resumed.bombCount, disconnected.bombCount);
+  assert.equal(resumed.attackHeld, 0);
+  await page('__pads = [__makePad([], [0,0], 1)]');
+  await wait(80);
+  await page('__pads = [__makePad([0], [.59,0], 1)]');
+  await when('gwDiagnostics.snapshot().attackHeld === 4', 'fresh attack after START release');
+  pass('Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack');
+
+  await page('__pads = [__makePad([], [0,0], 1, "different-controller"), __makePad([], [0,0], 2, "different-controller")]');
+  await when('gwDiagnostics.snapshot().reasons.includes("disconnect") && document.querySelector("#pad-choice").options.length === 2', 'explicit controller selection');
+  await page(`document.querySelector('#pad-choice').value = '2';
+    __pads = [__makePad([], [0,0], 1, "different-controller"), __makePad([0,2,9], [1,0], 2, "different-controller")];`);
+  await wait(65);
+  await click('select-pad');
+  await wait(80);
+  assert.ok((await snap()).reasons.includes('disconnect'));
+  await page('__pads = [__makePad([], [0,0], 1, "different-controller"), __makePad([], [0,0], 2, "different-controller")]');
+  await when('!document.querySelector("#resume").disabled', 'explicit selection neutralized');
+  assert.equal((await snap()).phase, 'paused');
+  await click('resume');
+  await page('__pads = [__makePad([], [0,0], 1, "different-controller")]');
+  await when('gwDiagnostics.snapshot().reasons.includes("disconnect") && !document.querySelector("#pad-recovery").hidden', 'same-id peer does not inherit ownership');
+  await screenshot('07-pad-recovery.png');
+  await click('release-pad');
+  await when('!document.querySelector("#resume").disabled', 'keyboard fallback unblocks resume');
+  const keyboardFallback = await snap();
+  assert.equal(keyboardFallback.phase, 'paused');
+  await click('resume');
+  await page('__pads = [__makePad([0,2,9], [-1,0], 1, "different-controller")]');
+  await key('keyDown', 'KeyD', 'd');
+  await when('gwDiagnostics.snapshot().position.x > ' + (keyboardFallback.position.x + 5), 'keyboard moves after fallback');
+  await key('keyUp', 'KeyD', 'd');
+  assert.equal((await snap()).bombCount, keyboardFallback.bombCount);
+  assert.equal((await snap()).attackHeld, 0);
+  pass('Explicit selection among other pads, same-id peer isolation and keyboard continuation');
+
   await click('pause');
   await when('gwDiagnostics.snapshot().phase === "paused"', 'pause for mode change');
-  pass('Browser integration with mocked Gamepad API including held reconnection and neutral release');
 
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await pixels(844, 390, 2, true);

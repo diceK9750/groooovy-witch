@@ -44,14 +44,82 @@ test('analog deadzone is circular, continuous, directional and speed-limited', (
   assert.equal(Math.hypot(...Object.values(analog(1, -1))), 1);
 });
 
-function device({ index = 0, mapping = 'standard', buttons = [], axes = [0, 0] } = {}) {
-  return { index, mapping, axes, buttons: Array.from({ length: 16 }, (_, i) => ({ pressed: buttons.includes(i) })) };
+function device({ index = 0, id = 'same-controller', mapping = 'standard', buttons = [], axes = [0, 0] } = {}) {
+  return { index, id, mapping, axes, buttons: Array.from({ length: 16 }, (_, i) => ({ pressed: buttons.includes(i) })) };
 }
+
+test('reconnects a unique matching controller at a new index only after neutral', () => {
+  const pad = createGamepad();
+  pad.poll([device()]);
+  assert.deepEqual(pad.poll([device({ buttons: [1] })]).edges, [1]);
+  assert.equal(pad.poll([]).disconnected, true);
+  pad.clear();
+  const held = pad.poll([device({ index: 1, buttons: [1, 2, 9], axes: [1, 0] })]);
+  assert.equal(held.disconnected, true);
+  assert.equal(held.attack, 0);
+  assert.deepEqual(held.motion, zero);
+  assert.deepEqual(held.edges, []);
+  const reconnected = pad.poll([device({ index: 1 })]);
+  assert.equal(reconnected.disconnected, false);
+  assert.deepEqual(reconnected.edges, []);
+  assert.deepEqual(pad.poll([device({ index: 1, buttons: [9] })]).edges, [9]);
+});
+
+test('a previously connected same-id peer or duplicated reconnect requires explicit selection', () => {
+  const pad = createGamepad();
+  pad.poll([device(), device({ index: 1 })]);
+  assert.equal(pad.poll([device({ buttons: [1] }), device({ index: 1, buttons: [0] })]).attack, 0);
+  assert.equal(pad.poll([device({ buttons: [1] }), device({ index: 1 })]).attack, 1);
+  const peer = pad.poll([device({ index: 1 })]);
+  assert.equal(peer.disconnected, true);
+  assert.deepEqual(peer.choices, [1]);
+  assert.equal(pad.poll([device({ index: 0 }), device({ index: 1 })]).disconnected, true);
+  pad.select(1);
+  const held = pad.poll([device({ index: 0 }), device({ index: 1, buttons: [2, 9] })]);
+  assert.equal(held.disconnected, true);
+  assert.deepEqual(held.edges, []);
+  assert.equal(pad.poll([device({ index: 0 }), device({ index: 1 })]).disconnected, false);
+  assert.equal(pad.poll([device({ buttons: [1] }), device({ index: 1, buttons: [0] })]).attack, 4);
+});
+
+test('a different id at the same index does not inherit ownership; keyboard fallback is explicit', () => {
+  const pad = createGamepad();
+  const replacement = { id: 'replacement' };
+  pad.poll([device()]);
+  assert.equal(pad.poll([device({ buttons: [1] })]).attack, 1);
+  const held = pad.poll([device({ ...replacement, buttons: [1, 2, 9], axes: [1, 0] })]);
+  assert.equal(held.disconnected, true);
+  assert.equal(held.attack, 0);
+  assert.deepEqual(held.edges, []);
+  assert.deepEqual(held.motion, zero);
+  assert.equal(pad.poll([device(replacement)]).disconnected, true);
+  pad.useKeyboard();
+  const key = createKeyboard();
+  key.down('KeyD', false);
+  const fallback = pad.poll([device({ ...replacement, buttons: [1, 2, 9], axes: [-1, 0] })]);
+  assert.equal(fallback.disconnected, false);
+  assert.deepEqual(fallback.edges, []);
+  assert.deepEqual(resolveInput(key.snapshot(), fallback, null, 'pc', false), {
+    motion: { x: 1, y: 0 }, attack: 0, bomb: false,
+  });
+});
+
+test('a first visible held press claims the pad, with all output suppressed until neutral', () => {
+  const pad = createGamepad();
+  const first = pad.poll([device({ buttons: [1, 2, 9], axes: [.8, 0] })]);
+  assert.equal(first.disconnected, false);
+  assert.equal(first.attack, 0);
+  assert.deepEqual(first.motion, zero);
+  assert.deepEqual(first.edges, []);
+  assert.equal(pad.poll([]).disconnected, true);
+  assert.equal(pad.poll([device()]).disconnected, false);
+  assert.deepEqual(pad.poll([device({ buttons: [0, 2] })]).edges, [0, 2]);
+});
 
 test('standard mapping, single pad ownership, neutralization, reconnect and priority', () => {
   const pad = createGamepad();
   const key = createKeyboard();
-  pad.poll([device(), device({ index: 1 })]);
+  pad.poll([device(), device({ index: 1, id: 'other-controller' })]);
   const diagonal = pad.poll([device({ buttons: [1, 3, 2, 9, 12, 15], axes: [.59, 0] })]);
   assert.equal(diagonal.attack, 3);
   assert.deepEqual(diagonal.edges, [1, 2, 9, 12, 15]);
@@ -60,7 +128,7 @@ test('standard mapping, single pad ownership, neutralization, reconnect and prio
   key.down('KeyJ', false);
   assert.deepEqual(resolveInput(key.snapshot(), diagonal, null, 'pc', true), { motion: { x: 0, y: 1 }, attack: 7, bomb: true });
   key.clear();
-  const cancelled = pad.poll([device({ buttons: [12, 13], axes: [.59, 0] }), device({ index: 1, buttons: [0] })]);
+  const cancelled = pad.poll([device({ buttons: [12, 13], axes: [.59, 0] }), device({ index: 1, id: 'other-controller', buttons: [0] })]);
   assert.equal(resolveInput(key.snapshot(), cancelled, null, 'pc', false).motion, cancelled.motion);
   assert.equal(cancelled.attack, 0);
   assert.equal(pad.poll([device({ index: 1, mapping: '' })]).disconnected, true);

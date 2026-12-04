@@ -22,6 +22,9 @@ const resume = byId('resume');
 const reset = byId('reset');
 const back = byId('back');
 const confirm = byId('confirm');
+const padRecovery = byId('pad-recovery');
+const padChoice = byId('pad-choice');
+const selectPad = byId('select-pad');
 const touches = byId('touch-controls');
 const attackElements = ['vertical', 'rear', 'front'].map(byId);
 const renderer = createRenderer(byId('canvas'));
@@ -108,10 +111,22 @@ function tick() {
 const reasonNames = {
   manual: '手動停止', blur: 'フォーカス喪失', hidden: 'バックグラウンド', pagehide: 'ページ離脱',
   portrait: '端末を横向きにしてください', layout: '操作部を配置できる画面サイズが必要です',
-  disconnect: '使用中のパッドを再接続し、入力を中立にしてください',
+  disconnect: 'パッドを再接続するか選び直し、ボタンとスティックを離してください。',
   stall: '描画が250ms以上停止しました', fullscreen: '全画面を終了しました',
 };
 const clearable = ['manual', 'stall', 'fullscreen'];
+
+function showPadRecovery(visible) {
+  padRecovery.hidden = !visible;
+  if (!visible) return;
+  const choices = pad.choices.map(String);
+  if (choices.join(',') !== [...padChoice.options].map(option => option.value).join(',')) {
+    const preferred = padChoice.value;
+    padChoice.replaceChildren(...choices.map(index => new Option('パッド ' + (Number(index) + 1), index)));
+    if (choices.includes(preferred)) padChoice.value = preferred;
+  }
+  padChoice.disabled = selectPad.disabled = choices.length === 0;
+}
 
 function draw() {
   if (pixelRatio !== devicePixelRatio) {
@@ -137,6 +152,7 @@ function draw() {
   reset.hidden = title;
   back.hidden = title;
   confirm.hidden = !confirmation;
+  showPadRecovery(!active && !title && !confirmation && Boolean(pad?.disconnected));
   byId('touch-settings').hidden = !useTouch();
   byId('pad-warning').hidden = useTouch() || !pad?.warning;
   const blocked = state.reasons.some(reason => !clearable.includes(reason));
@@ -219,6 +235,18 @@ start.addEventListener('click', () => {
 });
 resume.addEventListener('click', () => { if (!confirmation) state.resume(); });
 pause.addEventListener('click', () => { if (running()) state.setReason('manual', true); });
+selectPad.addEventListener('click', () => {
+  if (state.phase === 'paused' && !confirmation && padChoice.value !== '') gamepad.select(Number(padChoice.value));
+});
+byId('release-pad').addEventListener('click', () => {
+  if (state.phase !== 'paused' || confirmation || !state.reasons.includes('disconnect')) return;
+  gamepad.useKeyboard();
+  state.setReason('disconnect', false);
+  clearInputs();
+  // Leave the run paused after relinquishing pad ownership.
+  resume.disabled = state.reasons.some(reason => !clearable.includes(reason));
+  if (!resume.disabled) resume.focus();
+});
 
 function ask(action) {
   confirmation = action;
@@ -242,6 +270,8 @@ byId('accept').addEventListener('click', () => {
   confirmation = null;
   if (action === 'reset') startTrial();
   if (action === 'back') {
+    gamepad.release();
+    state.setReason('disconnect', false);
     state.title();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
