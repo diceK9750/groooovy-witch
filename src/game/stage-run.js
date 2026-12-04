@@ -3,7 +3,7 @@ import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
 
-function createStageDirector(rules) {
+export function createStageDirector(rules) {
   let index = 0;
   let phase = 'road';
   let phaseStart = 0;
@@ -19,7 +19,7 @@ function createStageDirector(rules) {
   let bossView = null;
 
   function scheduleByWarning(actors) {
-    return [...actors].sort((a, b) => a.due - a.warningTicks - b.due + b.warningTicks);
+    return [...actors].sort((a, b) => (a.due - a.warningTicks) - (b.due - b.warningTicks));
   }
 
   function bossActor({ spawn, emit, tick }) {
@@ -123,6 +123,7 @@ function createStageDirector(rules) {
 
   return {
     get phase() { return phase; },
+    get phaseTick() { return phaseTick; },
     prepare, complete, displayTick,
     update(actor, context) { if (actor.boss) updateBoss(actor, context); else updateEnemy(actor, context); },
     resultState: () => ({ stage: index + 1, visited: [...visited], cleared: [...cleared], maxRate }),
@@ -144,7 +145,7 @@ export const createStageRun = () => createStageSimulation();
 
 // Rules are a developer-side seam for boundary tests and archived balance runs.
 // The title and browser diagnostics expose only the zero-argument constructor.
-export function createStageSimulation(rules = stageRules, testInitial) {
-  return createCombat({ id: 'stages', initial: testInitial, spawns: [] },
+export function createStageSimulation(rules = stageRules) {
+  return createCombat({ id: 'stages', spawns: [] },
     stages[0].seed, rules, createStageDirector(rules));
 }

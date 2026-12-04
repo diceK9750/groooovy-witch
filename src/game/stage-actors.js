@@ -13,7 +13,7 @@ const step = (actor, angle, speed = actor.speed) => {
 const toward = (value, goal, amount) => value + clamp(goal - value, -amount, amount);
 
 function fire(source, kind, angle, { rules, spawn, emit }, detail = {}) {
-  const speed = rules.enemyShots[kind].speed;
+  const speed = rules.enemyShots[kind].speed ?? 0;
   const shot = spawn({ type: 'hostile', kind, x: source.x, y: source.y, sourceId: source.id,
     vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, ...detail });
   if (shot) emit('enemy-fire', { objectId: source.id, source: source.kind, kind, shotId: shot.id });
@@ -49,7 +49,7 @@ export function updateEnemy(actor, context) {
     case 'arc': {
       const [amplitude, period] = actor.route === 'sine' ? [36, 72] : [100, 120];
       actor.x -= stride;
-      actor.y = clamp(actor.originY + amplitude * Math.sin(turn * (age + 1) / period), hudHeight, height);
+      actor.y = clamp(actor.originY + amplitude * Math.sin(turn * age / period), hudHeight, height);
       break;
     }
     case 'dive':
@@ -74,7 +74,7 @@ export function updateEnemy(actor, context) {
       break;
     case 'formation': {
       const elapsed = age - actor.formationEntry;
-      if (elapsed < 0) actor.x = Math.max(motion.squadStop, actor.x - stride);
+      if (elapsed < 0) actor.x -= stride;
       else if (elapsed >= 42) actor.x -= motion.squadCharge / hz;
       break;
     }
@@ -91,8 +91,10 @@ export function updateEnemy(actor, context) {
       break;
     }
     case 'standoff':
-      actor.x = toward(actor.x, clamp(position.x + motion.standOff, 0, width), stride);
-      actor.y = toward(actor.y, position.y, stride);
+      if (actor.fireAt === undefined || age > actor.fireAt) {
+        actor.x = toward(actor.x, clamp(position.x + motion.standOff, 0, width), stride);
+        actor.y = toward(actor.y, position.y, stride);
+      }
       if (age >= 30 && actor.fireAt === undefined && (Math.abs(position.y - actor.y) <= 32 || age === 180)) {
         actor.fireAt = age + 39;
         actor.angle = aim(actor, position);
@@ -101,7 +103,7 @@ export function updateEnemy(actor, context) {
       if (age === actor.fireAt) fire(actor, 'fire', actor.angle, context);
       break;
     case 'verticalEntry':
-      if (age < 72) actor.y += vertical * stride;
+      if (age <= 72) actor.y += vertical * stride;
       if (age >= 96) actor.x += actor.angle * motion.squidCharge / hz;
       if (age === 95) actor.angle = actor.x < width / 2 ? 1 : -1;
       break;
@@ -114,8 +116,13 @@ export function updateEnemy(actor, context) {
       }
       break;
     case 'verticalCharge':
+      if (age === 1) {
+        signal(actor, 'vertical', age, 119, vertical * Math.PI / 2, context, actor.speed);
+        actor.signal.endY = vertical > 0 ? height : hudHeight;
+      }
       if (age >= 42 && actor.fireAt === undefined && (Math.abs(position.x - actor.x) <= 32 || age >= 120)) {
         actor.fireAt = age;
+        actor.signal = null;
       }
       if (age >= actor.fireAt) actor.y += vertical * stride;
       break;
@@ -154,8 +161,12 @@ function startSpecial(actor, context, phaseAge) {
     actor.specialAttack = { start: phaseAge, length: 96 };
     laser(actor, 0, 54, 42, context, context.position.y);
   } else {
-    actor.specialAttack = { start: phaseAge, length: 43, angle };
+    actor.specialAttack = { start: phaseAge, length: 43, angle, x: actor.x, y: actor.y };
     signal(actor, 'freeze', phaseAge, 42, angle, context, 500, context.rules.enemyShots.freeze.radius);
+    actor.signal.rays = [-18, 0, 18].map(offset => {
+      const heading = angle + radians(offset);
+      return { x: actor.x + 500 * Math.cos(heading), y: actor.y + 500 * Math.sin(heading) };
+    });
   }
 }
 
@@ -175,19 +186,21 @@ function updateSpecial(actor, context, phaseAge) {
       actor.x = special.target.x + p * (actor.x - special.target.x);
       actor.y = special.target.y + p * (actor.y - special.target.y);
     }
-  } else if (actor.phase === 2 && elapsed === 42) {
-    fan(actor, context, 3, 18, 'freeze', special.angle);
+  } else if (actor.phase === 2) {
+    actor.x = special.x;
+    actor.y = special.y;
+    if (elapsed === 42) fan(actor, context, 3, 18, 'freeze', special.angle);
   }
-  if (elapsed + 1 === special.length) {
-    actor.specialAttack = null;
-    return true;
-  }
-  return false;
+  if (elapsed + 1 === special.length) actor.specialAttack = null;
 }
 
 export function updateBoss(actor, context) {
   const { tick, rules, emit, eraseHostile } = context;
-  if (tick < actor.born + rules.entryTicks) return;
+  const age = tick - actor.born;
+  if (age < rules.entryTicks) {
+    actor.x = actor.kind === 'B01' ? 780 - age * 40 / rules.entryTicks : 760 + age * 115 / rules.entryTicks;
+    return;
+  }
   if (actor.signal?.until <= tick) actor.signal = null;
   const phase = actor.hp * 100 <= actor.maxHp * 30 ? 2 : actor.hp * 100 <= actor.maxHp * 65 ? 1 : 0;
   if (phase !== actor.phase) {

@@ -3,7 +3,7 @@ import { combatFixtures } from '../../data/combat-fixtures.js';
 import { engine } from '../../data/engine.js';
 import { hash, xorshift } from '../core/determinism.js';
 import { movePlayer, zero } from './player.js';
-import { circleRectTime, circleTime, ellipseCircleContact, ellipseLaserContact, ellipseRectContact } from './combat-collision.js';
+import { circleRectTime, circleTime, ellipseCircleContact, ellipseLaserContact, ellipseRectContact, isRectangle } from './combat-collision.js';
 import { beginCombatTick, createLedger, endCombatTick, enePercent, finishCombat, rateDisplay } from './combat-rules.js';
 import { beamContact, fireWeapon, moveShot, shotContact, weaponDamage } from './weapons.js';
 
@@ -150,7 +150,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       for (const enemy of enemies) {
         if (enemy.indestructible) continue;
         const offset = rel(enemy, pulse);
-        const time = enemy.boss
+        const time = isRectangle(enemy)
           ? circleRectTime(offset, offset, pulse.radius, enemy.width / 2, enemy.height / 2)
           : circleTime(offset, offset, enemy.radius + pulse.radius);
         if (time !== Infinity) {
@@ -202,8 +202,8 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     }
     for (const enemy of enemies) {
       if (tick < enemy.dangerFrom || (stage && !enemy.boss && tick >= enemy.endTick)) continue;
-      const rect = enemy.indestructible || enemy.boss;
-      const adjustedFrom = enemy.boss ? {
+      const rect = isRectangle(enemy);
+      const adjustedFrom = rect ? {
         x: previous.x + enemy.x - enemy.from.x, y: previous.y + enemy.y - enemy.from.y,
       } : previous;
       if (rect ? ellipseRectContact(adjustedFrom, position, enemy, enemy.width / 2, enemy.height / 2, hitbox)
@@ -250,6 +250,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     if (state.result) return false;
     if (suspended) return true;
     if (stage?.phase === 'transition') {
+      events = [];
       remember('display');
       const started = stage.displayTick(tick, seed => {
         clear('transition');
@@ -279,7 +280,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     resolveBomb();
     const hit = collision(previous);
     const kills = enemies.filter(enemy => enemy.hp === 0 && !enemy.indestructible);
-    const roadEnd = stage && phase === 'road' && stage.snapshot().phaseTick === rules.roadTicks;
+    const roadEnd = stage && phase === 'road' && stage.phaseTick === rules.roadTicks;
     const escapes = enemies.filter(enemy => enemy.hp > 0 && (!stage || !enemy.boss) &&
       (roadEnd || tick >= enemy.endTick || outOfField(enemy, 32)));
     const pickups = items.filter(item => tick > item.born && tick - item.born < rules.item.ticks && !outOfField(item) &&

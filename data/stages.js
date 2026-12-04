@@ -95,7 +95,7 @@ export const bosses = [
 
 export const stageRules = {
   ...combat,
-  balanceVersion: 'step04-stages-1',
+  balanceVersion: 'step04-stages-2',
   source: 'STEP01_STAGE / STEP01_COMBAT / CODEX-GW-04',
   roadTicks: 9000, bossTicks: 5400, transferTicks: 180, entryTicks: 60, phaseWarning: 42,
   warning: { edge: 30, fixed: 45, delayLimit: 2, safeDistance: 80 },

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { startServer } from '../scripts/serve.js';
+import { createStrategy, keyboardPlan } from './stage-strategies.js';
 
 const defaults = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -14,7 +15,7 @@ const defaults = [
 const executable = process.env.GW_CHROMIUM ?? defaults.find(existsSync);
 const headful = process.env.GW_HEADFUL === '1';
 assert.ok(executable, 'Set GW_CHROMIUM to the path of an installed Chrome/Edge executable');
-const evidence = await mkdtemp(join(tmpdir(), 'gw-step03-evidence-'));
+const evidence = await mkdtemp(join(tmpdir(), 'gw-step04-evidence-'));
 console.log('Screenshots: ' + evidence);
 const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
 const server = await startServer();
@@ -68,7 +69,7 @@ async function page(expression) {
   return response.result.value;
 }
 const snap = () => page('gwDiagnostics.snapshot()');
-const when = (expression, label) => until(() => page(expression), label);
+const when = (expression, label, timeout) => until(() => page(expression), label, timeout);
 const click = id => page('document.getElementById(' + JSON.stringify(id) + ').click()');
 
 async function screenshot(name) {
@@ -131,6 +132,7 @@ try {
   await Promise.all(['Runtime.enable', 'Page.enable', 'Log.enable', 'Network.enable'].map(method => send(method)));
   await send('Page.bringToFront');
   console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
+  if (process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
@@ -403,6 +405,37 @@ try {
   pass('Step 03 touch combat uses the F3 beam and an independent bomb tap');
 
   await click('pause');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'pause before campaign touch');
+  await click('back');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().phase === "title"', 'campaign touch title');
+  await page(`document.querySelector('#fixture').value = 'stages';
+    document.querySelector('#fixture').dispatchEvent(new Event('change'));`);
+  await click('start');
+  await when('gwDiagnostics.snapshot().fixtureId === "stages" && gwDiagnostics.snapshot().tick > 1 && !document.querySelector("#touch-controls").hidden', 'production touch ready');
+  const touchView = (await snap()).layout;
+  await fingers('touchStart', [
+    point(1, { x: touchView.view.left + touchView.view.width * .45, y: touchView.view.height * .45 }),
+    point(2, touchView.attacks[2]),
+  ]);
+  await when('gwDiagnostics.snapshot().shots.some(shot => shot.weapon === "F1") && gwDiagnostics.snapshot().position.x > 160', 'production touch movement and fire');
+  await screenshot('13-stages-touch.png');
+  await fingers('touchEnd');
+  await pixels(390, 844, 2, true);
+  await when('gwDiagnostics.snapshot().phase === "paused" && gwDiagnostics.snapshot().reasons.includes("portrait")', 'production portrait pause');
+  await pixels(844, 390, 2, true);
+  await when('!document.querySelector("#resume").disabled', 'production landscape resume available');
+  await click('reset');
+  await click('accept');
+  await when('gwDiagnostics.snapshot().phase === "running"', 'production retry');
+  const fresh = await snap();
+  assert.equal(fresh.combat.life, 4);
+  assert.equal(fresh.combat.score, 0);
+  assert.ok(fresh.tick < 60);
+  assert.deepEqual(fresh.stage.visited, [true, false]);
+  pass('Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry');
+
+  await click('pause');
   await when('gwDiagnostics.snapshot().phase === "paused"', 'pause before title');
   await click('back');
   await click('accept');
@@ -510,6 +543,96 @@ try {
   assert.equal((await snap()).combat.score, 0);
   assert.equal((await snap()).combat.hits, 0);
   pass('Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset');
+
+  await send('Page.navigate', { url: origin + '/' });
+  await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().fixtureId === "stages" && !document.querySelector("#start").disabled', 'campaign title');
+  await screenshot('11-stages-title.png');
+  await page('document.documentElement.requestFullscreen = () => Promise.reject(new Error("fullscreen denied by test"));');
+  await click('start');
+  await key('keyDown', 'ArrowUp', 'ArrowUp');
+  await when('gwDiagnostics.snapshot().position.y < 251', 'production keyboard movement');
+  await key('keyUp', 'ArrowUp', 'ArrowUp');
+  await key('keyDown', 'KeyL', 'l');
+  await when('gwDiagnostics.snapshot().shots.some(shot => shot.weapon === "F1")', 'production front shot');
+  await when('gwDiagnostics.snapshot().stage.warnings.some(warning => warning.kind === "E01")', 'first road entrance warning');
+  await screenshot('12-stages-warning.png');
+  await when('gwDiagnostics.snapshot().combat.kills >= 1', 'production first kill');
+  await key('keyUp', 'KeyL', 'l');
+  await press('Escape', 'Escape');
+  await when('gwDiagnostics.snapshot().phase === "paused"', 'production pause');
+  const pausedStage = await snap();
+  await wait(100);
+  assert.equal((await snap()).hash, pausedStage.hash);
+  assert.match(await page('document.querySelector("#status").textContent'), /通常表示/);
+  await click('resume');
+  await when('gwDiagnostics.snapshot().tick > ' + pausedStage.tick, 'production resume');
+  pass('Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume');
+
+  }
+
+  if (process.env.GW_STAGE_LONG === '1') {
+    await send('Emulation.setTouchEmulationEnabled', { enabled: false });
+    await send('Page.navigate', { url: origin + '/' });
+    await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().fixtureId === "stages" && !document.querySelector("#start").disabled', 'live campaign ready');
+    await pixels(1280, 800);
+    await page(`document.querySelector('#mode').value = 'pc';
+      document.querySelector('#mode').dispatchEvent(new Event('change'));
+      document.documentElement.requestFullscreen = () => Promise.resolve();
+      window.frameTimes = []; let lastFrame;
+      function track(now) {
+        if (lastFrame !== undefined) frameTimes.push(now - lastFrame);
+        lastFrame = now; requestAnimationFrame(track);
+      }
+      requestAnimationFrame(track);`);
+    await click('start');
+    const strategy = createStrategy('plan', 12);
+    const held = new Set();
+    const peaks = { enemies: 0, hostile: 0, shots: 0, items: 0 };
+    const seen = new Set();
+    const startWall = Date.now();
+    let resumed = 0;
+    for (;;) {
+      const view = await snap();
+      if (view.phase === 'result') break;
+      assert.ok(Date.now() - startWall < 410000, 'live run exceeded 410 seconds');
+      if (view.phase === 'paused' && view.reasons.every(reason => reason === 'stall')) {
+        for (const code of held) await key('keyUp', code, code.replace('Key', '').toLowerCase());
+        held.clear();
+        resumed++;
+        console.log('Live safety stall paused at tick ' + view.tick + '; resuming through menu');
+        await click('resume');
+        continue;
+      }
+      assert.equal(view.phase, 'running', JSON.stringify(view.reasons));
+      const id = view.stage.stage + '-' + view.stage.phase;
+      if (!seen.has(id)) {
+        seen.add(id);
+        console.log('Live stage ' + id + ' tick ' + view.tick + ' points ' + view.combat.score + ' hits ' + view.combat.hits);
+        await screenshot('live-' + id + '.png');
+      }
+      for (const kind of Object.keys(peaks)) peaks[kind] = Math.max(peaks[kind], view[kind].length);
+      const keys = view.stage.phase === 'transition' ? new Set() : keyboardPlan(view, strategy(view));
+      for (const code of held) if (!keys.has(code)) await key('keyUp', code, code.replace('Key', '').toLowerCase());
+      for (const code of keys) if (!held.has(code)) await key('keyDown', code, code.replace('Key', '').toLowerCase());
+      held.clear();
+      for (const code of keys) held.add(code);
+      await wait(57);
+    }
+    const liveEnd = await snap();
+    for (const code of held) await key('keyUp', code, code.replace('Key', '').toLowerCase());
+    const performance = await page(`(() => {
+      const sorted = frameTimes.splice(0).sort((a, b) => a - b);
+      return { n: sorted.length, median: sorted[Math.floor(sorted.length / 2)], p95: sorted[Math.floor(sorted.length * .95)] };
+    })()`);
+    console.log('Live elapsed ms / sampled peaks / rAF intervals: ' + JSON.stringify({ elapsed: Date.now() - startWall, peaks, performance, resumed }));
+    console.log('Live result: ' + JSON.stringify({ result: liveEnd.combat.result, hits: liveEnd.combat.hits, hash: liveEnd.hash }));
+    assert.ok(seen.has('1-boss'), 'reached the first boss in real browser time');
+    await screenshot('live-result.png');
+    await click('reset');
+    await click('accept');
+    await when('gwDiagnostics.snapshot().stage.phase === "road" && gwDiagnostics.snapshot().combat.life === 4', 'actual result retry');
+    pass('Live browser campaign progression, terminal result and retry with CDP keyboard events');
+  }
 
   assert.deepEqual(errors, [], 'console / page errors');
   assert.deepEqual(failedRequests, [], 'external page requests');

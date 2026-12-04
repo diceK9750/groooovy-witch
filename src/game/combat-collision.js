@@ -4,6 +4,7 @@ export const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.
 const relative = (point, center) => ({ x: point.x - center.x, y: point.y - center.y });
 const zero = { x: 0, y: 0 };
 const slack = 1e-9;
+export const isRectangle = enemy => enemy.width > 0 && enemy.height > 0;
 
 // Earliest normalized time of contact including tangency. The inputs describe
 // relative positions, so the same operation handles two moving bodies.
@@ -103,7 +104,7 @@ export function ellipseLaserContact(a, b, start, endX, width, hit) {
 export function shotTime(shot, segment, enemy) {
   const a = relative(segment.from, lerp(enemy.from, enemy, segment.start));
   const b = relative(segment.to, lerp(enemy.from, enemy, segment.end));
-  if (enemy.type === 'obstacle' || enemy.boss) {
+  if (isRectangle(enemy)) {
     if (shot.band) {
       return rectTime(a, b, -(enemy.width + shot.band[0]) / 2, (enemy.width + shot.band[0]) / 2,
         -(enemy.height + shot.band[1]) / 2, (enemy.height + shot.band[1]) / 2);

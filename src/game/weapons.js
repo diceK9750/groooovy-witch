@@ -1,6 +1,6 @@
 import { combat } from '../../data/combat.js';
 import { engine } from '../../data/engine.js';
-import { circleTime, shotTime } from './combat-collision.js';
+import { circleTime, isRectangle, shotTime } from './combat-collision.js';
 
 const { width, height, hudHeight } = engine.world;
 const hz = engine.time.hz;
@@ -94,7 +94,7 @@ export function beamContact(beam, enemies) {
   const end = { x: beam.endX, y: beam.y };
   const r = beam.width / 2;
   return earliest(enemies, enemy => {
-    if (enemy.type === 'obstacle' || enemy.boss) {
+    if (isRectangle(enemy)) {
       return shotTime({ radius: r }, { from: start, to: end, start: 1, end: 1 }, enemy);
     }
     return circleTime({ x: start.x - enemy.x, y: start.y - enemy.y },

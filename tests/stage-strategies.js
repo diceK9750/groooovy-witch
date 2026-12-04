@@ -5,7 +5,7 @@ const schedules = [stageSchedule(0), stageSchedule(1)];
 const point = (x, y) => boundedTarget({ x, y });
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-function aimPlan(view) {
+function aimPlan(view, preplanned) {
   const { position, stage, combat } = view;
   const boss = view.enemies.find(actor => actor.boss);
   if (boss) {
@@ -16,12 +16,10 @@ function aimPlan(view) {
     const eta = distance(position, pickup) / 3.67;
     return { goal: point(pickup.x - eta * 50 / 60, pickup.y), attack: 0 };
   }
-  const candidates = view.enemies.filter(actor => !actor.indestructible && actor.hp > 0).map(actor => ({
-    ...actor, dt: 0, vx: (actor.x - actor.from.x),
-  }));
-  const future = schedules[stage.stage - 1].filter(actor => actor.due > stage.phaseTick && actor.due - stage.phaseTick <= 105);
+  const candidates = view.enemies.filter(actor => !actor.indestructible && actor.hp > 0).map(actor => ({ ...actor, dt: 0 }));
+  const future = preplanned ? schedules[stage.stage - 1].filter(actor => actor.due > stage.phaseTick && actor.due - stage.phaseTick <= 105) : [];
   for (const actor of future) {
-    candidates.push({ ...actor, dt: actor.due - stage.phaseTick, vx: actor.direction === 'R' ? -actor.speed / 60 : actor.speed / 60 });
+    candidates.push({ ...actor, dt: actor.due - stage.phaseTick });
   }
   let plan = { goal: point(560, 270), attack: 0 };
   let priority = -Infinity;
@@ -76,7 +74,7 @@ function avoidDanger(view, goal) {
     let py = actor.y + (actor.y - actor.from.y) * horizon;
     if (['E02', 'E13'].includes(actor.kind)) {
       const [amplitude, period] = actor.kind === 'E02' ? [36, 72] : [100, 120];
-      py = Math.max(56, Math.min(540, actor.originY + amplitude * Math.sin((tick + horizon - actor.born + 1) * Math.PI * 2 / period)));
+      py = Math.max(56, Math.min(540, actor.originY + amplitude * Math.sin((tick + horizon - actor.born) * Math.PI * 2 / period)));
     }
     if (actor.kind === 'E15' && actor.fireAt === undefined && tick + horizon - actor.born >= 42 && Math.abs(actor.x - x) < 36) {
       py = actor.y + (actor.direction === 'T' ? 1 : -1) * actor.speed / 60 * horizon;
@@ -122,11 +120,11 @@ export function createStrategy(kind, reaction = 6) {
     if (kind === 'idle') return {};
     if (kind === 'front') return { attack: 1 };
     if (view.tick - last >= reaction || phase !== view.stage.phase) {
-      const candidate = aimPlan(view);
+      const candidate = aimPlan(view, kind !== 'react');
       const safe = avoidDanger(view, candidate.goal);
       last = view.tick;
       phase = view.stage.phase;
-      plan = { target: safe.goal, attack: candidate.attack };
+      plan = { target: safe.goal, attack: candidate.attack || (kind === 'held' ? 1 : 0) };
       if (view.combat.ene >= 100 && view.tick >= view.combat.bombUntil && view.tick - bombAt > 150 &&
         (safe.risk > 20 || (view.combat.freezeUntil > view.tick + 20) ||
           (view.stage.phase === 'boss' && view.combat.ene === 300 && !view.hostile.some(s => s.kind === 'laser')))) {
@@ -136,4 +134,20 @@ export function createStrategy(kind, reaction = 6) {
     }
     return plan;
   };
+}
+
+export function keyboardPlan(view, plan) {
+  const keys = new Set();
+  if (plan.target) {
+    const dx = plan.target.x - view.position.x;
+    const dy = plan.target.y - view.position.y;
+    if (Math.hypot(dx, dy) > 12) {
+      const heading = Math.round(Math.atan2(dy, dx) * 4 / Math.PI) * Math.PI / 4;
+      if (Math.abs(Math.cos(heading)) > .5) keys.add(dx > 0 ? 'KeyD' : 'KeyA');
+      if (Math.abs(Math.sin(heading)) > .5) keys.add(dy > 0 ? 'KeyS' : 'KeyW');
+    }
+  }
+  if (plan.attack) keys.add({ 1: 'KeyL', 2: 'KeyK', 4: 'KeyJ' }[plan.attack]);
+  if (plan.bomb) keys.add('Space');
+  return keys;
 }
