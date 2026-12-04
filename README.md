@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00/01の成果とStep02/02R1の基盤は承認済み。Step03戦闘検証版は `feature/step-03-combat` に収録。物理スマホ／パッドはStep07へ繰越。固定イベント15ケースの設計値との照合差と実行結果は [Step 03 検証報告](docs/STEP03_VERIFICATION.md) を参照。
+Step00/01の成果とStep02/02R1の基盤は承認済み。Step03戦闘検証版・R1は固定イベント全15ケース一致・自動回帰合格・Chat独立監査済み、main統合可と判定（物理スマホ／パッドはStep07へ繰越のため全体PARTIAL）。[R1検証報告](docs/STEP03R1_VERIFICATION.md)・[Chat独立監査](docs/STEP03_CHAT_AUDIT.md) を参照。Step03成果の最終承認・Step04開始承認待ち。本番ステージ・完成素材・外部公開は未承認。利用基準ブランチは統合後のmain。
 
 ## Step 03 戦闘検証版
 
