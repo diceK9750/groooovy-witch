@@ -13,6 +13,14 @@
 
 ## 現在の状態
 
-Step 00のみ承認済み。ゲーム本体・素材は未制作。起動可能なゲームはまだない。Step 01以降にはChatGPT Chat経由の別途承認が必要。
+Step 00完了・承認済み。Step 01は設計文書登録（原作実測/Codex新HEAD同期は未達）。ゲーム本体・素材は未制作。Step 02以降は別途承認が必要。
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
+
+## Step 01詳細設計 v1.2.3
+- [COMBAT](docs/STEP01_COMBAT.md)
+- [STAGE](docs/STEP01_STAGE.md)
+- [BALANCE](docs/STEP01_BALANCE.md)
+- [TECH](docs/STEP01_TECH.md)
+- [ASSET_DESIGN](docs/STEP01_ASSET_DESIGN.md)
+- [ACCEPTANCE](docs/STEP01_ACCEPTANCE.md)

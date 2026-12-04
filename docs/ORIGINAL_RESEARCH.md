@@ -56,3 +56,14 @@ https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage （保存�
 - https://www.youtube.com/watch?v=V2OGoS0FVh4
 
 Step 01で原作出典の有効性を再確認し、観測対象/機種/時刻/根拠/計算式/不確実性を追記する。ROMの取得や原作画像・音楽・コードのコピーは行わない。
+
+## Step 01追加照合 2026-12-04
+R01 https://www.4gamer.net/games/327/G032798/20220128022/ (2022-02-17開発者インタビュー): PS追加要素の開発経緯を本人発言で確認。内部数値の証拠ではない。
+R02 https://www.mj-phantasian.net/top/ps/groovy.html : 直接open失敗、検索索引本文を再確認。3系統、半減、攻撃入力有無によるRATE、ボム、5ボーナス、敵、2面条件、低得点敵回避戦術。4000/10000は同資料に両ボス基礎点の記載あり（単一資料支持、実測なし）。10万点以上最高武器弱体化もゲーム内ヒントとされる記述を確認したため「資料記載なし」ではなく「単一資料支持、実測なし」、既定OFF維持。上下Lv3の引き寄せ・通常弾消去、距離依存弾速の記載あり。正確な式/上限/ボス自然RATE停止/RATEと弾数関係は未確定。
+R03 https://w.atwiki.jp/talesofdic/pages/11909.html を直接取得、進出条件・敵種を照合。https://w.atwiki.jp/talesofdic/pages/7090.html :結晶100点/固定対R02の1000/直進=conflict。https://w.atwiki.jp/talesofdic/pages/2056.html :小型弾消去支持。
+R04 https://restalittle.blog.fc2.com/blog-entry-106.html :ゲーム内説明を転記するプレイ日記。操作を支持。
+R05 https://www.mj-phantasian.net/cgi/cm/bbs.php?g=top&l=4 (2005年9–10月):プレイヤーの自己申告、序盤回避・右端RATEUP・無被弾・ボス点支持。2P/裏技混入不明、独立実測とはしない。
+R06 https://urawaza.in/ps/teoffa.htm :ボム中にも通常攻撃可能とするプレイヤー報告。承認済み本作のボム中通常発射停止/自動再開を変更しない。特殊ボーナス挙動は未確認。
+R07 https://tales-ch.jp/titles/top/ 公式作品情報、https://www.itmedia.co.jp/mobile/articles/0411/19/news105.html (2004-11-19)、https://www.itmedia.co.jp/mobile/spv/0709/05/news099.html (2007-09-05):携帯移植/追加面をPSと混同しない。
+R08 YouTube検索で https://www.youtube.com/watch?v=tJ1vItdp6uM (2024-12-13 PS版実況)確認。旧動画Tz-vJiPKVoE/V2OGoS0FVh4は直接open失敗。映像フレーム取得/計測不可。X検索に有用な検証記録なし。実測値を捏造しない。
+測定計画:合法的なPS実機/動画の版・fps・画面矩形・時刻を記録、連続フレーム座標から幅正規化→960換算、9武器の周期、RATE入力/非入力/被弾/ボム/ボス、出現時刻・点数差・HP・ボス時間を複数試行。PAL/NTSC/編集/フレーム落ち/丸めを区別。無断ROM取得/素材抽出なし。observed=0、確認できない値はprovisional/conflictのまま。
