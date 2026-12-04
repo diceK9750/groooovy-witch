@@ -58,6 +58,7 @@ button:disabled { cursor: default; opacity: .5; }
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .touch-control[data-active="true"] { background: #226276; border-color: #bbf4f1; }
 #bomb { background: #523e56; border-color: #d1a1b7; }

@@ -489,6 +489,7 @@ try {
   assert.ok(frozen.combat.freezeUntil > frozen.tick);
   await click('pause');
   await when('gwDiagnostics.snapshot().phase === "paused" && !document.querySelector("#resume").disabled', 'paused freeze evidence');
+  assert.match(await page('document.querySelector("#hud").textContent'), /凍結 .*ENE不足/);
   await screenshot('09-combat-freeze.png');
   const stillFrozen = await snap();
   assert.equal(stillFrozen.combat.freezeUntil, frozen.combat.freezeUntil);
@@ -498,6 +499,7 @@ try {
   assert.equal(end.combat.life, 0);
   assert.equal(end.combat.hits, 4);
   assert.equal(end.tick, end.combat.result.tick);
+  assert.doesNotMatch(await page('document.querySelector("#hud").textContent'), /無敵/);
   await wait(120);
   assert.equal((await snap()).hash, end.hash);
   await screenshot('10-combat-result.png');

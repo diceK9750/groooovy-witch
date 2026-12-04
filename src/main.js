@@ -156,9 +156,10 @@ function draw() {
   const coordinates = 'tick ' + snapshot.tick + '  ·  ' + x.toFixed(1) + ', ' + y.toFixed(1) +
     '  ·  ' + bits.toString(2).padStart(3, '0') + ' ' + attackName(bits) + '  ·  ★ ' + snapshot.bombCount;
   const stats = snapshot.combat;
-  const timers = stats ? [
+  const timers = stats && !result ? [
     ['BOMB', stats.bombUntil], ['無敵', stats.hurtUntil], ['凍結', stats.freezeUntil],
   ].filter(([, end]) => end > snapshot.tick).map(([name, end]) => name + ' ' + (end - snapshot.tick) + 't') : [];
+  if (snapshot.notice && !result) timers.push('ENE不足');
   const events = stats ? snapshot.latest.map(event =>
     [event.type, event.kind ?? event.source ?? event.weapon ?? event.reason, '#' + event.id].filter(Boolean).join(' '),
   ).join(' / ') : snapshot.latest.map(event => event.eventId).join(' ');
@@ -166,7 +167,7 @@ function draw() {
     ? 'LIFE ' + stats.life + '   RATE ' + stats.rateText + '   ENE ' + stats.enePercent + '%   SCORE ' + stats.score +
       '\nF' + stats.levels.F + ' R' + stats.levels.R + ' V' + stats.levels.V + '   ' +
       bits.toString(2).padStart(3, '0') + ' ' + attackName(bits) + '   ' +
-      (snapshot.notice ? 'ENE不足' : timers.join('  ') || 'tick ' + snapshot.tick)
+      (timers.join('  ') || 'tick ' + snapshot.tick)
     : coordinates;
   const hudElement = byId('hud');
   hudElement.dataset.combat = String(Boolean(stats));
