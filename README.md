@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step 00は承認済み。Step 01は設計成果承認済み（原作実測は未取得）。Step 02のエンジン検証版は `feature/step-02-engine` に収録。Windows Chrome・Edgeの自動検証を実施し、スマートフォン実機と物理コントローラーの検証を残している。Step 03以降は別途承認が必要。
+Step00承認済み、Step01設計成果承認済み（原作実測は未取得）。Step02/02R1エンジン基盤はmain統合・成果承認済み（物理スマホ/パッドはStep07へ繰越）。Step03戦闘システム制作のみ承認済み、Codex実行待ち。正式依頼 [CODEX-GW-03](docs/requests/CODEX-GW-03_REQUEST.txt)。Step04以降・完成素材・外部公開は禁止。
 
 ## Step 02 エンジン検証版
 
