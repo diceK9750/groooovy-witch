@@ -13,3 +13,6 @@ Step02 PARTIAL。D007/D008、承認登録 main 2a3d5da3752d16933e094244349224371
 R1-01はWindowsで修正前の失敗を再現し、修正後の模擬入力で解消。検証対象 1887e4ffc8b07469528505e921d92a78e4d84385。Node 21/21件、Chrome・Edge headless各10/10、Chrome通常表示10/10。物理PS/XboxパッドとiOS/Android実機はNOT_RUNのためStep02R1全体はPARTIAL。
 
 正本は [R1 RESULT](results/CODEX-GW-02R1_RESULT.txt) と [R1補足検証](STEP02R1_VERIFICATION.md)。次担当はChatGPT Chat。Private作業ブランチを独立監査し、実機試験とmain統合可否を判断する。
+
+## Step02R1 Chat独立監査・統合判断（同期v1.2.6）
+R1最終feature a40e94774abb27516424f3d2fca79ee486768d85 と報告・SPEC・差分を照合。Chatの独立Node v22.16.0模擬入力試験10/10 PASS（GitHub取得3ファイルblob SHA一致）。R1-01解消、Windows通常表示10/10、既知のP0/P1再現なし（自動検証範囲）。受入9 PASS/3 PARTIAL、物理iOS/Android/PS/XboxはNOT_RUNのためStep02全体PARTIAL維持。物理試験はStep07へ繰越、タイトル画面のパッド回復導線の静的所見はStep06で確認。詳細 [STEP02_CHAT_AUDIT.md](STEP02_CHAT_AUDIT.md)（監査commit 0f92e7a2b6268b6e1fc33b5be6b86e429d20d495）。D007範囲で検証済みエンジン基盤をmainへfast-forward統合可と判断。最終SHA・統合結果は外部報告とGit履歴で確認。Windows側の新main同期は次回実行時に確認する。Step03以降は別承認まで開始禁止。完成素材、外部公開、友人配布、CI、他repo変更なし。
