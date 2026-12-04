@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step 00完了・承認済み。Step 01は設計文書登録（原作実測/Codex新HEAD同期は未達）。ゲーム本体・素材は未制作。Step 02以降は別途承認が必要。
+Step 00完了・承認済み。Step 01の設計成果承認済み（原作実測/Codex新HEAD同期は未達）。Step 02エンジン制作のみ承認済み、Codexの実行待ち。実装・テスト・完成素材はまだ未制作。Step 03以降は別途承認が必要。現在の依頼: [CODEX-GW-02](docs/requests/CODEX-GW-02_REQUEST.txt)。
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 

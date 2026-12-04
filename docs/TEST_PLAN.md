@@ -27,3 +27,6 @@
 
 ## Step 01受入・回帰追加
 STEP01_ACCEPTANCE.md、STEP01_BALANCE.md。15ケースの固定イベント条件/期待値を保存。Step02で入力8bit組合せ・速度・役割固定・解除・固定tick、Step03で整数計算・同tick処理・ENE99/100/101・ボム・5ボーナス、Step04で敵/ボス/配置/HP/回避・実ゲームスコア・第2面条件、Step05素材検収、Step06保存/UI、Step07ブラウザ/実機性能。今回は設計・数値モデルのみ、実装テストなし。Markdown意図的行末2空白の警告は旧seedから維持、実際の不備と区別。S00-07はChat独立確認PASS。
+
+## Step 02受入（承認済み・実行待ち）
+D007と docs/requests/CODEX-GW-02_REQUEST.txt のS02-01〜12を当該工程の必須検証とする。入力信号・固定tick・移動・基礎判定・表示・停止・リプレイ・ローカルブラウザの実装回帰と実機未取得の区別を必須化。Step01のS01-10は最新mainのCodex読戻し・独立レビューで検証。武器/ENE/RATE/本戦闘、敵・ステージ、素材、CI、外部公開は今回の実装対象外。物理端末/物理pad未取得時はNOT_RUN/PARTIAL。Chat独立監査前はmain統合禁止。
