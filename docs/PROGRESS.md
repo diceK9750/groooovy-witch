@@ -19,4 +19,6 @@ R1最終feature a40e94774abb27516424f3d2fca79ee486768d85 と報告・SPEC・差�
 
 ## 最新状態：Step03承認・実行依頼（同期v1.2.7）
 Step00 SUCCESS、Step01設計成果承認済み（原作実測PARTIAL）、Step02/02R1基盤はユーザー成果承認済み、Private main 9ba5cf1e9026c21d31b5ffdf045efb27aed7a968 へ統合済み・Chat読戻し確認。Step02は9 PASS/3 PARTIAL、物理iOS/Android/PS/XboxはStep07へ繰越（ユーザー承認済み）、タイトル画面の回復導線はStep06、原作値は暫定。D009/D010でStep03実装・検証・改善・Git管理を承認済み。
-Step03: Codex実行待ち、コード/試験未実施。正式依頼 [CODEX-GW-03_REQUEST.txt](requests/CODEX-GW-03_REQUEST.txt)。次担当Codex、最新origin/mainを安全取得、feature/step-03-combat で戦闘のみ実装・回帰・Private push・RESULT保存・停止。Chat独立監査前のmain統合は禁止。Step04以降・完成素材・CI・外部公開・配布は別承認。承認登録commitの自己参照なし。基準工程到達3/9（工数・完成率ではない）。
+Step03: 承認済みmain 08f67fb518f2d1d0b5bd34b46829c313179c7610 をWindowsで同期し、feature/step-03-combat に分岐。正式依頼 [CODEX-GW-03_REQUEST.txt](requests/CODEX-GW-03_REQUEST.txt)。
+進捗 A 戦闘実装・B 有限の検証版・C 受入試験実行を完了。D 報告を登録し、push／読み戻しの実測はWindows版RESULTへ記録。検証対象 3dd3f0d81b71b25f566633cda16aae3a57103def。Node 62/62、Windows Chrome・Edge headless各13/13、Chrome通常表示13/13。S03-09はPARTIAL（固定モデル全項目一致3/15、総点一致4/15、進出判定一致15/15）。物理スマホ／パッドはStep07へ繰越。
+総合 PARTIAL。正本は [CODEX-GW-03 RESULT](results/CODEX-GW-03_RESULT.txt)、対応・差分は [STEP03_VERIFICATION](STEP03_VERIFICATION.md)。次担当はChatGPT Chat。専用featureと総点差を独立監査し、mainの統合可否を判断する。実ステージ制作はStep04の別承認待ち。

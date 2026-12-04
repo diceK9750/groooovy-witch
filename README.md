@@ -13,18 +13,18 @@
 
 ## 現在の状態
 
-Step00承認済み、Step01設計成果承認済み（原作実測は未取得）。Step02/02R1エンジン基盤はmain統合・成果承認済み（物理スマホ/パッドはStep07へ繰越）。Step03戦闘システム制作のみ承認済み、Codex実行待ち。正式依頼 [CODEX-GW-03](docs/requests/CODEX-GW-03_REQUEST.txt)。Step04以降・完成素材・外部公開は禁止。
+Step00/01の成果とStep02/02R1の基盤は承認済み。Step03戦闘検証版は `feature/step-03-combat` に収録。物理スマホ／パッドはStep07へ繰越。固定イベント15ケースの設計値との照合差と実行結果は [Step 03 検証報告](docs/STEP03_VERIFICATION.md) を参照。
 
-## Step 02 エンジン検証版
+## Step 03 戦闘検証版
 
 Windows PowerShell で `npm.cmd start` を実行し、表示された `http://127.0.0.1:<port>` を Chrome または Edge で開く。空きポートは自動選択。終了はサーバーを起動したターミナルで Ctrl+C。Node.js は v26.14.0 で検証済み。依存のインストールは不要。
 
-- タイトルで入力方式を選択し、「検証を開始」。PCはWASD／矢印で移動、J/Z・K/X・L/Cで後・上下・前の入力、Space/Vでボム入力、Escで停止。標準マッピングのパッドも利用可。
-- タッチは横画面で左の移動パッドか戦闘領域を使う。右の矢印と星は攻撃・ボムの入力確認用。停止中にサイズと不透明度を調整できる。
-- 停止理由が解消したら「再開」を選択。衝突ID・位置・ハッシュは停止画面、再現入力は開発者コンソールの `gwDiagnostics.replay()` で確認できる。
+- タイトルで入力方式と試験シナリオを選択し、「検証を開始」。既定の「戦闘・取得」は武器とENE取得、「Lv3・ボム」は全系統Lv3とENE満タン、「被弾・凍結」は固定の被弾・終了試験。`/?fixture=engine` で従来のStep02入力・判定診断を開ける。
+- PCはWASD／矢印で移動、J/Z・K/X・L/Cで後・上下・前の攻撃、Space/Vでボム、Escで停止。標準マッピングのパッドも利用可。横画面のタッチは左の移動パッドか戦闘領域を使い、右の矢印と星で攻撃・ボムを操作する。停止中にサイズと不透明度を調整できる。
+- 停止理由が解消したら「再開」を選択。イベントID・ENE内部値・位置・ハッシュは停止画面、試験シナリオと再現入力は開発者コンソールの `gwDiagnostics.replay()` で確認できる。
 - `npm.cmd test` でロジックと入力を検証。`npm.cmd run test:browser` はインストール済みChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeを使う場合は `GW_CHROMIUM` にEdgeの実行ファイルを指定する。
 
-仮図形は自機・衝突検証用。戦闘・素材は後続工程。検証の範囲と結果は [実装対応表・検証報告](docs/STEP02_VERIFICATION.md) と [CODEX-GW-02 RESULT](docs/results/CODEX-GW-02_RESULT.txt) を参照。
+得点は各試験シナリオ内の診断用。画面は仮図形を使用。本番ステージ・完成素材は後続工程。結果は [CODEX-GW-03 RESULT](docs/results/CODEX-GW-03_RESULT.txt) を参照。
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 
