@@ -42,6 +42,8 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 
 [Step 07検証](docs/STEP07_VERIFICATION.md) · [117項目対応表](docs/STEP07_TRACEABILITY.md) · [Step 07 RESULT](docs/results/CODEX-GW-07_RESULT.txt)
 
+[Step 07R2の自機弾とリュミナの前後比較](docs/STEP07R2_VERIFICATION.md) · [Step 07R2 RESULT](docs/results/CODEX-GW-07R2_RESULT.txt)
+
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 
 ## Step 01詳細設計 v1.2.3

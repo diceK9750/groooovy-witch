@@ -1,0 +1,727 @@
+{
+  "atlasSize": [
+    1024,
+    724
+  ],
+  "anchor": [
+    36,
+    48
+  ],
+  "fps": 10,
+  "frames": [
+    {
+      "state": "flight",
+      "frame": 1,
+      "rect": [
+        2,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 328
+    },
+    {
+      "state": "flight",
+      "frame": 2,
+      "rect": [
+        78,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 335
+    },
+    {
+      "state": "flight",
+      "frame": 3,
+      "rect": [
+        154,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "changedPixels": 341
+    },
+    {
+      "state": "flight",
+      "frame": 4,
+      "rect": [
+        230,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 335
+    },
+    {
+      "state": "flight",
+      "frame": 5,
+      "rect": [
+        306,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 328
+    },
+    {
+      "state": "flight",
+      "frame": 6,
+      "rect": [
+        382,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 323
+    },
+    {
+      "state": "front",
+      "frame": 1,
+      "rect": [
+        458,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 328
+    },
+    {
+      "state": "front",
+      "frame": 2,
+      "rect": [
+        534,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 335
+    },
+    {
+      "state": "front",
+      "frame": 3,
+      "rect": [
+        610,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "changedPixels": 341
+    },
+    {
+      "state": "front",
+      "frame": 4,
+      "rect": [
+        686,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 335
+    },
+    {
+      "state": "rear",
+      "frame": 1,
+      "rect": [
+        762,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 259
+    },
+    {
+      "state": "rear",
+      "frame": 2,
+      "rect": [
+        838,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 268
+    },
+    {
+      "state": "rear",
+      "frame": 3,
+      "rect": [
+        914,
+        2,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "changedPixels": 282
+    },
+    {
+      "state": "rear",
+      "frame": 4,
+      "rect": [
+        2,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 268
+    },
+    {
+      "state": "vertical",
+      "frame": 1,
+      "rect": [
+        78,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 359
+    },
+    {
+      "state": "vertical",
+      "frame": 2,
+      "rect": [
+        154,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 370
+    },
+    {
+      "state": "vertical",
+      "frame": 3,
+      "rect": [
+        230,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "changedPixels": 372
+    },
+    {
+      "state": "vertical",
+      "frame": 4,
+      "rect": [
+        306,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 370
+    },
+    {
+      "state": "hit",
+      "frame": 1,
+      "rect": [
+        382,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 318
+    },
+    {
+      "state": "hit",
+      "frame": 2,
+      "rect": [
+        458,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 319
+    },
+    {
+      "state": "bomb",
+      "frame": 1,
+      "rect": [
+        534,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 328
+    },
+    {
+      "state": "bomb",
+      "frame": 2,
+      "rect": [
+        610,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 335
+    },
+    {
+      "state": "bomb",
+      "frame": 3,
+      "rect": [
+        686,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        57
+      ],
+      "changedPixels": 331
+    },
+    {
+      "state": "bomb",
+      "frame": 4,
+      "rect": [
+        762,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 335
+    },
+    {
+      "state": "bomb",
+      "frame": 5,
+      "rect": [
+        838,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 318
+    },
+    {
+      "state": "bomb",
+      "frame": 6,
+      "rect": [
+        914,
+        70,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 323
+    },
+    {
+      "state": "freeze",
+      "frame": 1,
+      "rect": [
+        2,
+        138,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 303
+    },
+    {
+      "state": "freeze",
+      "frame": 2,
+      "rect": [
+        78,
+        138,
+        72,
+        64
+      ],
+      "oldBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "newBounds": [
+        3,
+        4,
+        69,
+        56
+      ],
+      "changedPixels": 295
+    }
+  ],
+  "oldSha256": "c1987a78d8962b8b4113f51caf19ab9374b831e348a8241466d48290d9513fc2",
+  "newSha256": "d33f1cd9aa7c33cce4900462443b2bb49e8b7d811a3fcab198229029be9e325b",
+  "outsideP001Identical": true,
+  "magicAlphaBounds": {
+    "F1": [
+      6,
+      9,
+      29,
+      23
+    ],
+    "F2": [
+      4,
+      9,
+      31,
+      23
+    ],
+    "F3": [
+      2,
+      9,
+      32,
+      23
+    ],
+    "R1": [
+      4,
+      9,
+      27,
+      23
+    ],
+    "R2": [
+      2,
+      9,
+      29,
+      23
+    ],
+    "R3": [
+      0,
+      9,
+      31,
+      23
+    ],
+    "V1": [
+      1,
+      7,
+      31,
+      26
+    ],
+    "V2": [
+      1,
+      7,
+      31,
+      26
+    ],
+    "V3": [
+      1,
+      7,
+      31,
+      26
+    ]
+  },
+  "magicOpaquePixels": {
+    "F1": 194,
+    "F2": 227,
+    "F3": 260,
+    "R1": 177,
+    "R2": 210,
+    "R3": 243,
+    "V1": 347,
+    "V2": 347,
+    "V3": 347
+  }
+}

@@ -138,3 +138,9 @@ GitHub直接取得、基準main 737c1ecd67111b9a994bafca63e437d5761d164d、検�
 
 ## 最新状態：Step07R2追加視覚改善（同期v1.2.22、2026-12-06 JST）
 基準main ad7803519903991d78ada01c52609cc675091f68、旧検収 feature/step-07-final-check 34fcd238e80755f410ff37f0c7fe99b4e6dae800 を直接照合、Private。旧ゲーム/素材/検収支援・全自動試験とSPEC117保全。人検収原本・個別評価はChatで管理しGitHubへ転送しない。D017/D018の品質改善内で自機弾の描画視認性とP001の造形を改善対象とし、必要な2項目に限定して再検収。音楽/SE、戦闘、入力、得点、操作、保存、敵/他素材は維持。正式依頼 [CODEX-GW-07R2_REQUEST.txt](requests/CODEX-GW-07R2_REQUEST.txt)。次担当Codex、feature/step-07r2-visual-polish で改善・前後比較・全回帰・Private push/RESULT、Chat独立監査までmain統合禁止。今回は依頼文書だけ、ゲームコード/素材/SPECは未変更。Step07総合PARTIAL・成果承認7/9維持、実機/ホストCI等未検証、CI費用枠不明で起動禁止。J:\AI\Temp配下、結果確認ボタン、Step08以降・外部公開禁止。
+
+## Step 07R2 Windows実装・再検証（同期v1.2.22）
+
+main `fec804b` をfast-forward取得し、専用Privateブランチで自機弾とP001の28枠を改善した。素材版 `step07-visual-1`。描画のみの弾サイズと色面を調整し、戦闘・記録・他素材・SPEC117・旧検収refを保全。Node124/124、固定15/15、現行11/11、Chrome／Edge headlessとChrome通常表示の各184,989状態が一致。比較対象 `a7c591e0777758879efe69760ad6ea6c5b0e1f94`。旧新の実画面比較と2項目に限定したランチャーを準備した。
+
+総合PARTIAL。ChatGPT ChatがPrivate GitHubからRESULTと比較画像を取得し、独立監査とmain統合可否を判断する。人による自機弾とP001の再検収は、画像比較後に必要な場合だけ実施。物理・他エンジン・ホストCI等の残件は保留。Step 07R2で停止。 [検証と比較](STEP07R2_VERIFICATION.md) · [RESULT](results/CODEX-GW-07R2_RESULT.txt)
