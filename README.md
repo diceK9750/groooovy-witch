@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step 05素材版 `step05-art-audio-1` は `feature/step-05-assets`。本番2面にリュミナ、敵・ボス、4層背景、オリジナルBGM4曲とSE12種を組み込んだ。ゲームルールは承認済みの `step04-stages-3`。ChatGPT Chatの独立監査待ち。 [検証記録](docs/STEP05_VERIFICATION.md)
+Step00〜04R1成果承認済み。Step05/05R1の採用素材27ファイル（PNG11・音源16）と本番組み込み `step05-art-audio-2` は修正・回帰・Chat独立監査完了、main統合可と判定（主観聴感・物理端末未検収のためPARTIAL）。戦闘版 `step04-stages-3` 不変。ボス撃破8枠、ゲームパッド音量反映の不具合を解消。 [R1検証](docs/STEP05R1_VERIFICATION.md) [Chat独立監査](docs/STEP05_CHAT_AUDIT.md)。Step05成果承認・Step06開始承認待ち。基準は統合後のmain、外部公開は禁止。
 
 ## Step 05 素材検証版
 
@@ -27,7 +27,7 @@ Windows PowerShell で `npm.cmd start` を実行し、表示された `http://12
 - `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で現行版の保存済み11試行を再検証できる。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。
 - `npm.cmd run test:browser` はChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeは `GW_CHROMIUM` に実行ファイルを指定し、Chrome通常表示は `GW_HEADFUL=1` を指定する。本番の長時間走行は `GW_STAGE_LONG=1` を指定する。
 - PowerShellで `$env:GW_STAGE_REPLAY='current'; npm.cmd run test:browser` を実行すると、同じ固定入力の進行・イベント・ハッシュをNodeとChromiumで比較できる。
-- `$env:GW_ASSET_VERIFY='1'; npm.cmd run test:browser` で素材ロード、音声、画面と描画性能の比較を実行できる。 [素材台帳と再生成手順](docs/ASSET_MANIFEST.md)
+- `$env:GW_ASSET_VERIFY='1'; npm.cmd run test:browser` で素材ロード、音声、画面と描画性能の比較を実行できる。R1機能試験は `$env:GW_ASSET_R1='1'; npm.cmd run test:browser`。 [素材台帳と再生成手順](docs/ASSET_MANIFEST.md)
 
 [CODEX-GW-05 RESULT](docs/results/CODEX-GW-05_RESULT.txt) · [全素材のコンタクトシート](tests/evidence/step05/contact-sheet.png)
 
