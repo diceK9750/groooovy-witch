@@ -1,0 +1,294 @@
+{
+  "conditions": "Chrome headless, same 1280x720 DPR1, identical scene definitions and idle controls; paired sequential runs while the final long headless session continued.",
+  "startCommit": "98821d02a50298ef92d1c07607b711fb16b71d40",
+  "gameCommit": "b16609dbbf07c59d09e867eb74fa4734d677c7f8",
+  "harnessCommit": "1f1c636cf19ca932c68bbfa3ec36b76484325540",
+  "openingRoad": {
+    "base": {
+      "browser": "Chrome/158.0.8127.108",
+      "environment": "1280x720 DPR1 headless, idle input, opening road, same renderer and material, programmatic start",
+      "startTick": 121,
+      "endTick": 304,
+      "hiddenHudMutations": 69,
+      "callback": {
+        "n": 180,
+        "median": 0.4000000059604645,
+        "p95": 0.7000000029802322,
+        "p99": 1,
+        "over50": 0,
+        "stalls": 0
+      },
+      "frameIntervals": {
+        "n": 179,
+        "median": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "p99": 16.800000000000182,
+        "over50": 0,
+        "stalls": 0
+      },
+      "heapAfterForcedGc": [
+        {
+          "usedSize": 1614872,
+          "totalSize": 2621440,
+          "media": 0
+        },
+        {
+          "usedSize": 1617860,
+          "totalSize": 2097152,
+          "media": 0
+        },
+        {
+          "usedSize": 1698912,
+          "totalSize": 2359296,
+          "media": 0
+        }
+      ]
+    },
+    "final": {
+      "browser": "Chrome/158.0.8127.108",
+      "environment": "1280x720 DPR1 headless, idle input, opening road, same renderer and material, programmatic start",
+      "startTick": 120,
+      "endTick": 302,
+      "hiddenHudMutations": 0,
+      "callback": {
+        "n": 180,
+        "median": 0.3999999910593033,
+        "p95": 0.6000000089406967,
+        "p99": 0.7999999970197678,
+        "over50": 0,
+        "stalls": 0
+      },
+      "frameIntervals": {
+        "n": 179,
+        "median": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "p99": 16.800000000000182,
+        "over50": 0,
+        "stalls": 0
+      },
+      "heapAfterForcedGc": [
+        {
+          "usedSize": 1592780,
+          "totalSize": 2621440,
+          "media": 0
+        },
+        {
+          "usedSize": 1597440,
+          "totalSize": 2359296,
+          "media": 0
+        },
+        {
+          "usedSize": 1677724,
+          "totalSize": 2621440,
+          "media": 0
+        }
+      ]
+    }
+  },
+  "rendererGallery": {
+    "base": {
+      "old": {
+        "frames": {
+          "n": 180,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "over20": 1,
+          "over50": 1
+        },
+        "draw": {
+          "n": 180,
+          "median": 0.20000000298023224,
+          "p95": 0.30000001192092896,
+          "p99": 0.5999999940395355,
+          "over20": 0,
+          "over50": 0
+        }
+      },
+      "full": {
+        "frames": {
+          "n": 180,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.80000000000109,
+          "over20": 0,
+          "over50": 0
+        },
+        "draw": {
+          "n": 180,
+          "median": 0.20000000298023224,
+          "p95": 0.3999999910593033,
+          "p99": 0.5,
+          "over20": 0,
+          "over50": 0
+        }
+      },
+      "reduced": {
+        "frames": {
+          "n": 180,
+          "median": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "p99": 16.80000000000109,
+          "over20": 0,
+          "over50": 0
+        },
+        "draw": {
+          "n": 180,
+          "median": 0.20000000298023224,
+          "p95": 0.30000001192092896,
+          "p99": 0.4000000059604645,
+          "over20": 0,
+          "over50": 0
+        }
+      },
+      "scene": {
+        "hash": "de36c187",
+        "result": {
+          "tick": 21140,
+          "reason": "all-clear",
+          "score": 1420920,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "art": {
+          "state": "ready",
+          "bytes": 15517696,
+          "version": "step05-art-audio-2"
+        },
+        "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "scenes": {
+          "road1": [
+            3615,
+            16
+          ],
+          "boss1": [
+            10484,
+            29
+          ],
+          "bomb": [
+            19550,
+            0
+          ],
+          "road2": [
+            14668,
+            24
+          ],
+          "boss2": [
+            21105,
+            30
+          ]
+        }
+      }
+    },
+    "final": {
+      "old": {
+        "frames": {
+          "n": 180,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182,
+          "over20": 1,
+          "over50": 1
+        },
+        "draw": {
+          "n": 180,
+          "median": 0.20000000298023224,
+          "p95": 0.3999999910593033,
+          "p99": 0.6000000089406967,
+          "over20": 0,
+          "over50": 0
+        }
+      },
+      "full": {
+        "frames": {
+          "n": 180,
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.80000000000109,
+          "over20": 0,
+          "over50": 0
+        },
+        "draw": {
+          "n": 180,
+          "median": 0.20000000298023224,
+          "p95": 0.3999999910593033,
+          "p99": 0.4000000059604645,
+          "over20": 0,
+          "over50": 0
+        }
+      },
+      "reduced": {
+        "frames": {
+          "n": 180,
+          "median": 16.69999999999891,
+          "p95": 16.799999999999272,
+          "p99": 16.80000000000109,
+          "over20": 0,
+          "over50": 0
+        },
+        "draw": {
+          "n": 180,
+          "median": 0.20000000298023224,
+          "p95": 0.3999999910593033,
+          "p99": 0.5,
+          "over20": 0,
+          "over50": 0
+        }
+      },
+      "scene": {
+        "hash": "de36c187",
+        "result": {
+          "tick": 21140,
+          "reason": "all-clear",
+          "score": 1420920,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "art": {
+          "state": "ready",
+          "bytes": 15517696,
+          "version": "step05-art-audio-2"
+        },
+        "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "scenes": {
+          "road1": [
+            3615,
+            16
+          ],
+          "boss1": [
+            10484,
+            29
+          ],
+          "bomb": [
+            19550,
+            0
+          ],
+          "road2": [
+            14668,
+            24
+          ],
+          "boss2": [
+            21105,
+            30
+          ]
+        }
+      }
+    }
+  }
+}

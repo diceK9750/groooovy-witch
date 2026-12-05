@@ -113,3 +113,11 @@ GitHub直接取得、初回feature 4fc0db7650e844d9dbe49514849be2d87c24a6dd、�
 ## 最新状態：Step07承認・実行依頼（同期v1.2.19、2026-12-05 JST）
 Step00〜06R1の実装/検証/独立監査/main統合成果をユーザー承認済み。承認基盤 0d838d242324d91b73e0e4543f528527f4e4eadf、戦闘step04-stages-3、素材step05-art-audio-2、UI step06-ui-2、受入11 PASS/1 PARTIAL、独立14/14。物理端末/聴感/実機性能/原作内部値/人間難度/物理クラッシュ等は未検証。D017/D018でStep07のみ承認。
 Chatが [正式依頼](requests/CODEX-GW-07_REQUEST.txt) を策定。07A〜F: J:\AI\Temp作業先確認、117項目追跡、旧122/15/11・ブラウザ全回帰/不具合修正、性能同条件測定、追加費用なしのPrivateテストCI、利用可能な実機/聴感・ユーザー必須の最少検収、再現起動/試験専用build・RESULT。Step07の実装/CI/実機検証は未実施、Codex実行待ち。次担当Codex、最新main取得→feature/step-07-quality→Private push/RESULT→停止。Chat独立監査までmain統合なし。結果確認ボタンで直接取得、原則添付不要。Step08以降・完成ZIP/Release/タグ発行・外部公開/配布・追加課金禁止。基準工程到達7/9（工数/完成率ではない）。
+
+## 最新状態：Step 07 Windows品質監査・修正・再検証（同期v1.2.19）
+
+`98821d0` にmainをfast-forwardして `feature/step-07-quality` へ分岐。検証対象 `1f1c636cf19ca932c68bbfa3ec36b76484325540`、UI `step07-ui-1`、戦闘 `step04-stages-3`・素材 `step05-art-audio-2`。非secureで本編開始を阻害したP1を修正し、Chrome/Edgeでセッション内記録とコピー代替まで確認。正式画面の非表示診断HUD更新を除去し、180フレーム前後比較で69→0件。SPEC・素材27・既存戦闘・旧リプレイと旧証拠を保全。
+
+総合PARTIAL（8 PASS、4 PARTIAL）。117項目は95 PASS、22 PARTIAL。Node124/124、固定15/15、現行11入力、Windows3構成で各184,989状態差0。通常速度で本編1,384,637点、サーバー再起動後の練習2は942,530点。両方被弾0で、練習前後の記録は一致。物理PS/Xbox/iOS/Androidの候補は未検出。聴感・人間難度はNOT_RUN。テスト専用手動CIは設計とローカル検証まで。枠と費用の確認が取れず、ホストCI起動は保留。
+
+次担当はChatGPT Chat。Private GitHubからRESULTと証拠を取得し独立監査、物理・主観の残件とCI利用枠を確認する。Step 07で停止。 [RESULT](results/CODEX-GW-07_RESULT.txt) [検証](STEP07_VERIFICATION.md) [対応表](STEP07_TRACEABILITY.md) [実機検収](STEP07_DEVICE_CHECK.md) [証拠SHA-256](../tests/evidence/step07/sha256.json)

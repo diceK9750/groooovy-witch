@@ -1,0 +1,2743 @@
+{
+  "request": "CODEX-GW-07",
+  "verificationTarget": "1f1c636cf19ca932c68bbfa3ec36b76484325540",
+  "runtimeTarget": "b16609dbbf07c59d09e867eb74fa4734d677c7f8",
+  "system": {
+    "os": "Windows 11 Pro 10.0.26300",
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "cpu": "AMD Ryzen 7 7800X3D",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "desktopHz": 60
+  },
+  "workspace": {
+    "canonical": "J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\CODEX-GW-07_20261205_210235",
+    "tests": "J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\CODEX-GW-07_20261205_210235\\Tests",
+    "npmCache": "J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\CODEX-GW-07_20261205_210235\\Cache\\npm",
+    "cleanCheckouts": [
+      "baseline",
+      "verified",
+      "final"
+    ],
+    "allScreenshotRootsChecked": true
+  },
+  "base": {
+    "commit": "98821d02a50298ef92d1c07607b711fb16b71d40",
+    "browser": {
+      "chrome-headless": {
+        "legacy": {
+          "groups": 15,
+          "checks": [
+            "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+            "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+            "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+            "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+            "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+            "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+            "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+            "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+            "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+            "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+            "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+            "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+            "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+            "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-G6TwW3",
+          "exit": 0
+        },
+        "assets": {
+          "groups": 4,
+          "checks": [
+            "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+            "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+            "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-NNHElF",
+          "exit": 0
+        },
+        "defeat": {
+          "groups": 3,
+          "checks": [
+            "R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode",
+            "R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-PhjwU2",
+          "exit": 0
+        },
+        "ui": {
+          "groups": 6,
+          "checks": [
+            "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+            "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+            "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+            "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+            "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-Ssq5Ls",
+          "exit": 0
+        },
+        "cross": {
+          "groups": 2,
+          "checks": [
+            "Actual browser modules match Node on fixed inputs",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "parity": "11/11, 184989 sampled states",
+          "evidenceFolder": "gw-step04-evidence-ODDEYy",
+          "exit": 0,
+          "runs": [
+            "Fixed replay idle/0: 1ef34271, 3360 states, no divergence",
+            "Fixed replay front/0: c0ee0fdd, 3360 states, no divergence",
+            "Fixed replay react/15: 59006fd4, 22987 states, no divergence",
+            "Fixed replay held/15: e8e5e4b9, 21929 states, no divergence",
+            "Fixed replay plan/6: de36c187, 21323 states, no divergence",
+            "Fixed replay plan/12: a4b34a5c, 21407 states, no divergence",
+            "Fixed replay plan/15: f82b8c8e, 22987 states, no divergence",
+            "Fixed replay plan/21: 2ba9e9de, 22514 states, no divergence",
+            "Fixed replay plan/35: 843981cd, 10567 states, no divergence",
+            "Fixed replay plan/24: 36603fbe, 11480 states, no divergence",
+            "Fixed replay plan/30: 878d98cb, 23075 states, no divergence"
+          ]
+        },
+        "fixed": {
+          "groups": 3,
+          "checks": [
+            "Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota",
+            "npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-BCYKHa",
+          "exit": 0
+        }
+      },
+      "edge-headless": {
+        "legacy": {
+          "groups": 15,
+          "checks": [
+            "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+            "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+            "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+            "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+            "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+            "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+            "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+            "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+            "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+            "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+            "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+            "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+            "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+            "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-GdYx5O",
+          "exit": 0
+        },
+        "assets": {
+          "groups": 4,
+          "checks": [
+            "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+            "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+            "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-uRQSXk",
+          "exit": 0
+        },
+        "defeat": {
+          "groups": 3,
+          "checks": [
+            "R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode",
+            "R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-EiJjb1",
+          "exit": 0
+        },
+        "ui": {
+          "groups": 6,
+          "checks": [
+            "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+            "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+            "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+            "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+            "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-tsITkC",
+          "exit": 0
+        },
+        "cross": {
+          "groups": 2,
+          "checks": [
+            "Actual browser modules match Node on fixed inputs",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "parity": "11/11, 184989 sampled states",
+          "evidenceFolder": "gw-step04-evidence-jrRLfc",
+          "exit": 0,
+          "runs": [
+            "Fixed replay idle/0: 1ef34271, 3360 states, no divergence",
+            "Fixed replay front/0: c0ee0fdd, 3360 states, no divergence",
+            "Fixed replay react/15: 59006fd4, 22987 states, no divergence",
+            "Fixed replay held/15: e8e5e4b9, 21929 states, no divergence",
+            "Fixed replay plan/6: de36c187, 21323 states, no divergence",
+            "Fixed replay plan/12: a4b34a5c, 21407 states, no divergence",
+            "Fixed replay plan/15: f82b8c8e, 22987 states, no divergence",
+            "Fixed replay plan/21: 2ba9e9de, 22514 states, no divergence",
+            "Fixed replay plan/35: 843981cd, 10567 states, no divergence",
+            "Fixed replay plan/24: 36603fbe, 11480 states, no divergence",
+            "Fixed replay plan/30: 878d98cb, 23075 states, no divergence"
+          ]
+        },
+        "fixed": {
+          "groups": 3,
+          "checks": [
+            "Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota",
+            "npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-6j5Ajq",
+          "exit": 0
+        }
+      },
+      "chrome-normal": {
+        "legacy": {
+          "groups": 15,
+          "checks": [
+            "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+            "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+            "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+            "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+            "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+            "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+            "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+            "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+            "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+            "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+            "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+            "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+            "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+            "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-6kg78j",
+          "exit": 0
+        },
+        "assets": {
+          "groups": 4,
+          "checks": [
+            "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+            "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+            "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-G9sexy",
+          "exit": 0
+        },
+        "defeat": {
+          "groups": 3,
+          "checks": [
+            "R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode",
+            "R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-0BARMk",
+          "exit": 0
+        },
+        "ui": {
+          "groups": 6,
+          "checks": [
+            "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+            "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+            "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+            "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+            "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-ehSFnK",
+          "exit": 0
+        },
+        "cross": {
+          "groups": 2,
+          "checks": [
+            "Actual browser modules match Node on fixed inputs",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "parity": "11/11, 184989 sampled states",
+          "evidenceFolder": "gw-step04-evidence-MD3A4D",
+          "exit": 0,
+          "runs": [
+            "Fixed replay idle/0: 1ef34271, 3360 states, no divergence",
+            "Fixed replay front/0: c0ee0fdd, 3360 states, no divergence",
+            "Fixed replay react/15: 59006fd4, 22987 states, no divergence",
+            "Fixed replay held/15: e8e5e4b9, 21929 states, no divergence",
+            "Fixed replay plan/6: de36c187, 21323 states, no divergence",
+            "Fixed replay plan/12: a4b34a5c, 21407 states, no divergence",
+            "Fixed replay plan/15: f82b8c8e, 22987 states, no divergence",
+            "Fixed replay plan/21: 2ba9e9de, 22514 states, no divergence",
+            "Fixed replay plan/35: 843981cd, 10567 states, no divergence",
+            "Fixed replay plan/24: 36603fbe, 11480 states, no divergence",
+            "Fixed replay plan/30: 878d98cb, 23075 states, no divergence"
+          ]
+        }
+      }
+    },
+    "node": {
+      "version": "v26.14.0",
+      "tests": 122,
+      "passed": 122,
+      "failed": 0,
+      "fixedModel": 15
+    }
+  },
+  "final": {
+    "commit": "b16609dbbf07c59d09e867eb74fa4734d677c7f8",
+    "browser": {
+      "chrome-headless": {
+        "legacy": {
+          "groups": 15,
+          "checks": [
+            "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+            "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+            "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+            "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+            "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+            "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+            "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+            "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+            "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+            "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+            "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+            "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+            "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+            "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-6n7N3C",
+          "exit": 0
+        },
+        "assets": {
+          "groups": 4,
+          "checks": [
+            "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+            "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+            "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-jajaOi",
+          "exit": 0
+        },
+        "defeat": {
+          "groups": 3,
+          "checks": [
+            "R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode",
+            "R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-Wg64QQ",
+          "exit": 0
+        },
+        "ui": {
+          "groups": 6,
+          "checks": [
+            "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+            "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+            "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+            "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+            "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-aaBkaf",
+          "exit": 0,
+          "recordsSequence": 13,
+          "tutorial": {
+            "neutralBoth": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "padPriority": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　戦場をタッチして移動",
+              "passed": [
+                "pad"
+              ],
+              "complete": false
+            },
+            "cancellationHeldPosition": true,
+            "touchToPc": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "touchIgnoredInPc": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcToTouch": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcIgnoredInTouch": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "settingsReset": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcCompleted": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　達成",
+              "passed": [
+                "pc"
+              ],
+              "complete": true
+            },
+            "campaignStorageUntouched": true
+          },
+          "resultCommit": {
+            "unconfirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+            "confirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録更新済み\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+            "nextSequence": 14
+          }
+        },
+        "cross": {
+          "groups": 2,
+          "checks": [
+            "Actual browser modules match Node on fixed inputs",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "parity": "11/11, 184989 sampled states",
+          "evidenceFolder": "gw-step04-evidence-cSICfw",
+          "exit": 0,
+          "runs": [
+            "Fixed replay idle/0: 1ef34271, 3360 states, no divergence",
+            "Fixed replay front/0: c0ee0fdd, 3360 states, no divergence",
+            "Fixed replay react/15: 59006fd4, 22987 states, no divergence",
+            "Fixed replay held/15: e8e5e4b9, 21929 states, no divergence",
+            "Fixed replay plan/6: de36c187, 21323 states, no divergence",
+            "Fixed replay plan/12: a4b34a5c, 21407 states, no divergence",
+            "Fixed replay plan/15: f82b8c8e, 22987 states, no divergence",
+            "Fixed replay plan/21: 2ba9e9de, 22514 states, no divergence",
+            "Fixed replay plan/35: 843981cd, 10567 states, no divergence",
+            "Fixed replay plan/24: 36603fbe, 11480 states, no divergence",
+            "Fixed replay plan/30: 878d98cb, 23075 states, no divergence"
+          ]
+        },
+        "fixed": {
+          "groups": 3,
+          "checks": [
+            "Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota",
+            "npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-cInNbD",
+          "exit": 0,
+          "origin": "http://127.0.0.1:8765",
+          "recovery": [
+            {
+              "stopAt": "before-prepare",
+              "checkpoint": "committed",
+              "localStorageChangedAtStop": false,
+              "restoredSequence": 2
+            },
+            {
+              "stopAt": "after-prepare",
+              "checkpoint": "prepared",
+              "localStorageChangedAtStop": false,
+              "restoredSequence": 3
+            },
+            {
+              "stopAt": "before-commit",
+              "checkpoint": "prepared",
+              "localStorageChangedAtStop": true,
+              "restoredSequence": 4
+            },
+            {
+              "stopAt": "after-commit",
+              "checkpoint": "committed",
+              "localStorageChangedAtStop": true,
+              "restoredSequence": 5
+            }
+          ]
+        }
+      },
+      "edge-headless": {
+        "legacy": {
+          "groups": 15,
+          "checks": [
+            "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+            "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+            "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+            "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+            "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+            "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+            "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+            "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+            "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+            "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+            "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+            "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+            "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+            "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-Ns58zK",
+          "exit": 0
+        },
+        "assets": {
+          "groups": 4,
+          "checks": [
+            "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+            "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+            "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-OD45Du",
+          "exit": 0
+        },
+        "defeat": {
+          "groups": 3,
+          "checks": [
+            "R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode",
+            "R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-GOJfRt",
+          "exit": 0
+        },
+        "ui": {
+          "groups": 6,
+          "checks": [
+            "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+            "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+            "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+            "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+            "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-k6ZGwV",
+          "exit": 0,
+          "recordsSequence": 13,
+          "tutorial": {
+            "neutralBoth": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "padPriority": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　戦場をタッチして移動",
+              "passed": [
+                "pad"
+              ],
+              "complete": false
+            },
+            "cancellationHeldPosition": true,
+            "touchToPc": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "touchIgnoredInPc": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcToTouch": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcIgnoredInTouch": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "settingsReset": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcCompleted": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　達成",
+              "passed": [
+                "pc"
+              ],
+              "complete": true
+            },
+            "campaignStorageUntouched": true
+          },
+          "resultCommit": {
+            "unconfirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+            "confirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録更新済み\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+            "nextSequence": 14
+          }
+        },
+        "cross": {
+          "groups": 2,
+          "checks": [
+            "Actual browser modules match Node on fixed inputs",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "parity": "11/11, 184989 sampled states",
+          "evidenceFolder": "gw-step04-evidence-ExN7A3",
+          "exit": 0,
+          "runs": [
+            "Fixed replay idle/0: 1ef34271, 3360 states, no divergence",
+            "Fixed replay front/0: c0ee0fdd, 3360 states, no divergence",
+            "Fixed replay react/15: 59006fd4, 22987 states, no divergence",
+            "Fixed replay held/15: e8e5e4b9, 21929 states, no divergence",
+            "Fixed replay plan/6: de36c187, 21323 states, no divergence",
+            "Fixed replay plan/12: a4b34a5c, 21407 states, no divergence",
+            "Fixed replay plan/15: f82b8c8e, 22987 states, no divergence",
+            "Fixed replay plan/21: 2ba9e9de, 22514 states, no divergence",
+            "Fixed replay plan/35: 843981cd, 10567 states, no divergence",
+            "Fixed replay plan/24: 36603fbe, 11480 states, no divergence",
+            "Fixed replay plan/30: 878d98cb, 23075 states, no divergence"
+          ]
+        },
+        "fixed": {
+          "groups": 3,
+          "checks": [
+            "Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota",
+            "npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Edg/158.0.4370.61",
+          "evidenceFolder": "gw-step04-evidence-FxayCn",
+          "exit": 0,
+          "origin": "http://127.0.0.1:8765",
+          "recovery": [
+            {
+              "stopAt": "before-prepare",
+              "checkpoint": "committed",
+              "localStorageChangedAtStop": false,
+              "restoredSequence": 2
+            },
+            {
+              "stopAt": "after-prepare",
+              "checkpoint": "prepared",
+              "localStorageChangedAtStop": false,
+              "restoredSequence": 3
+            },
+            {
+              "stopAt": "before-commit",
+              "checkpoint": "prepared",
+              "localStorageChangedAtStop": true,
+              "restoredSequence": 4
+            },
+            {
+              "stopAt": "after-commit",
+              "checkpoint": "committed",
+              "localStorageChangedAtStop": true,
+              "restoredSequence": 5
+            }
+          ]
+        }
+      },
+      "chrome-normal": {
+        "legacy": {
+          "groups": 15,
+          "checks": [
+            "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+            "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+            "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+            "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+            "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+            "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+            "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+            "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+            "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+            "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+            "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+            "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+            "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+            "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-XoJvuY",
+          "exit": 0
+        },
+        "assets": {
+          "groups": 4,
+          "checks": [
+            "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+            "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+            "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-SkilHA",
+          "exit": 0
+        },
+        "defeat": {
+          "groups": 3,
+          "checks": [
+            "R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode",
+            "R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-FTswRC",
+          "exit": 0
+        },
+        "ui": {
+          "groups": 6,
+          "checks": [
+            "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+            "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+            "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+            "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+            "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "evidenceFolder": "gw-step04-evidence-gRtJYP",
+          "exit": 0,
+          "recordsSequence": 13,
+          "tutorial": {
+            "neutralBoth": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "padPriority": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　戦場をタッチして移動",
+              "passed": [
+                "pad"
+              ],
+              "complete": false
+            },
+            "cancellationHeldPosition": true,
+            "touchToPc": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "touchIgnoredInPc": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcToTouch": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcIgnoredInTouch": {
+              "index": 0,
+              "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+              "passed": [],
+              "complete": false
+            },
+            "settingsReset": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+              "passed": [],
+              "complete": false
+            },
+            "pcCompleted": {
+              "index": 0,
+              "hint": "方向キー・WASD、または標準パッドで移動。　達成",
+              "passed": [
+                "pc"
+              ],
+              "complete": true
+            },
+            "campaignStorageUntouched": true
+          },
+          "resultCommit": {
+            "unconfirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+            "confirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録更新済み\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+            "nextSequence": 14
+          }
+        },
+        "cross": {
+          "groups": 2,
+          "checks": [
+            "Actual browser modules match Node on fixed inputs",
+            "No console/page errors or external page network requests"
+          ],
+          "browser": "Chrome/158.0.8127.108",
+          "parity": "11/11, 184989 sampled states",
+          "evidenceFolder": "gw-step04-evidence-H3FNB9",
+          "exit": 0,
+          "runs": [
+            "Fixed replay idle/0: 1ef34271, 3360 states, no divergence",
+            "Fixed replay front/0: c0ee0fdd, 3360 states, no divergence",
+            "Fixed replay react/15: 59006fd4, 22987 states, no divergence",
+            "Fixed replay held/15: e8e5e4b9, 21929 states, no divergence",
+            "Fixed replay plan/6: de36c187, 21323 states, no divergence",
+            "Fixed replay plan/12: a4b34a5c, 21407 states, no divergence",
+            "Fixed replay plan/15: f82b8c8e, 22987 states, no divergence",
+            "Fixed replay plan/21: 2ba9e9de, 22514 states, no divergence",
+            "Fixed replay plan/35: 843981cd, 10567 states, no divergence",
+            "Fixed replay plan/24: 36603fbe, 11480 states, no divergence",
+            "Fixed replay plan/30: 878d98cb, 23075 states, no divergence"
+          ]
+        }
+      }
+    },
+    "node": {
+      "version": "v26.14.0",
+      "tests": 124,
+      "passed": 124,
+      "failed": 0,
+      "fixedModel": 15,
+      "commit": "1f1c636cf19ca932c68bbfa3ec36b76484325540"
+    }
+  },
+  "replays": {
+    "current": [
+      {
+        "name": "idle",
+        "reaction": 0,
+        "tick": 3359,
+        "score": 4300,
+        "life": 0,
+        "hits": 4,
+        "enemyScore": 0,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 2000,
+          "noDamage": 300,
+          "rank": 2000,
+          "quick": 0,
+          "eneMax": 0
+        },
+        "kills": 0,
+        "ene": 0,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "rate": 10369,
+        "maxRate": 57106,
+        "hash": "1ef34271",
+        "result": {
+          "tick": 3359,
+          "reason": "game-over",
+          "score": 4300,
+          "stage": 1,
+          "visited": [
+            true,
+            false
+          ],
+          "cleared": [
+            false,
+            false
+          ],
+          "maxRate": 57106
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 6,
+          "shots": 0,
+          "items": 0
+        },
+        "gate": null,
+        "weapons": {},
+        "pickups": {},
+        "attacks": [
+          0,
+          0,
+          0
+        ],
+        "bombs": 0
+      },
+      {
+        "name": "front",
+        "reaction": 0,
+        "tick": 3359,
+        "score": 4632,
+        "life": 0,
+        "hits": 4,
+        "enemyScore": 1332,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 2000,
+          "noDamage": 300,
+          "rank": 1000,
+          "quick": 0,
+          "eneMax": 0
+        },
+        "kills": 4,
+        "ene": 20,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "rate": 6000,
+        "maxRate": 28220,
+        "hash": "c0ee0fdd",
+        "result": {
+          "tick": 3359,
+          "reason": "game-over",
+          "score": 4632,
+          "stage": 1,
+          "visited": [
+            true,
+            false
+          ],
+          "cleared": [
+            false,
+            false
+          ],
+          "maxRate": 28220
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 6,
+          "shots": 13,
+          "items": 0
+        },
+        "gate": null,
+        "weapons": {
+          "F1": {
+            "fires": 420,
+            "damageEvents": 12,
+            "hitVolleys": 12,
+            "damage": 58
+          }
+        },
+        "pickups": {},
+        "attacks": [
+          3359,
+          0,
+          0
+        ],
+        "bombs": 0
+      },
+      {
+        "name": "react",
+        "reaction": 15,
+        "tick": 22804,
+        "score": 1345345,
+        "life": 4,
+        "hits": 0,
+        "enemyScore": 867445,
+        "bossScore": 448000,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 4400
+        },
+        "kills": 89,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 192000,
+        "maxRate": 192000,
+        "hash": "59006fd4",
+        "result": {
+          "tick": 22804,
+          "reason": "all-clear",
+          "score": 1345345,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 30,
+          "shots": 31,
+          "items": 1
+        },
+        "gate": {
+          "tick": 12195,
+          "score": 449565,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 304565,
+          "bossScore": 128000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 46,
+          "ene": 200,
+          "levels": [
+            2,
+            3,
+            3
+          ],
+          "rate": 192000,
+          "maxRate": 192000,
+          "hash": "1c540066"
+        },
+        "weapons": {
+          "F1": {
+            "fires": 86,
+            "damageEvents": 59,
+            "hitVolleys": 59,
+            "damage": 344
+          },
+          "R1": {
+            "fires": 6,
+            "damageEvents": 1,
+            "hitVolleys": 1,
+            "damage": 6
+          },
+          "R2": {
+            "fires": 42,
+            "damageEvents": 47,
+            "hitVolleys": 38,
+            "damage": 270
+          },
+          "F2": {
+            "fires": 468,
+            "damageEvents": 322,
+            "hitVolleys": 259,
+            "damage": 1604
+          },
+          "V3": {
+            "fires": 32,
+            "damageEvents": 24,
+            "hitVolleys": 18,
+            "damage": 144
+          },
+          "R3": {
+            "fires": 255,
+            "damageEvents": 364,
+            "hitVolleys": 201,
+            "damage": 1527
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 6,
+            "hitVolleys": 0,
+            "damage": 60
+          },
+          "F3": {
+            "fires": 421,
+            "damageEvents": 366,
+            "hitVolleys": 366,
+            "damage": 2475
+          }
+        },
+        "pickups": {
+          "V": 3,
+          "R": 3,
+          "RATE": 5,
+          "F": 2,
+          "ENE": 3
+        },
+        "attacks": [
+          7969,
+          2475,
+          345
+        ],
+        "bombs": 2
+      },
+      {
+        "name": "held",
+        "reaction": 15,
+        "tick": 21746,
+        "score": 1316026,
+        "life": 4,
+        "hits": 0,
+        "enemyScore": 856472,
+        "bossScore": 429654,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 4400
+        },
+        "kills": 101,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 192000,
+        "maxRate": 192000,
+        "hash": "e8e5e4b9",
+        "result": {
+          "tick": 21746,
+          "reason": "all-clear",
+          "score": 1316026,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 29,
+          "shots": 29,
+          "items": 1
+        },
+        "gate": {
+          "tick": 11137,
+          "score": 329329,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 203675,
+          "bossScore": 109654,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 6000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 52,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 164482,
+          "maxRate": 164482,
+          "hash": "295f297e"
+        },
+        "weapons": {
+          "F1": {
+            "fires": 195,
+            "damageEvents": 30,
+            "hitVolleys": 30,
+            "damage": 168
+          },
+          "F2": {
+            "fires": 233,
+            "damageEvents": 62,
+            "hitVolleys": 52,
+            "damage": 290
+          },
+          "R2": {
+            "fires": 52,
+            "damageEvents": 48,
+            "hitVolleys": 45,
+            "damage": 282
+          },
+          "F3": {
+            "fires": 2427,
+            "damageEvents": 640,
+            "hitVolleys": 640,
+            "damage": 4280
+          },
+          "V3": {
+            "fires": 26,
+            "damageEvents": 21,
+            "hitVolleys": 13,
+            "damage": 126
+          },
+          "R3": {
+            "fires": 259,
+            "damageEvents": 372,
+            "hitVolleys": 200,
+            "damage": 1524
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 6,
+            "hitVolleys": 0,
+            "damage": 60
+          }
+        },
+        "pickups": {
+          "F": 3,
+          "V": 3,
+          "R": 3,
+          "RATE": 5,
+          "ENE": 3
+        },
+        "attacks": [
+          18821,
+          2655,
+          270
+        ],
+        "bombs": 2
+      },
+      {
+        "name": "plan",
+        "reaction": 6,
+        "tick": 21140,
+        "score": 1420920,
+        "life": 4,
+        "hits": 0,
+        "enemyScore": 943270,
+        "bossScore": 448000,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 750,
+          "eneMax": 3400
+        },
+        "kills": 100,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 192000,
+        "maxRate": 192000,
+        "hash": "de36c187",
+        "result": {
+          "tick": 21140,
+          "reason": "all-clear",
+          "score": 1420920,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 30,
+          "shots": 19,
+          "items": 1
+        },
+        "gate": {
+          "tick": 10549,
+          "score": 458190,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 313190,
+          "bossScore": 128000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 49,
+          "ene": 100,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 192000,
+          "maxRate": 192000,
+          "hash": "b9d3795a"
+        },
+        "weapons": {
+          "F1": {
+            "fires": 31,
+            "damageEvents": 19,
+            "hitVolleys": 19,
+            "damage": 110
+          },
+          "R1": {
+            "fires": 8,
+            "damageEvents": 4,
+            "hitVolleys": 4,
+            "damage": 24
+          },
+          "F2": {
+            "fires": 69,
+            "damageEvents": 56,
+            "hitVolleys": 51,
+            "damage": 265
+          },
+          "R2": {
+            "fires": 50,
+            "damageEvents": 48,
+            "hitVolleys": 45,
+            "damage": 278
+          },
+          "F3": {
+            "fires": 762,
+            "damageEvents": 600,
+            "hitVolleys": 600,
+            "damage": 3995
+          },
+          "V3": {
+            "fires": 55,
+            "damageEvents": 27,
+            "hitVolleys": 22,
+            "damage": 162
+          },
+          "R3": {
+            "fires": 247,
+            "damageEvents": 373,
+            "hitVolleys": 207,
+            "damage": 1554
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 21,
+            "hitVolleys": 0,
+            "damage": 276
+          }
+        },
+        "pickups": {
+          "F": 3,
+          "V": 3,
+          "R": 3,
+          "RATE": 5,
+          "ENE": 3
+        },
+        "attacks": [
+          5996,
+          2562,
+          630
+        ],
+        "bombs": 4
+      },
+      {
+        "name": "plan",
+        "reaction": 12,
+        "tick": 21224,
+        "score": 1434859,
+        "life": 4,
+        "hits": 0,
+        "enemyScore": 956959,
+        "bossScore": 448000,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 4400
+        },
+        "kills": 102,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 192000,
+        "maxRate": 192000,
+        "hash": "a4b34a5c",
+        "result": {
+          "tick": 21224,
+          "reason": "all-clear",
+          "score": 1434859,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "peaks": {
+          "enemies": 8,
+          "hostile": 28,
+          "shots": 19,
+          "items": 1
+        },
+        "gate": {
+          "tick": 10603,
+          "score": 455239,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 310239,
+          "bossScore": 128000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 53,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 192000,
+          "maxRate": 192000,
+          "hash": "ec00dc89"
+        },
+        "weapons": {
+          "F1": {
+            "fires": 29,
+            "damageEvents": 17,
+            "hitVolleys": 17,
+            "damage": 98
+          },
+          "R1": {
+            "fires": 13,
+            "damageEvents": 4,
+            "hitVolleys": 4,
+            "damage": 24
+          },
+          "F2": {
+            "fires": 81,
+            "damageEvents": 71,
+            "hitVolleys": 61,
+            "damage": 333
+          },
+          "R2": {
+            "fires": 44,
+            "damageEvents": 48,
+            "hitVolleys": 43,
+            "damage": 274
+          },
+          "F3": {
+            "fires": 825,
+            "damageEvents": 611,
+            "hitVolleys": 611,
+            "damage": 4081
+          },
+          "V3": {
+            "fires": 38,
+            "damageEvents": 32,
+            "hitVolleys": 24,
+            "damage": 192
+          },
+          "R3": {
+            "fires": 253,
+            "damageEvents": 383,
+            "hitVolleys": 213,
+            "damage": 1583
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 6,
+            "hitVolleys": 0,
+            "damage": 60
+          }
+        },
+        "pickups": {
+          "F": 3,
+          "V": 3,
+          "R": 3,
+          "RATE": 5,
+          "ENE": 3
+        },
+        "attacks": [
+          6128,
+          2568,
+          456
+        ],
+        "bombs": 2
+      },
+      {
+        "name": "plan",
+        "reaction": 15,
+        "tick": 22804,
+        "score": 1424389,
+        "life": 4,
+        "hits": 0,
+        "enemyScore": 946489,
+        "bossScore": 448000,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 4400
+        },
+        "kills": 87,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 192000,
+        "maxRate": 192000,
+        "hash": "f82b8c8e",
+        "result": {
+          "tick": 22804,
+          "reason": "all-clear",
+          "score": 1424389,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 30,
+          "shots": 31,
+          "items": 1
+        },
+        "gate": {
+          "tick": 12195,
+          "score": 449249,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 304249,
+          "bossScore": 128000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 44,
+          "ene": 200,
+          "levels": [
+            2,
+            3,
+            3
+          ],
+          "rate": 192000,
+          "maxRate": 192000,
+          "hash": "78002f11"
+        },
+        "weapons": {
+          "F1": {
+            "fires": 100,
+            "damageEvents": 57,
+            "hitVolleys": 57,
+            "damage": 332
+          },
+          "R1": {
+            "fires": 6,
+            "damageEvents": 1,
+            "hitVolleys": 1,
+            "damage": 6
+          },
+          "R2": {
+            "fires": 48,
+            "damageEvents": 45,
+            "hitVolleys": 43,
+            "damage": 266
+          },
+          "F2": {
+            "fires": 452,
+            "damageEvents": 309,
+            "hitVolleys": 257,
+            "damage": 1540
+          },
+          "V3": {
+            "fires": 32,
+            "damageEvents": 24,
+            "hitVolleys": 18,
+            "damage": 144
+          },
+          "R3": {
+            "fires": 262,
+            "damageEvents": 380,
+            "hitVolleys": 210,
+            "damage": 1584
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 6,
+            "hitVolleys": 0,
+            "damage": 60
+          },
+          "F3": {
+            "fires": 416,
+            "damageEvents": 363,
+            "hitVolleys": 363,
+            "damage": 2463
+          }
+        },
+        "pickups": {
+          "V": 3,
+          "R": 3,
+          "RATE": 5,
+          "F": 2,
+          "ENE": 3
+        },
+        "attacks": [
+          7909,
+          2565,
+          315
+        ],
+        "bombs": 2
+      },
+      {
+        "name": "plan",
+        "reaction": 21,
+        "tick": 22331,
+        "score": 1296253,
+        "life": 3,
+        "hits": 1,
+        "enemyScore": 858059,
+        "bossScore": 414394,
+        "bonuses": {
+          "noMiss": 7500,
+          "noDamage": 6300,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 3000
+        },
+        "kills": 93,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 192000,
+        "maxRate": 192000,
+        "hash": "2ba9e9de",
+        "result": {
+          "tick": 22331,
+          "reason": "all-clear",
+          "score": 1296253,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 28,
+          "shots": 19,
+          "items": 1
+        },
+        "gate": {
+          "tick": 11542,
+          "score": 352212,
+          "life": 3,
+          "hits": 1,
+          "enemyScore": 241718,
+          "bossScore": 94394,
+          "bonuses": {
+            "noMiss": 7500,
+            "noDamage": 600,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 50,
+          "ene": 100,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 141592,
+          "maxRate": 192000,
+          "hash": "9a56c60d"
+        },
+        "weapons": {
+          "F1": {
+            "fires": 36,
+            "damageEvents": 20,
+            "hitVolleys": 20,
+            "damage": 114
+          },
+          "F2": {
+            "fires": 67,
+            "damageEvents": 56,
+            "hitVolleys": 49,
+            "damage": 264
+          },
+          "R1": {
+            "fires": 14,
+            "damageEvents": 4,
+            "hitVolleys": 4,
+            "damage": 24
+          },
+          "R2": {
+            "fires": 52,
+            "damageEvents": 52,
+            "hitVolleys": 46,
+            "damage": 288
+          },
+          "F3": {
+            "fires": 1007,
+            "damageEvents": 566,
+            "hitVolleys": 566,
+            "damage": 3780
+          },
+          "V3": {
+            "fires": 20,
+            "damageEvents": 16,
+            "hitVolleys": 12,
+            "damage": 96
+          },
+          "R3": {
+            "fires": 259,
+            "damageEvents": 343,
+            "hitVolleys": 195,
+            "damage": 1442
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 23,
+            "hitVolleys": 0,
+            "damage": 302
+          }
+        },
+        "pickups": {
+          "F": 3,
+          "V": 3,
+          "R": 3,
+          "RATE": 5,
+          "ENE": 3
+        },
+        "attacks": [
+          7292,
+          2688,
+          210
+        ],
+        "bombs": 4
+      },
+      {
+        "name": "plan",
+        "reaction": 35,
+        "tick": 10566,
+        "score": 154754,
+        "life": 0,
+        "hits": 4,
+        "enemyScore": 142054,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 4000,
+          "noDamage": 2700,
+          "rank": 5000,
+          "quick": 0,
+          "eneMax": 1000
+        },
+        "kills": 46,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 64854,
+        "maxRate": 129709,
+        "hash": "843981cd",
+        "result": {
+          "tick": 10566,
+          "reason": "game-over",
+          "score": 154754,
+          "stage": 1,
+          "visited": [
+            true,
+            false
+          ],
+          "cleared": [
+            false,
+            false
+          ],
+          "maxRate": 129709
+        },
+        "peaks": {
+          "enemies": 6,
+          "hostile": 22,
+          "shots": 21,
+          "items": 1
+        },
+        "gate": null,
+        "weapons": {
+          "F1": {
+            "fires": 35,
+            "damageEvents": 18,
+            "hitVolleys": 18,
+            "damage": 104
+          },
+          "F2": {
+            "fires": 66,
+            "damageEvents": 49,
+            "hitVolleys": 39,
+            "damage": 230
+          },
+          "R2": {
+            "fires": 51,
+            "damageEvents": 56,
+            "hitVolleys": 44,
+            "damage": 306
+          },
+          "F3": {
+            "fires": 355,
+            "damageEvents": 145,
+            "hitVolleys": 145,
+            "damage": 962
+          },
+          "V3": {
+            "fires": 12,
+            "damageEvents": 2,
+            "hitVolleys": 2,
+            "damage": 12
+          },
+          "R3": {
+            "fires": 82,
+            "damageEvents": 90,
+            "hitVolleys": 50,
+            "damage": 384
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 3,
+            "hitVolleys": 0,
+            "damage": 30
+          }
+        },
+        "pickups": {
+          "F": 2,
+          "V": 2,
+          "R": 2,
+          "RATE": 3,
+          "ENE": 1
+        },
+        "attacks": [
+          3071,
+          1225,
+          140
+        ],
+        "bombs": 1
+      },
+      {
+        "name": "plan",
+        "reaction": 24,
+        "tick": 11479,
+        "score": 259597,
+        "life": 1,
+        "hits": 3,
+        "enemyScore": 192085,
+        "bossScore": 54612,
+        "bonuses": {
+          "noMiss": 2000,
+          "noDamage": 3900,
+          "rank": 6000,
+          "quick": 0,
+          "eneMax": 1000
+        },
+        "kills": 50,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 81918,
+        "maxRate": 163837,
+        "hash": "36603fbe",
+        "result": {
+          "tick": 11479,
+          "reason": "stage-one-clear",
+          "score": 259597,
+          "stage": 1,
+          "visited": [
+            true,
+            false
+          ],
+          "cleared": [
+            true,
+            false
+          ],
+          "maxRate": 163837
+        },
+        "peaks": {
+          "enemies": 6,
+          "hostile": 28,
+          "shots": 16,
+          "items": 1
+        },
+        "gate": null,
+        "weapons": {
+          "F1": {
+            "fires": 33,
+            "damageEvents": 20,
+            "hitVolleys": 20,
+            "damage": 114
+          },
+          "F2": {
+            "fires": 71,
+            "damageEvents": 64,
+            "hitVolleys": 49,
+            "damage": 299
+          },
+          "R1": {
+            "fires": 8,
+            "damageEvents": 5,
+            "hitVolleys": 5,
+            "damage": 30
+          },
+          "R2": {
+            "fires": 36,
+            "damageEvents": 43,
+            "hitVolleys": 36,
+            "damage": 232
+          },
+          "F3": {
+            "fires": 513,
+            "damageEvents": 201,
+            "hitVolleys": 201,
+            "damage": 1347
+          },
+          "V3": {
+            "fires": 6,
+            "damageEvents": 3,
+            "hitVolleys": 3,
+            "damage": 18
+          },
+          "R3": {
+            "fires": 60,
+            "damageEvents": 87,
+            "hitVolleys": 50,
+            "damage": 384
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 3,
+            "hitVolleys": 0,
+            "damage": 30
+          }
+        },
+        "pickups": {
+          "F": 2,
+          "V": 2,
+          "R": 2,
+          "RATE": 3,
+          "ENE": 1
+        },
+        "attacks": [
+          4087,
+          984,
+          72
+        ],
+        "bombs": 1
+      },
+      {
+        "name": "plan",
+        "reaction": 30,
+        "tick": 22892,
+        "score": 1081982,
+        "life": 1,
+        "hits": 3,
+        "enemyScore": 777509,
+        "bossScore": 281473,
+        "bonuses": {
+          "noMiss": 3500,
+          "noDamage": 8700,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 3800
+        },
+        "kills": 89,
+        "ene": 200,
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "rate": 101820,
+        "maxRate": 192000,
+        "hash": "878d98cb",
+        "result": {
+          "tick": 22892,
+          "reason": "all-clear",
+          "score": 1081982,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "peaks": {
+          "enemies": 9,
+          "hostile": 31,
+          "shots": 25,
+          "items": 1
+        },
+        "gate": {
+          "tick": 11947,
+          "score": 324924,
+          "life": 2,
+          "hits": 2,
+          "enemyScore": 200251,
+          "bossScore": 111773,
+          "bonuses": {
+            "noMiss": 3500,
+            "noDamage": 3000,
+            "rank": 6000,
+            "quick": 0,
+            "eneMax": 400
+          },
+          "kills": 48,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 167660,
+          "maxRate": 167660,
+          "hash": "0127eba9"
+        },
+        "weapons": {
+          "F1": {
+            "fires": 24,
+            "damageEvents": 9,
+            "hitVolleys": 9,
+            "damage": 52
+          },
+          "R1": {
+            "fires": 18,
+            "damageEvents": 5,
+            "hitVolleys": 5,
+            "damage": 30
+          },
+          "F2": {
+            "fires": 60,
+            "damageEvents": 55,
+            "hitVolleys": 43,
+            "damage": 259
+          },
+          "R2": {
+            "fires": 47,
+            "damageEvents": 50,
+            "hitVolleys": 34,
+            "damage": 268
+          },
+          "F3": {
+            "fires": 1140,
+            "damageEvents": 598,
+            "hitVolleys": 598,
+            "damage": 4006
+          },
+          "V3": {
+            "fires": 52,
+            "damageEvents": 39,
+            "hitVolleys": 34,
+            "damage": 234
+          },
+          "R3": {
+            "fires": 231,
+            "damageEvents": 297,
+            "hitVolleys": 167,
+            "damage": 1247
+          },
+          "bomb": {
+            "fires": 0,
+            "damageEvents": 17,
+            "hitVolleys": 0,
+            "damage": 200
+          }
+        },
+        "pickups": {
+          "F": 3,
+          "V": 3,
+          "R": 3,
+          "RATE": 5,
+          "ENE": 3
+        },
+        "attacks": [
+          7862,
+          2520,
+          600
+        ],
+        "bombs": 3
+      }
+    ],
+    "originalComparison": [
+      {
+        "name": "idle",
+        "reaction": 0,
+        "old": {
+          "score": 4300,
+          "hits": 4,
+          "tick": 3359,
+          "reason": "game-over",
+          "hash": "bf837b1e"
+        },
+        "current": {
+          "tick": 3359,
+          "score": 4300,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 0,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 2000,
+            "noDamage": 300,
+            "rank": 2000,
+            "quick": 0,
+            "eneMax": 0
+          },
+          "kills": 0,
+          "ene": 0,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "rate": 10369,
+          "maxRate": 57106,
+          "hash": "1ef34271",
+          "result": {
+            "tick": 3359,
+            "reason": "game-over",
+            "score": 4300,
+            "stage": 1,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "maxRate": 57106
+          },
+          "status": "game-over",
+          "gate": null,
+          "events": 163
+        }
+      },
+      {
+        "name": "front",
+        "reaction": 0,
+        "old": {
+          "score": 4632,
+          "hits": 4,
+          "tick": 3359,
+          "reason": "game-over",
+          "hash": "b34a53dc"
+        },
+        "current": {
+          "tick": 3359,
+          "score": 4632,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 1332,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 2000,
+            "noDamage": 300,
+            "rank": 1000,
+            "quick": 0,
+            "eneMax": 0
+          },
+          "kills": 4,
+          "ene": 20,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "rate": 6000,
+          "maxRate": 28220,
+          "hash": "c0ee0fdd",
+          "result": {
+            "tick": 3359,
+            "reason": "game-over",
+            "score": 4632,
+            "stage": 1,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "maxRate": 28220
+          },
+          "status": "game-over",
+          "gate": null,
+          "events": 590
+        }
+      },
+      {
+        "name": "react",
+        "reaction": 15,
+        "old": {
+          "score": 1249158,
+          "hits": 1,
+          "tick": 22530,
+          "reason": "all-clear",
+          "hash": "79c57f29"
+        },
+        "current": {
+          "tick": 12747,
+          "score": 388124,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 307124,
+          "bossScore": 64000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 49,
+          "ene": 118,
+          "levels": [
+            2,
+            3,
+            3
+          ],
+          "rate": 17167,
+          "maxRate": 192000,
+          "hash": "640d6812",
+          "result": {
+            "tick": 12747,
+            "reason": "game-over",
+            "score": 388124,
+            "stage": 2,
+            "visited": [
+              true,
+              true
+            ],
+            "cleared": [
+              true,
+              false
+            ],
+            "maxRate": 192000
+          },
+          "status": "game-over",
+          "gate": {
+            "tick": 11690,
+            "score": 385565,
+            "life": 3,
+            "hits": 1,
+            "enemyScore": 304565,
+            "bossScore": 64000,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            },
+            "kills": 46,
+            "ene": 100,
+            "levels": [
+              2,
+              3,
+              3
+            ],
+            "rate": 96000,
+            "maxRate": 192000,
+            "hash": "f2d77555"
+          },
+          "events": 1695
+        }
+      },
+      {
+        "name": "held",
+        "reaction": 15,
+        "old": {
+          "score": 1316026,
+          "hits": 0,
+          "tick": 21200,
+          "reason": "all-clear",
+          "hash": "c6d736b0"
+        },
+        "current": {
+          "tick": 11127,
+          "score": 219675,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 203675,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 6000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 52,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 10280,
+          "maxRate": 164482,
+          "hash": "f37f4c5a",
+          "result": {
+            "tick": 11127,
+            "reason": "game-over",
+            "score": 219675,
+            "stage": 1,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "maxRate": 164482
+          },
+          "status": "game-over",
+          "gate": null,
+          "events": 2479
+        }
+      },
+      {
+        "name": "plan",
+        "reaction": 6,
+        "old": {
+          "score": 1421520,
+          "hits": 0,
+          "tick": 20762,
+          "reason": "all-clear",
+          "hash": "c005c55c"
+        },
+        "current": {
+          "tick": 10404,
+          "score": 330190,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 313190,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 49,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 12000,
+          "maxRate": 192000,
+          "hash": "0800281f",
+          "result": {
+            "tick": 10404,
+            "reason": "game-over",
+            "score": 330190,
+            "stage": 1,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "maxRate": 192000
+          },
+          "status": "game-over",
+          "gate": null,
+          "events": 1320
+        }
+      },
+      {
+        "name": "plan",
+        "reaction": 12,
+        "old": {
+          "score": 1325351,
+          "hits": 1,
+          "tick": 21230,
+          "reason": "all-clear",
+          "hash": "2bcfcecf"
+        },
+        "current": {
+          "tick": 10619,
+          "score": 327239,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 310239,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 53,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 12000,
+          "maxRate": 192000,
+          "hash": "d42400c0",
+          "result": {
+            "tick": 10619,
+            "reason": "game-over",
+            "score": 327239,
+            "stage": 1,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "maxRate": 192000
+          },
+          "status": "game-over",
+          "gate": null,
+          "events": 1435
+        }
+      },
+      {
+        "name": "plan",
+        "reaction": 15,
+        "old": {
+          "score": 1325677,
+          "hits": 1,
+          "tick": 22530,
+          "reason": "all-clear",
+          "hash": "09563331"
+        },
+        "current": {
+          "tick": 14251,
+          "score": 389183,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 306983,
+          "bossScore": 64000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 1200,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 47,
+          "ene": 118,
+          "levels": [
+            2,
+            3,
+            3
+          ],
+          "rate": 30135,
+          "maxRate": 192000,
+          "hash": "9f4eb256",
+          "result": {
+            "tick": 14251,
+            "reason": "game-over",
+            "score": 389183,
+            "stage": 2,
+            "visited": [
+              true,
+              true
+            ],
+            "cleared": [
+              true,
+              false
+            ],
+            "maxRate": 192000
+          },
+          "status": "game-over",
+          "gate": {
+            "tick": 11690,
+            "score": 385249,
+            "life": 3,
+            "hits": 1,
+            "enemyScore": 304249,
+            "bossScore": 64000,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            },
+            "kills": 44,
+            "ene": 100,
+            "levels": [
+              2,
+              3,
+              3
+            ],
+            "rate": 96000,
+            "maxRate": 192000,
+            "hash": "df01a879"
+          },
+          "events": 1838
+        }
+      },
+      {
+        "name": "plan",
+        "reaction": 21,
+        "old": {
+          "score": 1187065,
+          "hits": 2,
+          "tick": 21710,
+          "reason": "all-clear",
+          "hash": "5b01fc7e"
+        },
+        "current": {
+          "tick": 10401,
+          "score": 257818,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 241718,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 7500,
+            "noDamage": 600,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 50,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 17699,
+          "maxRate": 192000,
+          "hash": "651cfbb2",
+          "result": {
+            "tick": 10401,
+            "reason": "game-over",
+            "score": 257818,
+            "stage": 1,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "maxRate": 192000
+          },
+          "status": "game-over",
+          "gate": null,
+          "events": 1377
+        }
+      },
+      {
+        "name": "plan",
+        "reaction": 35,
+        "old": {
+          "score": 241226,
+          "hits": 3,
+          "tick": 12385,
+          "reason": "stage-one-clear",
+          "hash": "bb884764"
+        },
+        "current": {
+          "tick": 10470,
+          "score": 154754,
+          "life": 0,
+          "hits": 4,
+          "enemyScore": 142054,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 4000,
+            "noDamage": 2700,
+            "rank": 5000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 46,
+          "ene": 200,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 64854,
+          "maxRate": 129709,
+          "hash": "f76d8c56",
+          "result": {
+            "tick": 10470,
+            "reason": "game-over",
+            "score": 154754,
+            "stage": 1,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "maxRate": 129709
+          },
+          "status": "game-over",
+          "gate": null,
+          "events": 1417
+        }
+      }
+    ],
+    "currentIdentical": true
+  },
+  "quality": {
+    "specRows": 117,
+    "assetFiles": 27,
+    "syntaxFiles": 55
+  },
+  "protectedObjects": {
+    "docs/SPEC.md": "dc24f0b724bfefb56e0dd5ca8e2cca262d39f881",
+    "docs/ASSET_MANIFEST.md": "b5b6224426d18ef88e155e3259b46fc587133ad9",
+    "assets/art/actors.png": "4d80745b2b3ef4115951cfb3e2347a0a491b415d",
+    "tests/evidence/step04r1-replays.json.gz": "d579f5fde25a2a6d5b34c61cac0118f5e892d14a",
+    "tests/evidence/step06r1": "02bbfd304f0b4d6557695a8334a74c0605f286ed",
+    "docs/results/CODEX-GW-06R1_RESULT.txt": "dbecb6557fc274c7e4cf088d2dc62bfd63fbb401"
+  },
+  "device": {
+    "presentControllerOrMobileCandidates": 0,
+    "adbOnPath": false,
+    "iOSBridgeOnPath": false,
+    "firefoxInstalled": false,
+    "webKitProbeOnPath": false,
+    "launcher": {
+      "commit": "b16609dbbf07c59d09e867eb74fa4734d677c7f8",
+      "endpoint": "http://127.0.0.1:8766/",
+      "browser": "Chrome",
+      "isolatedProfile": true,
+      "smoke": true
+    },
+    "busyPort": {
+      "port": 8766,
+      "launcherRefused": true,
+      "otherServerUnaffected": true
+    },
+    "physicalStatus": "NOT_RUN",
+    "listeningStatus": "NOT_RUN"
+  },
+  "ci": {
+    "private": true,
+    "pages": false,
+    "actionsEnabled": true,
+    "allowedActions": "all",
+    "workflowDefaultPermission": "read",
+    "selfHostedRunners": 0,
+    "runsBefore": 0,
+    "runner": "ubuntu-24.04",
+    "dispatch": "manual only",
+    "billingApiStatus": 404,
+    "reason": "Existing credentials lack the user scope; remaining allowance and budget are unverified.",
+    "actions": {
+      "checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "setupNode": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
+    },
+    "signaturesVerified": true,
+    "licenses": "MIT",
+    "plannedNodeLinuxX64": "26.14.0",
+    "workflowYamlParsed": true,
+    "linuxOrHostedRun": false
+  },
+  "acceptance": {
+    "pass": 8,
+    "partial": 4
+  },
+  "traceability": {
+    "pass": 95,
+    "partial": 22,
+    "total": 117
+  },
+  "stack": {
+    "runtimeDependencies": 0
+  }
+}

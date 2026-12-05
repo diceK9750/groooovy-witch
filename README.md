@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜06R1の成果承認済み。mainの現行版は戦闘 `step04-stages-3`・素材組み込み `step05-art-audio-2`・正式UI `step06-ui-2`（物理端末/聴感等は未検証）。Step07の総合品質監査・実機検証・性能最適化・修正・回帰・テスト専用Private CIのみ承認済み、Codex実行待ち。 [正式依頼](docs/requests/CODEX-GW-07_REQUEST.txt) [Step06独立監査](docs/STEP06_CHAT_AUDIT.md)。Windowsの新規作業/一時/受け渡しフォルダは `J:\AI\Temp` 配下。Step08以降・完成版納品・外部公開/配布は禁止。
+Step00〜06R1の成果は承認済み。Step 07は `feature/step-07-quality` で検証し、戦闘 `step04-stages-3`・素材組み込み `step05-art-audio-2`・正式UI `step07-ui-1` を使用する。物理機器、聴感、ホストCI実行は残件。Windowsの新規作業・一時・受け渡しフォルダは `J:\AI\Temp` 配下。次はChatの独立監査。 [正式依頼](docs/requests/CODEX-GW-07_REQUEST.txt) [Step 06独立監査](docs/STEP06_CHAT_AUDIT.md)
 
 ## 起動と遊び方
 
@@ -29,6 +29,9 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 
 ## 診断と検証
 
+- Step 07のUIは `step07-ui-1`。保存に必要なAPIが無い環境でもゲームは開始できる。記録を永続保存できない場合は結果に表示する。
+- Windowsで操作感と聴感を検収するには [device-check.cmd](device-check.cmd) を開く。検収用ブラウザと `127.0.0.1:8766` を使用する。 [実機の検収手順](docs/STEP07_DEVICE_CHECK.md)
+
 - 診断の直通は `/?fixture=trial`、`/?fixture=arsenal`、`/?fixture=hazards`、`/?fixture=engine`。再現入力は開発者コンソールの `gwDiagnostics.replay()`。
 - `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で現行版の保存済み11試行を再検証できる。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。
 - `npm.cmd run test:browser` はChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeは `GW_CHROMIUM` に実行ファイルを指定し、Chrome通常表示は `GW_HEADFUL=1`。正式画面は `GW_STEP06=1`、固定URL再起動は `GW_STEP06_FIXED=1`、通常速度の本編は `GW_STAGE_LONG=1`。同試験で第2面練習まで走行する場合は `GW_PRACTICE_LONG=1` も設定する。
@@ -36,6 +39,8 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 - `$env:GW_ASSET_VERIFY='1'; npm.cmd run test:browser` で素材ロード、音声、画面と描画性能の比較を実行できる。R1機能試験は `$env:GW_ASSET_R1='1'; npm.cmd run test:browser`。 [素材台帳と再生成手順](docs/ASSET_MANIFEST.md)
 
 [Step 06R1検証](docs/STEP06R1_VERIFICATION.md) · [Step 06R1 RESULT](docs/results/CODEX-GW-06R1_RESULT.txt) · [Step 06初回検証](docs/STEP06_VERIFICATION.md) · [全素材のコンタクトシート](tests/evidence/step05/contact-sheet.png)
+
+[Step 07検証](docs/STEP07_VERIFICATION.md) · [117項目対応表](docs/STEP07_TRACEABILITY.md) · [Step 07 RESULT](docs/results/CODEX-GW-07_RESULT.txt)
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 

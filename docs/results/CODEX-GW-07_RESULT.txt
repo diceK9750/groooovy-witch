@@ -1,0 +1,53 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07
+同期版：v1.2.19
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：07 総合品質監査・実機準備・性能・修正・回帰・テスト専用CI・Private Git
+状態：PARTIAL／自動工程と利用可能な検証を完了／8 PASS・4 PARTIAL
+成果版：SPEC v1.2（117項目）／戦闘step04-stages-3／素材step05-art-audio-2／UI step07-ui-1
+確認済み：117項目95 PASS・22 PARTIAL／Node124/124・固定15/15・現行11入力・Windows 3構成各184989状態一致／本編1,384,637点・再起動後の練習2 942,530点、各被弾0
+残件：ホストCI利用枠、物理iOS/Android/PS/Xboxと実機性能、聴感・人間難度、物理クラッシュと原作実測
+次担当：ChatGPT Chat／Private GitHubのRESULTと証拠を直接取得して独立監査。利用枠・必要な検収とmain統合可否を判断
+停止点：Step 07
+
+【同期・対象】
+- repo：diceK9750/groooovy-witch（Private、Pages無効、既存認証owner diceK9750）。origin https://github.com/diceK9750/groooovy-witch.git。
+- 開始HEAD：cb8faa95f7ea4ee65324a0002853e809892abcdc（Step 06R1 feature、未追跡込みclean）。D017/D018と承認Step06統合0d838d2以後の7文書差分を照合。ローカルmainを9d17041b8decc73115b99bc4cc4a65f0e085edd5から98821d02a50298ef92d1c07607b711fb16b71d40へfast-forwardし、feature/step-07-qualityへ分岐。
+- 実装・3ブラウザ・長時間の対象：b16609dbbf07c59d09e867eb74fa4734d677c7f8。試験手順追加後の最終検証対象：1f1c636cf19ca932c68bbfa3ec36b76484325540。以降は文書・証拠。終了HEAD／push／GitHub本文読戻しはWindows追記に記録。
+- Windows作業根：J:\AI\Temp\GROOOOVY-WITCH-20261204\CODEX-GW-07_20261205_210235。正規パス・リンク属性・書込みを照合。Workにクリーンな基準／検証チェックアウト、Testsに一時プロファイル・DL・検査ログ・画面と一時ファイル、Cacheにプロセス限定npmキャッシュ、Relayを空の受け渡し先として確保。通常プロファイル・OS設定の変更は0。正式結果のみ指定の既知フォルダへ。
+
+【監査・修正】
+- 117件（95 PASS／22 PARTIAL／0 FAIL／0 NOT_RUN）と上位操作・横断A〜Gを独立表にした。確度・暫定値と機械／実機／主観を分けた。
+- P1：非secureでcrypto.randomUUIDが未提供のとき開始がTypeError。乱数によるID互換経路を追加し、Chrome/Edgeで公式画面の開始、結果、セッション内記録、保存成功表示の抑制、コピー代替を確認。無効な改訂IDは永続保存を拒否。修正版の初回互換試験は初期tick待ちでタイムアウトし、その時点の停止原因は未採取。通常ボタン経由のstall復帰と失敗時状態取得を追加して両ブラウザで再試験PASS。
+- P2：非表示の診断HUDへの更新を診断画面のみに限定。同条件180フレームで69→0件、frame callback p95 0.70→0.60ms。rAF p95/p99は両版16.8ms。固定5場面・通常アート描画p95 0.40msで一致。小画面とB02、発光軽減・ボム、B01/B02各8枠を確認。GC後heapを3回ずつ採取し、長期メモリ挙動は今回の標本では確定しない。
+- 基準SPEC 117項目、戦闘・入力・固定tick・得点・進出・素材27とatlas・記録v1・旧リプレイ・初回報告証拠を照合。検証済み範囲に未解決P0/P1を検出せず。名称権利・原作調査・人間難度は別判断。
+
+【回帰・実時間】
+- 基準Node122/122、修正版124/124、旧固定15/15。第22波0.7秒・ケース13ランク5000、15敵・52波・178生成。現行11件の出力は基準と修正版で一致。旧初回版9件は比較用。30/60/120Hz・境界／負試験を含む。
+- Windows 11 Pro 26300、Node v26.14.0／npm 11.21.3、Chrome 158.0.8127.108 headless／通常表示とEdge 158.0.4370.61 headless。各11入力・184989状態差0。各旧15、素材4、撃破・音量2＋監視、正式UI5＋監視。固定originはChrome／Edge各2＋監視。合格試行の外部要求・コンソール／ページエラー0。通常8765の再起動、別origin・4故障点・再中断・複数タブと保存分離を回帰。全JS55件の構文、素材27とSPEC、差分を照合。ランタイム依存0。
+- 通常速度は基準本編1,208,298点／被弾2、練習794,220点／被弾1。修正版本編1,384,637点／被弾0、hash 4de23eda、358.363秒・21,478間隔、p95/p99 16.80ms。結果で1件の保存を確定。同一プロファイル・オリジンでサーバーを再起動し、第2面練習942,530点／被弾0、hash 95973edbでクリア。前後の本編記録一致。各実時間試行の入力時刻は異なる。同一入力比較は固定リプレイで照合した。
+
+【CI・実機・再現性】
+- Private CIは手動専用のquality.ymlを準備し、YAMLとWindowsの同等コマンドを検証。ubuntu-24.04／Node26.14.0、公式checkout・setup-nodeの署名とMIT、完全SHA、contents:read、認証非保持・cache無効・タイムアウト10分。Actions利用可能、既定read、self-hosted 0。利用量APIは404／既存認証のuser scope不足。残枠と無課金条件を確認できず、ホストrun/job／実行時間／消費は未取得。手動起動には既定ブランチへの登録が必要。利用枠と独立監査後の扱いをChatで判断する。
+- Windows読み取り確認ではPS/Xbox/iOS/Androidの接続候補0件、ADB・iOS検査コマンド・WebKit実行環境未検出。物理端末、主観聴感、人間操作感と難度、物理クラッシュ耐性・原作内部値・他エンジンはNOT_RUN。既存接続条件と最少手順をSTEP07_DEVICE_CHECKに記録。device-check.cmdは通常8765と分離した127.0.0.1:8766と専用プロファイルで起動し、クリーンチェックアウトでタイトルと競合ポート保護を検証。
+- S07-01〜07と12 PASS、S07-08〜11 PARTIAL。候補版名step07-quality-1を文書化。正式ZIP、配布、タグ、Release、公開、main統合、Step08の実施なし。
+
+【引き継ぎ】
+- GitHub正本：docs/results/CODEX-GW-07_RESULT.txt。補足：docs/STEP07_VERIFICATION.md、docs/STEP07_TRACEABILITY.md、docs/STEP07_DEVICE_CHECK.md。
+- 証拠：tests/evidence/step07/（機械結果、相互比較、実時間・画面、SHA-256）。変更対象は起動互換・記録ID、診断表示、検証コードとCI、Windows検収ランチャー、文書と新規証拠。
+- Windows正式結果：J:\Download\20261205_212237_GROOOOVY-WITCH-20261204_CODEX-GW-07_v1.2.19_Codex-to-Chat_RESULT.txt。
+- ChatGPT Chatに戻り、「最新結果を取得・監査する」ボタンを押してください。GitHubから取得するため添付は不要です。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07
+同期版：v1.2.19
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：07 総合品質監査・実機準備・性能・修正・回帰・テスト専用CI・Private Git
+状態：PARTIAL／自動工程と利用可能な検証を完了／8 PASS・4 PARTIAL
+成果版：SPEC v1.2（117項目）／戦闘step04-stages-3／素材step05-art-audio-2／UI step07-ui-1
+確認済み：117項目95 PASS・22 PARTIAL／Node124/124・固定15/15・現行11入力・Windows 3構成各184989状態一致／本編1,384,637点・再起動後の練習2 942,530点、各被弾0
+残件：ホストCI利用枠、物理iOS/Android/PS/Xboxと実機性能、聴感・人間難度、物理クラッシュと原作実測
+次担当：ChatGPT Chat／Private GitHubのRESULTと証拠を直接取得して独立監査。利用枠・必要な検収とmain統合可否を判断
+停止点：Step 07

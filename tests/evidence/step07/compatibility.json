@@ -1,0 +1,91 @@
+{
+  "before": {
+    "commit": "98821d02a50298ef92d1c07607b711fb16b71d40",
+    "exit": 1,
+    "phase": "title",
+    "error": "Uncaught TypeError: crypto.randomUUID is not a function"
+  },
+  "chrome-headless": {
+    "groups": 2,
+    "checks": [
+      "Non-secure loopback fixture starts, reaches the official result, retains session-only records and offers text copy",
+      "No console/page errors or external page network requests"
+    ],
+    "browser": "Chrome/158.0.8127.108",
+    "evidenceFolder": "gw-step04-evidence-VZIbPv",
+    "exit": 0,
+    "features": {
+      "secure": false,
+      "uuid": "undefined",
+      "random": "function",
+      "locks": "undefined",
+      "indexedDB": "object",
+      "clipboard": "undefined",
+      "audio": "function",
+      "fullscreen": "function"
+    },
+    "startingErrors": [],
+    "ending": {
+      "tick": 3359,
+      "reason": "game-over",
+      "score": 4300,
+      "stage": 1,
+      "visited": [
+        true,
+        false
+      ],
+      "cleared": [
+        false,
+        false
+      ],
+      "maxRate": 57106
+    },
+    "notice": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+    "recordsPersisted": false,
+    "sessionRecords": 1,
+    "copyFallback": true,
+    "testHarness": "1f1c636cf19ca932c68bbfa3ec36b76484325540"
+  },
+  "edge-headless": {
+    "groups": 2,
+    "checks": [
+      "Non-secure loopback fixture starts, reaches the official result, retains session-only records and offers text copy",
+      "No console/page errors or external page network requests"
+    ],
+    "browser": "Edg/158.0.4370.61",
+    "evidenceFolder": "gw-step04-evidence-5fWlls",
+    "exit": 0,
+    "features": {
+      "secure": false,
+      "uuid": "undefined",
+      "random": "function",
+      "locks": "undefined",
+      "indexedDB": "object",
+      "clipboard": "undefined",
+      "audio": "function",
+      "fullscreen": "function"
+    },
+    "startingErrors": [],
+    "ending": {
+      "tick": 3359,
+      "reason": "game-over",
+      "score": 4300,
+      "stage": 1,
+      "visited": [
+        true,
+        false
+      ],
+      "cleared": [
+        false,
+        false
+      ],
+      "maxRate": 57106
+    },
+    "notice": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep04-stages-3 / step05-art-audio-2 / step07-ui-1\nローカル記録・未認証",
+    "recordsPersisted": false,
+    "sessionRecords": 1,
+    "copyFallback": true,
+    "testHarness": "1f1c636cf19ca932c68bbfa3ec36b76484325540"
+  },
+  "harnessRetry": "The first accelerated compatibility runs timed out waiting for the initial ticks; the pause reason was not captured. The revised harness handles a clearable stall via the game menu and records state on timeout."
+}
