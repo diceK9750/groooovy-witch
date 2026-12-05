@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜05R1成果承認済み。正式UI `step06-ui-2` はStep06/06R1の実装・回帰・Chat独立監査完了、main統合可と判定（聴感・物理機器等未検証のためPARTIAL）。戦闘 `step04-stages-3` と素材組み込み `step05-art-audio-2` 不変。記録中断復旧・チュートリアル入力方式誤判定を解消。 [R1検証](docs/STEP06R1_VERIFICATION.md) [Chat独立監査](docs/STEP06_CHAT_AUDIT.md)。Step06成果承認・Step07開始承認待ち。基準は統合後のmain。Step07以降と外部公開は禁止。
+Step00〜06R1の成果承認済み。mainの現行版は戦闘 `step04-stages-3`・素材組み込み `step05-art-audio-2`・正式UI `step06-ui-2`（物理端末/聴感等は未検証）。Step07の総合品質監査・実機検証・性能最適化・修正・回帰・テスト専用Private CIのみ承認済み、Codex実行待ち。 [正式依頼](docs/requests/CODEX-GW-07_REQUEST.txt) [Step06独立監査](docs/STEP06_CHAT_AUDIT.md)。Windowsの新規作業/一時/受け渡しフォルダは `J:\AI\Temp` 配下。Step08以降・完成版納品・外部公開/配布は禁止。
 
 ## 起動と遊び方
 
