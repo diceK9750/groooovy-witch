@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -820,7 +820,8 @@ try {
   }
   socket?.close();
   // Only remove the dedicated temporary profile created by this invocation.
-  if (resolve(profile).startsWith(join(resolve(tmpdir()), 'gw-step02-browser-'))) {
+  if (resolve(profile).startsWith(join(resolve(tmpdir()), 'gw-step02-browser-')) &&
+      await realpath(profile).catch(() => null) === resolve(profile)) {
     await rm(profile, { recursive: true, force: true, maxRetries: 4, retryDelay: 100 }).catch(() => {});
   }
 }

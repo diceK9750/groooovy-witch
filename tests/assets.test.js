@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
 import { readFileSync } from 'node:fs';
-import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import test from 'node:test';
@@ -94,10 +94,11 @@ test('asset allowlist serves all MIME types and HEAD, and rejects raw traversal 
 
 test('the allowlist rejects symlink redirection and an adopted binary path with the wrong format', async t => {
   const base = await mkdtemp(join(tmpdir(),'gw-http-test-'));
-  t.after(() => {
+  t.after(async () => {
     const target = resolve(base);
     assert.equal(dirname(target), resolve(tmpdir()));
     assert.ok(basename(target).startsWith('gw-http-test-'));
+    assert.equal(await realpath(target),target);
     return rm(target, { recursive:true, force:true });
   });
   await mkdir(join(base,'assets','art'), { recursive:true });

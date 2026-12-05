@@ -19,7 +19,15 @@ export async function verifyLimitedContext({ page, when, send, screenshot, pass,
   const started = await page(`document.querySelector('#start').click();
     ({ phase:gwDiagnostics.snapshot().phase, errors:startErrors });`);
   assert.deepEqual(started,{ phase:'running',errors:[] },'start with secure-context APIs unavailable');
-  await when('gwDiagnostics.snapshot().tick > 15','limited-context ticks');
+  await when(`(() => {
+    const view=gwDiagnostics.snapshot();
+    if(view.phase==='paused' && view.reasons.every(reason=>reason==='stall')) document.querySelector('#resume').click();
+    return view.tick > 15;
+  })()`,'limited-context ticks').catch(async error=>{
+    const state = await page(`({ phase:gwDiagnostics.snapshot().phase, reasons:gwDiagnostics.snapshot().reasons,
+      tick:gwDiagnostics.snapshot().tick, errors:startErrors })`);
+    throw new Error('Limited-context flight did not advance: '+JSON.stringify(state),{cause:error});
+  });
   const ending = await when(`(() => {
     const view=gwDiagnostics.snapshot();
     if(view.phase==='paused' && view.reasons.every(reason=>reason==='stall')) document.querySelector('#resume').click();
