@@ -4,6 +4,7 @@ import { once } from 'node:events';
 import { setTimeout as wait } from 'node:timers/promises';
 
 export const fixedOrigin = 'http://127.0.0.1:8765';
+const key = 'groooovy-witch:records:v1';
 
 function npmStart() {
   const child = process.platform === 'win32'
@@ -45,6 +46,82 @@ async function start(until) {
     await terminate(instance.child);
     throw new Error(instance.text(), { cause:error });
   }
+}
+
+async function verifyRecovery({ page, until, send, restart, pass, screenshot }) {
+  const snapshot = `async () => {
+    const { createRevisionGuard }=await import('/src/storage/revision.js');
+    const raw=localStorage.getItem('${key}');
+    return { raw, checkpoint:await createRevisionGuard().read() };
+  }`;
+  const states = [];
+  for (const [index,stopAt] of ['before-prepare','after-prepare','before-commit','after-commit'].entries()) {
+    const read = () => page(`(${snapshot})()`);
+    const initial = await read();
+    await page(`(async () => {
+      const { createRevisionGuard }=await import('/src/storage/revision.js');
+      const { createSaves,defaultSettings,balanceVersion }=await import('/src/storage/saves.js');
+      const { evaluation,uiVersion }=await import('/data/ui.js');
+      const { assetVersion }=await import('/data/assets.js');
+      const stopAt=${JSON.stringify(stopAt)};
+      const guard=createRevisionGuard();
+      const write=guard.write;
+      const hold=stage => { window.recoveryBoundary=stage; return new Promise(()=>{}); };
+      guard.write=async value=>{
+        const phase=value.state==='prepared'?'prepare':'commit';
+        if(stopAt==='before-'+phase) await hold(stopAt);
+        await write(value);
+        if(stopAt==='after-'+phase) await hold(stopAt);
+      };
+      const saves=createSaves({ openStorage:()=>localStorage, locks:navigator.locks,
+        defaults:defaultSettings('pc',false), guard });
+      const score=${600000+index*100};
+      window.recoveryReturned=false;
+      saves.record({ runId:'recovery-${index}',mode:'campaign',balanceVersion,uiVersion,assetVersion,
+        reason:'all-clear',stage:2,visited:[true,true],cleared:[true,true],score,tick:22222,hits:0,
+        maxRate:192000,kills:90,bombs:2,evaluation:evaluation(score) }).then(value=>{ window.recoveryReturned=value; });
+    })()`);
+    await until(()=>page(`window.recoveryBoundary === '${stopAt}'`),stopAt);
+    assert.equal(await page('recoveryReturned'),false);
+    const interrupted = await read();
+    assert.equal(interrupted.raw===initial.raw,index<2);
+    assert.equal(interrupted.checkpoint.state,index===1 || index===2 ? 'prepared':'committed');
+    if (index === 1) {
+      const pauseRecovery = await send('Page.addScriptToEvaluateOnNewDocument',{ source:`
+        const originalSet=Storage.prototype.setItem;
+        Storage.prototype.setItem=function(key,value){
+          if(key==='${key}') throw new DOMException('Injected storage limit','QuotaExceededError');
+          return originalSet.call(this,key,value);
+        };` });
+      await restart();
+      await send('Page.reload');
+      await until(()=>page(`!document.querySelector('#retry-records')?.hidden &&
+        document.querySelector('#save-notice')?.textContent.includes('保存を確認できません')`),'interrupted recovery visible');
+      assert.deepEqual(await read(),interrupted);
+      await screenshot('recovery-paused.png');
+      await send('Page.removeScriptToEvaluateOnNewDocument',{ identifier:pauseRecovery.identifier });
+    }
+    await send('Page.reload');
+    const expected = interrupted.checkpoint.state === 'prepared' ? interrupted.checkpoint.next : interrupted.raw;
+    const restored = await until(async () => {
+      if (!await page('typeof gwDiagnostics !== "undefined" && typeof recoveryBoundary === "undefined"')) return null;
+      const value=await read();
+      return value.raw===expected && value.checkpoint.state==='committed' ? value : null;
+    },'restart transaction recovery');
+    const records=JSON.parse(restored.raw);
+    const board=records.boards['step04-stages-3'];
+    assert.equal(restored.checkpoint.revision,records.revision);
+    assert.equal(records.nextSequence,JSON.parse(initial.raw).nextSequence+(index===0?0:1));
+    assert.equal(board.rows.filter(row=>row.runId==='recovery-'+index).length,index===0?0:1);
+    assert.equal(board.stageTwo,true);
+    states.push({ stopAt,promiseReturnedBeforeReload:false,checkpointAtStop:interrupted.checkpoint.state,
+      localStorageChangedAtStop:interrupted.raw!==initial.raw,restoredRecords:records });
+  }
+  await page('document.querySelector("#open-records").click()');
+  await until(()=>page('document.querySelectorAll("#record-list li").length === 4'),'recovered rows visible');
+  await screenshot('recovery-restored.png');
+  pass('Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota');
+  return states;
 }
 
 export async function verifyFixedOrigin({ page, until, send, alternateOrigin, pass, screenshot }) {
@@ -96,14 +173,17 @@ export async function verifyFixedOrigin({ page, until, send, alternateOrigin, pa
     await page('document.getElementById("open-practice").click()');
     await until(()=>page('!document.getElementById("practice-2").disabled'),'restored practice availability');
     await screenshot('fixed-restored.png');
+    const restart = async () => { await stop(server); server=await start(until); };
+    const recovery = await verifyRecovery({ page,until,send,restart,pass,screenshot });
+    const lastSaved = recovery.at(-1).restoredRecords;
     await page('localStorage.setItem("groooovy-witch:settings:v1","{broken");');
     await send('Page.reload');
     await until(()=>page('document.getElementById("save-notice")?.textContent.includes("読み込めません")'),'broken settings notice');
     await screenshot('storage-warning.png');
     assert.equal(await page('Number(document.getElementById("music-volume").value)'),35);
     assert.equal(await page('localStorage.getItem("groooovy-witch:settings:v1")'),'{broken');
-    assert.deepEqual(await page('JSON.parse(localStorage.getItem("groooovy-witch:records:v1"))'),example);
+    assert.deepEqual(await page('JSON.parse(localStorage.getItem("groooovy-witch:records:v1"))'),lastSaved);
     pass('npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice');
-    return { fixedOrigin, initial, restored, busyExit:exit, settingsOriginalPreserved:true, alternateOriginIsolated:true };
+    return { fixedOrigin, initial, restored, recovery, busyExit:exit, settingsOriginalPreserved:true, alternateOriginIsolated:true };
   } finally { await stop(server); }
 }

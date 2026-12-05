@@ -26,7 +26,7 @@ const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
 const beforeR1 = process.env.GW_ASSET_R1_BEFORE;
 const beforeUi = process.env.GW_STEP06_BEFORE;
 const beforeRoot = beforeR1 || beforeUi;
-const server = await startServer(beforeRoot ? { rootPath: beforeRoot } : undefined);
+let server = await startServer(beforeRoot ? { rootPath: beforeRoot } : undefined);
 const origin = 'http://127.0.0.1:' + server.address().port;
 const browser = spawn(executable, [
   ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows',
@@ -727,6 +727,7 @@ try {
       const board = value?.boards['step04-stages-3'];
       return board?.rows.length ? value : null;
     })()`, 'campaign storage');
+    await when('document.querySelector("#result-lines").textContent.includes("記録更新済み")', 'campaign commit acknowledged by result');
     assert.equal(records.boards['step04-stages-3'].stageTwo, true);
     assert.equal(records.boards['step04-stages-3'].rows.length, 1);
     assert.equal(records.boards['step04-stages-3'].rows[0].score, liveEnd.combat.score);
@@ -741,6 +742,10 @@ try {
     await when('gwDiagnostics.snapshot().stage.phase === "road" && gwDiagnostics.snapshot().combat.life === 4', 'actual result retry');
     pass('Live browser campaign progression, terminal result and retry with CDP keyboard events');
     if (process.env.GW_PRACTICE_LONG === '1') {
+      const port = server.address().port;
+      server.closeAllConnections();
+      await new Promise(resolve => server.close(resolve));
+      server = await startServer({ port });
       await send('Page.reload');
       await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().phase === "title" && !document.querySelector("#start").disabled', 'reloaded campaign title');
       await click('open-practice');
@@ -776,7 +781,7 @@ try {
       assert.equal(end.combat.result.reason, 'practice-clear', 'practice 2 ends after its own boss');
       assert.deepEqual(await page('JSON.parse(localStorage.getItem("groooovy-witch:records:v1"))'), records);
       await screenshot('practice-2-result.png');
-      await writeFile(join(evidence, 'live-storage.json'), JSON.stringify({ records, practiceStart: {
+      await writeFile(join(evidence, 'live-storage.json'), JSON.stringify({ records, serverRestart: true, origin, practiceStart: {
         stats:practiceStart.combat, stage:practiceStart.stage.stage, seed:practiceStart.stage.seed
       }, practiceEnd: { result:end.combat.result, hits:end.combat.hits, hash:end.hash, elapsed:Date.now()-practiceWall, safetyResumes } }, null, 2) + '\n');
       pass('Real campaign storage and reload unlock, real Stage 2 practice clear, records unaffected by practice');

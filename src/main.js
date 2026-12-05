@@ -76,7 +76,7 @@ window.addEventListener('storage', event => { if (event.key === recordsKey) save
 let visualOptions;
 let layout;
 let pad;
-let inputMode;
+let inputMode = saves.settings().mode;
 let runMode = diagnosticEntry ? 'diagnostic' : 'campaign';
 let runFixture = diagnosticEntry ? fixture.value : 'stages';
 let tutorialIndex = 0;
@@ -107,7 +107,7 @@ const running = () => state.phase === 'running';
 const production = () => runMode !== 'diagnostic' || runFixture === 'stages';
 
 function applySettings(values) {
-  mode.value = inputMode = values.mode;
+  mode.value = values.mode;
   size.value = values.size;
   opacity.value = values.opacity;
   musicVolume.value = values.music;
@@ -243,7 +243,7 @@ function tick() {
   const input = resolveInput(keyboard.snapshot(), pad, touchInput, inputMode, bombPending);
   attackHeld = input.attack;
   bombPending = false;
-  const progress = simulation.advance(input);
+  const progress = runMode === 'tutorial' ? simulation.advance(input, inputMode) : simulation.advance(input);
   if (production()) {
     const previous = observed;
     observed = simulation.snapshot();
@@ -280,13 +280,26 @@ function finishResult(snapshot) {
   resultInfo = info;
   storageStatus = runMode === 'campaign' ? '記録を照合中…' : '練習結果・記録対象外';
   if (runMode === 'campaign') queueMicrotask(async () => {
-    const stored = await saves.record(info);
-    if (resultInfo !== info) return;
-    const place = saves.board().rows.findIndex(row => row.runId === info.runId) + 1;
-    storageStatus = (place ? 'TOP10 第' + place + '位' : 'TOP10 圏外') +
-      (stored ? '／記録更新済み' : '／保存不可・セッション内のみ');
+    showRecordStatus(info, await saves.record(info));
   });
 }
+
+function showRecordStatus(info, stored) {
+  if (resultInfo !== info || info?.mode !== 'campaign') return;
+  const place = saves.board().rows.findIndex(row => row.runId === info.runId) + 1;
+  storageStatus = (place ? 'TOP10 第' + place + '位' : 'TOP10 圏外') +
+    (stored ? '／記録更新済み' : '／記録の保存を確認できません');
+}
+
+byId('retry-records').addEventListener('click', async event => {
+  if (running() || confirmation) return;
+  const button = event.currentTarget;
+  const info = resultInfo;
+  button.disabled = true;
+  const stored = await saves.retryRecords();
+  showRecordStatus(info, stored);
+  button.disabled = false;
+});
 
 function lines() {
   return resultInfo ? resultLines(resultInfo, storageStatus) : [];
@@ -392,6 +405,8 @@ function draw() {
   byId('control-summary').hidden = !formal || !title;
   byId('save-notice').hidden = !formal || !saves.notice();
   setText('save-notice', saves.notice());
+  byId('retry-records').hidden = !formal || !saves.retryNeeded() || Boolean(confirmation);
+  byId('tutorial-mode-note').hidden = state.phase !== 'paused' || runMode !== 'tutorial' || tutorialIndex !== 0;
   byId('result-content').hidden = !result || !resultInfo;
   byId('next-lesson').hidden = !result || !snapshot.tutorial?.complete || tutorialIndex >= lessons.length - 1;
   byId('skip-lesson').hidden = !snapshot.tutorial || tutorialIndex >= lessons.length - 1 || active || result;
@@ -616,7 +631,13 @@ fixture.addEventListener('change', () => {
   }
 });
 function changeInputMode() {
+  const changedMode = inputMode !== mode.value;
   inputMode = mode.value;
+  if (changedMode && state.phase === 'paused' && runMode === 'tutorial' && tutorialIndex === 0) {
+    simulation = createTutorialRun(tutorialIndex, inputMode);
+    simulation.setPaused(true, state.reasons);
+    observed = undefined;
+  }
   gamepad.release();
   state.setReason('disconnect', false);
   clearInputs();

@@ -144,15 +144,89 @@ export async function verifyUi({ page, when, pixels, mouse, press, fingers, send
   await button('#lesson-choices button:first-child');
   await phase('running');
   const layout = await page('gwDiagnostics.snapshot().layout');
+  const field = {id:2,x:layout.view.left+layout.view.width*.55,y:layout.view.top+layout.view.height*.56};
+  const neutral = {id:1,x:layout.pad.x,y:layout.pad.y};
   const touch1 = { id:1,x:layout.pad.x+layout.pad.radius*.65,y:layout.pad.y };
-  await fingers('touchStart',[touch1]);
+  const tutorial = () => page('gwDiagnostics.snapshot().tutorial');
+  const waitTicks = async () => {
+    const start = await page('gwDiagnostics.snapshot().tick');
+    await when(`gwDiagnostics.snapshot().tick >= ${start+12}`, 'twelve movement ticks');
+  };
+  await fingers('touchStart',[neutral,field]);
+  await waitTicks();
+  const neutralBoth = await tutorial();
+  assert.deepEqual(neutralBoth.passed,[]);
+  await fingers('touchMove',[touch1,field]);
   await when('gwDiagnostics.snapshot().tutorial.passed.includes("pad")','touch pad movement');
-  await fingers('touchEnd');
-  await fingers('touchStart',[{id:2,x:layout.view.left+layout.view.width*.55,y:layout.view.top+layout.view.height*.56}]);
+  const padPriority = await tutorial();
+  assert.deepEqual(padPriority.passed,['pad']);
+  await fingers('touchCancel');
+  const position = await page('gwDiagnostics.snapshot().position');
+  await waitTicks();
+  assert.deepEqual(await page('gwDiagnostics.snapshot().position'),position);
+  await fingers('touchStart',[field]);
   await phase('result');
   await fingers('touchEnd');
   assert.deepEqual(await page('gwDiagnostics.snapshot().tutorial.passed'),['pad','field']);
   await askTitle();
+
+  const openMovement = async () => {
+    await button('#open-tutorial');
+    await button('#lesson-choices button:first-child');
+    await phase('running');
+  };
+  const pauseAndSettings = async () => {
+    await press('Escape','Escape');
+    await phase('paused');
+    await settings();
+    assert.equal(await page('document.getElementById("tutorial-mode-note").hidden'),false);
+  };
+  const setMode = value => page(`document.getElementById('mode').value=${JSON.stringify(value)};
+    document.getElementById('mode').dispatchEvent(new Event('change',{bubbles:true}));`);
+  const freshlyPaused = async mode => {
+    const view = await page('gwDiagnostics.snapshot()');
+    assert.equal(view.mode,mode);
+    assert.equal(view.tick,0);
+    assert.equal(view.phase,'paused');
+    assert.deepEqual(view.tutorial.passed,[]);
+    return view.tutorial;
+  };
+  const resumeFromSettings = async () => { await close(); await button('#resume'); await phase('running'); };
+  await openMovement();
+  await fingers('touchStart',[touch1]);
+  await when('gwDiagnostics.snapshot().tutorial.passed.includes("pad")','pad credit before mode change');
+  await fingers('touchEnd');
+  await pauseAndSettings();
+  await setMode('pc');
+  const touchToPc = await freshlyPaused('pc');
+  await screenshot('tutorial-mode-change.png');
+  await resumeFromSettings();
+  await fingers('touchStart',[field]);
+  await waitTicks();
+  await fingers('touchEnd');
+  const touchIgnoredInPc = await tutorial();
+  assert.deepEqual(touchIgnoredInPc.passed,[]);
+  await pauseAndSettings();
+  await setMode('touch');
+  const pcToTouch = await freshlyPaused('touch');
+  await resumeFromSettings();
+  const startTick = await page('gwDiagnostics.snapshot().tick');
+  await held(['KeyD'],`gwDiagnostics.snapshot().tick >= ${startTick+12}`,'keyboard ignored in touch movement');
+  const pcIgnoredInTouch = await tutorial();
+  assert.deepEqual(pcIgnoredInTouch.passed,[]);
+  await pauseAndSettings();
+  await button('#reset-settings');
+  await button('#accept');
+  const settingsReset = await freshlyPaused('pc');
+  await resumeFromSettings();
+  await held(['KeyD'],'gwDiagnostics.snapshot().tutorial.complete','actual keyboard movement after reset');
+  await phase('result');
+  const pcCompleted = await tutorial();
+  assert.deepEqual(pcCompleted.passed,['pc']);
+  assert.equal(await page(`localStorage.getItem('${recordsKey}')`),null);
+  await askTitle();
+  pass('Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count');
+
   await send('Emulation.setTouchEmulationEnabled',{enabled:false});
   await pixels(1280,800,1,false);
   await settings();
@@ -218,6 +292,12 @@ export async function verifyUi({ page, when, pixels, mouse, press, fingers, send
     const originalRAF=requestAnimationFrame;
     window.requestAnimationFrame=callback=>originalRAF(now=>callback(now*3));
     Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('fixture denied'))}});
+    const originalPut=IDBObjectStore.prototype.put;
+    window.failRecordCommit=true;
+    IDBObjectStore.prototype.put=function(value,...args){
+      if(failRecordCommit && this.name==='metadata' && value?.state==='committed') throw new DOMException('Injected commit failure','AbortError');
+      return originalPut.call(this,value,...args);
+    };
   ` });
   await send('Page.reload');
   await startReady();
@@ -230,6 +310,16 @@ export async function verifyUi({ page, when, pixels, mouse, press, fingers, send
   }
   const ending=await page('gwDiagnostics.snapshot().combat.result');
   assert.equal(ending.reason,'game-over');
+  const unconfirmed = await when(`!document.querySelector('#retry-records').hidden &&
+    document.querySelector('#result-lines').textContent.includes('保存を確認できません') &&
+    document.querySelector('#result-lines').textContent`, 'result does not claim an unconfirmed write');
+  assert.doesNotMatch(unconfirmed,/記録更新済み/);
+  await screenshot('record-failure.png');
+  await page('failRecordCommit=false');
+  await button('#retry-records');
+  const confirmed = await when(`document.querySelector('#result-lines').textContent.includes('記録更新済み') &&
+    document.querySelector('#result-lines').textContent`, 'real result retry confirms commit');
+  assert.equal(await page(`JSON.parse(localStorage.getItem('${recordsKey}')).nextSequence`),14);
   await installPad();
   await page('flowPad(13)');
   await page('flowPads=[]');
@@ -252,5 +342,8 @@ export async function verifyUi({ page, when, pixels, mouse, press, fingers, send
   assert.deepEqual(downloaded,Buffer.from(preview,'base64'));
   await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:timing.identifier});
   pass('Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview');
-  return { beforeRecovery, savedSettings, recordsFixture:loaded, ending, exported, preview, downloaded:downloaded.length };
+  const tutorialR1 = { neutralBoth, padPriority, cancellationHeldPosition:true, touchToPc, touchIgnoredInPc,
+    pcToTouch, pcIgnoredInTouch, settingsReset, pcCompleted, campaignStorageUntouched:true };
+  return { beforeRecovery, savedSettings, recordsFixture:loaded, tutorialR1, ending, exported, preview,
+    downloaded:downloaded.length, resultCommit: { unconfirmed, confirmed, nextSequence:14 } };
 }

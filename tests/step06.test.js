@@ -5,6 +5,9 @@ import { evaluation, uiVersion } from '../data/ui.js';
 import { stageRules, stages } from '../data/stages.js';
 import { createPracticeRun } from '../src/game/stage-run.js';
 import { createTutorialRun } from '../src/game/tutorial.js';
+import { resolveInput } from '../src/input/pc.js';
+import { createTouch } from '../src/input/touch.js';
+import { layoutFor } from '../src/render/layout.js';
 import { balanceVersion, createSaves, defaultSettings, normalizeRecords, normalizeSettings, recordsKey, settingsKey } from '../src/storage/saves.js';
 import { resultLines } from '../src/ui/result.js';
 import { actions, readReplays } from './stage-replay.js';
@@ -163,6 +166,130 @@ test('records arriving while a checkpoint write is pending are held for the foll
   assert.deepEqual(fixture.store().board().rows.map(item=>item.runId),['test-1','test-2']);
 });
 
+function faultFixture() {
+  const fixture = fakeStorage();
+  let checkpoint;
+  let revision = 0;
+  let fault;
+  let writes = 0;
+  const setItem = fixture.storage.setItem;
+  fixture.storage.setItem = (key,value) => {
+    if (fault === 'localStorage') throw new DOMException('Injected storage limit','QuotaExceededError');
+    writes++;
+    return setItem(key,value);
+  };
+  const guard = {
+    next: () => `rev-${++revision}`,
+    read: async () => {
+      if (fault === 'read') throw new Error('Injected checkpoint read');
+      return copy(checkpoint ?? null) ?? undefined;
+    },
+    write: async value => {
+      if (fault === value.state) throw new Error('Injected checkpoint write');
+      checkpoint = copy(value);
+    },
+  };
+  return { ...fixture, store: options => fixture.store({ guard, ...options }),
+    fail: phase => { fault = phase; }, checkpoint: () => checkpoint,
+    setCheckpoint: value => { checkpoint = value; }, writes: () => writes };
+}
+
+for (const [phase, state, visible, restored] of [
+  ['prepared','committed',false,false], ['localStorage','prepared',false,true],
+  ['committed','prepared',true,true], [undefined,'committed',true,true],
+]) {
+  test(`restart recovers the exact transaction at ${phase ?? 'after commit'}`, async () => {
+    const fixture = faultFixture();
+    const otherVersion = 'step03-other';
+    const history = { metadata:['opaque'], rows:[] };
+    fixture.data.set(recordsKey,JSON.stringify({ schemaVersion:1,nextSequence:1,boards:{ [otherVersion]:history } }));
+    const source = fixture.store();
+    assert.equal(await source.record(row(1,210000)),true);
+    assert.equal(await source.unlock(),true);
+    assert.equal(await source.record(row(2,450000,0,2)),true);
+    const original = fixture.data.get(recordsKey);
+    fixture.fail(phase);
+    const target = phase ? row(3,100) : row(3,800000);
+    assert.equal(await source.record(target),phase === undefined);
+    assert.equal(fixture.checkpoint().state,state);
+    assert.equal(fixture.data.get(recordsKey) !== original,visible);
+    if (phase === 'localStorage') {
+      assert.equal(await fixture.store().retryRecords(),false);
+      assert.equal(fixture.data.get(recordsKey),original);
+      assert.equal(fixture.checkpoint().state,'prepared');
+    }
+    fixture.fail();
+    const writes = fixture.writes();
+    const restarted = fixture.store();
+    assert.equal(await restarted.retryRecords(),true);
+    assert.equal(fixture.writes()-writes,phase === 'localStorage' ? 1 : 0);
+    const saved = JSON.parse(fixture.data.get(recordsKey));
+    assert.equal(saved.nextSequence,restored ? 4 : 3);
+    assert.equal(restarted.board().rows.some(item => item.runId === target.runId),restored);
+    assert.equal(restarted.board().stageTwo,true);
+    assert.deepEqual(saved.boards[otherVersion],history);
+    if (restored) assert.equal(await restarted.record(target),true);
+    assert.equal(await restarted.record(row(4,900000)),true);
+    assert.equal(JSON.parse(fixture.data.get(recordsKey)).nextSequence,restored ? 5 : 4);
+    assert.equal(await restarted.resetRecords(),true);
+    assert.deepEqual(restarted.board().rows,[]);
+    assert.equal(restarted.board().stageTwo,true);
+    assert.deepEqual(JSON.parse(fixture.data.get(recordsKey)).boards[otherVersion],history);
+  });
+}
+
+test('retry of a committed or pending low score does not allocate another sequence after a different tab recovers', async () => {
+  const fixture = faultFixture();
+  const source = fixture.store();
+  for (let i=1; i<=10; i++) assert.equal(await source.record(row(i,i+300000)),true);
+  fixture.fail('committed');
+  const low = row(11,100);
+  assert.equal(await source.record(low),false);
+  assert.equal(source.retryNeeded(),true);
+  assert.equal(source.board().rows.length,10);
+  fixture.fail();
+  const other = fixture.store();
+  assert.equal(await other.record(row(12)),true);
+  assert.equal(await source.retryRecords(),true);
+  assert.equal(source.retryNeeded(),false);
+  assert.equal(JSON.parse(fixture.data.get(recordsKey)).nextSequence,13);
+  assert.deepEqual(source.board().rows.map(item=>item.runId),Array.from({length:10},(_,i)=>'test-'+(10-i)));
+});
+
+test('legacy matching checkpoint migrates; mismatch, guard failure, and damaged or foreign prepared state fail closed', async () => {
+  const fixture = faultFixture();
+  const source = fixture.store();
+  assert.equal(await source.record(row(1)),true);
+  fixture.setCheckpoint('rev-1');
+  const legacy = fixture.store();
+  assert.equal(await legacy.record(row(2)),true);
+  assert.deepEqual(fixture.checkpoint(),{ version:1,state:'committed',revision:'rev-2' });
+  const baseline = fixture.data.get(recordsKey);
+  fixture.setCheckpoint('rev-9');
+  const mismatch = fixture.store();
+  assert.equal(await mismatch.resetRecords(),false);
+  assert.equal(fixture.data.get(recordsKey),baseline);
+  fixture.setCheckpoint({ version:1,state:'committed',revision:'rev-2' });
+  fixture.fail('read');
+  const blocked = fixture.store();
+  assert.equal(await blocked.record(row(3)),false);
+  fixture.fail();
+  assert.equal(await blocked.retryRecords(),true);
+  fixture.fail('localStorage');
+  assert.equal(await blocked.record(row(4)),false);
+  const prepared = fixture.checkpoint();
+  fixture.fail();
+  const foreign = JSON.stringify({ ...JSON.parse(prepared.base), revision:'different' });
+  for (const [payload,checkpoint] of [[foreign,prepared], ['{broken',prepared], ['{"schemaVersion":2}',prepared],
+    [prepared.base,{ ...prepared, version:2 }], [prepared.base,{ ...prepared, next:'{"schemaVersion":2}' }]]) {
+    fixture.data.set(recordsKey,payload);
+    fixture.setCheckpoint(checkpoint);
+    assert.equal(await fixture.store().retryRecords(),false);
+    assert.equal(fixture.data.get(recordsKey),payload);
+    assert.deepEqual(fixture.checkpoint(),checkpoint);
+  }
+});
+
 test('evaluation thresholds and share numbers agree, with independent completion status', () => {
   const limits=[50000,100000,150000,200000,350000,450000,500000];
   const names=new Set([evaluation(0)]);
@@ -214,11 +341,34 @@ test('practice 2 starts with its own ledger and seed and finishes using the actu
 });
 
 test('tutorial tasks require actual movement, resolved firing, pickup, bomb edges and manual resume', () => {
+  const layout=layoutFor(960,540,100);
+  const touch=createTouch();
+  const keyboard={ motion:{x:1,y:0},attack:0 };
+  const pad={ motion:{x:0,y:0},dpad:{x:0,y:0},attack:0 };
+  const steps = (lesson, mode) => {
+    for(let i=0;i<10;i++) lesson.advance(resolveInput(keyboard,pad,touch.snapshot(layout),mode,false),mode);
+  };
   const movement=createTutorialRun(0,'touch');
-  for(let i=0;i<10;i++) movement.advance({ motion:{x:1,y:0} });
+  const position=movement.snapshot().position;
+  steps(movement,'pc');
+  assert.deepEqual(movement.snapshot().tutorial.passed,[]);
+  touch.start(1,layout.pad,layout);
+  touch.start(2,{ x:300,y:300 },layout);
+  steps(movement,'touch');
+  assert.deepEqual(movement.snapshot().tutorial.passed,[]);
+  touch.move(1,{ x:layout.pad.x + layout.pad.radius*.65,y:layout.pad.y },layout);
+  steps(movement,'touch');
   assert.deepEqual(movement.snapshot().tutorial.passed,['pad']);
-  for(let i=0;i<10;i++) movement.advance({ target:{x:300,y:270} });
+  touch.end(1);
+  const pc=createTutorialRun(0,'pc');
+  steps(pc,'touch');
+  assert.deepEqual(pc.snapshot().tutorial.passed,[]);
+  steps(pc,'pc');
+  assert.deepEqual(pc.snapshot().tutorial.passed,['pc']);
+  steps(movement,'touch');
   assert.equal(movement.snapshot().tutorial.complete,true);
+  assert.notDeepEqual(movement.snapshot().position,position);
+  touch.end(2);
   const fire=createTutorialRun(1,'pc');
   for(const attack of [1,4,2,5,3]){
     for(let i=0;i<25;i++) fire.advance({ attack });

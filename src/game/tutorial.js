@@ -26,12 +26,12 @@ export function createTutorialRun(index, inputMode) {
     (objectives.find(([key]) => !passed.has(key))?.[1] ?? '達成');
 
   return {
-    advance(input) {
+    advance(input, activeMode) {
       if (complete || expired) return false;
       const before = view;
       expired = run.advance(input) === false;
       view = run.snapshot();
-      if (index === 0) {
+      if (index === 0 && activeMode === inputMode && (input.target || input.motion?.x || input.motion?.y)) {
         const method = inputMode === 'pc' ? 'pc' : input.target ? 'field' : 'pad';
         movementTotal[method] += movement(before.position, view.position);
         if (movementTotal[method] >= 24) passed.add(method);

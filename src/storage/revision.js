@@ -1,5 +1,5 @@
-// A Web Lock serializes writers. The checkpoint prevents a renderer with a
-// stale localStorage cache from using an older revision inside that lock.
+// The Web Lock serializes writers. IndexedDB holds one checkpoint, which can
+// also carry an update awaiting its localStorage write or final confirmation.
 const databaseName = 'groooovy-witch:record-revision:v1';
 const checkpointKey = 'last-write';
 
@@ -16,12 +16,13 @@ export function createRevisionGuard() {
         database.onversionchange = () => { database.close(); connection = undefined; };
         resolve(database);
       };
-    });
+    }).catch(error => { connection = undefined; throw error; });
   }
   async function transaction(mode, run) {
     const database = await open();
     return new Promise((resolve, reject) => {
-      const transaction = database.transaction('metadata', mode);
+      const transaction = mode === 'readwrite' ? database.transaction('metadata', mode, { durability: 'strict' })
+        : database.transaction('metadata', mode);
       const request = run(transaction.objectStore('metadata'));
       transaction.oncomplete = () => resolve(request.result);
       transaction.onabort = () => reject(transaction.error);
@@ -30,8 +31,7 @@ export function createRevisionGuard() {
   }
   return {
     read: () => transaction('readonly', store => store.get(checkpointKey)),
-    write: revision => transaction('readwrite', store => revision === undefined
-      ? store.delete(checkpointKey) : store.put(revision, checkpointKey)),
+    write: checkpoint => transaction('readwrite', store => store.put(checkpoint, checkpointKey)),
     next: () => crypto.randomUUID(),
   };
 }

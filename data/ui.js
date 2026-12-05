@@ -1,4 +1,4 @@
-export const uiVersion = 'step06-ui-1';
+export const uiVersion = 'step06-ui-2';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',
@@ -21,7 +21,7 @@ export const evaluation = score => ranks.find(([minimum]) => score >= minimum)?.
 
 export const lessons = [
   { title: '移動', pc: '方向キー・WASD、または標準パッドで移動。',
-    touch: '左パッドで移動して指を離し、次に戦場へ触れて移動。先に置いた指が操作を担当します。' },
+    touch: '左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。' },
   { title: '三方向の魔法', hint: '前・後・上下を順に発射。前と後の同時押し、上下を含む同時押しも試します。' },
   { title: 'RATEと強化', hint: '攻撃を離してRATEを上げ、Fの結晶に近づいて前方魔法を強化。' },
   { title: 'ボム', hint: 'ENEは100から開始。ボムを一度押し、演出終了後にもう一度押してENE不足を確認。' },

@@ -99,6 +99,24 @@ export function normalizeRecords(raw) {
   return { value, blocked };
 }
 
+const parseRecords = raw => raw === null ? { value: empty() } : normalizeRecords(JSON.parse(raw));
+const committed = revision => ({ version: 1, state: 'committed', revision });
+
+function readCheckpoint(checkpoint) {
+  if (checkpoint === undefined || token(checkpoint)) return { revision: checkpoint };
+  if (checkpoint?.version === 1 && token(checkpoint.revision)) {
+    if (checkpoint.state === 'committed') return checkpoint;
+    if (checkpoint.state === 'prepared' && (checkpoint.base === null || typeof checkpoint.base === 'string') &&
+        typeof checkpoint.next === 'string') {
+      const base = parseRecords(checkpoint.base);
+      const next = parseRecords(checkpoint.next);
+      if (!base.blocked && !next.blocked && base.value.revision !== checkpoint.revision &&
+          next.value.revision === checkpoint.revision) return checkpoint;
+    }
+  }
+  throw new Error('Unknown or damaged record checkpoint');
+}
+
 export function createSaves({ openStorage, locks, defaults, changed = () => {},
   guard = typeof window === 'undefined' ? null : createRevisionGuard() }) {
   function read(key, parse, baseline) {
@@ -119,7 +137,9 @@ export function createSaves({ openStorage, locks, defaults, changed = () => {},
   const pending = [];
   const submissions = new Map();
   let currentRecords = records.value;
+  let prepared;
   let queue = Promise.resolve();
+  let retryNeeded = false;
   let sequenceExhausted = false;
   const board = () => currentRecords.boards[balanceVersion] ?? emptyBoard();
 
@@ -156,66 +176,86 @@ export function createSaves({ openStorage, locks, defaults, changed = () => {},
         const row = normalizeRecord({ ...entry.record, sequence: result.nextSequence }, balanceVersion);
         if (!row) continue;
         result.nextSequence++;
+        current.stageTwo ||= row.stage === 2;
         current.rows = rankRecords([...current.rows, row]);
       }
     }
     return result;
   }
 
-  async function readForWrite() {
-    const revision = guard && await guard.read();
+  async function readForWrite(storage) {
+    const checkpoint = guard ? readCheckpoint(await guard.read()) : {};
     for (let attempt = 0; attempt < 9; attempt++) {
-      const fresh = read(recordsKey, normalizeRecords, empty());
+      const raw = storage.getItem(recordsKey);
+      const fresh = parseRecords(raw);
       if (fresh.blocked) throw new Error('Records unreadable');
-      if (!revision || fresh.value.revision === revision) return { fresh, revision };
-      // The previous owner committed under the lock. Wait for the browser to
-      // update this tab's cache, and leave the original intact on timeout.
+      if (checkpoint.state === 'prepared') {
+        if (raw === checkpoint.base || raw === checkpoint.next) {
+          if (raw === checkpoint.base) storage.setItem(recordsKey, checkpoint.next);
+          await guard.write(committed(checkpoint.revision));
+          return { fresh: parseRecords(checkpoint.next), raw: checkpoint.next };
+        }
+      } else if (!guard || fresh.value.revision === checkpoint.revision) return { fresh, raw };
+      // A stale renderer must wait for a matching revision or exact bytes.
       if (attempt < 8) await new Promise(resolve => setTimeout(resolve, 25));
     }
     throw new Error('Record cache has not reached the committed revision');
   }
 
-  function update(entry) {
-    pending.push(entry);
-    currentRecords = apply(records.value);
-    changed();
-    const save = async () => {
+  function synchronize() {
+    queue = queue.then(async () => {
       try {
         if (!locks?.request) throw new Error('Lock unavailable');
         return await locks.request(recordsKey, async () => {
-          const { fresh, revision } = await readForWrite();
+          const storage = openStorage();
+          const { fresh, raw } = await readForWrite(storage);
           records = fresh;
-          sequenceExhausted = false;
+          prepared = undefined;
           const batch = pending.length;
-          const next = apply(fresh.value, pending.slice(0,batch));
-          if (sequenceExhausted) throw new Error('Sequence exhausted');
-          if (guard) {
-            next.revision = guard.next();
-            await guard.write(next.revision);
+          if (batch) {
+            sequenceExhausted = false;
+            const next = apply(fresh.value, pending.slice(0,batch));
+            if (sequenceExhausted) throw new Error('Sequence exhausted');
+            if (guard) next.revision = guard.next();
+            const serialized = JSON.stringify(next);
+            if (guard) {
+              await guard.write({ ...committed(next.revision), state: 'prepared', base: raw, next: serialized });
+              // The journal now owns this batch, including entries outside TOP10.
+              prepared = next;
+              pending.splice(0,batch);
+            }
+            storage.setItem(recordsKey, serialized);
+            if (guard) await guard.write(committed(next.revision));
+            else pending.splice(0,batch);
+            records = { value: next };
+            prepared = undefined;
           }
-          try {
-            openStorage().setItem(recordsKey, JSON.stringify(next));
-          } catch (error) {
-            if (guard) await guard.write(revision);
-            throw error;
-          }
-          records = { value: next };
-          pending.splice(0,batch);
-          currentRecords = pending.length ? apply(next) : next;
+          currentRecords = pending.length ? apply(records.value) : records.value;
+          retryNeeded = false;
           recordMessage = '';
           changed();
           return true;
         });
       } catch {
-        recordMessage = '記録はこのセッション内のみです。保存できませんでした。';
+        const base = prepared ?? records.value;
+        currentRecords = pending.length ? apply(base) : base;
+        retryNeeded = true;
+        recordMessage = '記録の保存を確認できません。データを保持したまま再試行できます。';
         changed();
         return false;
       }
-    };
-    queue = queue.then(() => pending.length ? save() : true);
+    });
     return queue;
   }
 
+  function update(entry) {
+    pending.push(entry);
+    currentRecords = apply(prepared ?? records.value);
+    changed();
+    return synchronize();
+  }
+
+  if (guard) synchronize();
   return {
     settings: () => settings.value,
     writeSettings,
@@ -227,7 +267,9 @@ export function createSaves({ openStorage, locks, defaults, changed = () => {},
       return Array.isArray(rows) ? rankRecords(rows.map(row => normalizeRecord(row, version)).filter(Boolean)) : [];
     },
     notice: () => [settingMessage, recordMessage].filter(Boolean).join(' '),
-    unlock: () => board().stageTwo ? Promise.resolve(!pending.length) : update({ unlock: true }),
+    retryNeeded: () => retryNeeded,
+    retryRecords: synchronize,
+    unlock: () => board().stageTwo ? queue.then(ok => ok || synchronize()) : update({ unlock: true }),
     record: record => {
       if (!normalizeRecord({ ...record, sequence: 1 }, balanceVersion)) return Promise.resolve(false);
       if (!submissions.has(record.runId)) submissions.set(record.runId, update({ record }));
@@ -235,6 +277,7 @@ export function createSaves({ openStorage, locks, defaults, changed = () => {},
     },
     resetRecords: () => update({ reset: true }),
     reloadRecords() {
+      if (guard) return synchronize();
       const fresh = read(recordsKey, normalizeRecords, empty());
       if (fresh.blocked) {
         recordMessage = 'ほかの画面で変更された記録を読み込めません。';
