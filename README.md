@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜06R1成果承認済み。Step07/07R1/07R2品質候補はChat独立監査でmain統合可、総合PARTIAL。素材 step07-visual-1、自機弾視認性・P001改修。 [最新監査](docs/STEP07R2_CHAT_AUDIT.md) [限定検収](docs/STEP07_DEVICE_CHECK.md)。新検収 `feature/step-07r2-visual-polish` を `31bec785741cfb8d641b4d93f0507d38995cb043`、旧検収 `feature/step-07-final-check` を `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定。人の視覚再検収・物理実機・ホストCIは未確認。CI手動のみ、無課金枠確認まで起動禁止。Step08以降・外部公開/配布禁止。J:\AI\Temp配下を維持。
+Step00〜06R1成果承認済み。Step07/07R1/07R2は総合PARTIAL。D019/D020承認によりStep07R3原作再現性優先・AI先行監査へ移行。 [正式依頼](docs/requests/CODEX-GW-07R3_REQUEST.txt) のA〜C（原作調査・現行AI実プレイ・全117項目差異台帳）を先行し、改修はChat独立監査後。人のR2限定再検収は保留。ゲーム本体は未改修。素材 step07-visual-1、[R2監査](docs/STEP07R2_CHAT_AUDIT.md)。新検収ref `feature/step-07r2-visual-polish` は `31bec785741cfb8d641b4d93f0507d38995cb043`、旧検収ref `feature/step-07-final-check` は `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定。物理実機・ホストCIは未確認。CI無課金枠確認まで起動禁止。Step08以降・外部公開/配布・追加課金禁止。J:\AI\Temp配下を維持。
 
 ## 起動と遊び方
 
@@ -30,7 +30,7 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 ## 診断と検証
 
 - Step 07のUIは `step07-ui-1`。保存に必要なAPIが無い環境でもゲームは開始できる。記録を永続保存できない場合は結果に表示する。
-- Windowsの視覚再検収は [device-check.cmd](device-check.cmd) で開始できる。`127.0.0.1:8766` の隔離ブラウザで自機弾とリュミナを確認し、2項目の結果をローカル保存できる。16音の試聴は任意。 [検収手順](docs/STEP07_DEVICE_CHECK.md)
+- Windowsの視覚再検収（R3のAI先行監査終了まで実施保留）は [device-check.cmd](device-check.cmd) で開始できる。`127.0.0.1:8766` の隔離ブラウザで自機弾とリュミナを確認し、2項目の結果をローカル保存できる。16音の試聴は任意。 [検収手順](docs/STEP07_DEVICE_CHECK.md)
 
 - 診断の直通は `/?fixture=trial`、`/?fixture=arsenal`、`/?fixture=hazards`、`/?fixture=engine`。再現入力は開発者コンソールの `gwDiagnostics.replay()`。
 - `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で現行版の保存済み11試行を再検証できる。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。
