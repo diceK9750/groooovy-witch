@@ -13,6 +13,7 @@ import { verifyR1 } from './assets-r1-browser.js';
 import { verifyUi } from './ui-browser.js';
 import { fixedOrigin, verifyFixedOrigin } from './fixed-origin.js';
 import { measureFormalFrame, verifyLimitedContext } from './quality-browser.js';
+import { verifyVisualR2 } from './visual-r2-browser.js';
 
 const defaults = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -31,6 +32,9 @@ const verifyCompat = process.env.GW_STEP07_COMPAT === '1';
 const verifyProfile = process.env.GW_STEP07_PROFILE === '1';
 let server = await startServer(beforeRoot ? { rootPath: beforeRoot } : undefined);
 const origin = 'http://127.0.0.1:' + server.address().port;
+const visualRoot = process.env.GW_STEP07R2_BASELINE;
+const visualServer = visualRoot && await startServer({ rootPath: visualRoot });
+const visualOrigin = visualServer && 'http://127.0.0.1:' + visualServer.address().port;
 const insecureOrigin = 'http://gw-step07.test:' + server.address().port;
 const browser = spawn(executable, [
   ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows',
@@ -153,6 +157,7 @@ try {
     else if (packet.method === 'Log.entryAdded' && packet.params.entry.level === 'error') errors.push(packet.params.entry.text);
     else if (packet.method === 'Runtime.consoleAPICalled' && packet.params.type === 'error') errors.push(packet.params.args);
     else if (packet.method === 'Network.requestWillBeSent' && !packet.params.request.url.startsWith(origin + '/') &&
+      !(visualOrigin && packet.params.request.url.startsWith(visualOrigin + '/')) &&
       !(verifyCompat && packet.params.request.url.startsWith(insecureOrigin + '/')) &&
       !(process.env.GW_STEP06_FIXED === '1' && packet.params.request.url.startsWith(fixedOrigin + '/')) &&
       !(process.env.GW_PRACTICE_LONG === '1' && packet.params.request.url === 'about:blank') &&
@@ -171,6 +176,11 @@ try {
   const verifyDefeat = process.env.GW_ASSET_R1 === '1' || Boolean(beforeR1);
   const verifyFormal = process.env.GW_STEP06 === '1' || Boolean(beforeUi);
   const verifyFixed = process.env.GW_STEP06_FIXED === '1';
+  if (visualOrigin) {
+    const result = await verifyVisualR2({ page, when, send, origin, beforeOrigin: visualOrigin, evidence, screenshot, press });
+    await writeFile(join(evidence, 'visual-r2.json'), JSON.stringify({ browser: metadata.Browser, ...result }, null, 2) + '\n');
+    pass('Step 07R2 paired snapshots, weapon contrast and hazard priority, timed cap rendering and actual practice');
+  }
   if (verifyCompat) {
     const result = await verifyLimitedContext({ page,when,send,screenshot,pass,insecureOrigin });
     await writeFile(join(evidence,'limited-context.json'),JSON.stringify({ browser:metadata.Browser,...result },null,2)+'\n');
@@ -215,7 +225,7 @@ try {
     await compareBrowserReplays(page, replayMode);
     pass('Actual browser modules match Node on fixed inputs');
   }
-  if (!verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!visualOrigin && !verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
@@ -812,6 +822,8 @@ try {
   if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ id: ++messageId, method: 'Browser.close' }));
   server.closeAllConnections();
   server.close();
+  visualServer?.closeAllConnections();
+  visualServer?.close();
   if (browser.pid && browser.exitCode === null) {
     const exited = new Promise(done => browser.once('exit', done));
     await Promise.race([exited, wait(1000)]);

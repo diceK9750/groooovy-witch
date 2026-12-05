@@ -11,7 +11,7 @@ const repo = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const tempRoot = 'J:\\AI\\Temp';
 const project = join(tempRoot, 'GROOOOVY-WITCH-20261204');
 const endpoint = 'http://127.0.0.1:8766/qa/';
-const ref = 'refs/heads/feature/step-07-final-check';
+const ref = 'refs/heads/feature/step-07r2-visual-polish';
 const smoke = process.argv.includes('--smoke');
 const git = (...args) => {
   const result = spawnSync('git', args, { cwd: repo, encoding: 'utf8', windowsHide: true, timeout: 15000,
@@ -50,7 +50,7 @@ async function launch() {
   if (!executable) throw new Error('インストール済みのChromeまたはEdgeが見つかりません。');
   const stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', dateStyle: 'short', timeStyle: 'medium' })
     .format(new Date()).replaceAll('-', '').replaceAll(':', '').replace(' ', '_');
-  const session = join(project, `CODEX-GW-07R1_${stamp}_device-${randomUUID().slice(0, 8)}`);
+  const session = join(project, `CODEX-GW-07R2_${stamp}_device-${randomUUID().slice(0, 8)}`);
   const server = await startDeviceServer({ port: 8766, session, commit });
   try {
     await mkdir(session);

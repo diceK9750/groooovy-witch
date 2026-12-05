@@ -79,6 +79,11 @@ try {
   assert.equal((await fetch(qa + '/qa/result', { method: 'POST', body: '{}', headers: {
     Origin: qa, 'Content-Type': 'application/json',
   } })).status, 400);
+  for (const answers of [{ visibility: 'PASS', character: '良い' },
+    { visibility: '良い', character: '良い', bgm: '良い' }]) {
+    assert.equal((await fetch(qa + '/qa/result', { method: 'POST', body: JSON.stringify({ answers, comment: '' }),
+      headers: { Origin: qa, 'Content-Type': 'application/json' } })).status, 400);
+  }
   assert.deepEqual(await reportFiles(), []);
   const { tracks } = await (await fetch(qa + '/qa/session.json')).json();
   assert.deepEqual(tracks.map(track => track.id), ['m001', 'm002', 'm003', 'm004', ...Array.from({ length: 12 },
@@ -125,8 +130,12 @@ try {
   assert.equal(await check(`document.querySelector('#verified').title`), commit);
   assert.equal(await check(`localStorage.getItem(${JSON.stringify(recordKey)})`), null);
   assert.equal((await check(audioState)).src, null);
-  assert.deepEqual(await check(`[...document.querySelectorAll('select')].map(item => item.value)`), Array(5).fill('未確認'));
+  assert.deepEqual(await check(`[...document.querySelectorAll('select')].map(item => [item.name, item.value])`),
+    [['visibility', '未確認'], ['character', '未確認']]);
+  assert.equal(await check(`document.getElementById('audio-options').open`), false);
   await screenshot(page, 'qa-ready.png');
+  await click('#audio-options > summary');
+  assert.equal(await check(`document.getElementById('audio-options').open`), true);
 
   const started = async id => {
     return until(async () => {
@@ -208,15 +217,15 @@ try {
   await page('Page.bringToFront');
 
   assert.deepEqual(await reportFiles(), []);
-  await check(`document.querySelector('[name="bgm"]').value = '良い'; document.querySelector('[name="visibility"]').value = '問題あり';
+  await check(`document.querySelector('[name="visibility"]').value = '問題あり';
     document.querySelector('#comment').value = '合成試験のみ';`);
   await click('#save');
   await until(() => check(`document.querySelector('#report-status').textContent.includes('このPCに保存')`), 'local report saved');
   const [result] = await reportFiles();
   const report = await readFile(join(session, result), 'utf8');
-  assert.ok(report.includes(commit) && report.includes('BGMの聴感・ループ　良い') && report.includes('見やすさ　問題あり') &&
-    report.includes('効果音の識別・音量　未確認') && report.includes('合成試験のみ'));
-  assert.doesNotMatch(report, /PASS|synthetic-normal-only/);
+  assert.ok(report.includes(commit) && report.includes('自機弾の視認性　問題あり') &&
+    report.includes('主人公リュミナのデザイン　未確認') && report.includes('合成試験のみ'));
+  assert.doesNotMatch(report, /PASS|synthetic-normal-only|BGM|効果音|難度/);
   await screenshot(page, 'qa-result.png');
   await click(select('m004', 'full'));
   await started('m004');

@@ -6,6 +6,8 @@
 
 組み込み版 **step05-art-audio-2**（CODEX-GW-05R1）はB01/B02撃破8枠の表示、境界の発音順、模擬ゲームパッドでの音量更新を修正。下記は同じ27採用ファイルと原寸フレームの台帳。 [R1検証](STEP05R1_VERIFICATION.md)
 
+現行候補 **step07-visual-1**（CODEX-GW-07R2）はP001の28枠を更新した。旧 `actors.png` は54,364 bytes、SHA-256 `c1987a78d8962b8b4113f51caf19ab9374b831e348a8241466d48290d9513fc2`。P001セル外のRGBA、フレーム索引、その他26ファイルは基準と一致。W001〜009は既存 `magic.png` を使い、描画だけを調整した。 [比較と再生成](STEP07R2_VERIFICATION.md)
+
 PNG原寸の生成は `python scripts/art-workshop.py --sheet tests/evidence/step05/contact-sheet.png`。フレームの絶対rectは `data/asset-frames.js`。音源生成は `python scripts/audio-workshop.py`。PCM WAV原本は同コマンドの `--pcm-dir` で再生成。
 
 |ID|実装ID・用途|相対パス|実寸・状態・アンカー／音声形式・ループ|
@@ -81,7 +83,7 @@ PNG原寸の生成は `python scripts/art-workshop.py --sheet tests/evidence/ste
 
 |相対パス|Bytes|SHA-256|
 |---|---:|---|
-|`assets/art/actors.png`|54364|`c1987a78d8962b8b4113f51caf19ab9374b831e348a8241466d48290d9513fc2`|
+|`assets/art/actors.png`|55207|`d33f1cd9aa7c33cce4900462443b2bb49e8b7d811a3fcab198229029be9e325b`|
 |`assets/art/bg1-1.png`|3596|`55402ed10d2b12ae32ee72d136690250898b9c92d254662647458a5c9cc5d606`|
 |`assets/art/bg1-2.png`|3292|`3f89ea31f0f6817597ae1b85699f7481a2405ffaed54062577cdcba4ee4b1d42`|
 |`assets/art/bg1-3.png`|3989|`8db0555cc104d5b61f83a32ff3314b0fd64f61b84edbc2d1a2f49a35afdd3767`|
@@ -111,7 +113,7 @@ PNG原寸の生成は `python scripts/art-workshop.py --sheet tests/evidence/ste
 
 個々の画像IDは表の共有atlasを参照し、配信ファイルのSHA-256に対応する。状態順序と範囲は実フレーム表に記載。前回の文章設計はGit履歴と [Step 01素材設計](STEP01_ASSET_DESIGN.md) に収録。
 
-[機械検査JSON](../tests/evidence/step05/asset-audit.json) · [コンタクトシート](../tests/evidence/step05/contact-sheet.png) · [採用・未検証と性能](STEP05_VERIFICATION.md)
+[Step 05当時の機械検査JSON](../tests/evidence/step05/asset-audit.json) · [Step 05当時のコンタクトシート](../tests/evidence/step05/contact-sheet.png) · [採用・未検証と性能](STEP05_VERIFICATION.md)
 
 ## Step 06 UI要素
 

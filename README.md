@@ -30,7 +30,7 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 ## 診断と検証
 
 - Step 07のUIは `step07-ui-1`。保存に必要なAPIが無い環境でもゲームは開始できる。記録を永続保存できない場合は結果に表示する。
-- Windowsで操作感と聴感を検収するには [device-check.cmd](device-check.cmd) を開く。`127.0.0.1:8766` の隔離ブラウザで16音の一括試聴、既存ゲームの操作、結果のローカル保存を行える。 [実機の検収手順](docs/STEP07_DEVICE_CHECK.md)
+- Windowsの視覚再検収は [device-check.cmd](device-check.cmd) で開始できる。`127.0.0.1:8766` の隔離ブラウザで自機弾とリュミナを確認し、2項目の結果をローカル保存できる。16音の試聴は任意。 [検収手順](docs/STEP07_DEVICE_CHECK.md)
 
 - 診断の直通は `/?fixture=trial`、`/?fixture=arsenal`、`/?fixture=hazards`、`/?fixture=engine`。再現入力は開発者コンソールの `gwDiagnostics.replay()`。
 - `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で現行版の保存済み11試行を再検証できる。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。

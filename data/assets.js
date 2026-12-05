@@ -1,4 +1,4 @@
-export const assetVersion = 'step05-art-audio-2';
+export const assetVersion = 'step07-visual-1';
 
 export const artFiles = ['actors', 'bosses', 'magic', ...[1, 2].flatMap(stage =>
   [1, 2, 3, 4].map(layer => 'bg' + stage + '-' + layer))];

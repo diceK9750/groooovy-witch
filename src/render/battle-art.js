@@ -4,7 +4,8 @@ import { attackFamily } from '../../data/combat.js';
 
 const { width, height, hudHeight } = engine.world;
 const layerRates = [.12, .30, .60, 1].map(rate => rate * 36 / engine.time.hz);
-const weaponColors = { F: '#ffd090', R: '#94f2d9', V: '#d0b5fd' };
+// Atlas cells include transparent padding. These footprints only affect the drawn point shots.
+const pointArtSize = { F1: [19, 16], F2: [19, 17], R1: [19, 17], R2: [18, 17], R3: [16, 16], V1: [16, 16] };
 const playerAttacks = { F: 'front', R: 'rear', V: 'vertical' };
 const pendingEffectLimit = 50;
 
@@ -187,18 +188,22 @@ export function createBattleArt(ctx, bank) {
 
   function projectiles(view) {
     for (const effect of view.effects) {
-      const color = weaponColors[effect.weapon[0]];
       if (effect.kind === 'beam') {
         const ends = [effect, { x: effect.endX, y: effect.y }];
-        line(ends, effect.width, '#6d435edd');
-        line(ends, effect.width * .65, color);
+        line(ends, effect.width, '#50354bd9');
+        line(ends, effect.width * .65, '#f4b76b');
         line(ends, Math.min(4, effect.width), '#fff1d7');
-      } else ellipse(effect.x, effect.y, effect.radius, effect.radius, '#d0b5fdad');
+      } else ellipse(effect.x, effect.y, effect.radius, effect.radius, '#bdc2f0c7');
     }
     for (const shot of view.shots) {
-      const size = shot.band ?? [shot.radius * 2, shot.radius * 2];
+      const size = shot.band ?? pointArtSize[shot.weapon] ?? [shot.radius * 2, shot.radius * 2];
       const angle = shot.band ? 0 : Math.atan2(shot.vy, shot.vx) + (shot.weapon[0] === 'R' ? Math.PI : 0);
       sprite(shot.weapon, 'flight', 0, shot.x, shot.y, size, angle);
+      if (shot.band) {
+        const width = Math.round(shot.band[0] * .45);
+        ctx.fillStyle = shot.weapon === 'V3' ? '#eee3ff' : '#d7bdf8';
+        ctx.fillRect(Math.round(shot.x - width / 2), Math.round(shot.y) - 1, width, 2);
+      }
     }
     for (const item of view.items) {
       ellipse(item.x, item.y, item.radius, item.radius, '#8cd6bc99');

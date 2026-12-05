@@ -13,8 +13,7 @@ const tracks = [
       upgrade: '強化', rate: 'RATE上昇', insufficient: 'ボム不足', kill: '敵撃破', start: '開始', result: '結果' }[key] })),
 ];
 const questions = {
-  bgm: 'BGMの聴感・ループ', se: '効果音の識別・音量', visibility: '弾・予兆・文字の見やすさ',
-  control: '移動の操作感・手順の分かりやすさ', difficulty: '短い練習で感じた難度',
+  visibility: '自機弾の視認性', character: '主人公リュミナのデザイン',
 };
 const choices = ['未確認', '良い', '問題あり'];
 const json = 'application/json; charset=utf-8';
@@ -38,7 +37,8 @@ async function saveReport(request, response, session, commit) {
     response.writeHead(400).end();
     return;
   }
-  if (!input?.answers || typeof input.comment !== 'string' || input.comment.length > 500 ||
+  if (!input?.answers || Object.keys(input.answers).length !== Object.keys(questions).length ||
+      typeof input.comment !== 'string' || input.comment.length > 500 ||
       !Object.keys(questions).every(key => choices.includes(input.answers[key]))) {
     response.writeHead(400).end();
     return;
@@ -46,7 +46,7 @@ async function saveReport(request, response, session, commit) {
   const time = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Tokyo', dateStyle: 'short', timeStyle: 'medium',
   }).format(new Date());
-  const lines = ['GROOOOVY WITCH!!! Step 07R1 人による検収', `記録時刻 ${time} JST`, `検収コミット ${commit}`,
+  const lines = ['GROOOOVY WITCH!!! Step 07R2 視覚再検収', `記録時刻 ${time} JST`, `検収コミット ${commit}`,
     ...Object.entries(questions).map(([key, label]) => `${label}　${input.answers[key]}`)];
   const comment = input.comment.trim();
   if (comment) lines.push('', 'コメント', ...comment.split(/\r\n?|\n/).map(line => '  ' + line));
