@@ -1,0 +1,117 @@
+{
+  "implementationCommit": "32295b49cc52305b9ad2652b32a9958259ffcde5",
+  "files": {
+    "before-title-pad.json": {
+      "bytes": 136,
+      "sha256": "edcd05a70acd7f6622ebcfb941d0227394ce3a493f65edd68999200da89da4e4"
+    },
+    "before-title-pad.png": {
+      "bytes": 61384,
+      "sha256": "d89e15d3a691177a90d7016279bc754ad7706af8e6de5a86ad55bb56fefedc00"
+    },
+    "chrome-headless.json": {
+      "bytes": 7996,
+      "sha256": "eb95ba330057de992e198b9f2c7c72fcee342bfd85d2611bb476ae8ec53f8de0"
+    },
+    "chrome-normal.json": {
+      "bytes": 7995,
+      "sha256": "c1c7ec2444673e65b3aa99108a966e63dccc4331cc5e91b9054aa732aa7d5eb5"
+    },
+    "edge-headless.json": {
+      "bytes": 7992,
+      "sha256": "b0f044c7412a9099b0a558e6886ee259bf41e64adb7ddccb53117372eebadc05"
+    },
+    "export-result.png": {
+      "bytes": 132771,
+      "sha256": "683a998abdb12afc379230b2dcb9b25e12e7cf6ed9f9c79aca2b5b3e2be8ec06"
+    },
+    "fixed-origin.json": {
+      "bytes": 1300,
+      "sha256": "8db7522adf1148f86a8b6f536d19fd7d368ec0132f5551a7174eb815588c7029"
+    },
+    "fixed-restored.png": {
+      "bytes": 41372,
+      "sha256": "2acdf15f47d785a8aff3c6da476672b2bf51c3ea6605026843635f92b1f43145"
+    },
+    "live-campaign-record.json": {
+      "bytes": 1192,
+      "sha256": "acbf2e8fa944ce22da8353c5e75c4eab7a313b32e8346154c960fad5231180f1"
+    },
+    "live-hud.png": {
+      "bytes": 36177,
+      "sha256": "54d7a26abca4acee24f702e66ff92de20e5f401b9f8364eb39c9a6cf555ab8e4"
+    },
+    "live-native-metrics.json": {
+      "bytes": 3464,
+      "sha256": "beee2eca8c4bc56359832c97f91202e68fab2632b6967be3092daccd95960849"
+    },
+    "live-native-result.png": {
+      "bytes": 84452,
+      "sha256": "75c9c39c0da61003ac914ab90bb8feb97b88c0965a9eaede9c62c8c1632da0c1"
+    },
+    "live-performance.json": {
+      "bytes": 3457,
+      "sha256": "f67d78f0adf7c9f814b341596b4763177624e153546bc89b174ac85eb38a4a79"
+    },
+    "live-record.png": {
+      "bytes": 74822,
+      "sha256": "542f34141adb1835f22589846fda6ff95d0f5c838dcd272df7c7a6fe3adfdec2"
+    },
+    "live-result.png": {
+      "bytes": 90491,
+      "sha256": "71e37a29cf66f7024a7200b5d86b06212210578f38f7cefbc360960952ec5377"
+    },
+    "live-storage.json": {
+      "bytes": 2070,
+      "sha256": "a93e3758f9962442b3fe19a04c01cf29c917061108c2790915314fbac73abda2"
+    },
+    "live-transition.png": {
+      "bytes": 35379,
+      "sha256": "93e42e169ee2a544cf604d05eaff68e1fc06cb201b749cc28d479bb0728b7b2a"
+    },
+    "pause.png": {
+      "bytes": 59329,
+      "sha256": "4a5026730c25cf7423bb3f6d55dd2273bd5264908f1b612447755fbd675807d3"
+    },
+    "practice-2-result.png": {
+      "bytes": 92808,
+      "sha256": "0f676444b469d0f1f5f501a998ee5df225f0aeceab83ef4831710c3f321908d8"
+    },
+    "practice-locked.png": {
+      "bytes": 59148,
+      "sha256": "ef13ed28d86221d68b3aa6b45049e6662f6392d16c0f996356939eea8bd07aa2"
+    },
+    "records.png": {
+      "bytes": 98674,
+      "sha256": "6e02db72250d6b840c3213b83765df7db1254df78fba71fa55102b9c00085bad"
+    },
+    "result-card.png": {
+      "bytes": 81613,
+      "sha256": "aa1464a3f4f24c5a9e3dee69cbb3d7a49fb5f99ce93d90b8086384bf6122f036"
+    },
+    "small-settings.png": {
+      "bytes": 58901,
+      "sha256": "f4d8ae1e7b3b7b573b1b2e0ead1e2ded77e677f2a554ccfca37d8669005bd3c7"
+    },
+    "storage-warning.png": {
+      "bytes": 202266,
+      "sha256": "64dd7c4dfe9213c3708ce3144f58813201485b2eadb1aca5ba5a0179982865b6"
+    },
+    "title-pad-recovery.png": {
+      "bytes": 487243,
+      "sha256": "1e8e056a053d0187c8b1925939c2baae9645f5f5ccd5d19402f88706bd8cd9ae"
+    },
+    "title.png": {
+      "bytes": 473123,
+      "sha256": "4b665c11bebe1ba8019395881e0d51091fd8625abf2e40e2b87cf2b8e73fd470"
+    },
+    "tutorial.png": {
+      "bytes": 39396,
+      "sha256": "028375959c1ed5f60c6af2cb9d7b6f551494a83dc9cc06d33dd19e47583733bd"
+    },
+    "unlocked-practice.png": {
+      "bytes": 57411,
+      "sha256": "ae07bbd3c034f02f3fe417d36254f75e6789d291a729a54ffc61ce852ba100bc"
+    }
+  }
+}

@@ -85,3 +85,9 @@ GitHubから添付なしでR1 RESULTを直接取得。初回feature a568a5511267
 ## 最新状態：Step06承認・実行依頼（同期v1.2.16、2026-12-05 JST）
 Step00〜05R1の実装/検証/独立監査/main統合成果をユーザー承認済み。承認基盤 a3bd741aac9b8284a46156eba8689233f0ae2b66、戦闘step04-stages-3、組み込みstep05-art-audio-2、素材27、8 PASS/4 PARTIAL、Chat独立18/18。聴感・物理機器・原作実測・人間難度等は未検証維持、後続へ繰越。D015/D016でStep06のみ承認。
 Chatが [正式依頼](requests/CODEX-GW-06_REQUEST.txt) を策定。UI001–010、本番と非本番隔離、練習解放、版別TOP10/設定/結果コピーPNG、保存schema/例外/競合、通常固定origin（既存自動portの保存分離を解消）、タイトルpad復旧、旧106/15/11全回帰。正式UI/保存/練習実装は未実施。次担当Codex、最新main取得→feature/step-06-ui-storage で制作・全検証→Private push/RESULT→停止。完了時ユーザーに結果確認を案内、直接取得標準。Chat独立監査までmain統合禁止。Step07以降・外部公開/配布・CI・追加課金禁止。基準工程到達6/9（工数/完成率ではない）。
+
+## 最新状態：Step 06 Windows実装・検証（同期v1.2.16）
+
+承認main `9d17041b8decc73115b99bc4cc4a65f0e085edd5` をfast-forward同期し、専用 `feature/step-06-ui-storage` で06A正式UI、06Bチュートリアル・練習、06Cローカル保存と結果、06D統合回帰、06E受入検証、06F証拠・RESULTを実施。検証対象 `32295b49cc52305b9ad2652b32a9958259ffcde5`、UI `step06-ui-1`。戦闘 `step04-stages-3`、素材 `step05-art-audio-2`、素材27件、承認SPEC117項目、旧入力と過去の証拠を保全。タイトルのパッド復旧、固定URLの通常CLI再起動、記録の複数タブ競合と保存復元を検証。
+
+総合PARTIAL（11 PASS、1 PARTIAL）。Node116/116、固定15/15、旧11入力一致、Node対Chrome・Edge各184,989状態一致。通常速度の本編1,408,476点・被弾0、再読み込み後の練習2は927,447点・被弾0でクリア。物理iOS/Android/PS/Xbox・実機性能・聴感はNOT_RUN。次担当はChatGPT Chatの独立監査とmain統合可否の判断。終了HEAD、Private pushと読戻しはWindows版に追記。 [RESULT](results/CODEX-GW-06_RESULT.txt) [検証](STEP06_VERIFICATION.md) [証拠SHA-256](../tests/evidence/step06/sha256.json)

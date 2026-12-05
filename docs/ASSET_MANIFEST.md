@@ -112,3 +112,30 @@ PNG原寸の生成は `python scripts/art-workshop.py --sheet tests/evidence/ste
 個々の画像IDは表の共有atlasを参照し、配信ファイルのSHA-256に対応する。状態順序と範囲は実フレーム表に記載。前回の文章設計はGit履歴と [Step 01素材設計](STEP01_ASSET_DESIGN.md) に収録。
 
 [機械検査JSON](../tests/evidence/step05/asset-audit.json) · [コンタクトシート](../tests/evidence/step05/contact-sheet.png) · [採用・未検証と性能](STEP05_VERIFICATION.md)
+
+## Step 06 UI要素
+
+UI版 `step06-ui-1`。DOM、CSS、CanvasのUIを案件用に制作し、タイトルと結果カードでは承認済みの背景とP001を再利用した。新規の画像、音源、外部素材、外部フォントは0件。承認済みPrivate repo内で使用する。下表のUIはWindows Chrome・Edgeの実画面と操作試験で確認。物理機器での表示・操作はStep07。
+
+|ID|要素|DOM／生成コード|
+|---|---|---|
+|UI001|タイトルロゴ、リュミナ、月夜の庭園|`#heading`、`#title-art`、`#title-character`、`styles/winter-ui.css`|
+|UI002|タイトルの主操作と各画面への入口|`#run-actions`、`#hub-actions`、`src/ui/screens.js`|
+|UI003|戦闘HUDとENE境界|`#flight-hud`、`#energy-meter`、`src/ui/hud.js`|
+|UI004|入力案内・タッチ操作|`#instructions`、`#control-summary`、`#touch-controls`、`src/main.js`|
+|UI005|ポーズと再開|`#pause`、`#resume`、`#status`、`src/main.js`|
+|UI006|実操作チュートリアル|`#tutorial-pane`、`data/ui.js`、`src/game/tutorial.js`|
+|UI007|練習選択と第2面のロック|`#practice-pane`、`src/ui/screens.js`|
+|UI008|リザルト、コピー、PNG|`#result-content`、`src/ui/result.js`|
+|UI009|版別ローカルTOP10|`#records-pane`、`src/ui/screens.js`|
+|UI010|設定、確認、保存と入力の警告|`#settings-pane`、`#confirm`、`#save-notice`、`#pad-recovery`|
+
+|UI主要ソース|SHA-256（検証commitのGitファイル内容）|
+|---|---|
+|`index.html`|`1e0c71109551dd078c26853c14cc9b27b08612d08ea7fd1c652cedd43fa047db`|
+|`styles/winter-ui.css`|`2d974ec274b0d58f7d9eff37f12aaf2ef51a1c023eb28644ed2bd5079feb2778`|
+|`src/ui/screens.js`|`ecc07130796d39e2c23e440b242549dfc921601ec26cc2564867c716e58473d3`|
+|`src/ui/hud.js`|`772e465802a29d4a8bb3836e15096e9fd90ace89b2cf096533edad48781f52e2`|
+|`src/ui/result.js`|`f1a842602aa3d8b3d14f304f8072ce7b4bf5a494dfeadc888d17a4ac4a62139e`|
+
+[Step 06 UI検証とスクリーンショット](STEP06_VERIFICATION.md)

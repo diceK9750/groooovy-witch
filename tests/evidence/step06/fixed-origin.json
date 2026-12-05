@@ -1,0 +1,53 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "fixedOrigin": "http://127.0.0.1:8765",
+  "initial": {
+    "mode": "pc",
+    "music": 35,
+    "oldRecords": null
+  },
+  "restored": {
+    "music": 61,
+    "reduced": true,
+    "records": {
+      "schemaVersion": 1,
+      "nextSequence": 2,
+      "boards": {
+        "step04-stages-3": {
+          "stageTwo": true,
+          "rows": [
+            {
+              "runId": "fixed-origin-test",
+              "mode": "campaign",
+              "balanceVersion": "step04-stages-3",
+              "uiVersion": "step06-ui-1",
+              "assetVersion": "step05-art-audio-2",
+              "sequence": 1,
+              "reason": "all-clear",
+              "stage": 2,
+              "tick": 22222,
+              "score": 511205,
+              "hits": 1,
+              "kills": 90,
+              "bombs": 2,
+              "maxRate": 192000,
+              "visited": [
+                true,
+                true
+              ],
+              "cleared": [
+                true,
+                true
+              ],
+              "evaluation": "銀河の魔女"
+            }
+          ]
+        }
+      },
+      "revision": "6525d57f-67ab-44cb-b274-5b5504f60047"
+    }
+  },
+  "busyExit": 1,
+  "settingsOriginalPreserved": true,
+  "alternateOriginIsolated": true
+}

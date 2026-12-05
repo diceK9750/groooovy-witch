@@ -1,0 +1,51 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-06
+同期版：v1.2.16
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：06 正式UI・チュートリアル・練習・ローカル記録と設定保存
+ChatGPT Chat：Step00〜05R1成果承認済み、Step05独立監査とmain統合確認。D015/D016でStep06承認。
+Codex：Windowsで承認main同期、正式UI001〜010・各モード・保存・固定起動・復旧を実装し再検証。
+状態：PARTIAL（11 PASS、1 PARTIAL）。物理機器・聴感等は承認済み繰越。main統合はChat独立監査待ち。
+成果版：SPEC v1.2（117項目）／戦闘 step04-stages-3／素材組み込み step05-art-audio-2／UI step06-ui-1。
+検証：Node116/116・固定15/15・旧11入力完全一致、クロス各184989状態。3ブラウザ構成各旧15・素材4・R1機能2・Step06機能4。通常速度本編全クリア1408476点・被弾0、再読み込み後の練習2を927447点・被弾0で完走。固定URL再起動・複数タブ・素材27SHA-256照合済み。
+最先行AI：Codex（Step06実装・回帰・記録）
+次担当・作業：ChatGPT Chat／GitHubのPrivate featureからRESULT・検証・証拠を取得し、独立監査とmain統合可否を判断。
+同期判定：承認基盤と最新mainの文書差分を照合し、featureで実装・回帰。push後の終了HEADと読戻しはWindows版に追記。
+
+【同期・Git】
+Windows J:\Codex\groooovy-witch、repo diceK9750/groooovy-witch Private、Pages無効、既存認証diceK9750、origin https://github.com/diceK9750/groooovy-witch.git。
+開始HEAD 8a472d73c3f836bc8e2dfa87befd5a30fe7688aa、未追跡含めclean。承認基盤 a3bd741aac9b8284a46156eba8689233f0ae2b66 からは承認関連文書7件。最新main 9d17041b8decc73115b99bc4cc4a65f0e085edd5 へfast-forward後、feature/step-06-ui-storageを作成。検証対象 32295b49cc52305b9ad2652b32a9958259ffcde5。以降は文書・証拠。終了HEAD、remote blob、mainとcleanはWindows版に追記。
+
+【06A／06B UI・モード・入力】
+DOM/CSSと承認素材でUI001–010。正式タイトル／HUD／チュートリアル／練習／記録／設定／ポーズ／結果。サブ画面を戦闘stateから分離。Esc/Bで戻る、A/Enter選択、十字/矢印・Tab。確認は取消側に初期フォーカス、取消で元の操作へ。縦小画面の閲覧と横画面の戦闘条件、Canvasの既存論理座標、危険表示、R1撃破8枠を維持。タイトルで所有パッド切断→開始不可・復旧非表示を実Chromeで再現、タイトル・結果・停止中に選択／キーボード継続へ修正。既存の所有権・中立後再押下、音量input・実gain、全画面拒否、過大stall安全停止を検証。
+チュートリアル5課題は実移動、前/後/上下・同時優先の実発射、RATEとF取得・強化、ボムedge・不足、手動停止復帰。キーボード、タッチ左パッドと戦場追従、スキップ／再挑戦を確認。診断は明示URL。練習1は通常初期値・実第1面、固定入力で10549 tick・458190点で完走し第2面へ移行しない。練習2は独立seed、LIFE4、F/R/V各Lv3、ENE内部100、RATE16.00、score/被弾0。第2面解放は本編の180表示tick完了後の道中到達で保存。非本番・途中放棄はランキング対象外。リトライは新規状態。
+
+【06C 保存・結果】
+通常npm.cmd startはhttp://127.0.0.1:8765/。占有時は終了コード1、先行サーバー維持。同一プロファイルで停止・再起動し設定と記録と解放を復元、別originは独立。テスト用起動は自動空きポート。
+設定 groooovy-witch:settings:v1 は入力方式・サイズ/透明度・BGM/SE/mute/軽減、schemaVersion 1。明示した互換形式だけ読込み、未知版/JSON破損は保全し、例外発生時は状態と通知をセッションに保持。初期化は設定キーのみ。記録 groooovy-witch:records:v1 はschemaVersion 1と戦闘版別TOP10、得点降順→被弾昇順→到達面降順→連番昇順。正本に到達flagを持ち、現行版の記録初期化後も保持。
+通常表示Chromeの試作でWeb Locks単独では12件中6件が消える競合を再現。IndexedDBには改訂IDだけを置き、ロック内のlocalStorage読み戻しで確認してから単一更新。3ブラウザ構成で同originの2書込タブ＋閲覧タブによる12件処理、上位10件、連番13、他タブ更新、到達維持を確認。未対応・改訂不一致等では履歴を保全しセッション運用に切替。
+8称号の各前後境界、全クリアの独立表示、4終了理由、結果一度だけの保存、順位・圏外・保存不可を検証。結果コピー拒否のテキスト代替、960×540 PNGのプレビューと専用一時フォルダへのダウンロードのバイト一致。結果生成・保存はユーザー操作／終了時に限定し外部送信なし。
+
+【06D／06E 検証・性能】
+Windows Node26.14.0で116/116（既存106＋追加10）、固定15/15、旧11入力で結果・得点・被弾・進出・イベント数・hash一致。Chrome 158.0.8127.108、Edge 158.0.4370.61のheadless、Chrome通常表示で各旧15・素材4・R1機能2・新UI機能4、成功試行のconsole/page error、外部通信0。Node対Chrome／Edge固定入力は各184989状態が一致。固定URL再起動、修正前P2の別試験も実施。通常速度のChrome通常表示は1333294点・被弾1・hash ef192131。Chrome headlessの別走行は1408476点・被弾0・tick21457・hash d619840d、進出458146点。361.965秒、21622 rAF間隔の中央値16.70／p95 16.80／p99 16.80ms、250ms以上1・再開1。両ボス撃破8枠、結果即時、実リトライ、記録保存と同プロファイルの再読み込み後の練習2起動を確認。
+同じプロファイルの練習2は927447点、被弾0、tick10603、hash 4a113edc、176.850秒で通常速度完走。開始時の第2面seed 1196896514、前後の本編記録一致を実測。記録連携の初回は再読み込み直後の検証が初期化待ち不足で止まり、待機条件の修正後に完走した。長時間走行の開始後に確定した競合対策は固定URLと新UIの各試験で再検証。
+STEP06_VERIFICATION.mdに試験の時間条件、試作時の問題、設計・履歴の詳細。証拠 tests/evidence/step06/（通常表示・結果・UI・PNG・保存復元のJSONとSHA）。素材27・2682500 bytesのSHA、atlas、戦闘版 step04-stages-3、素材版 step05-art-audio-2、承認SPEC117行/blob bdda012bce9e0d766ae957c330d9cc6fec51e80d、固定15と旧入力gzip SHA-256 d0370fd4bf88914ccf6c15730290b30794512f6a1635a630ccf123cf60b58afe、旧報告/監査/画像を保全。
+
+【06F 判定・引き継ぎ】
+S06-01～10、12 PASS。S06-11 PARTIAL（物理iOS/Android/PS/Xbox・実機性能・聴感はNOT_RUN）。原作実測、人間の難度、他OSも未確認。実施範囲でP0/P1残存なし。正本 docs/results/CODEX-GW-06_RESULT.txt、補足 docs/STEP06_VERIFICATION.md。次担当ChatGPT Chatは独立監査後にmain統合可否を判断。Step06で停止。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-06
+同期版：v1.2.16
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：06 正式UI・チュートリアル・練習・ローカル記録と設定保存
+ChatGPT Chat：Step00〜05R1成果承認済み、Step05独立監査とmain統合確認。D015/D016でStep06承認。
+Codex：Windowsで承認main同期、正式UI001〜010・各モード・保存・固定起動・復旧を実装し再検証。
+状態：PARTIAL（11 PASS、1 PARTIAL）。物理機器・聴感等は承認済み繰越。main統合はChat独立監査待ち。
+成果版：SPEC v1.2（117項目）／戦闘 step04-stages-3／素材組み込み step05-art-audio-2／UI step06-ui-1。
+検証：Node116/116・固定15/15・旧11入力完全一致、クロス各184989状態。3ブラウザ構成各旧15・素材4・R1機能2・Step06機能4。通常速度本編全クリア1408476点・被弾0、再読み込み後の練習2を927447点・被弾0で完走。固定URL再起動・複数タブ・素材27SHA-256照合済み。
+最先行AI：Codex（Step06実装・回帰・記録）
+次担当・作業：ChatGPT Chat／GitHubのPrivate featureからRESULT・検証・証拠を取得し、独立監査とmain統合可否を判断。
+同期判定：承認基盤と最新mainの文書差分を照合し、featureで実装・回帰。push後の終了HEADと読戻しはWindows版に追記。
