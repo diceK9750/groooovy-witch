@@ -149,6 +149,7 @@ try {
     else if (packet.method === 'Runtime.consoleAPICalled' && packet.params.type === 'error') errors.push(packet.params.args);
     else if (packet.method === 'Network.requestWillBeSent' && !packet.params.request.url.startsWith(origin + '/') &&
       !(process.env.GW_STEP06_FIXED === '1' && packet.params.request.url.startsWith(fixedOrigin + '/')) &&
+      !(process.env.GW_PRACTICE_LONG === '1' && packet.params.request.url === 'about:blank') &&
       !packet.params.request.url.startsWith('data:') &&
       !packet.params.request.url.startsWith('blob:' + origin + '/')) failedRequests.push(packet.params.request.url);
   });
@@ -743,10 +744,11 @@ try {
     pass('Live browser campaign progression, terminal result and retry with CDP keyboard events');
     if (process.env.GW_PRACTICE_LONG === '1') {
       const port = server.address().port;
-      server.closeAllConnections();
+      await send('Page.navigate', { url: 'about:blank' });
+      await when('location.href === "about:blank" && document.readyState === "complete"', 'leave campaign page before restarting server');
       await new Promise(resolve => server.close(resolve));
       server = await startServer({ port });
-      await send('Page.reload');
+      await send('Page.navigate', { url: origin + '/' });
       await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().phase === "title" && !document.querySelector("#start").disabled', 'reloaded campaign title');
       await click('open-practice');
       await when('!document.getElementById("practice-2").disabled', 'real campaign unlock restored');
