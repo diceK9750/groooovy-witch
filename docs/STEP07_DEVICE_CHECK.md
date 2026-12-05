@@ -1,6 +1,8 @@
 # Step 07 実機・聴感・人間操作の検収
 
-## Step 07R1 Windowsでの検収手順
+## Step 07R1 Windowsでの検収手順（Chat独立監査後 v1.2.21）
+
+検収用branch `feature/step-07-final-check` の先端を `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定。mainには監査・進捗等の文書だけを後から統合する。通常のCodex終了時チェックアウトがこの先端なら追加Git操作不要。ユーザーはmainへの切替・fetch/checkout/resetを手動で行わない。ランチャーの自動照合に失敗した場合だけ、Chatへ表示された理由を知らせて安全な同期をCodexへ依頼。 [独立監査](STEP07R1_CHAT_AUDIT.md)
 
 1. `J:\Codex\groooovy-witch\device-check.cmd` をダブルクリックします。検収用ChromeまたはEdgeが `http://127.0.0.1:8766/qa/` を開き、「検収対象と一致」が出たら開始できます。接続済みのGitHub認証でPrivate検収ブランチの最新コミットと照合します。
 2. 「全16音を短く試聴」を押します。初期音量は10%です。BGMは各曲の「継ぎ目」で終端から次の先頭まで、「全曲」で曲全体を確認できます。効果音も行ごとに再生できます。違和感があれば「停止」で止めてください。
