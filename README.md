@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜04R1成果承認済み。Step05/05R1の採用素材27ファイル（PNG11・音源16）と本番組み込み `step05-art-audio-2` は修正・回帰・Chat独立監査完了、main統合可と判定（主観聴感・物理端末未検収のためPARTIAL）。戦闘版 `step04-stages-3` 不変。ボス撃破8枠、ゲームパッド音量反映の不具合を解消。 [R1検証](docs/STEP05R1_VERIFICATION.md) [Chat独立監査](docs/STEP05_CHAT_AUDIT.md)。Step05成果承認・Step06開始承認待ち。基準は統合後のmain、外部公開は禁止。
+Step00〜05R1成果承認済み。mainの現行本番は戦闘step04-stages-3・素材組み込みstep05-art-audio-2（聴感・物理機器等は後続へ繰越）。Step06の正式UI・チュートリアル・練習・ランキング・設定保存のみ承認済み、Codex実行待ち。 [正式依頼](docs/requests/CODEX-GW-06_REQUEST.txt)。現行mainはまだStep05素材検証版で、永続保存・正式UI等は未実装。Step07以降・公開禁止。
 
 ## Step 05 素材検証版
 
