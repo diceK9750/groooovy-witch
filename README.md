@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜06R1成果承認済み。Step07/07R1品質候補・検収支援はmain統合済み、総合PARTIAL。 [最新監査](docs/STEP07R1_CHAT_AUDIT.md) [検収手順](docs/STEP07_DEVICE_CHECK.md)。追加視覚改善 [CODEX-GW-07R2](docs/requests/CODEX-GW-07R2_REQUEST.txt) 実行待ち。旧検収 `feature/step-07-final-check` を `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定。人の検収原本/個別評価はGitHubに保存しない。物理実機・ホストCIは未検証、CI手動のみ、無課金枠確認前は起動禁止。Step08以降・外部公開/配布禁止。J:\AI\Temp配下を維持。
+Step00〜06R1成果承認済み。Step07/07R1/07R2品質候補はChat独立監査でmain統合可、総合PARTIAL。素材 step07-visual-1、自機弾視認性・P001改修。 [最新監査](docs/STEP07R2_CHAT_AUDIT.md) [限定検収](docs/STEP07_DEVICE_CHECK.md)。新検収 `feature/step-07r2-visual-polish` を `31bec785741cfb8d641b4d93f0507d38995cb043`、旧検収 `feature/step-07-final-check` を `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定。人の視覚再検収・物理実機・ホストCIは未確認。CI手動のみ、無課金枠確認まで起動禁止。Step08以降・外部公開/配布禁止。J:\AI\Temp配下を維持。
 
 ## 起動と遊び方
 
