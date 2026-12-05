@@ -63,3 +63,11 @@ docs/STEP05_ART_AUDIO_SPEC.md と docs/requests/CODEX-GW-05_REQUEST.txt を正�
 許可: Step06正式UI・チュートリアル・練習・ランキング・設定保存、必要なローカル結果コピー/PNG・入力回復・品質性能/ブラウザ回帰・Private Git管理。聴感/物理機器等は後続へ繰越。Step07以降・外部公開/配布・CI・追加課金・権限/他repo変更は禁止。
 ## D016 AIによるStep06実行方法
 docs/requests/CODEX-GW-06_REQUEST.txt を正本へ登録、Codexは feature/step-06-ui-storage。UI版を分離し既存戦闘・素材・旧106件/固定15/11入力/状態hash保全。UI001〜010の正式画面と操作・タイトルpad復旧、実入力チュートリアル、練習第1面/到達解放後の第2面、版別TOP10と一度だけの保存、設定/記録schema/例外/競合/復元。通常起動は同一origin保存のため固定127.0.0.1:8765候補（競合で勝手に別port/停止操作せず報告）、テスト用空きport分離。初期値・称号・画面ID等の具体案は依頼に記載、承認済みゲームルール不変。Private push/RESULT後停止、Chat独立監査後main統合。ユーザーに結果確認を促しGitHubから直接取得。Step07以降・公開禁止。
+
+## D017 Step06/06R1成果承認・Step07実行承認（2026-12-05）
+案件 GROOOOVY-WITCH-20261204 / CODEX-GW-07 / 同期v1.2.19。承認基盤 0d838d242324d91b73e0e4543f528527f4e4eadf、11 PASS/1 PARTIAL、Chat独立14/14、R1-01/02解消。監査 docs/STEP06_CHAT_AUDIT.md。
+ユーザー承認文:
+> Step 06およびStep 06R1の実装・検証・独立監査・main統合結果を承認します。Step 07の総合品質監査・実機検証の準備と実施・性能最適化・不具合修正・回帰試験・CI・Private Git管理を承認します。ユーザーの操作を最小限にし、作業用・一時・受け渡し用フォルダはJ:\AI\Temp配下に統一してください。Step 08以降と外部公開は禁止します。結果待ちの回答末尾には結果確認ボタンを配置してください。
+許可: Step07全117品質監査・実機検証の準備と実施・性能最適化・不具合修正・回帰試験・テスト専用CI・Private Git管理。既存の未検証を明示し、試験用再現build候補まで。Step08以降・外部公開/配布・Release/タグ発行・追加課金・権限/他repo変更は禁止。
+## D018 AIによるStep07実行方法
+docs/requests/CODEX-GW-07_REQUEST.txt を正本へ、Codexは feature/step-07-quality。117項目の実装/試験/証拠追跡と残課題を監査し、旧122件相当/固定15/本番11/Windows各184989状態を保全、バグは最小修正/全回帰、性能は同条件測定。CIはPrivate・テスト専用・最小権限・利用枠確認後、費用不明なら実行保留。既存の実機と安全な接続経路を確認し、物理/聴感/人間難度の代行不能な部分だけ集約、無断のネットワーク開放/端末変更なし。J:\AI\Temp配下へ作業/一時/受渡しフォルダ・テストprofileを統一（クラウドrunnerは隔離一時領域）。正式RESULTはGitHub正本と従来指定の実ダウンロードフォルダ。Private push/RESULT後停止、Chat独立監査後main統合判断。完了時は結果確認ボタン押下を案内、添付不要。Step08以降・公開禁止。
