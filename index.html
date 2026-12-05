@@ -70,16 +70,16 @@
         <div id="settings-pane" class="subscreen" hidden>
           <h2>設定</h2>
           <div id="settings-slot"></div>
-          <p id="tutorial-mode-note" hidden>入力方式を変更すると、移動の課題を最初からやり直します。</p>
           <button id="reset-settings" type="button">設定を初期化</button>
           <button type="button" data-close-screen>戻る</button>
         </div>
         <div id="settings-controls">
         <label for="mode">入力方式</label>
-        <select id="mode">
+        <select id="mode" aria-describedby="tutorial-mode-note">
           <option value="pc">キーボード・ゲームパッド</option>
           <option value="touch">タッチ</option>
         </select>
+        <p id="tutorial-mode-note" hidden>入力方式を変更すると、移動の課題を最初からやり直します。</p>
         <p id="fixture-setting">
           <label for="fixture">モード</label>
           <select id="fixture">

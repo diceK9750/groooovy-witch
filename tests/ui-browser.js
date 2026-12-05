@@ -199,6 +199,10 @@ export async function verifyUi({ page, when, pixels, mouse, press, fingers, send
   await pauseAndSettings();
   await setMode('pc');
   const touchToPc = await freshlyPaused('pc');
+  assert.equal(await page(`(() => {
+    const box=document.getElementById('tutorial-mode-note').getBoundingClientRect();
+    return box.top>=0 && box.bottom<=innerHeight;
+  })()`),true);
   await screenshot('tutorial-mode-change.png');
   await resumeFromSettings();
   await fingers('touchStart',[field]);
