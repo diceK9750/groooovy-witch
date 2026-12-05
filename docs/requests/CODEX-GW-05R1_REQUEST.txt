@@ -1,0 +1,66 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-05R1
+同期版：v1.2.14
+送信元→送信先：ChatGPT Chat→Codex
+対象Step：05R1（Step05内の撃破演出・ゲームパッド音量操作の修正・再検証・Git管理のみ）
+ChatGPT Chat：Step00〜04R1成果承認済み、Step05 RESULT直接取得、画像目視・素材27バイトSHA256照合・保護コード差分監査、R1-01/02再現
+Codex：Step05素材制作・Windows実装/再現試験・Private push完了、R1未実行
+状態：PARTIAL／R1修正・全回帰待ち／main統合保留
+成果版：SPEC v1.2／戦闘 step04-stages-3／素材 step05-art-audio-1／R1依頼v1.2.14
+検証：Windows Node105/105・固定15/15・旧入力11/11・3ブラウザ各15+4・各184989状態のクロス比較・実時間全クリア1433929点/被弾0はCodex報告。Chat独立27/27 SHA256一致・PNG寸法11/11・WAV PCM12/12・OGG Vorbisヘッダと終端granule4/4、10画像目視、B01撃破描画0/8、B02停止中1/8、模擬padスライダー35→37でも音量35。物理機器/主観聴感未検収
+最先行AI：ChatGPT Chat（初回独立監査と修正要求）
+次担当・作業：Codex／最新feature安全取得→修正前再現→素材の表示/音量経路最小修正→全回帰と実画面証拠→Private push/RESULT→停止
+同期判定：初回結果とGitHub正本一致、R1のWindows取得・実行未確認
+
+【承認境界】
+D013/D014に基づくStep05制作・組み込み・品質性能検証・改善・Git管理の範囲。追加承認不要。Step06以降、正式UI/保存/練習/ランキング、外部公開/配布、CI、課金・権限/他repo/OS/ネットワーク/既存生成環境の変更禁止。戦闘ルール、seed、敵/波/HP、ボス、進出、得点、固定tick、決定論ハッシュ、既存入力仕様を変更しない。物理iOS/Android/PS/XboxはStep07繰越、原作実測・人間難度・主観聴感未検収を維持。素材作り直しや外部AI使用は今回の修正に不要。
+
+【対象・同期】
+repo diceK9750/groooovy-witch Private、origin https://github.com/diceK9750/groooovy-witch.git、Windows J:\Codex\groooovy-witch
+承認main固定 2c5da443de821552c1bc296709c97d61bc008065
+初回検証対象 a4d32138d6849458c664195e2057bea9d8ade12c
+初回最終feature a568a551126709dc0f6c9ca79036d20a306e5637
+branch feature/step-05-assets
+依頼 docs/requests/CODEX-GW-05R1_REQUEST.txt、新規結果 docs/results/CODEX-GW-05R1_RESULT.txt、補足 docs/STEP05R1_VERIFICATION.md。
+Private/Pages無効・既存認証owner/origin・clean（未追跡含む）・HEAD・D013/D014を確認。初回最終HEADからChatの依頼/進捗文書2件のみの差分を照合しff-only。dirty/競合/予期しない変更/権限不足なら該当操作停止。force/reset --hard/clean/履歴改変/他repo・旧branch削除禁止。初回RESULT、検証、素材、旧リプレイ保全。
+
+【独立監査証拠】
+GitHub mainと承認SHA一致、feature初回HEAD直接確認。承認mainからahead2/behind0、61変更、テスト対象から結果は文書4件＋画像/測定証拠11件（実行コード不変）。Private確認。Windows着手前clean/Pages/試験はCodex報告、終了Windows版追記未取得。RESULT blob d485a1b29bc6408ad504ca18f6c6276f2f29eb9d、冒頭末尾一致。検証 blob 7ab3753d6a799a9882a3394f1e8d87929926c3e7。承認済みSPEC blob 74de4d9139868807e504dbe3fc3dab319b9d798d（117行）、制作規格40dd0a91c7ef38b976d8fad492afcd693f014ee6、台帳811363f50c97a5b8dea8350af07474253b979621、素材機械監査26984c95b2ea7e9c438c30f4104515fae9ea59c4、性能JSON 192fb4f17faf35affc29c9e6fb439ef625d11bf2。src/game/,src/core/,src/input/,data/engine|combat|combat-fixtures|stages.js、Step04R1 gzip、固定15テストの差分なし。10既知blob照合一致。旧本番step04-stages-3、旧gzip blob d579f5fde25a2a6d5b34c61cac0118f5e892d14a。
+
+全27ファイルをGitHubのbase64からバイト化、独立SHA256を計算しasset-audit.jsonのSHA256/byte数と27/27一致。PNG11件のIHDR寸法も一致、PNG計202886 bytes、decoded RGBA計15517696 bytes。OGG4件はVorbisヘッダ・44.1kHz stereo・ページ構造/終端granuleを確認。M001/002/003/004終端1539491/2419200/2171077/1587600 samples。WAV12件はRIFF/WAVE, PCM16bit mono 44100Hz、data chunkの全サンプルpeak -5.19dBFS（各）、RMS -14.12〜-17.19dBFSを計算。音声計2479614 bytes、全素材2682500 bytes。OGGの独立PCMデコード/聴感試験は未実施、Windows WebAudioデコード/loop/headroomはCodex報告。Chatは人間の耳による評価を実施したと主張しない。
+画像目視10枚: g1-art.png、contact-sheet.png、asset-road1-full.png、asset-road2-full.png、asset-boss2-full.png、asset-small-reduced.png、live-boss2.png、live-result.png、asset-boss1-full.png、asset-bomb-full.png（tests/evidence/step05/）。キャラの外見/配色/ピクセル輪郭、全敵/ボスの固有形、低彩度2面背景、敵弾形状と輪郭、原寸/拡大、実クリア画面を確認。背景は簡素だが視認性優先として採用可。正式UIの検収ではない。全アニメーション実動作は静止画から断定不可。
+Codex報告105/105、15/15、11/11、3環境各15+4、クロス毎tick各184989、通常速度全クリア。性能JSONの単独固定5場面各180間隔のrAF中央値16.70/p95 16.80msは旧/新/軽減共通、並行時新通常p99 33.4ms、軽減16.8ms。長時間新通常356.320s（21363標本）p95/p99 16.80ms、初回敗北と比較時ブラウザ/入力間隔違いは報告に明記。人間難度・他端末性能・聴感未検証。
+
+【R1-01 確認済み：ボス撃破8枠の描画欠落】
+src/render/battle-art.js blob b9ec918d016fbd43d185c55a2e83f2c54893d8a8、data/asset-frames.js blob bec8b18066e2e92b4d07758000be66ee75b7e619、src/main.js blob 8e55bcbe61ef1d640a27a5b6102fd02480fd1c64、src/render/canvas.js blob dd200cb69b85a3a769d6edbce9c3da68dec91b06。
+素材はB01/B02ともdeath8枠、FPS8。effectsFrom()はkill時にprevious.enemiesから撃破位置でeffectを登録するが、B01進出時に同tickのstage-phaseでeffects=[]とposes.clear()を実行し直前の撃破effectを消す。さらにstageLabelsが移行画面を覆う。B02はstate.end()で戦闘tick停止し、drawEffectsのview.tick依存elapsedでは撃破アニメーションが進まない。第1面クリア未進出時も同様の終端条件。素材が存在することと実際に8枠描画できることは別。
+Chat独立再現: 指定HEADの実コード（battle-art、asset-frames、engine、combat）をJS隔離実行環境でimport/exportのみ接続、DOMMatrix/Canvas2DのdrawImage等を模擬。boss1: previous tick100、enemy id42 kind B01、x760 y290、phase2、view tick101 phase transition、events kill id43 objectId42→stage-phase id44。art.observe(view,previous)、art.draw(view)のsource rectをdeath atlasの8枠と照合、描画0。boss2: B02のkill→result同様、固定tick101のresultで8回drawしてdistinct death rect1、検証用に描画時刻を8tickずつ進めれば8枠すべて描画。実ブラウザの物理試験ではない。
+要件: 修正前FAILを実際の描画試験として再現し、撃破の表示専用タイムラインを戦闘時間から分離。第1面進出の場合は既存180表示tick内でdeath8枠を順番に実視認できるようにし、面間テキスト/暗幕で消失させない。第1面未進出/第2面全クリアでも論理result・スコア・入力停止は即時のまま、短い描画専用撃破演出が完走すること（結果UIの意味や入力/停止の仕様を変更せず、正式UIはStep06）。演出を進めるためにsimulation.advance()/戦闘tick/結果/状態hash/面間180tickを延長・変更しない。撃破位置は保持、同tickイベントで消さない。通常停止/hidden/blur/pagehide/回転/切断/長時間stallで安全停止または短い表示演出を終了して結果を保持、リトライ/タイトルでは必ず解放・リセット。既存の軽減設定・フラッシュ禁止・危険視認・粒子上限維持。timeout/ゲームオーバー/致死同tickで実撃破がないときはボスdeath/撃破報酬を捏造しない。通常敵の消滅フレームとシーン境界も回帰。B01→移行/B01未進出/B02クリアの実入力リプレイまたは同じプレゼンテーション経路を通る実際の境界試験で全8枠順序・描画時刻・終了を検証、単なるatlas存在チェックでPASSにしない。最終結果/移行のoverlay・停止中の安全性を画像/連続frame証拠で確認。撃破SE/結果SEが境界のpause/resetで即時停止する点も確認し、演出範囲で必要な安全な発音順（重複なし・非アクティブ時停止）を改善または仕様根拠を明記。
+
+【R1-02 確認済み：ゲームパッド音量スライダーが内部gainへ反映されない】
+src/main.js blob 8e55bcbe61ef1d640a27a5b6102fd02480fd1c64、src/media/audio.js e5a4dcda29a09316bb1d71751653a24ad139e956。settingsChanged()はmediaControlsのinputイベントでsound.volumeを更新する。navigatePad()のrange左右操作（stepUp/stepDown）ではresize()だけを呼び、inputイベントが発生しないため音量値だけが変化。初回browser試験は音量へ直接input dispatchし、ゲームパッド操作経由の反映を検証していない。
+Chat独立再現: GitHubからnavigatePad関数をそのまま抽出、document/menu/range（HTMLのstepUp/stepDown相当、イベント自動発生なし）を模擬、focus music range初期35、内部音量35、edges=[15]を2回。range.value=37、input dispatch0、resize2、内部gain=35。模擬環境であり実物padではない。
+要件: 左右変更後に正規のinput経路/設定更新を一度だけ実行し、スライダー値・音声settings・実際のmusicBus/soundBus gain（mute/rampも含む）が一致。既存touchサイズ/透明度rangeの動作を壊さず不要resize/二重処理を抑制。0/100境界、BGM/SE独立性、mute解除、キーボード/マウス/タッチ経由、模擬Gamepad APIのメニューfocus・左右・ボタン、ポーズ再開、タイトル/結果を回帰。Step06の本格設定UIや永続保存へ進まない。物理機器はStep07。
+
+【再検証・停止】
+初回素材27件は修正不要ならbyte不変。表示/音声実装の変更は新assetVersion（例 step05-art-audio-2）に区別し、旧版のファイル/ソース/報告/証拠を履歴保全。manifest/規格にバージョン・修正範囲と根拠。ゲームcore/input/data戦闘設定/旧balanceVersion step04-stages-3/SPEC117項目/旧11リプレイhashは不変。S05-03はR1-01、S05-06はR1-02の修正後の実証で更新。S05-02/05/10/11は未確認（聴感、物理機器）をPARTIAL維持。追加不具合は証拠と最小修正を区別。初回105テスト相当＋追加、固定15/15、旧11リプレイの得点/被弾/進出/終了/hash/event数完全一致、Node/Chrome/Edge固定比較、Chrome/Edge headless・Chrome通常表示の各15+4グループ相当＋R1回帰。実際の描画・音声・軽減・欠落fallback・局所性能、新版の通常速度全面クリア試験と実測記録。修正前後画像・連続描画8枠の証拠・音量値とgainの比較をGitHubの新規R1証拠pathに保存（旧証拠上書きなし）。P0/P1残存や演出/音声の必須機能FAILは統合不可。余計な量産・外部AI/追加課金・環境変更なし。
+feature/step-05-assetsのみcommit/Private push、main統合はChat独立監査後。テスト対象commit以降は文書/証拠のみ。git diff --check/JS/Python構文（変更対象）/秘密パターン/最終HEAD/origin/ls-remote/clean/Private/Pages/main不変/RESULT blob、旧素材・証拠保全を確認。全状態SUCCESS/PARTIAL/BLOCKED/FAILEDで docs/results/CODEX-GW-05R1_RESULT.txt と補足 docs/STEP05R1_VERIFICATION.md、PROGRESSを更新。実Windowsダウンロード既知フォルダ（J:\Download候補、自動検出）にUTF-8結果を保存、実保存JST yyyyMMdd_HHmmss_GROOOOVY-WITCH-20261204_CODEX-GW-05R1_v1.2.14_Codex-to-Chat_RESULT.txt、連番/上書きなし。GitHub保存不可ならローカル保全。報告自身のcommit SHA自己参照なし、冒頭末尾同期欄同一。完了したら「ChatGPT Chatで結果確認と伝えてください。GitHubから直接取得します（添付不要）」とユーザーに案内。Step05R1で停止、Step06以降と公開は禁止。
+
+【ChatGPT Chatへのフィードバック】
+案件/依頼/版/状態、開始・検証・終了HEAD・Private/Pages/remote/clean/main、R1-01/02の修正前再現・変更・修正後実測・8枠/音量/境界の回帰、全素材/ハッシュ・旧証拠・ゲーム基盤保全、S05-01〜12、実際の試験数/コマンド/環境、11リプレイ・実時間/性能・残課題・聴感/物理機器の未確認、画像/連続描画証拠/テスト/報告のGitHub path、P0/P1、次担当と停止。秘密情報なし。手動添付はGitHub不可時のみ。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-05R1
+同期版：v1.2.14
+送信元→送信先：ChatGPT Chat→Codex
+対象Step：05R1（Step05内の撃破演出・ゲームパッド音量操作の修正・再検証・Git管理のみ）
+ChatGPT Chat：Step00〜04R1成果承認済み、Step05 RESULT直接取得、画像目視・素材27バイトSHA256照合・保護コード差分監査、R1-01/02再現
+Codex：Step05素材制作・Windows実装/再現試験・Private push完了、R1未実行
+状態：PARTIAL／R1修正・全回帰待ち／main統合保留
+成果版：SPEC v1.2／戦闘 step04-stages-3／素材 step05-art-audio-1／R1依頼v1.2.14
+検証：Windows Node105/105・固定15/15・旧入力11/11・3ブラウザ各15+4・各184989状態のクロス比較・実時間全クリア1433929点/被弾0はCodex報告。Chat独立27/27 SHA256一致・PNG寸法11/11・WAV PCM12/12・OGG Vorbisヘッダと終端granule4/4、10画像目視、B01撃破描画0/8、B02停止中1/8、模擬padスライダー35→37でも音量35。物理機器/主観聴感未検収
+最先行AI：ChatGPT Chat（初回独立監査と修正要求）
+次担当・作業：Codex／最新feature安全取得→修正前再現→素材の表示/音量経路最小修正→全回帰と実画面証拠→Private push/RESULT→停止
+同期判定：初回結果とGitHub正本一致、R1のWindows取得・実行未確認
