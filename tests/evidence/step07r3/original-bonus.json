@@ -1,0 +1,207 @@
+{
+  "source": "N02 https://www.nicovideo.jp/watch/sm44400166 (same recording as V01)",
+  "observedJst": "2026-12-06",
+  "method": "Standard public player seeking; manually read SCORE and center text from visible frames at 0.12 or 0.13 s intervals; visual inspection of the full field at transitions. Decoded media times are player metadata, not PS tick numbers. Occlusion, offscreen awards and events between samples can limit attribution.",
+  "columns": [
+    "requestedVideoSeconds",
+    "decodedMediaSeconds",
+    "scoreHUD",
+    "centerOrPlayfieldObservation"
+  ],
+  "windows": [
+    {
+      "displayedBonus": "NOMISS 4750",
+      "selectedSamples": [
+        [
+          218,
+          218,
+          50598,
+          "no bonus text"
+        ],
+        [
+          218.84,
+          218.833333,
+          50598,
+          "purple enemy and existing shots visible"
+        ],
+        [
+          218.96,
+          218.95,
+          55848,
+          "bonus animation begins, purple enemy remains"
+        ],
+        [
+          219.2,
+          219.2,
+          55848,
+          "4750 visible"
+        ],
+        [
+          219.92,
+          219.916666,
+          55848,
+          "NOMISS BONUS 4750"
+        ],
+        [
+          220.04,
+          220.033333,
+          55848,
+          "same award"
+        ],
+        [
+          220.16,
+          220.15,
+          56772,
+          "further SCORE increase"
+        ]
+      ],
+      "bracketScoreDelta": 5250,
+      "apparentlyIsolated": false,
+      "scope": "Score near onset rose by 5250 rather than the displayed 4750. No second named reward identified; a contribution to the 500 difference is unresolved. No per-event point formula inferred."
+    },
+    {
+      "displayedBonus": "NOMISS 5250",
+      "selectedSamples": [
+        [
+          235.72,
+          235.716666,
+          106938,
+          "bomb-like effects and several targets"
+        ],
+        [
+          235.84,
+          235.833333,
+          114474,
+          "battle effects"
+        ],
+        [
+          235.96,
+          235.95,
+          114474,
+          "battle effects"
+        ],
+        [
+          236.08,
+          236.066666,
+          127268,
+          "award animation, explosions"
+        ],
+        [
+          236.2,
+          236.2,
+          127362,
+          "battle effects and award animation"
+        ],
+        [
+          236.8,
+          236.8,
+          127362,
+          "NOMISS BONUS 5250 visible"
+        ],
+        [
+          238.12,
+          238.116666,
+          140830,
+          "later combat jump"
+        ]
+      ],
+      "bracketScoreDelta": 12794,
+      "apparentlyIsolated": false,
+      "scope": "The +12794 bracket overlaps combat. Several nearby score jumps preclude separation of the NOMISS component."
+    },
+    {
+      "displayedBonus": "ENERGY MAX 1050",
+      "selectedSamples": [
+        [
+          264.43,
+          264.416666,
+          275768,
+          "multiple live enemies and attacks"
+        ],
+        [
+          264.69,
+          264.683333,
+          275768,
+          "new bonus text not yet visible"
+        ],
+        [
+          264.82,
+          264.816666,
+          280468,
+          "bonus animation and bright blast over a target"
+        ],
+        [
+          264.95,
+          264.95,
+          289876,
+          "another combat score jump"
+        ],
+        [
+          265.08,
+          265.066666,
+          294580,
+          "ENERGY MAX 1050 visible"
+        ],
+        [
+          265.47,
+          265.466666,
+          294580,
+          "ENERGY MAX 1050 visible"
+        ],
+        [
+          265.6,
+          265.6,
+          304028,
+          "another combat score jump"
+        ]
+      ],
+      "bracketScoreDelta": 4700,
+      "apparentlyIsolated": false,
+      "scope": "Other objects and a visible destruction effect coincide with onset. Adjacent jumps of 9408 and 4704 prevent isolating the 1050 display as credited points."
+    },
+    {
+      "displayedBonus": "NO DAMAGE 945",
+      "selectedSamples": [
+        [
+          371.3,
+          371.3,
+          992185,
+          "no bonus"
+        ],
+        [
+          372.86,
+          372.85,
+          992185,
+          "no bonus"
+        ],
+        [
+          372.99,
+          372.983333,
+          992185,
+          "no bonus or visible enemy"
+        ],
+        [
+          373.12,
+          373.116666,
+          993130,
+          "award enters; no visible enemy, kill or simultaneous award"
+        ],
+        [
+          373.51,
+          373.5,
+          993130,
+          "NO DAMAGE 945 visible"
+        ],
+        [
+          374.29,
+          374.283333,
+          993130,
+          "same score, award leaving"
+        ]
+      ],
+      "bracketScoreDelta": 945,
+      "apparentlyIsolated": true,
+      "scope": "One visually isolated event: score rises 945 and the displayed amount is 945. This establishes one example distinct from the current fixed 300. A general formula, precise periodicity, and equivalence for other awards remain unknown."
+    }
+  ]
+}

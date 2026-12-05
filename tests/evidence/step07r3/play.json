@@ -1,0 +1,5250 @@
+{
+  "scope": "AI-created only, normal-rate browsers and separate Node replay/counterfactual",
+  "code": "7a620d06e6eb4b0bb999c2b3d0e9a45b85f88dd6",
+  "logicalSize": [
+    960,
+    540
+  ],
+  "rateHz": 60,
+  "source": "HEAD tests/stage-strategies.js via real-time CDP key events; closed-loop sampling nominal 38 ms plus protocol time",
+  "runs": [
+    {
+      "id": "firstA",
+      "kind": "first",
+      "brand": "chrome",
+      "mode": "campaign",
+      "browserVersion": "Chrome/158.0.8127.108",
+      "started": "2026-12-05T23:28:49.345Z",
+      "ended": "2026-12-05T23:35:11.315Z",
+      "wallMs": 381970,
+      "resumes": [
+        {
+          "tick": 11057,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 11216,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 12512,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 13957,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 14037,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 18402,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 19810,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20233,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20421,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 7012,
+      "maxReadGap": 56,
+      "record": {
+        "stageTwo": true,
+        "rows": 1,
+        "score": 1178731
+      },
+      "faults": [],
+      "images": [
+        "road1",
+        "boss1",
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 22225,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1639,
+        "score": 1178731,
+        "life": 2,
+        "hits": 2,
+        "kills": 86,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 2,
+        "hash": "5ce854b7"
+      },
+      "reason": "all-clear",
+      "bonuses": {
+        "noMiss": 9000,
+        "noDamage": 5400,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 4400
+      },
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 6,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 6,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.02",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hash": "e9f8dd7e"
+        },
+        {
+          "tick": 9001,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 1,
+          "score": 327516,
+          "life": 4,
+          "hits": 0,
+          "kills": 47,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "6437d01d"
+        },
+        {
+          "tick": 11586,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 2586,
+          "score": 391516,
+          "life": 3,
+          "hits": 1,
+          "kills": 47,
+          "rate": "16.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "21db6658"
+        },
+        {
+          "tick": 11586,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 391516,
+          "life": 3,
+          "hits": 1,
+          "kills": 47,
+          "rate": "16.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "25bc3e16"
+        },
+        {
+          "tick": 20591,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 5,
+          "score": 858731,
+          "life": 2,
+          "hits": 2,
+          "kills": 86,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "24ab074b"
+        },
+        {
+          "tick": 22225,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1639,
+          "score": 1178731,
+          "life": 2,
+          "hits": 2,
+          "kills": 86,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "5ce854b7"
+        }
+      ],
+      "replaySHA256": "29834f4daa05f77dce418493f54cde1138160eaa2977d69fbb4c1035a44ed492",
+      "inputSpans": 2216,
+      "comparison600": {
+        "noShot": {
+          "score": 0,
+          "life": 3,
+          "hits": 1,
+          "rate": "1.99",
+          "rateUnits": 11947,
+          "ene": 0,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 1259,
+          "life": 4,
+          "hits": 0,
+          "rate": "2.00",
+          "rateUnits": 12000,
+          "ene": 24,
+          "kills": 6
+        }
+      },
+      "base": {
+        "hash": "5ce854b7",
+        "tick": 22225,
+        "score": 1178731,
+        "life": 2,
+        "hits": 2,
+        "bombs": 2,
+        "reason": "all-clear",
+        "observedEvents": 3794,
+        "gameEventCount": 3794,
+        "stageMap": {
+          "1-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 6381,
+              "1": 1468,
+              "2": 123,
+              "4": 1028
+            },
+            "fires": {
+              "F1": 37,
+              "F2": 68,
+              "R1": 3,
+              "R2": 47,
+              "F3": 107,
+              "V3": 13,
+              "R3": 64
+            },
+            "fireDamage": {
+              "F1": 110,
+              "F2": 264,
+              "R1": 12,
+              "R2": 258,
+              "F3": 576,
+              "V3": 24,
+              "R3": 396
+            },
+            "pickups": {
+              "F": 2,
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "ENE": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E01": 6,
+              "E02": 6,
+              "E03": 10,
+              "E06": 6,
+              "E04": 4,
+              "E07": 8,
+              "E08": 9,
+              "E05": 8,
+              "E09": 5,
+              "E11": 8,
+              "E10": 3
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 47,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 327516,
+              "kills": 47,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "1-boss": {
+            "combatTicks": 2586,
+            "heldTicks": {
+              "0": 7,
+              "1": 2579
+            },
+            "fires": {
+              "F3": 406
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 750
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 150,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B01": 1
+            },
+            "hits": {
+              "contact": 1
+            },
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 11586,
+              "phaseTick": 2586,
+              "life": 3,
+              "hits": 1,
+              "rate": "16.00",
+              "ene": 200,
+              "score": 391516,
+              "kills": 47,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 5709,
+              "1": 1614,
+              "2": 266,
+              "4": 1411
+            },
+            "fires": {
+              "F3": 279,
+              "R3": 183,
+              "V3": 26
+            },
+            "fireDamage": {
+              "F3": 1280,
+              "R3": 1026,
+              "V3": 42
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {
+              "contact": 1
+            },
+            "bombs": 0,
+            "kills": 39,
+            "ending": {
+              "tick": 20586,
+              "phaseTick": 0,
+              "life": 2,
+              "hits": 2,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 858731,
+              "kills": 86,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1639,
+            "heldTicks": {
+              "0": 6,
+              "1": 1633
+            },
+            "fires": {
+              "F3": 248
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 150,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 22225,
+              "phaseTick": 1639,
+              "life": 2,
+              "hits": 2,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 1178731,
+              "kills": 86,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 1,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "3.02",
+            "ene": 24,
+            "score": 1568,
+            "kills": 6,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 1,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "5.14",
+            "ene": 29,
+            "score": 3453,
+            "kills": 7,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 1000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 12186,
+            "phaseTick": 600,
+            "life": 2,
+            "hits": 2,
+            "rate": "9.24",
+            "ene": 200,
+            "score": 391816,
+            "kills": 47,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 300,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 12786,
+            "phaseTick": 1200,
+            "life": 2,
+            "hits": 2,
+            "rate": "11.23",
+            "ene": 300,
+            "score": 394360,
+            "kills": 49,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 600,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          }
+        ],
+        "gates": [
+          {
+            "entered": true,
+            "tick": 11586,
+            "phaseTick": 2586,
+            "life": 3,
+            "hits": 1,
+            "rate": "16.00",
+            "ene": 200,
+            "score": 391516,
+            "kills": 47,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          }
+        ],
+        "firstShots": {
+          "1": {
+            "tick": 239,
+            "phaseTick": 239,
+            "weapon": "F1"
+          },
+          "2": {
+            "tick": 11793,
+            "phaseTick": 207,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": [
+          {
+            "stage": 1,
+            "tick": 10164,
+            "beforeScore": 327516,
+            "beforeRateUnits": 192000,
+            "afterRateUnits": 96000,
+            "beforeLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "afterLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "source": "contact"
+          },
+          {
+            "stage": 2,
+            "tick": 12091,
+            "beforeScore": 391816,
+            "beforeRateUnits": 106591,
+            "afterRateUnits": 53307,
+            "beforeLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "afterLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "source": "contact"
+          }
+        ]
+      },
+      "noBombFixedInput": {
+        "hash": "eb0c8bfe",
+        "tick": 10773,
+        "score": 327516,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "firstB",
+      "kind": "first",
+      "brand": "edge",
+      "mode": "campaign",
+      "browserVersion": "Edg/158.0.4370.61",
+      "started": "2026-12-05T23:28:49.303Z",
+      "ended": "2026-12-05T23:35:04.145Z",
+      "wallMs": 374842,
+      "resumes": [
+        {
+          "tick": 8509,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 11028,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 12526,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 13962,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 14024,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 18447,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 19866,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20293,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20520,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 7253,
+      "maxReadGap": 34,
+      "record": {
+        "stageTwo": true,
+        "rows": 1,
+        "score": 1356262
+      },
+      "faults": [],
+      "images": [
+        "road1",
+        "boss1",
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 21892,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1608,
+        "score": 1356262,
+        "life": 4,
+        "hits": 0,
+        "kills": 91,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 2,
+        "hash": "62d6757b"
+      },
+      "reason": "all-clear",
+      "bonuses": {
+        "noMiss": 18500,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 4400
+      },
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 1,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.00",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hash": "4d44e876"
+        },
+        {
+          "tick": 9000,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 326722,
+          "life": 4,
+          "hits": 0,
+          "kills": 47,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "162f9033"
+        },
+        {
+          "tick": 11284,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 2284,
+          "score": 454722,
+          "life": 4,
+          "hits": 0,
+          "kills": 47,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "8c4bed01"
+        },
+        {
+          "tick": 11284,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 454722,
+          "life": 4,
+          "hits": 0,
+          "kills": 47,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "c3d4ba48"
+        },
+        {
+          "tick": 20287,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 3,
+          "score": 1036262,
+          "life": 4,
+          "hits": 0,
+          "kills": 91,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "cacb9ca4"
+        },
+        {
+          "tick": 21892,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1608,
+          "score": 1356262,
+          "life": 4,
+          "hits": 0,
+          "kills": 91,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "62d6757b"
+        }
+      ],
+      "replaySHA256": "6ce19b1ef2443e41a10a940f324fb2c3491619dbe0f4a8989861f04280ef2d50",
+      "inputSpans": 2274,
+      "comparison600": {
+        "noShot": {
+          "score": 0,
+          "life": 2,
+          "hits": 2,
+          "rate": "1.18",
+          "rateUnits": 7127,
+          "ene": 0,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 1255,
+          "life": 4,
+          "hits": 0,
+          "rate": "2.00",
+          "rateUnits": 12000,
+          "ene": 24,
+          "kills": 6
+        }
+      },
+      "base": {
+        "hash": "62d6757b",
+        "tick": 21892,
+        "score": 1356262,
+        "life": 4,
+        "hits": 0,
+        "bombs": 2,
+        "reason": "all-clear",
+        "observedEvents": 3757,
+        "gameEventCount": 3757,
+        "stageMap": {
+          "1-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 6322,
+              "1": 1585,
+              "2": 141,
+              "4": 952
+            },
+            "fires": {
+              "F1": 35,
+              "F2": 76,
+              "R1": 6,
+              "R2": 44,
+              "F3": 116,
+              "V3": 15,
+              "R3": 55
+            },
+            "fireDamage": {
+              "F1": 122,
+              "F2": 305,
+              "R1": 24,
+              "R2": 258,
+              "F3": 639,
+              "V3": 18,
+              "R3": 352
+            },
+            "pickups": {
+              "F": 2,
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "ENE": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E01": 6,
+              "E02": 6,
+              "E03": 10,
+              "E06": 6,
+              "E04": 4,
+              "E07": 8,
+              "E08": 9,
+              "E05": 8,
+              "E09": 5,
+              "E11": 8,
+              "E10": 3
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 47,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 326722,
+              "kills": 47,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "1-boss": {
+            "combatTicks": 2284,
+            "heldTicks": {
+              "0": 19,
+              "1": 2265
+            },
+            "fires": {
+              "F3": 356
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 750
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 134,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B01": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 11284,
+              "phaseTick": 2284,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 454722,
+              "kills": 47,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 5772,
+              "1": 1477,
+              "2": 331,
+              "4": 1420
+            },
+            "fires": {
+              "F3": 259,
+              "R3": 186,
+              "V3": 31
+            },
+            "fireDamage": {
+              "F3": 1265,
+              "V3": 96,
+              "R3": 1109
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 44,
+            "ending": {
+              "tick": 20284,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 1036262,
+              "kills": 91,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1608,
+            "heldTicks": {
+              "0": 10,
+              "1": 1598
+            },
+            "fires": {
+              "F3": 244
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 144,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 21892,
+              "phaseTick": 1608,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 1356262,
+              "kills": 91,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 1,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "2.99",
+            "ene": 24,
+            "score": 1562,
+            "kills": 6,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 1,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "5.15",
+            "ene": 29,
+            "score": 3432,
+            "kills": 7,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 1000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 11884,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "32.00",
+            "ene": 220,
+            "score": 468522,
+            "kills": 51,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 10000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 12484,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "32.00",
+            "ene": 300,
+            "score": 475942,
+            "kills": 53,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 10500,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1200
+            }
+          }
+        ],
+        "gates": [
+          {
+            "entered": true,
+            "tick": 11284,
+            "phaseTick": 2284,
+            "life": 4,
+            "hits": 0,
+            "rate": "32.00",
+            "ene": 200,
+            "score": 454722,
+            "kills": 47,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          }
+        ],
+        "firstShots": {
+          "1": {
+            "tick": 236,
+            "phaseTick": 236,
+            "weapon": "F1"
+          },
+          "2": {
+            "tick": 11475,
+            "phaseTick": 191,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": []
+      },
+      "noBombFixedInput": {
+        "hash": "10c760f3",
+        "tick": 10873,
+        "score": 326722,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "holdA",
+      "kind": "hold",
+      "brand": "chrome",
+      "mode": "campaign",
+      "browserVersion": "Chrome/158.0.8127.108",
+      "started": "2026-12-05T23:28:49.211Z",
+      "ended": "2026-12-05T23:34:59.656Z",
+      "wallMs": 370445,
+      "resumes": [
+        {
+          "tick": 8374,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10846,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 12516,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 12585,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 13933,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 13994,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 18421,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 19830,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20244,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20431,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 6756,
+      "maxReadGap": 55,
+      "record": {
+        "stageTwo": true,
+        "rows": 1,
+        "score": 1037541
+      },
+      "faults": [],
+      "images": [
+        "road1",
+        "boss1",
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 21528,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1704,
+        "score": 1037541,
+        "life": 1,
+        "hits": 3,
+        "kills": 89,
+        "rate": "16.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 3,
+        "hash": "800b4f6b"
+      },
+      "reason": "all-clear",
+      "bonuses": {
+        "noMiss": 9000,
+        "noDamage": 5400,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 3600
+      },
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 2,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 2,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.00",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hash": "65eed62d"
+        },
+        {
+          "tick": 9000,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 333613,
+          "life": 4,
+          "hits": 0,
+          "kills": 47,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "4953a13d"
+        },
+        {
+          "tick": 10824,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 1824,
+          "score": 397613,
+          "life": 3,
+          "hits": 1,
+          "kills": 47,
+          "rate": "16.00",
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "59cb2960"
+        },
+        {
+          "tick": 10824,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 397613,
+          "life": 3,
+          "hits": 1,
+          "kills": 47,
+          "rate": "16.00",
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "73fb6120"
+        },
+        {
+          "tick": 19827,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 3,
+          "score": 877541,
+          "life": 2,
+          "hits": 2,
+          "kills": 89,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "9b931397"
+        },
+        {
+          "tick": 21528,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1704,
+          "score": 1037541,
+          "life": 1,
+          "hits": 3,
+          "kills": 89,
+          "rate": "16.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 3,
+          "hash": "800b4f6b"
+        }
+      ],
+      "replaySHA256": "976ce106fa27383f880077a75177bfddc694e1e44c2610214f96facdc3e55326",
+      "inputSpans": 2493,
+      "comparison600": {
+        "noShot": {
+          "score": 500,
+          "life": 4,
+          "hits": 0,
+          "rate": "3.30",
+          "rateUnits": 19800,
+          "ene": 0,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 726,
+          "life": 4,
+          "hits": 0,
+          "rate": "2.00",
+          "rateUnits": 12000,
+          "ene": 8,
+          "kills": 2
+        }
+      },
+      "base": {
+        "hash": "800b4f6b",
+        "tick": 21528,
+        "score": 1037541,
+        "life": 1,
+        "hits": 3,
+        "bombs": 3,
+        "reason": "all-clear",
+        "observedEvents": 3559,
+        "gameEventCount": 3559,
+        "stageMap": {
+          "1-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 6515,
+              "1": 1189,
+              "2": 184,
+              "4": 1112
+            },
+            "fires": {
+              "F1": 10,
+              "R1": 12,
+              "F2": 69,
+              "R2": 51,
+              "F3": 94,
+              "V3": 17,
+              "R3": 60
+            },
+            "fireDamage": {
+              "R1": 36,
+              "F1": 32,
+              "F2": 295,
+              "R2": 274,
+              "F3": 579,
+              "V3": 48,
+              "R3": 396
+            },
+            "pickups": {
+              "F": 2,
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "ENE": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E01": 6,
+              "E02": 6,
+              "E03": 10,
+              "E06": 6,
+              "E04": 4,
+              "E07": 8,
+              "E08": 9,
+              "E05": 8,
+              "E09": 5,
+              "E11": 8,
+              "E10": 3
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 47,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 333613,
+              "kills": 47,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "1-boss": {
+            "combatTicks": 1824,
+            "heldTicks": {
+              "0": 9,
+              "1": 1815
+            },
+            "fires": {
+              "F3": 255
+            },
+            "fireDamage": {
+              "bomb": 90,
+              "F3": 690
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 291,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B01": 1
+            },
+            "hits": {
+              "normal": 1
+            },
+            "bombs": 2,
+            "kills": 1,
+            "ending": {
+              "tick": 10824,
+              "phaseTick": 1824,
+              "life": 3,
+              "hits": 1,
+              "rate": "16.00",
+              "ene": 100,
+              "score": 397613,
+              "kills": 47,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 6128,
+              "1": 1218,
+              "2": 311,
+              "4": 1343
+            },
+            "fires": {
+              "F3": 219,
+              "R3": 183,
+              "V3": 30
+            },
+            "fireDamage": {
+              "F3": 1258,
+              "R3": 1110,
+              "V3": 150
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {
+              "contact": 1
+            },
+            "bombs": 0,
+            "kills": 42,
+            "ending": {
+              "tick": 19824,
+              "phaseTick": 0,
+              "life": 2,
+              "hits": 2,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 877541,
+              "kills": 89,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 3600
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1704,
+            "heldTicks": {
+              "0": 14,
+              "1": 1690
+            },
+            "fires": {
+              "F3": 260
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 144,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {
+              "normal": 1
+            },
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 21528,
+              "phaseTick": 1704,
+              "life": 1,
+              "hits": 3,
+              "rate": "16.00",
+              "ene": 200,
+              "score": 1037541,
+              "kills": 89,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 3,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 3600
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 1,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "3.30",
+            "ene": 0,
+            "score": 500,
+            "kills": 0,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 1,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "5.37",
+            "ene": 17,
+            "score": 2735,
+            "kills": 3,
+            "levels": {
+              "F": 2,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 1000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 11424,
+            "phaseTick": 600,
+            "life": 3,
+            "hits": 1,
+            "rate": "18.30",
+            "ene": 100,
+            "score": 397913,
+            "kills": 47,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 2,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 300,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 12024,
+            "phaseTick": 1200,
+            "life": 2,
+            "hits": 2,
+            "rate": "10.35",
+            "ene": 219,
+            "score": 401483,
+            "kills": 50,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 2,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 600,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          }
+        ],
+        "gates": [
+          {
+            "entered": true,
+            "tick": 10824,
+            "phaseTick": 1824,
+            "life": 3,
+            "hits": 1,
+            "rate": "16.00",
+            "ene": 100,
+            "score": 397613,
+            "kills": 47,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 2,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          }
+        ],
+        "firstShots": {
+          "1": {
+            "tick": 601,
+            "phaseTick": 601,
+            "weapon": "F1"
+          },
+          "2": {
+            "tick": 11426,
+            "phaseTick": 602,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": [
+          {
+            "stage": 1,
+            "tick": 10402,
+            "beforeScore": 333613,
+            "beforeRateUnits": 192000,
+            "afterRateUnits": 96000,
+            "beforeLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "afterLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "source": "normal"
+          },
+          {
+            "stage": 2,
+            "tick": 11855,
+            "beforeScore": 400268,
+            "beforeRateUnits": 118624,
+            "afterRateUnits": 59323,
+            "beforeLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "afterLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "source": "contact"
+          },
+          {
+            "stage": 2,
+            "tick": 20184,
+            "beforeScore": 877541,
+            "beforeRateUnits": 192000,
+            "afterRateUnits": 96000,
+            "beforeLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "afterLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "source": "normal"
+          }
+        ]
+      },
+      "noBombFixedInput": {
+        "hash": "126fd459",
+        "tick": 10926,
+        "score": 333613,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "holdB",
+      "kind": "hold",
+      "brand": "edge",
+      "mode": "campaign",
+      "browserVersion": "Edg/158.0.4370.61",
+      "started": "2026-12-05T23:28:49.388Z",
+      "ended": "2026-12-05T23:34:52.290Z",
+      "wallMs": 362902,
+      "resumes": [
+        {
+          "tick": 10869,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 11033,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 12514,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 13965,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 14045,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 18411,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 19830,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20254,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20488,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 6982,
+      "maxReadGap": 23,
+      "record": {
+        "stageTwo": true,
+        "rows": 1,
+        "score": 1364477
+      },
+      "faults": [],
+      "images": [
+        "road1",
+        "boss1",
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 21155,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1588,
+        "score": 1364477,
+        "life": 3,
+        "hits": 1,
+        "kills": 89,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 2,
+        "hash": "54291e90"
+      },
+      "reason": "all-clear",
+      "bonuses": {
+        "noMiss": 9000,
+        "noDamage": 5400,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 4400
+      },
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 0,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.00",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hash": "5f45b5d8"
+        },
+        {
+          "tick": 9000,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 342101,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "be8784c7"
+        },
+        {
+          "tick": 10567,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 1567,
+          "score": 406101,
+          "life": 3,
+          "hits": 1,
+          "kills": 46,
+          "rate": "16.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "845f603b"
+        },
+        {
+          "tick": 10568,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 1,
+          "score": 406101,
+          "life": 3,
+          "hits": 1,
+          "kills": 46,
+          "rate": "16.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "8fc9406d"
+        },
+        {
+          "tick": 19567,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 1044477,
+          "life": 3,
+          "hits": 1,
+          "kills": 89,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "bb60893d"
+        },
+        {
+          "tick": 21155,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1588,
+          "score": 1364477,
+          "life": 3,
+          "hits": 1,
+          "kills": 89,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "54291e90"
+        }
+      ],
+      "replaySHA256": "c0ec1ca095a544f84424575f2b710834b8375bfb1650fb6baded0634a56852cf",
+      "inputSpans": 2539,
+      "comparison600": {
+        "noShot": {
+          "score": 500,
+          "life": 4,
+          "hits": 0,
+          "rate": "3.30",
+          "rateUnits": 19800,
+          "ene": 0,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 726,
+          "life": 4,
+          "hits": 0,
+          "rate": "2.00",
+          "rateUnits": 12000,
+          "ene": 8,
+          "kills": 2
+        }
+      },
+      "base": {
+        "hash": "54291e90",
+        "tick": 21155,
+        "score": 1364477,
+        "life": 3,
+        "hits": 1,
+        "bombs": 2,
+        "reason": "all-clear",
+        "observedEvents": 3507,
+        "gameEventCount": 3507,
+        "stageMap": {
+          "1-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 6606,
+              "1": 1206,
+              "2": 136,
+              "4": 1052
+            },
+            "fires": {
+              "F1": 19,
+              "R1": 6,
+              "F2": 62,
+              "R2": 51,
+              "F3": 97,
+              "V3": 13,
+              "R3": 59
+            },
+            "fireDamage": {
+              "F1": 68,
+              "F2": 268,
+              "R1": 24,
+              "R2": 286,
+              "F3": 588,
+              "V3": 48,
+              "R3": 396
+            },
+            "pickups": {
+              "F": 2,
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "ENE": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E01": 6,
+              "E02": 6,
+              "E03": 10,
+              "E06": 6,
+              "E04": 4,
+              "E07": 8,
+              "E08": 9,
+              "E05": 8,
+              "E09": 5,
+              "E11": 8,
+              "E10": 3
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 46,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 342101,
+              "kills": 46,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "1-boss": {
+            "combatTicks": 1567,
+            "heldTicks": {
+              "0": 9,
+              "1": 1558
+            },
+            "fires": {
+              "F3": 237
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 750
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 141,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B01": 1
+            },
+            "hits": {
+              "contact": 1
+            },
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 10567,
+              "phaseTick": 1567,
+              "life": 3,
+              "hits": 1,
+              "rate": "16.00",
+              "ene": 200,
+              "score": 406101,
+              "kills": 46,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 5964,
+              "1": 1236,
+              "2": 314,
+              "4": 1486
+            },
+            "fires": {
+              "F3": 224,
+              "R3": 197,
+              "V3": 31
+            },
+            "fireDamage": {
+              "F3": 1286,
+              "R3": 1205,
+              "V3": 114
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 43,
+            "ending": {
+              "tick": 19567,
+              "phaseTick": 0,
+              "life": 3,
+              "hits": 1,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 1044477,
+              "kills": 89,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1588,
+            "heldTicks": {
+              "0": 18,
+              "1": 1570
+            },
+            "fires": {
+              "F3": 240
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 141,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 21155,
+              "phaseTick": 1588,
+              "life": 3,
+              "hits": 1,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 1364477,
+              "kills": 89,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 1,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "3.30",
+            "ene": 0,
+            "score": 500,
+            "kills": 0,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 1,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "5.37",
+            "ene": 13,
+            "score": 2953,
+            "kills": 3,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 1000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 11167,
+            "phaseTick": 600,
+            "life": 3,
+            "hits": 1,
+            "rate": "18.30",
+            "ene": 200,
+            "score": 406401,
+            "kills": 46,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 300,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 11767,
+            "phaseTick": 1200,
+            "life": 3,
+            "hits": 1,
+            "rate": "20.29",
+            "ene": 300,
+            "score": 411014,
+            "kills": 48,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 600,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1200
+            }
+          }
+        ],
+        "gates": [
+          {
+            "entered": true,
+            "tick": 10567,
+            "phaseTick": 1567,
+            "life": 3,
+            "hits": 1,
+            "rate": "16.00",
+            "ene": 200,
+            "score": 406101,
+            "kills": 46,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          }
+        ],
+        "firstShots": {
+          "1": {
+            "tick": 601,
+            "phaseTick": 601,
+            "weapon": "F1"
+          },
+          "2": {
+            "tick": 11168,
+            "phaseTick": 601,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": [
+          {
+            "stage": 1,
+            "tick": 9798,
+            "beforeScore": 342101,
+            "beforeRateUnits": 192000,
+            "afterRateUnits": 96000,
+            "beforeLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "afterLevels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "source": "contact"
+          }
+        ]
+      },
+      "noBombFixedInput": {
+        "hash": "759b44b6",
+        "tick": 10404,
+        "score": 342101,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "heldA",
+      "kind": "held",
+      "brand": "chrome",
+      "mode": "campaign",
+      "browserVersion": "Chrome/158.0.8127.108",
+      "started": "2026-12-05T23:28:49.224Z",
+      "ended": "2026-12-05T23:34:54.205Z",
+      "wallMs": 364981,
+      "resumes": [
+        {
+          "tick": 8512,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10848,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 12528,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 13972,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 14059,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 18428,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 19847,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20270,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20503,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 7077,
+      "maxReadGap": 25,
+      "record": {
+        "stageTwo": true,
+        "rows": 1,
+        "score": 1303007
+      },
+      "faults": [],
+      "images": [
+        "road1",
+        "boss1",
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 21277,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1686,
+        "score": 1303007,
+        "life": 4,
+        "hits": 0,
+        "kills": 106,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 2,
+        "hash": "96339010"
+      },
+      "reason": "all-clear",
+      "bonuses": {
+        "noMiss": 18500,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 4400
+      },
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 0,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.00",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hash": "5f45b5d8"
+        },
+        {
+          "tick": 9000,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 231246,
+          "life": 4,
+          "hits": 0,
+          "kills": 55,
+          "rate": "27.38",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "a248431a"
+        },
+        {
+          "tick": 10591,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 1591,
+          "score": 340785,
+          "life": 4,
+          "hits": 0,
+          "kills": 55,
+          "rate": "27.38",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "a5a9ac05"
+        },
+        {
+          "tick": 10591,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 340785,
+          "life": 4,
+          "hits": 0,
+          "kills": 55,
+          "rate": "27.38",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "357660b5"
+        },
+        {
+          "tick": 19593,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 2,
+          "score": 983007,
+          "life": 4,
+          "hits": 0,
+          "kills": 106,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "c63a0a8f"
+        },
+        {
+          "tick": 21277,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1686,
+          "score": 1303007,
+          "life": 4,
+          "hits": 0,
+          "kills": 106,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "96339010"
+        }
+      ],
+      "replaySHA256": "534103a71cbd16c914296ad0d90b162058d564b46ea7b1f4baa8c299f7f54e9a",
+      "inputSpans": 2482,
+      "comparison600": {
+        "noShot": {
+          "score": 500,
+          "life": 3,
+          "hits": 1,
+          "rate": "1.71",
+          "rateUnits": 10279,
+          "ene": 0,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 1262,
+          "life": 4,
+          "hits": 0,
+          "rate": "2.00",
+          "rateUnits": 12000,
+          "ene": 24,
+          "kills": 6
+        }
+      },
+      "base": {
+        "hash": "96339010",
+        "tick": 21277,
+        "score": 1303007,
+        "life": 4,
+        "hits": 0,
+        "bombs": 2,
+        "reason": "all-clear",
+        "observedEvents": 5448,
+        "gameEventCount": 5448,
+        "stageMap": {
+          "1-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 5,
+              "1": 7825,
+              "2": 123,
+              "4": 1047
+            },
+            "fires": {
+              "F1": 192,
+              "F2": 235,
+              "R1": 4,
+              "R2": 46,
+              "F3": 654,
+              "V3": 11,
+              "R3": 58
+            },
+            "fireDamage": {
+              "F1": 150,
+              "F2": 306,
+              "R1": 24,
+              "R2": 268,
+              "F3": 617,
+              "V3": 30,
+              "R3": 384
+            },
+            "pickups": {
+              "F": 2,
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "ENE": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E01": 6,
+              "E02": 6,
+              "E03": 10,
+              "E06": 6,
+              "E04": 4,
+              "E07": 8,
+              "E08": 9,
+              "E05": 8,
+              "E09": 5,
+              "E11": 8,
+              "E10": 3
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 55,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "27.38",
+              "ene": 300,
+              "score": 231246,
+              "kills": 55,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 6000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "1-boss": {
+            "combatTicks": 1591,
+            "heldTicks": {
+              "1": 1591
+            },
+            "fires": {
+              "F3": 241
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 750
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 150,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B01": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 10591,
+              "phaseTick": 1591,
+              "life": 4,
+              "hits": 0,
+              "rate": "27.38",
+              "ene": 200,
+              "score": 340785,
+              "kills": 55,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 6000,
+                "quick": 0,
+                "eneMax": 1000
+              }
+            }
+          },
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 30,
+              "1": 7307,
+              "2": 280,
+              "4": 1383
+            },
+            "fires": {
+              "F3": 1212,
+              "R3": 175,
+              "V3": 27
+            },
+            "fireDamage": {
+              "F3": 1644,
+              "R3": 1098,
+              "V3": 90
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 51,
+            "ending": {
+              "tick": 19591,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 983007,
+              "kills": 106,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1686,
+            "heldTicks": {
+              "0": 7,
+              "1": 1679
+            },
+            "fires": {
+              "F3": 256
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 150,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 21277,
+              "phaseTick": 1686,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 1303007,
+              "kills": 106,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4400
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 1,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "2.00",
+            "ene": 24,
+            "score": 1262,
+            "kills": 6,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 1,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "3.00",
+            "ene": 39,
+            "score": 2455,
+            "kills": 9,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 11191,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "28.39",
+            "ene": 300,
+            "score": 351417,
+            "kills": 59,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 10000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 11791,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "29.39",
+            "ene": 300,
+            "score": 385226,
+            "kills": 66,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 10500,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1200
+            }
+          }
+        ],
+        "gates": [
+          {
+            "entered": true,
+            "tick": 10591,
+            "phaseTick": 1591,
+            "life": 4,
+            "hits": 0,
+            "rate": "27.38",
+            "ene": 200,
+            "score": 340785,
+            "kills": 55,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 1,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 6000,
+              "quick": 0,
+              "eneMax": 1000
+            }
+          }
+        ],
+        "firstShots": {
+          "1": {
+            "tick": 1,
+            "phaseTick": 1,
+            "weapon": "F1"
+          },
+          "2": {
+            "tick": 10592,
+            "phaseTick": 1,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": []
+      },
+      "noBombFixedInput": {
+        "hash": "3effa20f",
+        "tick": 10965,
+        "score": 231246,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "heldB",
+      "kind": "held",
+      "brand": "edge",
+      "mode": "campaign",
+      "browserVersion": "Edg/158.0.4370.61",
+      "started": "2026-12-05T23:28:49.357Z",
+      "ended": "2026-12-05T23:34:59.797Z",
+      "wallMs": 370440,
+      "resumes": [
+        {
+          "tick": 10985,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 11032,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 12518,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 13962,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 14042,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 18409,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 19822,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20246,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 20478,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 7099,
+      "maxReadGap": 26,
+      "record": {
+        "stageTwo": true,
+        "rows": 1,
+        "score": 1308507
+      },
+      "faults": [],
+      "images": [
+        "road1",
+        "boss1",
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 21591,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1606,
+        "score": 1308507,
+        "life": 4,
+        "hits": 0,
+        "kills": 106,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 3,
+        "hash": "e496595b"
+      },
+      "reason": "all-clear",
+      "bonuses": {
+        "noMiss": 18500,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 4000
+      },
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 0,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.00",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hash": "5f45b5d8"
+        },
+        {
+          "tick": 9002,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 2,
+          "score": 228805,
+          "life": 4,
+          "hits": 0,
+          "kills": 56,
+          "rate": "27.39",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "356735f9"
+        },
+        {
+          "tick": 10985,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 1985,
+          "score": 338374,
+          "life": 4,
+          "hits": 0,
+          "kills": 56,
+          "rate": "27.39",
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "52c67d3e"
+        },
+        {
+          "tick": 10986,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 1,
+          "score": 338374,
+          "life": 4,
+          "hits": 0,
+          "kills": 56,
+          "rate": "27.39",
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "a1428369"
+        },
+        {
+          "tick": 19986,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 1,
+          "score": 988507,
+          "life": 4,
+          "hits": 0,
+          "kills": 106,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hash": "bde6c9b9"
+        },
+        {
+          "tick": 21591,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1606,
+          "score": 1308507,
+          "life": 4,
+          "hits": 0,
+          "kills": 106,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 3,
+          "hash": "e496595b"
+        }
+      ],
+      "replaySHA256": "c21636ebedf3d5cdb90a9c4bf4c69aea268448f4ecc5125a5a1e5a9ab6a9c32a",
+      "inputSpans": 2500,
+      "comparison600": {
+        "noShot": {
+          "score": 500,
+          "life": 3,
+          "hits": 1,
+          "rate": "1.73",
+          "rateUnits": 10406,
+          "ene": 0,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 1256,
+          "life": 4,
+          "hits": 0,
+          "rate": "2.00",
+          "rateUnits": 12000,
+          "ene": 24,
+          "kills": 6
+        }
+      },
+      "base": {
+        "hash": "e496595b",
+        "tick": 21591,
+        "score": 1308507,
+        "life": 4,
+        "hits": 0,
+        "bombs": 3,
+        "reason": "all-clear",
+        "observedEvents": 5483,
+        "gameEventCount": 5483,
+        "stageMap": {
+          "1-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 16,
+              "1": 7785,
+              "2": 157,
+              "4": 1042
+            },
+            "fires": {
+              "F1": 136,
+              "F2": 281,
+              "R1": 5,
+              "R2": 45,
+              "F3": 641,
+              "V3": 14,
+              "R3": 62
+            },
+            "fireDamage": {
+              "F1": 130,
+              "F2": 326,
+              "R1": 24,
+              "R2": 280,
+              "F3": 579,
+              "V3": 54,
+              "R3": 402
+            },
+            "pickups": {
+              "F": 2,
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "ENE": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E01": 6,
+              "E02": 6,
+              "E03": 10,
+              "E06": 6,
+              "E04": 4,
+              "E07": 8,
+              "E08": 9,
+              "E05": 8,
+              "E09": 5,
+              "E11": 8,
+              "E10": 3
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 56,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "27.39",
+              "ene": 300,
+              "score": 228805,
+              "kills": 56,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 6000,
+                "quick": 0,
+                "eneMax": 1200
+              }
+            }
+          },
+          "1-boss": {
+            "combatTicks": 1985,
+            "heldTicks": {
+              "1": 1985
+            },
+            "fires": {
+              "F3": 283
+            },
+            "fireDamage": {
+              "bomb": 90,
+              "F3": 690
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 300,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B01": 1
+            },
+            "hits": {},
+            "bombs": 2,
+            "kills": 1,
+            "ending": {
+              "tick": 10985,
+              "phaseTick": 1985,
+              "life": 4,
+              "hits": 0,
+              "rate": "27.39",
+              "ene": 100,
+              "score": 338374,
+              "kills": 56,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 6000,
+                "quick": 0,
+                "eneMax": 1200
+              }
+            }
+          },
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 43,
+              "1": 7183,
+              "2": 302,
+              "4": 1472
+            },
+            "fires": {
+              "F3": 1191,
+              "R3": 187,
+              "V3": 29
+            },
+            "fireDamage": {
+              "F3": 1659,
+              "R3": 1125,
+              "V3": 102
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 50,
+            "ending": {
+              "tick": 19985,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 988507,
+              "kills": 106,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 2,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4000
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1606,
+            "heldTicks": {
+              "0": 6,
+              "1": 1600
+            },
+            "fires": {
+              "F3": 243
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 150,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 21591,
+              "phaseTick": 1606,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 1308507,
+              "kills": 106,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 3,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 4000
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 1,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "2.00",
+            "ene": 24,
+            "score": 1256,
+            "kills": 6,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 1,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "3.00",
+            "ene": 47,
+            "score": 2491,
+            "kills": 10,
+            "levels": {
+              "F": 2,
+              "R": 1,
+              "V": 1
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 11585,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "28.40",
+            "ene": 223,
+            "score": 349010,
+            "kills": 60,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 2,
+            "bonuses": {
+              "noMiss": 10000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1200
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 12185,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "29.42",
+            "ene": 237,
+            "score": 358849,
+            "kills": 62,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 2,
+            "bonuses": {
+              "noMiss": 10500,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 1200
+            }
+          }
+        ],
+        "gates": [
+          {
+            "entered": true,
+            "tick": 10985,
+            "phaseTick": 1985,
+            "life": 4,
+            "hits": 0,
+            "rate": "27.39",
+            "ene": 100,
+            "score": 338374,
+            "kills": 56,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 2,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 0,
+              "rank": 6000,
+              "quick": 0,
+              "eneMax": 1200
+            }
+          }
+        ],
+        "firstShots": {
+          "1": {
+            "tick": 1,
+            "phaseTick": 1,
+            "weapon": "F1"
+          },
+          "2": {
+            "tick": 10988,
+            "phaseTick": 3,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": []
+      },
+      "noBombFixedInput": {
+        "hash": "35627390",
+        "tick": 11005,
+        "score": 228805,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "p2first",
+      "kind": "first",
+      "brand": "chrome",
+      "mode": "practiceFixture",
+      "browserVersion": "Chrome/158.0.8127.108",
+      "started": "2026-12-05T23:29:54.935Z",
+      "ended": "2026-12-05T23:32:56.336Z",
+      "wallMs": 181401,
+      "resumes": [
+        {
+          "tick": 7123,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 8798,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10237,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10298,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10360,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 3230,
+      "maxReadGap": 39,
+      "record": {
+        "stageTwo": true,
+        "rows": 0,
+        "score": null
+      },
+      "faults": [],
+      "images": [
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 10700,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1700,
+        "score": 882133,
+        "life": 4,
+        "hits": 0,
+        "kills": 44,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 1,
+        "hash": "4decdf2c"
+      },
+      "reason": "practice-clear",
+      "bonuses": {
+        "noMiss": 9000,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 2600
+      },
+      "visited": [
+        false,
+        true
+      ],
+      "cleared": [
+        false,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 4,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 4,
+          "score": 4000,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "16.01",
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "59caa8d8"
+        },
+        {
+          "tick": 9000,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 562133,
+          "life": 4,
+          "hits": 0,
+          "kills": 44,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "9c413efa"
+        },
+        {
+          "tick": 10700,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1700,
+          "score": 882133,
+          "life": 4,
+          "hits": 0,
+          "kills": 44,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "4decdf2c"
+        }
+      ],
+      "replaySHA256": "762109072a73981f2677981f29394528a37823778d8f7d7df2d35fbbb188c414",
+      "inputSpans": 1044,
+      "comparison600": {
+        "noShot": {
+          "score": 4000,
+          "life": 3,
+          "hits": 1,
+          "rate": "9.48",
+          "rateUnits": 56912,
+          "ene": 100,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 11269,
+          "life": 4,
+          "hits": 0,
+          "rate": "17.00",
+          "rateUnits": 102000,
+          "ene": 128,
+          "kills": 5
+        }
+      },
+      "base": {
+        "hash": "4decdf2c",
+        "tick": 10700,
+        "score": 882133,
+        "life": 4,
+        "hits": 0,
+        "bombs": 1,
+        "reason": "practice-clear",
+        "observedEvents": 2072,
+        "gameEventCount": 2072,
+        "stageMap": {
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 5803,
+              "1": 1456,
+              "2": 407,
+              "4": 1334
+            },
+            "fires": {
+              "F3": 260,
+              "R3": 174,
+              "V3": 38
+            },
+            "fireDamage": {
+              "F3": 1236,
+              "V3": 162,
+              "R3": 1081
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 44,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 562133,
+              "kills": 44,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 2600
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1700,
+            "heldTicks": {
+              "0": 23,
+              "1": 1677
+            },
+            "fires": {
+              "F3": 258
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "R3": 6,
+              "F3": 1464
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 135,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 10700,
+              "phaseTick": 1700,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 882133,
+              "kills": 44,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 2600
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 2,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "18.03",
+            "ene": 115,
+            "score": 9600,
+            "kills": 3,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 4000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "20.02",
+            "ene": 229,
+            "score": 13664,
+            "kills": 5,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 5000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          }
+        ],
+        "gates": [],
+        "firstShots": {
+          "2": {
+            "tick": 183,
+            "phaseTick": 183,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": []
+      },
+      "noBombFixedInput": {
+        "hash": "4408daae",
+        "tick": 10664,
+        "score": 642133,
+        "life": 2,
+        "hits": 2,
+        "reason": "practice-clear",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "p2hold",
+      "kind": "hold",
+      "brand": "chrome",
+      "mode": "practiceFixture",
+      "browserVersion": "Chrome/158.0.8127.108",
+      "started": "2026-12-05T23:29:54.783Z",
+      "ended": "2026-12-05T23:32:56.852Z",
+      "wallMs": 182069,
+      "resumes": [
+        {
+          "tick": 7128,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 8803,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10236,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10297,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 3466,
+      "maxReadGap": 24,
+      "record": {
+        "stageTwo": true,
+        "rows": 0,
+        "score": null
+      },
+      "faults": [],
+      "images": [
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 10755,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1755,
+        "score": 905742,
+        "life": 4,
+        "hits": 0,
+        "kills": 43,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 1,
+        "hash": "7998456a"
+      },
+      "reason": "practice-clear",
+      "bonuses": {
+        "noMiss": 9000,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 2600
+      },
+      "visited": [
+        false,
+        true
+      ],
+      "cleared": [
+        false,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 3,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 3,
+          "score": 4000,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "16.01",
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "c2aeb2d6"
+        },
+        {
+          "tick": 9000,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 585742,
+          "life": 4,
+          "hits": 0,
+          "kills": 43,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "d9a0947b"
+        },
+        {
+          "tick": 10755,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1755,
+          "score": 905742,
+          "life": 4,
+          "hits": 0,
+          "kills": 43,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "7998456a"
+        }
+      ],
+      "replaySHA256": "6a8b711ea965393c3a378b76d9cbeb7fdab6334fd67d3d93180775482117ec58",
+      "inputSpans": 1205,
+      "comparison600": {
+        "noShot": {
+          "score": 4500,
+          "life": 4,
+          "hits": 0,
+          "rate": "18.30",
+          "rateUnits": 109800,
+          "ene": 100,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 7948,
+          "life": 4,
+          "hits": 0,
+          "rate": "17.00",
+          "rateUnits": 102000,
+          "ene": 118,
+          "kills": 3
+        }
+      },
+      "base": {
+        "hash": "7998456a",
+        "tick": 10755,
+        "score": 905742,
+        "life": 4,
+        "hits": 0,
+        "bombs": 1,
+        "reason": "practice-clear",
+        "observedEvents": 2099,
+        "gameEventCount": 2099,
+        "stageMap": {
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 6021,
+              "1": 1189,
+              "2": 289,
+              "4": 1501
+            },
+            "fires": {
+              "F3": 219,
+              "R3": 200,
+              "V3": 28
+            },
+            "fireDamage": {
+              "F3": 1260,
+              "R3": 1187,
+              "V3": 126
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 43,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 585742,
+              "kills": 43,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 2600
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1755,
+            "heldTicks": {
+              "0": 13,
+              "1": 1742
+            },
+            "fires": {
+              "F3": 268
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 141,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 10755,
+              "phaseTick": 1755,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 905742,
+              "kills": 43,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 2600
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 2,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "18.30",
+            "ene": 100,
+            "score": 4500,
+            "kills": 0,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 4000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "20.32",
+            "ene": 224,
+            "score": 13963,
+            "kills": 3,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 5000,
+              "quick": 0,
+              "eneMax": 0
+            }
+          }
+        ],
+        "gates": [],
+        "firstShots": {
+          "2": {
+            "tick": 603,
+            "phaseTick": 603,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": []
+      },
+      "noBombFixedInput": {
+        "hash": "dd0f5097",
+        "tick": 10734,
+        "score": 745742,
+        "life": 3,
+        "hits": 1,
+        "reason": "practice-clear",
+        "bombs": 0
+      }
+    },
+    {
+      "id": "p2held",
+      "kind": "held",
+      "brand": "chrome",
+      "mode": "practiceFixture",
+      "browserVersion": "Chrome/158.0.8127.108",
+      "started": "2026-12-05T23:29:55.053Z",
+      "ended": "2026-12-05T23:32:56.226Z",
+      "wallMs": 181173,
+      "resumes": [
+        {
+          "tick": 7114,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 8786,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10214,
+          "reasons": [
+            "stall"
+          ]
+        },
+        {
+          "tick": 10275,
+          "reasons": [
+            "stall"
+          ]
+        }
+      ],
+      "polls": 3219,
+      "maxReadGap": 49,
+      "record": {
+        "stageTwo": true,
+        "rows": 0,
+        "score": null
+      },
+      "faults": [],
+      "images": [
+        "road2",
+        "boss2"
+      ],
+      "final": {
+        "tick": 10692,
+        "stage": 2,
+        "phase": "result",
+        "phaseTick": 1692,
+        "score": 910251,
+        "life": 4,
+        "hits": 0,
+        "kills": 54,
+        "rate": "32.00",
+        "ene": 200,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "bombs": 1,
+        "hash": "1398615d"
+      },
+      "reason": "practice-clear",
+      "bonuses": {
+        "noMiss": 9000,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 750,
+        "eneMax": 2800
+      },
+      "visited": [
+        false,
+        true
+      ],
+      "cleared": [
+        false,
+        true
+      ],
+      "checkpoints": [
+        {
+          "tick": 3,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 3,
+          "score": 4000,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "16.01",
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "c2aeb2d6"
+        },
+        {
+          "tick": 9001,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 1,
+          "score": 590251,
+          "life": 4,
+          "hits": 0,
+          "kills": 54,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hash": "eb934d94"
+        },
+        {
+          "tick": 10692,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1692,
+          "score": 910251,
+          "life": 4,
+          "hits": 0,
+          "kills": 54,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hash": "1398615d"
+        }
+      ],
+      "replaySHA256": "bc327503e0d42e35bef58c0e4fdae3e3b9e3b034151aa1727e765eda08b9914a",
+      "inputSpans": 1031,
+      "comparison600": {
+        "noShot": {
+          "score": 4000,
+          "life": 3,
+          "hits": 1,
+          "rate": "9.78",
+          "rateUnits": 58683,
+          "ene": 100,
+          "kills": 0
+        },
+        "frontHeld": {
+          "score": 11244,
+          "life": 4,
+          "hits": 0,
+          "rate": "17.00",
+          "rateUnits": 102000,
+          "ene": 228,
+          "kills": 5
+        }
+      },
+      "base": {
+        "hash": "1398615d",
+        "tick": 10692,
+        "score": 910251,
+        "life": 4,
+        "hits": 0,
+        "bombs": 1,
+        "reason": "practice-clear",
+        "observedEvents": 3086,
+        "gameEventCount": 3086,
+        "stageMap": {
+          "2-road": {
+            "combatTicks": 9000,
+            "heldTicks": {
+              "0": 36,
+              "1": 7366,
+              "2": 177,
+              "4": 1421
+            },
+            "fires": {
+              "F3": 1222,
+              "R3": 180,
+              "V3": 17
+            },
+            "fireDamage": {
+              "F3": 1718,
+              "R3": 1124,
+              "V3": 66
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "bombAttackInputTicks": 0,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "E02": 8,
+              "E03": 7,
+              "E13": 20,
+              "E15": 20,
+              "E12": 8,
+              "E14": 9,
+              "E09": 7,
+              "O01": 3,
+              "E11": 10,
+              "E08": 5,
+              "E10": 5,
+              "E05": 6
+            },
+            "hits": {},
+            "bombs": 0,
+            "kills": 54,
+            "ending": {
+              "tick": 9000,
+              "phaseTick": 0,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 300,
+              "score": 590251,
+              "kills": 54,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 750,
+                "eneMax": 2800
+              }
+            }
+          },
+          "2-boss": {
+            "combatTicks": 1692,
+            "heldTicks": {
+              "0": 5,
+              "1": 1687
+            },
+            "fires": {
+              "F3": 257
+            },
+            "fireDamage": {
+              "bomb": 30,
+              "F3": 1470
+            },
+            "pickups": {},
+            "bombAttackInputTicks": 150,
+            "fireWhileBombTicks": 0,
+            "spawns": {
+              "B02": 1
+            },
+            "hits": {},
+            "bombs": 1,
+            "kills": 1,
+            "ending": {
+              "tick": 10692,
+              "phaseTick": 1692,
+              "life": 4,
+              "hits": 0,
+              "rate": "32.00",
+              "ene": 200,
+              "score": 910251,
+              "kills": 54,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "bombs": 1,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 750,
+                "eneMax": 2800
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "stage": 2,
+            "tick": 600,
+            "phaseTick": 600,
+            "life": 4,
+            "hits": 0,
+            "rate": "17.01",
+            "ene": 228,
+            "score": 11998,
+            "kills": 5,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 4000,
+              "quick": 750,
+              "eneMax": 0
+            }
+          },
+          {
+            "stage": 2,
+            "tick": 1200,
+            "phaseTick": 1200,
+            "life": 4,
+            "hits": 0,
+            "rate": "18.01",
+            "ene": 265,
+            "score": 28334,
+            "kills": 10,
+            "levels": {
+              "F": 3,
+              "R": 3,
+              "V": 3
+            },
+            "bombs": 0,
+            "bonuses": {
+              "noMiss": 1000,
+              "noDamage": 0,
+              "rank": 4000,
+              "quick": 750,
+              "eneMax": 0
+            }
+          }
+        ],
+        "gates": [],
+        "firstShots": {
+          "2": {
+            "tick": 6,
+            "phaseTick": 6,
+            "weapon": "F3"
+          }
+        },
+        "hitChecks": []
+      },
+      "noBombFixedInput": {
+        "hash": "667f48ba",
+        "tick": 10638,
+        "score": 670251,
+        "life": 2,
+        "hits": 2,
+        "reason": "practice-clear",
+        "bombs": 0
+      }
+    }
+  ],
+  "allNine": {
+    "id": "allnine",
+    "browserVersion": "Chrome/158.0.8127.108",
+    "started": "2026-12-05T23:34:21.105Z",
+    "ended": "2026-12-05T23:35:59.629Z",
+    "wallMs": 98524,
+    "method": "normal campaign key inputs; extra shots from each equipped family until first confirmed",
+    "seen": {
+      "F1": {
+        "at": 7,
+        "stage": 1,
+        "x": 169.662109375,
+        "y": 270,
+        "weapon": "F1",
+        "type": "fire",
+        "eventTick": 1
+      },
+      "R1": {
+        "at": 10,
+        "stage": 1,
+        "x": 180.66015625,
+        "y": 270,
+        "weapon": "R1",
+        "type": "fire",
+        "eventTick": 9
+      },
+      "V1": {
+        "at": 19,
+        "stage": 1,
+        "x": 213.654296875,
+        "y": 270,
+        "weapon": "V1",
+        "type": "fire",
+        "eventTick": 19
+      },
+      "F2": {
+        "at": 1548,
+        "stage": 1,
+        "x": 79.359375,
+        "y": 141.240234375,
+        "weapon": "F2",
+        "type": "fire",
+        "eventTick": 1546
+      },
+      "V2": {
+        "at": 1824,
+        "stage": 1,
+        "x": 797.046875,
+        "y": 443.78125,
+        "weapon": "V2",
+        "type": "fire",
+        "eventTick": 1822
+      },
+      "R2": {
+        "at": 2542,
+        "stage": 1,
+        "x": 827.431640625,
+        "y": 347.390625,
+        "weapon": "R2",
+        "type": "fire",
+        "eventTick": 2540
+      },
+      "F3": {
+        "at": 4239,
+        "stage": 1,
+        "x": 883.998046875,
+        "y": 302.2890625,
+        "weapon": "F3",
+        "type": "fire",
+        "eventTick": 4237
+      },
+      "V3": {
+        "at": 4913,
+        "stage": 1,
+        "x": 866.46875,
+        "y": 201.46484375,
+        "weapon": "V3",
+        "type": "fire",
+        "eventTick": 4912
+      },
+      "R3": {
+        "at": 5670,
+        "stage": 1,
+        "x": 898.8828125,
+        "y": 113.888671875,
+        "weapon": "R3",
+        "type": "fire",
+        "eventTick": 5668
+      }
+    },
+    "finish": {
+      "tick": 5670,
+      "stage": 1,
+      "phase": "road",
+      "phaseTick": 5670,
+      "score": 77552,
+      "life": 4,
+      "hits": 0,
+      "kills": 31,
+      "rate": "23.27",
+      "ene": 131,
+      "levels": {
+        "F": 3,
+        "R": 3,
+        "V": 3
+      },
+      "bombs": 1,
+      "hash": "022ffb25"
+    },
+    "faults": []
+  },
+  "naturalUnlockRestart": {
+    "source": "same completed campaign browser profile and HTTP port after browser + server restart; no fixture",
+    "id": "heldA",
+    "browserVersion": "Chrome/158.0.8127.108",
+    "verifiedAt": "2026-12-05T23:37:02.521Z",
+    "before": {
+      "stageTwo": true,
+      "rows": 1,
+      "score": 1303007,
+      "reason": "all-clear"
+    },
+    "display": "1,303,007 点　被弾 0　第2面　銀河の魔女　全クリア",
+    "returnedToTitle": true,
+    "practice": {
+      "tick": 2,
+      "stage": 2,
+      "runMode": "practice-2",
+      "levels": {
+        "F": 3,
+        "R": 3,
+        "V": 3
+      },
+      "ene": 100,
+      "score": 4000,
+      "shot": "V3"
+    },
+    "after": {
+      "stageTwo": true,
+      "rows": 1,
+      "score": 1303007,
+      "reason": "all-clear"
+    },
+    "faults": []
+  }
+}
