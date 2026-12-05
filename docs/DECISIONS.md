@@ -55,3 +55,11 @@ docs/requests/CODEX-GW-04_REQUEST.txt をmainへ登録し、Codexは feature/ste
 許可: Step05の画像・音楽/効果音・AI分担・組み込み・品質性能検証・改善・Private Git管理。物理機器/原作/人間難度の未検証繰越。Step06以降、外部公開/配布、CI、新規課金、権限/他repo変更は禁止。
 ## D014 AIによるStep05実行方法
 docs/STEP05_ART_AUDIO_SPEC.md と docs/requests/CODEX-GW-05_REQUEST.txt を正本へ。Chatがアート/音楽制作監督と監査、Codexが既存経路の実可用性・権利/費用確認、ピクセル作画/加工・独自作曲/合成・統合・試験・Git。専門AIは品質向上と直接連携が確認できる場合に選択。新規費用・機密送信・無断環境変更なし。代表基準sprite/背景/音先行ゲート、必要なら改善またはChatへ依頼、合格後量産。ゲームbalanceVersion step04-stages-3不変、assetVersion分離、旧98/15/11再現全回帰、素材版/生成元/権利/sha256/証拠。専用 feature/step-05-assets でPrivate push、main統合はChat独立監査後。完了時ユーザーに「結果確認」を促す。GitHub RESULT直接取得を標準、添付は失敗時のみ。Step06以降・公開禁止。
+
+## D015 Step05/05R1成果承認・Step06実行承認（2026-12-05）
+案件 GROOOOVY-WITCH-20261204 / CODEX-GW-06 / 同期v1.2.16。承認基盤 a3bd741aac9b8284a46156eba8689233f0ae2b66、受入8 PASS/4 PARTIAL、Chat独立18/18、R1-01/02解消、素材27と戦闘基盤保全。監査 docs/STEP05_CHAT_AUDIT.md。
+ユーザー承認文:
+> Step 05およびStep 05R1の実装・検証・独立監査・main統合結果を承認します。聴感・物理機器等の未検証事項は後続工程へ繰り越します。Step 06の正式UI・チュートリアル・練習モード・ランキング・設定保存の制作、品質検証・改善・Git管理を承認します。Step 07以降と外部公開は禁止します。
+許可: Step06正式UI・チュートリアル・練習・ランキング・設定保存、必要なローカル結果コピー/PNG・入力回復・品質性能/ブラウザ回帰・Private Git管理。聴感/物理機器等は後続へ繰越。Step07以降・外部公開/配布・CI・追加課金・権限/他repo変更は禁止。
+## D016 AIによるStep06実行方法
+docs/requests/CODEX-GW-06_REQUEST.txt を正本へ登録、Codexは feature/step-06-ui-storage。UI版を分離し既存戦闘・素材・旧106件/固定15/11入力/状態hash保全。UI001〜010の正式画面と操作・タイトルpad復旧、実入力チュートリアル、練習第1面/到達解放後の第2面、版別TOP10と一度だけの保存、設定/記録schema/例外/競合/復元。通常起動は同一origin保存のため固定127.0.0.1:8765候補（競合で勝手に別port/停止操作せず報告）、テスト用空きport分離。初期値・称号・画面ID等の具体案は依頼に記載、承認済みゲームルール不変。Private push/RESULT後停止、Chat独立監査後main統合。ユーザーに結果確認を促しGitHubから直接取得。Step07以降・公開禁止。
