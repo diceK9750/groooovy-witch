@@ -1,6 +1,8 @@
 # Step 07 実機・聴感・人間操作の検収
 
-## Step 07R2の視覚再検収
+## Step 07R2の視覚再検収（Chat独立監査後 v1.2.23）
+
+新検収 `feature/step-07r2-visual-polish` の先端は `31bec785741cfb8d641b4d93f0507d38995cb043` に固定。mainの文書更新で検収refを動かさない。起動時の照合が一致すれば手動Git操作不要。不一致/dirty等で停止した場合のみ理由をChatへ伝える。前回と同じファイルで2項目の確認だけを行う。保存先は J:\AI\Temp\GROOOOVY-WITCH-20261204\CODEX-GW-07R2_*_device-* の human-result_*.txt。 [最新独立監査](STEP07R2_CHAT_AUDIT.md)
 
 Chatで比較画像を確認した後、試遊が必要なら `J:\Codex\groooovy-witch\device-check.cmd` をダブルクリックします。「検収対象と一致」が出たら、「ゲームを開く」から第1面の練習を短く遊びます。見た項目だけを選ぶと、自機弾の視認性とリュミナのデザインを一度にローカル保存できます。音声試聴は任意です。検収用ブラウザのタブをすべて閉じると終了します。
 
