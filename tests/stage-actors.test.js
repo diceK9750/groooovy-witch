@@ -201,6 +201,110 @@ test('B01 follows the figure eight, changes at exactly 65% and 30%, clears shots
   assert.deepEqual([728, 800].map(tick => shots.filter(s => s.tick === tick).length), [7, 8]);
 });
 
+test('B01 uses 480/480/360-tick orbits and carries its angle through each warning', () => {
+  const trial = bossTrial(0);
+  const { actor } = trial;
+  const pose = () => [actor.x, actor.y];
+  const equalPose = ([x, y]) => { near(actor.x, x); near(actor.y, y); };
+  assert.deepEqual(actor.orbitPeriods, [480, 480, 360]);
+  trial.tick(161);
+  const opening = pose();
+  trial.tick(641);
+  equalPose(opening);
+  actor.hp = 507;
+  trial.tick(642);
+  const midStart = actor.phaseStart;
+  trial.tick(midStart - 1);
+  equalPose(opening);
+  assert.equal(actor.dangerFrom, midStart);
+  assert.equal(actor.invulnerableUntil, midStart);
+  trial.tick(midStart);
+  equalPose(opening);
+
+  // Both samples fall outside the periodic charge and its return.
+  trial.tick(midStart + 430);
+  const mid = pose();
+  trial.tick(midStart + 910);
+  equalPose(mid);
+  const oldAge = actor.orbitAge;
+  actor.hp = 234;
+  trial.tick(midStart + 911);
+  const lateStart = actor.phaseStart;
+  trial.tick(lateStart);
+  equalPose(mid);
+  near(actor.orbitAge / 360, (oldAge % 480) / 480);
+  const late = pose();
+  trial.tick(lateStart + 359);
+  assert.ok(Math.hypot(actor.x - late[0], actor.y - late[1]) > 0.1);
+  trial.tick(lateStart + 360);
+  equalPose(late);
+  trial.tick(lateStart + 480);
+  assert.ok(Math.hypot(actor.x - late[0], actor.y - late[1]) > 10);
+});
+
+test('B01 terminal attacks alternate fan/radial every 72 ticks across twelve groups', () => {
+  const { actor, shots, tick } = bossTrial(0);
+  actor.hp = 234;
+  tick(61);
+  const start = actor.phaseStart;
+  tick(start + 72 * 12 + 71);
+  const groups = Map.groupBy(shots, shot => shot.tick);
+  assert.equal(groups.size, 12);
+  for (let n = 1; n <= 12; n++) {
+    const volley = groups.get(start + n * 72);
+    const fan = n % 2 === 1;
+    assert.equal(volley.length, fan ? 7 : 8);
+    for (const [index, shot] of volley.entries()) {
+      assert.equal(shot.kind, 'normal');
+      near(Math.hypot(shot.vx, shot.vy), 140);
+      if (index > 0) {
+        const previous = volley[index - 1];
+        const cross = previous.vx * shot.vy - previous.vy * shot.vx;
+        const dot = previous.vx * shot.vx + previous.vy * shot.vy;
+        near(Math.atan2(cross, dot), (fan ? 10 : 45) * Math.PI / 180);
+      }
+    }
+  }
+});
+
+test('B01 phase change interrupts a real charge without teleporting after 42 protected ticks', () => {
+  const trial = bossTrial(0);
+  const { actor, shots, events } = trial;
+  trial.tick(155);
+  actor.hp = 507;
+  trial.tick(156);
+  const charge = actor.phaseStart + 240;
+  trial.tick(charge);
+  const { x, y, endX, endY, width, until } = actor.signal;
+  assert.deepEqual([x, y, width, until], [actor.x, actor.y, 64, charge + 48]);
+  assert.ok(endX >= 32 && endX <= 928 && endY >= 88 && endY <= 508);
+  trial.tick(until + 20);
+  const contact = { x: actor.x, y: actor.y };
+  assert.ok(Math.hypot(contact.x - x, contact.y - y) > 150);
+  actor.hp = 234;
+  const changed = until + 21;
+  trial.tick(changed);
+  const protectedUntil = changed + 42;
+  assert.equal(actor.specialAttack, null);
+  assert.equal(actor.signal, null);
+  assert.ok(events.some(event => event.tick === changed && event.type === 'boss-phase'));
+  const count = shots.length;
+  trial.tick(protectedUntil - 1);
+  assert.deepEqual({ x: actor.x, y: actor.y }, contact);
+  assert.equal(shots.length, count);
+  assert.equal(actor.dangerFrom, protectedUntil);
+  assert.equal(actor.invulnerableUntil, protectedUntil);
+  trial.tick(protectedUntil);
+  assert.deepEqual({ x: actor.x, y: actor.y }, contact);
+  let previous = contact;
+  for (let tick = protectedUntil + 1; tick <= protectedUntil + 120; tick++) {
+    trial.tick(tick);
+    assert.ok(Math.hypot(actor.x - previous.x, actor.y - previous.y) < 12);
+    previous = { x: actor.x, y: actor.y };
+  }
+  assert.equal(actor.orbitRejoin, null);
+});
+
 test('B02 follows a circle, freezes phase thresholds, uses a fixed-y laser and locks the three freezing rays', () => {
   const trial = bossTrial(1);
   const { actor, shots, context } = trial;

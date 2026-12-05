@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { startServer } from '../scripts/serve.js';
 import { createStrategy, keyboardPlan } from './stage-strategies.js';
+import { compareBrowserReplays } from './stage-cross-runtime.js';
 
 const defaults = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -132,7 +133,20 @@ try {
   await Promise.all(['Runtime.enable', 'Page.enable', 'Log.enable', 'Network.enable'].map(method => send(method)));
   await send('Page.bringToFront');
   console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
-  if (process.env.GW_STAGE_LONG !== '1') {
+  const replayMode = process.env.GW_STAGE_REPLAY;
+  if (replayMode) {
+    await send('Page.navigate', { url: origin + '/' });
+    await when('location.pathname === "/" && document.readyState === "complete"', 'replay origin ready');
+    const { jsVersion } = await send('Browser.getVersion');
+    const trigProbe = '96 + 36 * Math.sin(2 * Math.PI * 48 / 72)';
+    console.log('E02 tick 678 trig probe / V8: ' + JSON.stringify({
+      node: [process.versions.v8, 96 + 36 * Math.sin(2 * Math.PI * 48 / 72)],
+      chromium: [jsVersion, await page(trigProbe)],
+    }));
+    await compareBrowserReplays(page, replayMode);
+    pass('Actual browser modules match Node on fixed inputs');
+  }
+  if (!replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
@@ -570,7 +584,7 @@ try {
 
   }
 
-  if (process.env.GW_STAGE_LONG === '1') {
+  if (!replayMode && process.env.GW_STAGE_LONG === '1') {
     await send('Emulation.setTouchEmulationEnabled', { enabled: false });
     await send('Page.navigate', { url: origin + '/' });
     await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().fixtureId === "stages" && !document.querySelector("#start").disabled', 'live campaign ready');

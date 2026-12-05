@@ -88,16 +88,16 @@ export const stages = [
 
 export const bosses = [
   { kind: 'B01', name: '骸翼の魔導騎士', hp: 780, base: 4000, width: 64, height: 64, x: 780, y: 290,
-    period: 480, fan: [90, 0, 72], radial: [0, 72, 72], special: [0, 240, 0] },
+    orbitPeriods: [480, 480, 360], fan: [90, 0, 72], radial: [0, 72, 72], special: [0, 240, 0] },
   { kind: 'B02', name: '星蝕の古代竜', hp: 1500, base: 10000, width: 96, height: 76, x: 760, y: 290,
     period: 540, fan: [84, 0, 78], radial: [0, 90, 0], special: [0, 360, 300] },
 ];
 
 export const stageRules = {
   ...combat,
-  balanceVersion: 'step04-stages-2',
+  balanceVersion: 'step04-stages-3',
   source: 'STEP01_STAGE / STEP01_COMBAT / CODEX-GW-04',
-  roadTicks: 9000, bossTicks: 5400, transferTicks: 180, entryTicks: 60, phaseWarning: 42,
+  roadTicks: 9000, bossTicks: 5400, transferTicks: 180, entryTicks: 60, phaseWarning: 42, orbitRejoinTicks: 120,
   warning: { edge: 30, fixed: 45, delayLimit: 2, safeDistance: 80 },
   lifetime: { enemy: 600, fixed: 300, hostile: 600, margin: 32 },
   enemyShots: { ...combat.enemyShots, laser: { width: 18 }, rateScaling: false, distanceScaling: false },

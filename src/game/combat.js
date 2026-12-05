@@ -1,7 +1,7 @@
 import { combat, attackFamily } from '../../data/combat.js';
 import { combatFixtures } from '../../data/combat-fixtures.js';
 import { engine } from '../../data/engine.js';
-import { hash, xorshift } from '../core/determinism.js';
+import { hash, stageHashJson, xorshift } from '../core/determinism.js';
 import { movePlayer, zero } from './player.js';
 import { circleRectTime, circleTime, ellipseCircleContact, ellipseLaserContact, ellipseRectContact, isRectangle } from './combat-collision.js';
 import { beginCombatTick, createLedger, endCombatTick, enePercent, finishCombat, rateDisplay } from './combat-rules.js';
@@ -42,7 +42,8 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
   let position = { ...(definition.initial?.position ?? engine.player.initial) };
   let random = initialSeed;
   let suspended = false;
-  let rollingHash = hash(JSON.stringify([rules.balanceVersion, initialSeed, definition]));
+  const stateJson = stage ? stageHashJson : JSON.stringify;
+  let rollingHash = hash(stateJson([rules.balanceVersion, initialSeed, definition]));
   const nextId = () => ++id;
   const emit = (type, details = {}) => {
     if (type === 'bomb-insufficient') noticeUntil = tick + 90;
@@ -229,7 +230,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     if (!stage || state.result || suspended === paused) return;
     suspended = paused;
     remember(paused ? 'pause' : 'resume', [...reasons]);
-    rollingHash = hash(JSON.stringify([paused, reasons, tick, stage.snapshot().transfer]), rollingHash);
+    rollingHash = hash(stateJson([paused, reasons, tick, stage.snapshot().transfer]), rollingHash);
   }
 
   function clear(boundary) {
@@ -258,7 +259,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
         position = { ...engine.player.initial };
         random = seed;
       });
-      rollingHash = hash(JSON.stringify([stage.snapshot(), random, position, readLedger()]), rollingHash);
+      rollingHash = hash(stateJson([stage.snapshot(), random, position, readLedger()]), rollingHash);
       return started ? 'boundary' : true;
     }
     remember('combat');
@@ -304,7 +305,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     if (events.length) latest = events;
     eventCount += events.length;
     const ledger = readLedger();
-    rollingHash = hash(JSON.stringify([
+    rollingHash = hash(stateJson([
       tick, raw, random, position, ledger, enemies, hostile, shots, items, effects, nextSpawn, id, events,
       [...volleys].map(([key, hits]) => [key, [...hits]]),
       ...(stage ? [stage.snapshot(), state.processed.size, eventCount] : []),

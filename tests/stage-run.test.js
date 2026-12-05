@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { stageRules, stageSchedule } from '../data/stages.js';
 import { createClock } from '../src/core/clock.js';
+import { stageHashJson } from '../src/core/determinism.js';
 import { createLedger } from '../src/game/combat-rules.js';
 import { createStageDirector, createStageRun, createStageSimulation } from '../src/game/stage-run.js';
 import { actions, readReplays, replayRun } from './stage-replay.js';
@@ -11,6 +12,17 @@ const campaign = readReplays().find(run => run.name === 'plan' && run.reaction =
 const carryFields = ['life', 'levels', 'ene', 'rate', 'score', 'enemyScore', 'bossScore', 'kills', 'hits',
   'bonuses', 'ranks', 'safeTicks', 'fullTicks', 'bombCount'];
 const carry = view => Object.fromEntries(carryFields.map(key => [key, view.combat[key]]));
+
+test('stage hash serialization normalizes sub-micro-unit floats while retaining logical state', () => {
+  const state = { tick: 678, actor: { y: 64.82308546376021, vx: -12.34789, id: 231 }, events: [21, 22] };
+  const next = structuredClone(state);
+  next.actor.y = 64.82308546376022;
+  assert.notEqual(JSON.stringify(next), JSON.stringify(state));
+  assert.equal(stageHashJson(next), stageHashJson(state));
+  next.actor.y += .000002;
+  assert.notEqual(stageHashJson(next), stageHashJson(state));
+  assert.deepEqual(JSON.parse(stageHashJson(state)), { ...state, actor: { ...state.actor, y: 64.823085 } });
+});
 function execute(action, run) {
   if (action.type === 'pause' || action.type === 'resume') return run.setPaused(action.type === 'pause', action.reasons);
   return run.advance(action.input);
@@ -234,4 +246,18 @@ test('the full normal-input hash is independent of 30/60/120 Hz scheduling inclu
     assert.equal(next.done, true);
     assert.equal(run.snapshot().hash, campaign.outcome.hash);
   }
+});
+
+test('archived R1 input gets through with two hits, and clears only the first boss with three hits', () => {
+  const records = readReplays();
+  const two = replayRun(records.find(run => run.name === 'plan' && run.reaction === 30));
+  const three = replayRun(records.find(run => run.name === 'plan' && run.reaction === 24));
+  assert.ok(two.telemetry.gate.score >= 200000);
+  assert.equal(two.telemetry.gate.hits, 2);
+  assert.equal(two.result.reason, 'all-clear');
+  assert.ok(three.score >= 200000 && three.life > 0);
+  assert.equal(three.hits, 3);
+  assert.equal(three.telemetry.gate, null);
+  assert.deepEqual(three.result.cleared, [true, false]);
+  assert.equal(three.result.reason, 'stage-one-clear');
 });

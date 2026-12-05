@@ -6,7 +6,8 @@ import { createStageRun } from '../src/game/stage-run.js';
 import { createStrategy } from './stage-strategies.js';
 
 const evidence = new URL('./evidence/', import.meta.url);
-const archive = new URL('step04-replays.json.gz', evidence);
+const previousArchive = new URL('step04-replays.json.gz', evidence);
+const archive = new URL('step04r1-replays.json.gz', evidence);
 const limits = { enemies: 32, hostile: 256, shots: 128, items: 64 };
 const phases = ['road', 'boss'];
 const add = (set, key, count = 1) => { set[key] = (set[key] ?? 0) + count; };
@@ -165,15 +166,45 @@ export function replayRun(recorded, options = {}) {
   return stats.result(view);
 }
 
-export function readReplays() {
-  return JSON.parse(gunzipSync(readFileSync(archive)));
+export function readReplays(mode = 'current') {
+  assert.ok(['old', 'current'].includes(mode), 'unknown replay archive');
+  return JSON.parse(gunzipSync(readFileSync(mode === 'old' ? previousArchive : archive)));
+}
+
+function compareOriginalInputs(recorded) {
+  const run = createStageRun();
+  const stats = monitor();
+  let view = run.snapshot();
+  for (const action of actions(recorded.replay)) {
+    if (action.type !== 'combat') continue;
+    while (view.stage.phase === 'transition') {
+      run.advance();
+      view = run.snapshot();
+    }
+    const previous = view;
+    run.advance(action.input);
+    view = run.snapshot();
+    stats.sample(previous, view, action.input);
+    if (view.combat.result) break;
+  }
+  const { telemetry, ...outcome } = stats.result(view);
+  return { ...outcome, status: outcome.result?.reason ?? 'input-exhausted', gate: telemetry.gate, events: telemetry.eventCount };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const record = process.argv.includes('--record');
-  const checks = [['idle', 0], ['front', 0], ['react', 15], ['held', 15], ['plan', 6], ['plan', 12], ['plan', 15], ['plan', 21], ['plan', 35]];
-  const runs = record ? checks.map(([name, reaction]) => recordStrategy(name, reaction)) : readReplays();
+  const checks = [['idle', 0], ['front', 0], ['react', 15], ['held', 15], ['plan', 6], ['plan', 12], ['plan', 15],
+    ['plan', 21], ['plan', 35], ['plan', 24], ['plan', 30]];
+  const compare = process.argv.includes('--compare-old');
+  const runs = record ? checks.map(([name, reaction]) => recordStrategy(name, reaction)) : readReplays(compare ? 'old' : 'current');
   for (const run of runs) {
+    if (compare) {
+      const old = run.outcome;
+      console.log(JSON.stringify({ name: run.name, reaction: run.reaction,
+        old: { score: old.score, hits: old.hits, tick: old.tick, reason: old.result.reason, hash: old.hash },
+        current: compareOriginalInputs(run) }));
+      continue;
+    }
     assert.deepEqual(replayRun(run), run.outcome);
     const { telemetry, ...outcome } = run.outcome;
     console.log(JSON.stringify({ name: run.name, reaction: run.reaction, ...outcome, peaks: telemetry.peaks,

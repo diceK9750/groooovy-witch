@@ -134,10 +134,32 @@ export function updateEnemy(actor, context) {
   }
 }
 
-function positionBoss(actor, age) {
-  const t = turn * age / actor.period;
+function positionBoss(actor, age, period = actor.period) {
+  const t = turn * age / period;
   actor.x = 740 + (actor.kind === 'B01' ? 110 * Math.sin(t) : 135 * Math.cos(t));
   actor.y = 290 + (actor.kind === 'B01' ? 145 * Math.sin(2 * t) : 150 * Math.sin(t));
+}
+
+function positionKnight(actor, phaseAge, rejoinTicks) {
+  actor.orbitAge ??= 0;
+  if (phaseAge > 0) actor.orbitAge++;
+  positionBoss(actor, actor.orbitAge, actor.orbitPeriods[actor.phase]);
+  if (!actor.orbitRejoin) return;
+  if (phaseAge === 0) {
+    const { x, y } = actor.orbitRejoin;
+    const dx = x - actor.x;
+    const dy = y - actor.y;
+    actor.orbitRejoin = Math.abs(dx) + Math.abs(dy) > 1e-9 ? { dx, dy } : null;
+    actor.x = x;
+    actor.y = y;
+  } else if (phaseAge < rejoinTicks) {
+    // A threshold can interrupt a charge. Return continuously from its actual
+    // position while preserving the orbital angle selected at the threshold.
+    const t = phaseAge / rejoinTicks;
+    const remaining = 1 - t * t * (3 - 2 * t);
+    actor.x = clamp(actor.x + actor.orbitRejoin.dx * remaining, actor.width / 2, width - actor.width / 2);
+    actor.y = clamp(actor.y + actor.orbitRejoin.dy * remaining, hudHeight + actor.height / 2, height - actor.height / 2);
+  } else actor.orbitRejoin = null;
 }
 
 function fan(actor, context, count, spread, kind = 'normal', angle = aim(actor, context.position)) {
@@ -204,6 +226,12 @@ export function updateBoss(actor, context) {
   if (actor.signal?.until <= tick) actor.signal = null;
   const phase = actor.hp * 100 <= actor.maxHp * 30 ? 2 : actor.hp * 100 <= actor.maxHp * 65 ? 1 : 0;
   if (phase !== actor.phase) {
+    if (actor.kind === 'B01') {
+      const previousPeriod = actor.orbitPeriods[actor.phase];
+      const fraction = ((actor.orbitAge ?? 0) % previousPeriod) / previousPeriod;
+      actor.orbitAge = fraction * actor.orbitPeriods[phase];
+      actor.orbitRejoin = { x: actor.x, y: actor.y };
+    }
     actor.phase = phase;
     actor.phaseStart = actor.invulnerableUntil = actor.dangerFrom = tick + rules.phaseWarning;
     actor.specialAttack = null;
@@ -212,8 +240,9 @@ export function updateBoss(actor, context) {
     emit('boss-phase', { objectId: actor.id, source: actor.kind, phase: phase + 1, duration: rules.phaseWarning });
   }
   if (tick < actor.phaseStart) return;
-  positionBoss(actor, tick - actor.born - rules.entryTicks);
   const phaseAge = tick - actor.phaseStart;
+  if (actor.kind === 'B01') positionKnight(actor, phaseAge, rules.orbitRejoinTicks);
+  else positionBoss(actor, age - rules.entryTicks);
   const period = actor.special[phase];
   if (period && phaseAge && phaseAge % period === 0) startSpecial(actor, context, phaseAge);
   if (actor.specialAttack) {
@@ -223,14 +252,16 @@ export function updateBoss(actor, context) {
   if (!phaseAge) return;
   const fanPeriod = actor.fan[phase];
   const radialPeriod = actor.radial[phase];
-  if (actor.kind === 'B01' && phase === 2 && phaseAge % 72 === 0) {
-    if (Math.floor((phaseAge - 1) / 72) % 5 % 2 === 0) fan(actor, context, 7, 30);
-    else radial(actor, context, 8);
-  } else {
-    if (fanPeriod && phaseAge % fanPeriod === 0) {
-      const [count, spread] = actor.kind === 'B01' ? [5, 20] : phase === 0 ? [7, 30] : [9, 40];
-      fan(actor, context, count, spread);
+  if (actor.kind === 'B01' && phase === 2) {
+    if (phaseAge % fanPeriod === 0) {
+      if ((phaseAge / fanPeriod) % 2 === 1) fan(actor, context, 7, 30);
+      else radial(actor, context, 8);
     }
-    if (radialPeriod && phaseAge % radialPeriod === 0) radial(actor, context, actor.kind === 'B01' ? 8 : 10);
+    return;
   }
+  if (fanPeriod && phaseAge % fanPeriod === 0) {
+    const [count, spread] = actor.kind === 'B01' ? [5, 20] : phase === 0 ? [7, 30] : [9, 40];
+    fan(actor, context, count, spread);
+  }
+  if (radialPeriod && phaseAge % radialPeriod === 0) radial(actor, context, actor.kind === 'B01' ? 8 : 10);
 }
