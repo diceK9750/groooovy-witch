@@ -1,4 +1,4 @@
-export const uiVersion = 'step06-ui-2';
+export const uiVersion = 'step07-ui-1';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',

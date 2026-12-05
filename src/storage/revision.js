@@ -3,6 +3,13 @@
 const databaseName = 'groooovy-witch:record-revision:v1';
 const checkpointKey = 'last-write';
 
+export function createRecordId(cryptoApi = globalThis.crypto) {
+  if (typeof cryptoApi?.randomUUID === 'function') return cryptoApi.randomUUID();
+  if (typeof cryptoApi?.getRandomValues !== 'function') return undefined;
+  const bytes = cryptoApi.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 export function createRevisionGuard() {
   let connection;
   function open() {
@@ -32,6 +39,6 @@ export function createRevisionGuard() {
   return {
     read: () => transaction('readonly', store => store.get(checkpointKey)),
     write: checkpoint => transaction('readwrite', store => store.put(checkpoint, checkpointKey)),
-    next: () => crypto.randomUUID(),
+    next: createRecordId,
   };
 }

@@ -16,6 +16,7 @@ import { createArtBank } from './media/assets.js';
 import { createGameAudio, musicFor } from './media/audio.js';
 import { layoutFor } from './render/layout.js';
 import { balanceVersion, createSaves, defaultSettings, recordsKey } from './storage/saves.js';
+import { createRecordId } from './storage/revision.js';
 import { createScreens } from './ui/screens.js';
 import { resultExport, resultLines } from './ui/result.js';
 import { drawHud, setText } from './ui/hud.js';
@@ -324,22 +325,7 @@ function showPadRecovery(visible) {
   padChoice.disabled = selectPad.disabled = choices.length === 0;
 }
 
-function draw() {
-  if (pixelRatio !== devicePixelRatio) {
-    pixelRatio = devicePixelRatio;
-    renderer.resize(layout.view, pixelRatio);
-  }
-  const snapshot = observed ?? simulation.snapshot();
-  const formal = !diagnosticEntry;
-  renderer.draw(snapshot, { ...visualOptions, now: frameTime, domHud: formal });
-  const active = running();
-  const title = state.phase === 'title';
-  const result = state.phase === 'result';
-  const defeat = result && artBank.info().state === 'ready' && renderer.info().defeat;
-  const side = defeat && screens.screen() === 'primary' ? (defeat.x >= engine.world.width / 2 ? 'left' : 'right') : '';
-  if (menu.dataset.defeatSide !== side) menu.dataset.defeatSide = side;
-  const animating = String(Boolean(side && defeat.frame !== null));
-  if (menu.dataset.defeatActive !== animating) menu.dataset.defeatActive = animating;
+function drawDiagnostics(snapshot, active, result, assetState) {
   const bits = attackHeld;
   const { x, y } = snapshot.position;
   const coordinates = 'tick ' + snapshot.tick + '  ·  ' + x.toFixed(1) + ', ' + y.toFixed(1) +
@@ -350,9 +336,6 @@ function draw() {
     ['BOMB', stats.bombUntil], ['無敵', stats.hurtUntil], ['凍結', stats.freezeUntil],
   ].filter(([, end]) => end > snapshot.tick).map(([name, end]) => name + ' ' + (end - snapshot.tick) + 't') : [];
   if (snapshot.notice && !result) timers.push('ENE不足');
-  const events = stats ? snapshot.latest.map(event =>
-    [event.type, event.kind ?? event.source ?? event.weapon ?? event.reason, '#' + event.id].filter(Boolean).join(' '),
-  ).join(' / ') : snapshot.latest.map(event => event.eventId).join(' ');
   const hud = stage
     ? 'LIFE ' + stats.life + '  RATE ' + stats.rateText + '  ENE ' + stats.enePercent + '%  SCORE ' + stats.score +
       '\nF' + stats.levels.F + ' R' + stats.levels.R + ' V' + stats.levels.V + '  被弾 ' + stats.hits +
@@ -368,15 +351,47 @@ function draw() {
   const hudElement = byId('hud');
   hudElement.dataset.combat = String(Boolean(stats));
   hudElement.dataset.stages = String(Boolean(stage));
-  const shownHud = stage && artBank.info().state === 'fallback' ? hud + '  仮表示' : hud;
+  const shownHud = stage && assetState === 'fallback' ? hud + '  仮表示' : hud;
   if (hudElement.textContent !== shownHud) hudElement.textContent = shownHud;
-  hudElement.hidden = formal;
+  if (!active) {
+    const events = stats ? snapshot.latest.map(event =>
+      [event.type, event.kind ?? event.source ?? event.weapon ?? event.reason, '#' + event.id].filter(Boolean).join(' '),
+    ).join(' / ') : snapshot.latest.map(event => event.eventId).join(' ');
+    setText('details', stage
+      ? hud + '\n第' + stage.stage + '面　' + stage.name +
+        '\n最大RATE ' + (stage.maxRate / 6000).toFixed(2) + '　通常敵撃破 ' + stats.kills + '　ボム ' + stats.bombCount
+      : (stats ? hud + '\n' + coordinates + '\nENE内部値 ' + stats.ene + '/300\n' : hud + '\n') +
+      '判定楕円 10×6 / 取得半径 18（暫定）\nイベント ' + snapshot.eventCount +
+      ' 件　' + events + '\n状態ハッシュ ' + snapshot.hash);
+  }
+}
+
+function draw() {
+  if (pixelRatio !== devicePixelRatio) {
+    pixelRatio = devicePixelRatio;
+    renderer.resize(layout.view, pixelRatio);
+  }
+  const snapshot = observed ?? simulation.snapshot();
+  const formal = !diagnosticEntry;
+  renderer.draw(snapshot, { ...visualOptions, now: frameTime, domHud: formal });
+  const active = running();
+  const title = state.phase === 'title';
+  const result = state.phase === 'result';
+  const stage = snapshot.stage;
+  const assetState = artBank.info().state;
+  const defeat = result && assetState === 'ready' && renderer.info().defeat;
+  const side = defeat && screens.screen() === 'primary' ? (defeat.x >= engine.world.width / 2 ? 'left' : 'right') : '';
+  if (menu.dataset.defeatSide !== side) menu.dataset.defeatSide = side;
+  const animating = String(Boolean(side && defeat.frame !== null));
+  if (menu.dataset.defeatActive !== animating) menu.dataset.defeatActive = animating;
+  if (!formal) drawDiagnostics(snapshot, active, result, assetState);
+  byId('hud').hidden = formal;
   byId('flight-hud').hidden = !formal || title;
-  if (formal && stage && !title) drawHud(snapshot, runMode, artBank.info().state === 'fallback');
+  if (formal && stage && !title) drawHud(snapshot, runMode, assetState === 'fallback');
   edition.hidden = formal;
   if (!formal && edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);
   setText('start', stage ? 'ゲームを開始' : '検証を開始');
-  attackElements.forEach((element, index) => { element.dataset.active = Boolean(bits & layout.attacks[index].bit); });
+  attackElements.forEach((element, index) => { element.dataset.active = Boolean(attackHeld & layout.attacks[index].bit); });
 
   menu.hidden = active;
   if (menu.dataset.phase !== state.phase) menu.dataset.phase = state.phase;
@@ -412,7 +427,7 @@ function draw() {
   byId('skip-lesson').hidden = !snapshot.tutorial || tutorialIndex >= lessons.length - 1 || active || result;
   if (!active) {
     const messages = [...state.reasons.map(reason => reasonNames[reason]), fullscreenWarning].filter(Boolean);
-    const message = result ? endingNames[stats.result.reason]
+    const message = result ? endingNames[snapshot.combat.result.reason]
       : messages.join(' ／ ') || (title ? '' : '入力を離してから再開できます。');
     if (status.textContent !== message) status.textContent = message;
     setText('instructions', snapshot.tutorial?.hint ?? (useTouch()
@@ -423,14 +438,7 @@ function draw() {
     setText('control-summary', padLabel + '　BGM ' + (musicMute.checked ? 'ミュート' : musicVolume.value + '%') +
       '　SE ' + (soundMute.checked ? 'ミュート' : soundVolume.value + '%'));
     if (resultInfo) setText('result-lines', lines().join('\n'));
-    const details = byId('details');
-    details.hidden = title || formal;
-    if (!formal) setText('details', stage
-      ? hud + '\n第' + stage.stage + '面　' + stage.name +
-        '\n最大RATE ' + (stage.maxRate / 6000).toFixed(2) + '　通常敵撃破 ' + stats.kills + '　ボム ' + stats.bombCount
-      : (stats ? hud + '\n' + coordinates + '\nENE内部値 ' + stats.ene + '/300\n' : hud + '\n') +
-      '判定楕円 10×6 / 取得半径 18（暫定）\nイベント ' + snapshot.eventCount +
-      ' 件　' + events + '\n状態ハッシュ ' + snapshot.hash);
+    byId('details').hidden = title || formal;
   }
   if (state.phase !== shownPhase) {
     shownPhase = state.phase;
@@ -499,7 +507,7 @@ function startTrial() {
   renderer.reset();
   exporter.clear();
   observed = undefined;
-  runId = production() ? crypto.randomUUID() : undefined;
+  runId = runMode === 'campaign' ? createRecordId() : undefined;
   resultInfo = undefined;
   unlockedThisRun = false;
   if (runMode === 'tutorial') simulation = createTutorialRun(tutorialIndex, inputMode);

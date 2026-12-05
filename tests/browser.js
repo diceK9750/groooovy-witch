@@ -12,6 +12,7 @@ import { verifyBrowserAssets } from './assets-browser.js';
 import { verifyR1 } from './assets-r1-browser.js';
 import { verifyUi } from './ui-browser.js';
 import { fixedOrigin, verifyFixedOrigin } from './fixed-origin.js';
+import { measureFormalFrame, verifyLimitedContext } from './quality-browser.js';
 
 const defaults = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -25,14 +26,18 @@ console.log('Screenshots: ' + evidence);
 const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
 const beforeR1 = process.env.GW_ASSET_R1_BEFORE;
 const beforeUi = process.env.GW_STEP06_BEFORE;
-const beforeRoot = beforeR1 || beforeUi;
+const beforeRoot = beforeR1 || beforeUi || process.env.GW_STEP07_BEFORE;
+const verifyCompat = process.env.GW_STEP07_COMPAT === '1';
+const verifyProfile = process.env.GW_STEP07_PROFILE === '1';
 let server = await startServer(beforeRoot ? { rootPath: beforeRoot } : undefined);
 const origin = 'http://127.0.0.1:' + server.address().port;
+const insecureOrigin = 'http://gw-step07.test:' + server.address().port;
 const browser = spawn(executable, [
   ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows',
     '--disable-features=CalculateNativeWinOcclusion'] : ['--headless=new']),
   '--disable-background-networking', '--disable-sync', '--no-proxy-server',
   '--no-default-browser-check', '--no-first-run', '--remote-debugging-port=0',
+  ...(verifyCompat ? ['--host-resolver-rules=MAP gw-step07.test 127.0.0.1'] : []),
   '--user-data-dir=' + profile, 'about:blank',
 ], { stdio: 'ignore', windowsHide: !headful });
 let spawnError;
@@ -148,6 +153,7 @@ try {
     else if (packet.method === 'Log.entryAdded' && packet.params.entry.level === 'error') errors.push(packet.params.entry.text);
     else if (packet.method === 'Runtime.consoleAPICalled' && packet.params.type === 'error') errors.push(packet.params.args);
     else if (packet.method === 'Network.requestWillBeSent' && !packet.params.request.url.startsWith(origin + '/') &&
+      !(verifyCompat && packet.params.request.url.startsWith(insecureOrigin + '/')) &&
       !(process.env.GW_STEP06_FIXED === '1' && packet.params.request.url.startsWith(fixedOrigin + '/')) &&
       !(process.env.GW_PRACTICE_LONG === '1' && packet.params.request.url === 'about:blank') &&
       !packet.params.request.url.startsWith('data:') &&
@@ -165,6 +171,14 @@ try {
   const verifyDefeat = process.env.GW_ASSET_R1 === '1' || Boolean(beforeR1);
   const verifyFormal = process.env.GW_STEP06 === '1' || Boolean(beforeUi);
   const verifyFixed = process.env.GW_STEP06_FIXED === '1';
+  if (verifyCompat) {
+    const result = await verifyLimitedContext({ page,when,send,screenshot,pass,insecureOrigin });
+    await writeFile(join(evidence,'limited-context.json'),JSON.stringify({ browser:metadata.Browser,...result },null,2)+'\n');
+  }
+  if (verifyProfile) {
+    const result = await measureFormalFrame({ page,when,send,pixels,screenshot,pass,origin,before:Boolean(process.env.GW_STEP07_BEFORE) });
+    await writeFile(join(evidence,'formal-profile.json'),JSON.stringify({ browser:metadata.Browser,...result },null,2)+'\n');
+  }
   if (verifyFixed) {
     const checks = await verifyFixedOrigin({ page, until, send, alternateOrigin:origin, pass, screenshot });
     await writeFile(join(evidence,'fixed-origin.json'), JSON.stringify({ browser:metadata.Browser, ...checks },null,2) + '\n');
@@ -201,7 +215,7 @@ try {
     await compareBrowserReplays(page, replayMode);
     pass('Actual browser modules match Node on fixed inputs');
   }
-  if (!verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {

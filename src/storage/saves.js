@@ -216,7 +216,10 @@ export function createSaves({ openStorage, locks, defaults, changed = () => {},
             sequenceExhausted = false;
             const next = apply(fresh.value, pending.slice(0,batch));
             if (sequenceExhausted) throw new Error('Sequence exhausted');
-            if (guard) next.revision = guard.next();
+            if (guard) {
+              next.revision = guard.next();
+              if (!token(next.revision) || next.revision === fresh.value.revision) throw new Error('Record revision unavailable');
+            }
             const serialized = JSON.stringify(next);
             if (guard) {
               await guard.write({ ...committed(next.revision), state: 'prepared', base: raw, next: serialized });
