@@ -4,17 +4,35 @@ const status = ui('audio-status');
 const stopButton = ui('stop');
 let playback;
 
+function clearAudio() {
+  audio.pause();
+  const url = audio.getAttribute('src');
+  audio.removeAttribute('src');
+  delete audio.dataset.track;
+  audio.load();
+  if (url) URL.revokeObjectURL(url);
+}
+
 function stop(message = '停止しました') {
   playback?.abort();
   playback = undefined;
-  audio.pause();
-  audio.removeAttribute('src');
-  audio.load();
+  clearAudio();
   stopButton.disabled = true;
   status.textContent = message;
 }
 
-function play(track, mode, signal) {
+async function play(track, mode, signal) {
+  clearAudio();
+  let blob;
+  try {
+    const response = await fetch(track.url, { signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]) });
+    if (!response.ok) throw new Error('Asset unavailable');
+    blob = await response.blob();
+  } catch {
+    if (signal.aborted) return;
+    throw new Error('音源を読み込めません');
+  }
+  if (signal.aborted) return;
   return new Promise((resolve, reject) => {
     let seamStart;
     const events = new AbortController();
@@ -28,13 +46,16 @@ function play(track, mode, signal) {
     };
     const cancel = () => finish();
     const waitForAudio = setTimeout(() => finish(new Error('再生の準備がタイムアウトしました')), 8000);
+    const begin = () => audio.play().catch(() => finish(new Error('音源を再生できません')));
     signal.addEventListener('abort', cancel, { once: true });
     audio.loop = mode === 'seam';
-    listen('loadedmetadata', () => {
-      if (mode !== 'seam') return;
-      seamStart = Math.max(0, audio.duration - 1.5);
-      audio.currentTime = seamStart;
-    });
+    if (mode === 'seam') {
+      listen('loadedmetadata', () => {
+        seamStart = Math.max(0, audio.duration - 1.5);
+        audio.currentTime = seamStart;
+        begin();
+      });
+    }
     listen('playing', () => clearTimeout(waitForAudio));
     listen('error', () => finish(new Error('音源を読み込めません')));
     listen('ended', () => finish());
@@ -43,9 +64,11 @@ function play(track, mode, signal) {
       if ((mode === 'short' && track.kind === 'bgm' && time >= 4) ||
           (mode === 'seam' && time < seamStart && time >= 1.25)) finish();
     });
-    audio.src = track.url;
+    audio.dataset.track = track.id;
     audio.volume = Number(ui('volume').value) / 100;
-    audio.play().catch(() => finish(new Error('音源を再生できません')));
+    audio.src = URL.createObjectURL(blob);
+    if (mode === 'seam') audio.load();
+    else begin();
   });
 }
 

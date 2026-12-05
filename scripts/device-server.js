@@ -80,7 +80,7 @@ export async function startDeviceServer({ port, session, commit }) {
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; " +
-      "media-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+      "media-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
     if (request.method === 'POST' && request.url === '/qa/result') {
       if (request.headers.origin !== origin || request.headers['content-type'] !== 'application/json') {
         response.writeHead(403).end();

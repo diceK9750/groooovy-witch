@@ -23,7 +23,7 @@
           <label class="volume">試聴音量 <input id="volume" type="range" min="0" max="100" value="10"> <output id="volume-value" for="volume">10%</output></label>
         </div>
         <p id="audio-status" role="status">再生待ち</p>
-        <audio id="player" preload="none"></audio>
+        <audio id="player" preload="metadata"></audio>
         <details open>
           <summary>BGM · 曲ごとの試聴</summary>
           <ul class="tracks" id="bgm-list"></ul>

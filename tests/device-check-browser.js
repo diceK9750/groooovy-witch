@@ -63,7 +63,7 @@ async function evaluate(tab, expression) {
 
 const reportFiles = async () => (await readdir(session)).filter(name => name.startsWith('human-result_'));
 const source = `document.getElementById('player')`;
-const audioState = `({ src: ${source}.getAttribute('src'), volume: ${source}.volume, time: ${source}.currentTime,
+const audioState = `({ src: ${source}.getAttribute('src'), track: ${source}.dataset.track, volume: ${source}.volume, time: ${source}.currentTime,
   paused: ${source}.paused, loop: ${source}.loop, duration: ${source}.duration })`;
 const select = (id, mode = 'short') => `[data-track="${id}"][data-mode="${mode}"]`;
 const screenshot = async (tab, path) => {
@@ -128,29 +128,32 @@ try {
   assert.deepEqual(await check(`[...document.querySelectorAll('select')].map(item => item.value)`), Array(5).fill('未確認'));
   await screenshot(page, 'qa-ready.png');
 
-  const started = async (id, selector) => {
+  const started = async id => {
     return until(async () => {
       const state = await check(audioState);
-      return state.src?.endsWith(`/${id}.${selector}`) && !state.paused && state.time > 0 && state;
+      return state.track === id && !state.paused && state.time > 0 && state;
     }, id + ' playback');
   };
-  for (const { id, kind } of tracks) {
+  for (const { id } of tracks) {
     await click(select(id));
-    assert.equal((await started(id, kind === 'bgm' ? 'ogg' : 'wav')).volume, 0.1);
+    assert.equal((await started(id)).volume, 0.1);
     await click('#stop');
     assert.equal((await check(audioState)).src, null);
   }
   await click(select('m001', 'seam'));
-  const seam = await started('m001', 'ogg');
+  const seam = await started('m001');
   assert.equal(seam.loop, true);
-  assert.ok(seam.time >= seam.duration - 1.55);
-  await until(async () => {
+  assert.ok(seam.time >= seam.duration - 1.55, JSON.stringify(seam));
+  const wrapped = await until(async () => {
     const state = await check(audioState);
-    return !state.paused && state.time > 0.1 && state.time < 1;
+    return !state.paused && state.time > 0.1 && state.time < 1 && state.time;
   }, 'native loop wraps');
   await until(() => check(`document.querySelector('#stop').disabled`), 'loop sample ends');
   await click(select('m002', 'full'));
-  await started('m002', 'ogg');
+  await started('m002');
+  await check(`document.querySelector('#volume').value = 15; document.querySelector('#volume').dispatchEvent(new Event('input'))`);
+  assert.equal((await check(audioState)).volume, 0.15);
+  await check(`document.querySelector('#volume').value = 10; document.querySelector('#volume').dispatchEvent(new Event('input'))`);
   await check(`${source}.currentTime = 5`);
   await wait(350);
   assert.ok((await check(audioState)).time > 5);
@@ -158,9 +161,9 @@ try {
   await until(() => check(`document.querySelector('#stop').disabled`), 'full track reaches its natural end');
 
   await click(select('m003'));
-  await started('m003', 'ogg');
+  await started('m003');
   await click(select('m004'));
-  await started('m004', 'ogg');
+  await started('m004');
   assert.equal(await check('document.querySelectorAll("audio").length'), 1);
   await click('#stop');
   await page('Network.enable');
@@ -179,7 +182,7 @@ try {
   assert.deepEqual(sequence, tracks.map(track => track.id));
 
   await click(select('m004', 'full'));
-  await started('m004', 'ogg');
+  await started('m004');
   await click('#game');
   const gameTab = await until(async () => (await targetList()).find(tab => tab.url === qa + '/'), 'same-session game tab');
   assert.equal((await check(audioState)).src, null);
@@ -207,7 +210,7 @@ try {
   assert.doesNotMatch(report, /PASS|synthetic-normal-only/);
   await screenshot(page, 'qa-result.png');
   await click(select('m004', 'full'));
-  await started('m004', 'ogg');
+  await started('m004');
   await page('Page.navigate', { url: normal + '/' });
   await until(() => check(`location.origin === '${normal}' && typeof gwDiagnostics === 'object'`), 'normal title again');
   assert.equal(await check(`localStorage.getItem(${JSON.stringify(recordKey)})`), 'synthetic-normal-only');
@@ -217,6 +220,7 @@ try {
   assert.equal((await reportFiles()).length, 1);
   const evidence = { synthetic: true, commit, browser: version.product, executable: executable.split('/').at(-1),
     ids: tracks.map(track => track.id), secureContext: true, volume: 0.1, sequence,
+    seam: { id: 'm001', duration: seam.duration, openingSample: seam.time, afterWrapSample: wrapped },
     checks: ['16 approved asset hashes', '16 individual plays and stops', 'native loop wrap and stop', 'full ending',
       'single player on track switch', 'resource failure shown', 'automatic sequence', 'same-session game and movement lesson',
       'normal QA URLs refused', 'normal save stays unchanged', 'local UTF-8 only with explicit submission', 'navigation stops playback'] };
