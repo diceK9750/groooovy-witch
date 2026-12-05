@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜06R1成果承認済み。Step07品質候補（戦闘 step04-stages-3・素材 step05-art-audio-2・正式UI step07-ui-1）はChat独立監査でmain統合可、総合PARTIAL。 [独立監査](docs/STEP07_CHAT_AUDIT.md) [検収手順](docs/STEP07_DEVICE_CHECK.md)。残検収の最少操作化は [CODEX-GW-07R1](docs/requests/CODEX-GW-07R1_REQUEST.txt)。CI手動のみ、利用枠確認前は起動禁止。物理/聴感等は未検証。Windowsの新規作業・一時・受渡しフォルダは J:\AI\Temp 配下。Step08以降・外部公開/配布禁止。
+Step00〜06R1成果承認済み。Step07/07R1の品質候補と検収支援はChat独立監査でmain統合可、総合PARTIAL。 [最新監査](docs/STEP07R1_CHAT_AUDIT.md) [検収手順](docs/STEP07_DEVICE_CHECK.md)。検収用 `feature/step-07-final-check` を `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定（起動照合用）。人の聴感・操作感・物理機器・ホストCIは未検証。CI手動のみ、無課金枠確認前は起動禁止。Step08以降・外部公開/配布禁止。J:\AI\Temp配下を維持。
 
 ## 起動と遊び方
 
