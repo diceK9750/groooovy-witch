@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜06R1成果承認済み。Step07/07R1/07R2は総合PARTIAL。D019/D020承認によりStep07R3原作再現性優先・AI先行監査へ移行。 [正式依頼](docs/requests/CODEX-GW-07R3_REQUEST.txt) のA〜C（原作調査・現行AI実プレイ・全117項目差異台帳）を先行し、改修はChat独立監査後。人のR2限定再検収は保留。ゲーム本体は未改修。素材 step07-visual-1、[R2監査](docs/STEP07R2_CHAT_AUDIT.md)。新検収ref `feature/step-07r2-visual-polish` は `31bec785741cfb8d641b4d93f0507d38995cb043`、旧検収ref `feature/step-07-final-check` は `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定。物理実機・ホストCIは未確認。CI無課金枠確認まで起動禁止。Step08以降・外部公開/配布・追加課金禁止。J:\AI\Temp配下を維持。
+Step00〜06R1成果承認済み。Step07全体PARTIAL。D019/D020/D021により原作再現性優先。Step07R3 A〜C [独立監査](docs/STEP07R3_CHAT_AUDIT.md) を完了（原作実測の未確定あり）。[最新依頼 CODEX-GW-07R3D](docs/requests/CODEX-GW-07R3D_REQUEST.txt) のD/Eを先行し、根拠の確定した差の修正、追加原作観測、回帰、AI実プレイを行う。ゲーム本体は現時点で未改修、step04-stages-3、step07-visual-1、step07-ui-1。旧検収refとA〜C feature固定。人の検収保留。Step08以降・外部公開/配布・追加課金・CI起動禁止。J:\AI\Temp配下を維持。
 
 ## 起動と遊び方
 
