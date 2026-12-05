@@ -1,7 +1,7 @@
 # GROOOOVY WITCH!!! 制作仕様 v1.2（承認済み正本）
 
 案件ID: GROOOOVY-WITCH-20261204  
-承認: ユーザーが全117項目の監査修正・補強、追加監査事項、GitHub・Codex連携設計を承認済み。Step 00完了承認済み。Step 01の詳細設計・数値検証・登録成果承認済み（原作未確認は暫定のまま）。Step 02/02R1の成果・main統合承認済み（物理機器の未試験は後続へ繰越）。Step03/03R1実装・検証・独立監査・main統合承認済み。現在の実行許可はStep04の敵・ステージ・ボス制作、実ゲームのバランス検証・改善・Git管理のみ。  
+承認: ユーザーが全117項目の監査修正・補強、追加監査事項、GitHub・Codex連携設計を承認済み。Step 00完了承認済み。Step 01の詳細設計・数値検証・登録成果承認済み（原作未確認は暫定のまま）。Step 02/02R1の成果・main統合承認済み（物理機器の未試験は後続へ繰越）。Step03/03R1実装・検証・独立監査・main統合承認済み。Step04/04R1実装・検証・独立監査・main統合承認済み。現在の実行許可はStep05のグラフィック・音楽制作、AI分担・組み込み・品質性能検証・改善・Git管理のみ。  
 対象: `diceK9750/groooovy-witch`（Privateのみ）  
 正本化日時: 2026-12-04T10:14:42+09:00（ChatGPT側での文書作成時刻）
 
@@ -174,7 +174,7 @@ Step07: CI/自動/E2E/手動/実機検証・回帰、バランス確定。タグ
 Step08: 完成版ZIPと検証報告。外部公開/友人配布の具体手段は別承認。
 Git運用: mainは検証済み基準。各Stepは短命feature branchで作業し、開始HEAD・差分・テスト・レビュー・コミットを記録、承認された範囲のマージ/非公開push。秘密混入・競合・権利不明・対象外変更なら停止。force push/履歴改変/既存ファイル削除は禁止（別承認）。CIはテスト専用、公開デプロイなし。中断時は再開点を記録。
 
-Step00〜03R1の成果承認済み、未検証事項は後続へ繰越、原作値は暫定。現在はStep04の敵・ステージ・ボス制作、実ゲームのバランス検証・改善・Git管理のみ承認（D011、CODEX-GW-04）。詳細 docs/requests/CODEX-GW-04_REQUEST.txt。Step05以降・完成素材・外部公開・友人配布・CIは未承認。専用featureで実装、main統合はChat独立監査後。
+Step00〜04R1成果承認済み、未検証事項は後続へ繰越。現在はStep05の素材制作・AI分担・組み込み・品質性能検証・改善・Git管理のみ承認（D013、CODEX-GW-05）。詳細 docs/requests/CODEX-GW-05_REQUEST.txt、制作規格 docs/STEP05_ART_AUDIO_SPEC.md。Step06以降・外部公開/友人配布・CI・追加課金未承認。専用featureで実装、main統合はChat独立監査後。
 
 ## 6. Step 01設計参照（同期v1.2.3）
 117行およびユーザー承認済み上位仕様は原文維持。実装候補は STEP01_COMBAT.md、STEP01_STAGE.md、STEP01_BALANCE.md、STEP01_TECH.md、STEP01_ASSET_DESIGN.md、STEP01_ACCEPTANCE.md。原作根拠追加は ORIGINAL_RESEARCH.md。数値は設計/暫定、原作実測・物理プレイ・端末検証未実施。上位仕様の変更は別承認。
@@ -185,5 +185,8 @@ Step00〜03R1の成果承認済み、未検証事項は後続へ繰越、原作�
 ## 8. Step 03承認と依頼（同期v1.2.7・歴史記録）
 D009のユーザー承認に基づき、Step03戦闘のみ実行。docs/requests/CODEX-GW-03_REQUEST.txt を参照。117項目・上位操作は不変。STEP01_COMBAT/STEP01_BALANCEは暫定設計、実測なし。物理端末/パッドNOT_RUNはStep07へ繰越、タイトル回復導線はStep06。Step04以降・完成素材・CI・外部公開は禁止。
 
-## 9. Step 04承認と依頼（同期v1.2.10）
+## 9. Step 04承認と依頼（同期v1.2.10・歴史記録）
 D011/D012によりStep04本番2面・15敵・2ボス・実ゲームバランス検証改善のみ承認。docs/requests/CODEX-GW-04_REQUEST.txt を参照。117項目・上位操作不変。STEP01_STAGE/COMBATの仮値、訂正済み固定モデル15ケース、旧版を保全し実入力検証を区別。物理機器NOT_RUNはStep07、タイトル画面の回復導線はStep06。Step05以降・完成素材・外部公開禁止。
+
+## 10. Step 05承認と依頼（同期v1.2.13）
+D013/D014によりStep05素材制作・組み込み・品質性能検証のみ承認。docs/requests/CODEX-GW-05_REQUEST.txt と docs/STEP05_ART_AUDIO_SPEC.md を参照。117項目・上位操作・戦闘本番step04-stages-3不変、assetVersion分離。代表素材先行・権利確認・実機/聴感未確認を区別。物理機器はStep07、正式UI/保存/タイトル回復はStep06。Step06以降・外部公開禁止。
