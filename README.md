@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜06R1成果承認済み。Step07/07R1の品質候補と検収支援はChat独立監査でmain統合可、総合PARTIAL。 [最新監査](docs/STEP07R1_CHAT_AUDIT.md) [検収手順](docs/STEP07_DEVICE_CHECK.md)。検収用 `feature/step-07-final-check` を `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定（起動照合用）。人の聴感・操作感・物理機器・ホストCIは未検証。CI手動のみ、無課金枠確認前は起動禁止。Step08以降・外部公開/配布禁止。J:\AI\Temp配下を維持。
+Step00〜06R1成果承認済み。Step07/07R1品質候補・検収支援はmain統合済み、総合PARTIAL。 [最新監査](docs/STEP07R1_CHAT_AUDIT.md) [検収手順](docs/STEP07_DEVICE_CHECK.md)。追加視覚改善 [CODEX-GW-07R2](docs/requests/CODEX-GW-07R2_REQUEST.txt) 実行待ち。旧検収 `feature/step-07-final-check` を `34fcd238e80755f410ff37f0c7fe99b4e6dae800` に固定。人の検収原本/個別評価はGitHubに保存しない。物理実機・ホストCIは未検証、CI手動のみ、無課金枠確認前は起動禁止。Step08以降・外部公開/配布禁止。J:\AI\Temp配下を維持。
 
 ## 起動と遊び方
 
