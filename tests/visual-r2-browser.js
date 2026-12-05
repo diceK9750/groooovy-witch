@@ -141,7 +141,13 @@ async function browserVisual(data, variant) {
       const x = 10 + n % 3 * 272, y = 29 + Math.floor(n / 3) * 223;
       const [sx, sy, sw, sh] = sample.crop.map(v => Math.round(v * scale));
       const cropWidth = Math.min(sw, 264);
-      plate.drawImage(canvas, sx, sy, cropWidth, sh, x, y + 17, cropWidth, sh);
+      if (weapon === 'F3') {
+        const edge = Math.round(112 * scale);
+        const left = Math.round(5 * scale), right = Math.round(845 * scale);
+        plate.drawImage(canvas, left, sy, edge, sh, x, y + 17, edge, sh);
+        plate.drawImage(canvas, right, sy, edge, sh, x + edge + 16, y + 17, edge, sh);
+        plate.fillText('start / end', x + 4, y + sh + 34);
+      } else plate.drawImage(canvas, sx, sy, cropWidth, sh, x, y + 17, cropWidth, sh);
       plate.fillText(weapon + '  ' + stats.changed + ' px', x + 4, y + 15);
       n++;
     }
@@ -156,7 +162,7 @@ async function browserVisual(data, variant) {
     const warning = pixel(123, 308);
     const selector = `${stage}-${mode}`;
     stress[selector] = { laser, warning, particles: renderer.info().particles, shots: view.shots.length, hostile: view.hostile.length };
-    if (mode === 'normal' || (stage === 2 && mode === 'reduced')) pictures['cap-' + selector] = canvas.toDataURL();
+    pictures['cap-' + selector] = canvas.toDataURL();
   }
   for (const [key, scene] of Object.entries(data.scenes)) {
     draw(scene.view, {});

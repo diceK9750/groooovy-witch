@@ -37,8 +37,9 @@ const visualServer = visualRoot && await startServer({ rootPath: visualRoot });
 const visualOrigin = visualServer && 'http://127.0.0.1:' + visualServer.address().port;
 const insecureOrigin = 'http://gw-step07.test:' + server.address().port;
 const browser = spawn(executable, [
-  ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows',
-    '--disable-features=CalculateNativeWinOcclusion'] : ['--headless=new']),
+  ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows'] : ['--headless=new']),
+  ...(headful || visualRoot ? ['--disable-features=' + [headful && 'CalculateNativeWinOcclusion',
+    visualRoot && 'BackForwardCache'].filter(Boolean).join(',')] : []),
   '--disable-background-networking', '--disable-sync', '--no-proxy-server',
   '--no-default-browser-check', '--no-first-run', '--remote-debugging-port=0',
   ...(verifyCompat ? ['--host-resolver-rules=MAP gw-step07.test 127.0.0.1'] : []),
