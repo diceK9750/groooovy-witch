@@ -38,7 +38,7 @@
 【成果物と保護対象】
 - 変更：data/ui.js、index.html、src/game/tutorial.js、src/main.js、src/storage/revision.js、src/storage/saves.js、tests/browser.js、tests/fixed-origin.js、tests/step06.test.js、tests/ui-browser.js、README.md、docs/PROGRESS.md、docs/STEP06R1_VERIFICATION.md、docs/results/CODEX-GW-06R1_RESULT.txt、tests/evidence/step06r1/。
 - SPEC117項目（bdda012bce9e0d766ae957c330d9cc6fec51e80d）、戦闘・固定tick・入力、素材27件とatlasのSHA-256、記録v1のキー、現行本番リプレイと過去リプレイ、Step06初回結果と検証・証拠を保全。代表照合：旧リプレイd579f5fde25a2a6d5b34c61cac0118f5e892d14a、初回RESULT ff46cab12224d61a705119c32b634f7bce9df33d、初回検証 9e6dab65abddc5c29987d771693a31fbf86ee8a1、初回証拠tree dd6ccad2666188f001ead108a8e4e0a3f6b9226b。
-- Private GitHub RESULT：docs/results/CODEX-GW-06R1_RESULT.txt。補足：docs/STEP06R1_VERIFICATION.md。証拠・手順・ハッシュ：tests/evidence/step06r1/。Windows保存先：J:\Download\20261205_200523_GROOOOVY-WITCH-20261204_CODEX-GW-06R1_v1.2.17_Codex-to-Chat_RESULT.txt。
+- Private GitHub RESULT：docs/results/CODEX-GW-06R1_RESULT.txt。補足：docs/STEP06R1_VERIFICATION.md。証拠・手順・ハッシュ：tests/evidence/step06r1/。Windows保存先：J:\Download\20261205_200625_GROOOOVY-WITCH-20261204_CODEX-GW-06R1_v1.2.17_Codex-to-Chat_RESULT.txt。
 - ChatGPT Chatに戻り、「最新結果を取得・監査する」ボタンを押してください。結果はGitHubから直接取得する運用です。
 
 【進行同期／末尾】
