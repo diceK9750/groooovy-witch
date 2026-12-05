@@ -125,3 +125,9 @@ Chatが [正式依頼](requests/CODEX-GW-07_REQUEST.txt) を策定。07A〜F: J:
 ## 最新状態：Step07 Chat独立監査・品質候補統合判断（同期v1.2.20、2026-12-06 JST）
 GitHub直接取得、承認main 98821d02a50298ef92d1c07607b711fb16b71d40、検証対象 1f1c636cf19ca932c68bbfa3ec36b76484325540、初回結果 2882c26c921f2fdd3d004cd585f0760352aebeb1。SPEC117/素材27/戦闘/入力/旧証拠保全。対応表117全番号/95 PASS/22 PARTIAL照合、旧11入力全項目一致、Chat実行7/7・静的2/2。Codex124/124、固定15/15、Windows3構成各184989状態、性能前後、非secure互換、全クリア/練習証拠を確認。CI手動のみ、公式Action固定SHA直接照合、実run0、費用枠未確認。物理候補0・主観等未検証。8 PASS/4 PARTIAL、既知P0/P1阻害なしの判断、D017/D018により候補のmain統合可、総合PARTIALを維持。監査 [STEP07_CHAT_AUDIT.md](STEP07_CHAT_AUDIT.md) commit 919c573b8cd489d667ae6796e9f49a303124b652。統合結果はGit履歴・Chat報告で確認。No.019既定OFF設定化は実装済み、原作未確認。
 次は検収専用の一括試聴と操作結果集約（第2面解放や全クリアをユーザーに要求しない）、CI利用枠再確認、残実機の安全な経路確認だけ。 [CODEX-GW-07R1_REQUEST.txt](requests/CODEX-GW-07R1_REQUEST.txt) commit 4755b74b844ec9c0474bd96924ff640bceb05a2e。Codex新main取得・feature/step-07-final-checkで実行待ち。今回Chat追加は文書のみ。Step07候補統合は総合完成/成果承認ではない。ユーザー必須操作を最少化、J:\AI\Temp配下、結果確認ボタン。Step08以降、完成ZIP・Release/tag・外部公開/配布・追加課金禁止。基準工程の成果承認は7/9維持。
+
+## 最新状態・Step 07R1 Windows残検収の準備（同期v1.2.20）
+
+ローカルmainを `737c1ec` へfast-forward。Private `feature/step-07-final-check` の検証対象 `f35ae355b577750a4114e696310360e8e0f03d6d` で、検収用ループバック画面から承認済み16音の試聴、既存ゲームの移動課題、まとめた判定のローカル保存を確認。起動時にリモートの検収ブランチと自動照合する。Chrome・Edgeの合成検証、Node 124/124、固定15/15、現行リプレイ11/11、Chromeの通常回帰15群と固定8765の保存試験が通過した。ゲーム本体・素材27件・SPEC117行・旧証拠・手動CI定義を保全。
+
+総合PARTIAL。CI利用枠は既存認証で確認できず、ホスト実行0件。物理iOS/Android/PS/Xbox、実機性能、主観聴感・操作感・難度と原作実測は未検証。次担当はChatGPT Chat。Private GitHubからRESULTと合成証拠を取得し、独立監査とmain統合可否を判断する。Step 07R1で停止。 [RESULT](results/CODEX-GW-07R1_RESULT.txt) [Windowsの検収手順](STEP07_DEVICE_CHECK.md) [合成証拠](../tests/evidence/step07r1/)
