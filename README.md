@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-本番2面の現行版は `feature/step-04-stages` の `step04-stages-3`。Step 04R1で第1面ボスの終盤挙動を修正し、Windows Node・Chrome・Edgeで同じ入力の状態ハッシュを照合した。ChatGPT Chatの独立監査待ち。物理スマホとパッドはStep 07へ繰越。 [R1検証記録](docs/STEP04R1_VERIFICATION.md)
+本番2面の現行版 `step04-stages-3` はStep04R1の修正・自動再検証・Chat独立監査を完了し、main統合可と判定（物理スマホ/パッドはStep07へ繰越のため全体PARTIAL）。B01終盤6秒周期/交互発射、固定入力11件の最終得点・進出・終了hashをChatでも再現。 [R1検証記録](docs/STEP04R1_VERIFICATION.md) [Chat独立監査](docs/STEP04_CHAT_AUDIT.md)。Step04成果承認・Step05開始承認待ち。基準は統合後のmain。完成素材・公開は禁止。
 
 ## Step 04 ステージ検証版
 
