@@ -1,0 +1,109 @@
+{
+  "verificationCommit": "5f7fd5499a8e8016e64fd7e3600fd073eab7d6f2",
+  "files": {
+    "before.json": {
+      "bytes": 897,
+      "sha256": "06b1d819834e3d8cf618bec82e4b1f13992f99c41d57ac2575c4378010ac51f4"
+    },
+    "chrome-fixed-origin.json": {
+      "bytes": 10960,
+      "sha256": "31fe6f0a30a1983a3afc013a2a92d88f38b5805d29b9640ed7cdd69a9fa4add9"
+    },
+    "chrome-headless-defeat-audio.json": {
+      "bytes": 34054,
+      "sha256": "1633eb1d0d5f3b7e65cc254265756f038e529bab2b35dddade3d6bde824459ad"
+    },
+    "chrome-headless-ui.json": {
+      "bytes": 10552,
+      "sha256": "e0bbb73ba9fe1dad532f6f310b5e0b292fd28f4707caeaee515866c301c1c477"
+    },
+    "chrome-normal-defeat-audio.json": {
+      "bytes": 34053,
+      "sha256": "f730e8a0b18daf28a3db2670b08b58428eb1bc12c77eba7590ee2229f9d9012a"
+    },
+    "chrome-normal-ui.json": {
+      "bytes": 10551,
+      "sha256": "67f583d284187e88a2bdcc93647ed8bce37d1d54adb83c6621a544b8bffabec6"
+    },
+    "edge-fixed-origin.json": {
+      "bytes": 10956,
+      "sha256": "c1e027d136323eae5c9ca908144728507657adff92a4f89287fd92657367b2de"
+    },
+    "edge-headless-defeat-audio.json": {
+      "bytes": 34050,
+      "sha256": "762c5b75a43b1dbda06d84b6183b3e8d85a5f31bd4986b3defd08238fd5a8db9"
+    },
+    "edge-headless-ui.json": {
+      "bytes": 10548,
+      "sha256": "659d01a6fa474390b633bcbd11c3f49246b4f7bbb3f3ade880171558d6f68b2a"
+    },
+    "first-live-attempt.json": {
+      "bytes": 5056,
+      "sha256": "fd05d0f5b55bba08d991e8e40ef4e3dd6dfca6ed535b7aec3d80341a76b71b82"
+    },
+    "fixed-restored.png": {
+      "bytes": 41372,
+      "sha256": "2acdf15f47d785a8aff3c6da476672b2bf51c3ea6605026843635f92b1f43145"
+    },
+    "live-2-road.png": {
+      "bytes": 29489,
+      "sha256": "359def9ccf0c66133e8cce13e724ab5c957022cf12878a98205282e7db6d82d2"
+    },
+    "live-campaign-record.json": {
+      "bytes": 1248,
+      "sha256": "d9d161fdec479a7190edae92f610697bb0c10a89f6cc7b0f7852039e7479c4ad"
+    },
+    "live-r1.json": {
+      "bytes": 3465,
+      "sha256": "8e3c0c24f16bf2500ddf5fb8598190214a17bdde0e41915acfe6e3a31f4a72c9"
+    },
+    "live-record.png": {
+      "bytes": 72767,
+      "sha256": "d1ef82c6e184277f798a42ede779df34f45f36d58b82bd7c2b9b11f0c323c6f7"
+    },
+    "live-result.png": {
+      "bytes": 87106,
+      "sha256": "13df95069b00598b38aa0a6bb770dc969127fd477891fc3355c6393e9b6ea51a"
+    },
+    "live-storage.json": {
+      "bytes": 2189,
+      "sha256": "6e89e2df41ad0ecf455daf8bbe7a5ed9d3b0f15efb7b76b873be8f76fa943892"
+    },
+    "practice-2-result.png": {
+      "bytes": 93838,
+      "sha256": "bd80d827306d19591dfb6d1634787e528207e017fa7920063a6e4586fecab94d"
+    },
+    "record-failure.png": {
+      "bytes": 100904,
+      "sha256": "cad7e8eed8a217d800ea79d5eea4979b83e0ff3ba6e0975f82d2e7164fa113c6"
+    },
+    "recovery-paused.png": {
+      "bytes": 203967,
+      "sha256": "bc8c4cccf7f244fdfecefcd73be8762cee6c22b216ab0dd546be207275a056ea"
+    },
+    "recovery-restored.png": {
+      "bytes": 60594,
+      "sha256": "d7df5b57f167926b15a9dcf53a6ff9ed0f896d3f48f98acd5fa107e41cb2fc05"
+    },
+    "regression.json": {
+      "bytes": 66126,
+      "sha256": "ef5dbc0e987ec195e8e28be24428a3b7357e9892c295659274b96798ed387411"
+    },
+    "result-card.png": {
+      "bytes": 81851,
+      "sha256": "21c60bec56db35410249c26cba574e5c34262037987a9d137d06760cf3cafa9f"
+    },
+    "title.png": {
+      "bytes": 473123,
+      "sha256": "4b665c11bebe1ba8019395881e0d51091fd8625abf2e40e2b87cf2b8e73fd470"
+    },
+    "tutorial-mode-change.png": {
+      "bytes": 89760,
+      "sha256": "240dc30ddf86af1c9f9f9d87cb7d4f97f89434ea2e5d7aa82dfeb31a21a469c5"
+    },
+    "unlocked-practice.png": {
+      "bytes": 57411,
+      "sha256": "ae07bbd3c034f02f3fe417d36254f75e6789d291a729a54ffc61ce852ba100bc"
+    }
+  }
+}

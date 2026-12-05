@@ -1,0 +1,360 @@
+{
+  "browser": "Edg/158.0.4370.61",
+  "headful": false,
+  "beforeRecovery": {
+    "visible": true,
+    "startDisabled": true
+  },
+  "savedSettings": {
+    "schemaVersion": 1,
+    "mode": "pc",
+    "size": 100,
+    "opacity": 65,
+    "music": 67,
+    "effects": 50,
+    "muteMusic": false,
+    "muteEffects": false,
+    "reduced": false,
+    "noGlow": false
+  },
+  "recordsFixture": {
+    "schemaVersion": 1,
+    "nextSequence": 13,
+    "boards": {
+      "step04-stages-3": {
+        "stageTwo": true,
+        "rows": [
+          {
+            "runId": "browser-test-11",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 6,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 122000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-10",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 5,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 120000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-9",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 4,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 118000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-8",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 3,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 116000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-7",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 2,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 114000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-6",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 1,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 112000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-5",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 12,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 110000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-4",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 11,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 108000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-3",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 10,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 106000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          },
+          {
+            "runId": "browser-test-2",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 9,
+            "reason": "game-over",
+            "stage": 1,
+            "tick": 650,
+            "score": 104000,
+            "hits": 4,
+            "kills": 10,
+            "bombs": 0,
+            "maxRate": 6010,
+            "visited": [
+              true,
+              false
+            ],
+            "cleared": [
+              false,
+              false
+            ],
+            "evaluation": "星晶の使い手"
+          }
+        ]
+      }
+    },
+    "revision": "a6933d94-62da-4451-a175-959c6886c814"
+  },
+  "tutorialR1": {
+    "neutralBoth": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+      "passed": [],
+      "complete": false
+    },
+    "padPriority": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　戦場をタッチして移動",
+      "passed": [
+        "pad"
+      ],
+      "complete": false
+    },
+    "cancellationHeldPosition": true,
+    "touchToPc": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+      "passed": [],
+      "complete": false
+    },
+    "touchIgnoredInPc": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+      "passed": [],
+      "complete": false
+    },
+    "pcToTouch": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+      "passed": [],
+      "complete": false
+    },
+    "pcIgnoredInTouch": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+      "passed": [],
+      "complete": false
+    },
+    "settingsReset": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+      "passed": [],
+      "complete": false
+    },
+    "pcCompleted": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　達成",
+      "passed": [
+        "pc"
+      ],
+      "complete": true
+    },
+    "campaignStorageUntouched": true
+  },
+  "ending": {
+    "tick": 3359,
+    "reason": "game-over",
+    "score": 4300,
+    "stage": 1,
+    "visited": [
+      true,
+      false
+    ],
+    "cleared": [
+      false,
+      false
+    ],
+    "maxRate": 57106
+  },
+  "exported": "GROOOOVY WITCH!!!\n本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録更新済み\nstep04-stages-3 / step05-art-audio-2 / step06-ui-2\nローカル記録・未認証",
+  "downloaded": 81851,
+  "resultCommit": {
+    "unconfirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep04-stages-3 / step05-art-audio-2 / step06-ui-2\nローカル記録・未認証",
+    "confirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録更新済み\nstep04-stages-3 / step05-art-audio-2 / step06-ui-2\nローカル記録・未認証",
+    "nextSequence": 14
+  }
+}

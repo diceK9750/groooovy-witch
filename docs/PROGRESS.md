@@ -95,3 +95,9 @@ Chatが [正式依頼](requests/CODEX-GW-06_REQUEST.txt) を策定。UI001–010
 ## 最新状態：Step06 Chat独立監査・R1依頼（同期v1.2.17、2026-12-05 JST）
 初回feature 4fc0db7650e844d9dbe49514849be2d87c24a6dd、承認main 9d17041b8decc73115b99bc4cc4a65f0e085edd5、検証対象 32295b49cc52305b9ad2652b32a9958259ffcde5。GitHubからRESULT直接取得、Private・SPEC117・素材/保護戦闘core/旧証拠不変。Codex報告116/116・固定15/15・旧11入力・3環境各25機能・本編1408476点/被弾0、練習2 927447点/被弾0。Chatは7画像目視・固定origin/12件TOP10/本編練習隔離の保存済み証拠を照合。R1-01: 実storageコードでrev-3正常2件→guard rev-4だけ更新後に再起動相当、追加4回とresetが永続失敗。既存記録保全は確認、既知中断から復旧不能（模擬故障点、物理クラッシュ未実施）。R1-02: touch移動課題のPC移動でpad達成・PC課題をtouchで達成（実tutorial/resolveInputコードとpaused中方式変更経路を照合）。S06-04/07/08要修正、S06-11物理/聴感未検証。総合PARTIAL、main統合保留。依頼 [CODEX-GW-06R1_REQUEST.txt](requests/CODEX-GW-06R1_REQUEST.txt)、登録commit a8c528b943d63840021d7f1dac22b966c81a032a。次担当Codex、最新feature同期→2件の最小修正・全回帰・Private push/RESULT→停止。今回文書2件のみ、SPEC/ゲーム/素材/main不変。Step07以降・外部公開禁止。
 ユーザー運用指示（2026-12-05）: 今後Chat側の結果待ち回答末尾に実行可能な「最新結果を取得・監査する」ボタンを配置。現行案件/依頼のGitHub直接取得と独立監査を起動。ユーザーの文字入力・ファイル添付は原則不要。Codex完了時はボタン押下を促す。GitHub不可時だけ添付代替。
+
+## 最新状態：Step 06R1 Windows修正・再検証（同期v1.2.17）
+
+`7defc35` にfast-forward同期。R1-01はゲーム専用の準備・確定記録を使い、4箇所の中断と復旧の再中断をChrome・Edgeで再検証。R1-02は入力方式が変わると移動課題を初期位置からやり直し、異方式の誤達成を防ぐ。UI `step06-ui-2`、最終検証対象 `5f7fd5499a8e8016e64fd7e3600fd073eab7d6f2`。SPEC117項目、戦闘 `step04-stages-3`、素材 `step05-art-audio-2`、素材27件と初回報告・証拠を保全。
+
+総合PARTIAL（11 PASS、1 PARTIAL）。Node122/122、固定15/15、現行11入力、Windows 3構成で各184,989状態一致。通常速度で本編1,423,935点、再起動後の練習2は936,981点、両方とも被弾0。保存が確定し、練習の前後で本編記録は一致。物理機器・実機性能・聴感はNOT_RUN。次担当はChatGPT Chat。Private GitHubからRESULTと証拠を直接取得し、独立監査とmain統合可否を判断する。Step06R1で停止。 [RESULT](results/CODEX-GW-06R1_RESULT.txt) [検証](STEP06R1_VERIFICATION.md) [証拠SHA-256](../tests/evidence/step06r1/sha256.json)

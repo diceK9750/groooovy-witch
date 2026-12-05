@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-正式UI `step06-ui-1` は `feature/step-06-ui-storage` に収録。戦闘 `step04-stages-3` と素材組み込み `step05-art-audio-2` を使用。 [Step 06の依頼](docs/requests/CODEX-GW-06_REQUEST.txt)
+正式UI `step06-ui-2` は `feature/step-06-ui-storage` に収録。戦闘 `step04-stages-3` と素材組み込み `step05-art-audio-2` を使用。 [Step 06R1の依頼](docs/requests/CODEX-GW-06R1_REQUEST.txt)
 
 ## 起動と遊び方
 
@@ -22,7 +22,9 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 - タイトルの「設定」で入力方式を選び、「ゲームを開始」。第1面ボス撃破時に生存、20万点以上、被弾2回以下なら第2面へ進む。本編で第2面の道中まで到達すると、第2面の練習が解放される。
 - 「チュートリアル」で移動、前・後・上下の魔法、RATEと取得、ボム、ポーズを練習できる。結果から再試行、ローカルの結果テキストとPNGカードを作成できる。本編終了時に戦闘版別のTOP10を更新する。
 - 保存は同じブラウザプロファイルと同じURLで復元される。localhost、別ポート、別プロファイルはそれぞれ別の保存先。設定初期化は設定のみ、記録初期化は現行の戦闘版のみが対象で、第2面解放は保持する。
+- 中断した記録は、起動時に更新前後の内容と照合して復旧する。保存を確認できない場合は「記録の保存を再試行」を選べる。旧形式の不一致や破損で照合できない場合は元のデータを保持する。
 - PCはWASD／矢印で移動、J/Z・K/X・L/Cで後・上下・前の攻撃、Space/Vでボム、Escで停止。標準マッピングのパッドも利用可。横画面のタッチは左の移動パッドか戦闘領域を使い、右の矢印と星で攻撃・ボムを操作する。停止中にサイズと不透明度を調整できる。
+- チュートリアルの移動課題では、ポーズ中に入力方式を変更すると初期位置と未達成の状態から再開する。タッチで戦場と左パッドに同時に触れると左パッドが優先される。
 - 停止理由が解消したら「再開」を選択。標準パッドの切断時は案内に従って再選択またはキーボードで続行する。最初のクリックまたはキー操作から音声を開始する。音量・ミュートと演出／発光軽減は「設定」で調整する。
 
 ## 診断と検証
@@ -33,7 +35,7 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 - PowerShellで `$env:GW_STAGE_REPLAY='current'; npm.cmd run test:browser` を実行すると、同じ固定入力の進行・イベント・ハッシュをNodeとChromiumで比較できる。
 - `$env:GW_ASSET_VERIFY='1'; npm.cmd run test:browser` で素材ロード、音声、画面と描画性能の比較を実行できる。R1機能試験は `$env:GW_ASSET_R1='1'; npm.cmd run test:browser`。 [素材台帳と再生成手順](docs/ASSET_MANIFEST.md)
 
-[Step 06検証](docs/STEP06_VERIFICATION.md) · [Step 06 RESULT](docs/results/CODEX-GW-06_RESULT.txt) · [全素材のコンタクトシート](tests/evidence/step05/contact-sheet.png)
+[Step 06R1検証](docs/STEP06R1_VERIFICATION.md) · [Step 06R1 RESULT](docs/results/CODEX-GW-06R1_RESULT.txt) · [Step 06初回検証](docs/STEP06_VERIFICATION.md) · [全素材のコンタクトシート](tests/evidence/step05/contact-sheet.png)
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 

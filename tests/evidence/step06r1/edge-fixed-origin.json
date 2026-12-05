@@ -1,0 +1,377 @@
+{
+  "browser": "Edg/158.0.4370.61",
+  "fixedOrigin": "http://127.0.0.1:8765",
+  "initial": {
+    "mode": "pc",
+    "music": 35,
+    "oldRecords": null
+  },
+  "restored": {
+    "music": 61,
+    "reduced": true,
+    "records": {
+      "schemaVersion": 1,
+      "nextSequence": 2,
+      "boards": {
+        "step04-stages-3": {
+          "stageTwo": true,
+          "rows": [
+            {
+              "runId": "fixed-origin-test",
+              "mode": "campaign",
+              "balanceVersion": "step04-stages-3",
+              "uiVersion": "step06-ui-2",
+              "assetVersion": "step05-art-audio-2",
+              "sequence": 1,
+              "reason": "all-clear",
+              "stage": 2,
+              "tick": 22222,
+              "score": 511205,
+              "hits": 1,
+              "kills": 90,
+              "bombs": 2,
+              "maxRate": 192000,
+              "visited": [
+                true,
+                true
+              ],
+              "cleared": [
+                true,
+                true
+              ],
+              "evaluation": "銀河の魔女"
+            }
+          ]
+        }
+      },
+      "revision": "1ac20631-bcdc-458f-839b-fa83f2fd93e3"
+    }
+  },
+  "recovery": [
+    {
+      "stopAt": "before-prepare",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "committed",
+      "localStorageChangedAtStop": false,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 2,
+        "boards": {
+          "step04-stages-3": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "1ac20631-bcdc-458f-839b-fa83f2fd93e3"
+      }
+    },
+    {
+      "stopAt": "after-prepare",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "prepared",
+      "localStorageChangedAtStop": false,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 3,
+        "boards": {
+          "step04-stages-3": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "recovery-1",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 2,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600100,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "c74de72f-2eff-4ff4-ab52-01b755653219"
+      }
+    },
+    {
+      "stopAt": "before-commit",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "prepared",
+      "localStorageChangedAtStop": true,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 4,
+        "boards": {
+          "step04-stages-3": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "recovery-2",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 3,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600200,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "recovery-1",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 2,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600100,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "4cd76d58-a1a6-42c4-a146-558499623f41"
+      }
+    },
+    {
+      "stopAt": "after-commit",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "committed",
+      "localStorageChangedAtStop": true,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 5,
+        "boards": {
+          "step04-stages-3": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "recovery-3",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 4,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600300,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "recovery-2",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 3,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600200,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "recovery-1",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 2,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600100,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step04-stages-3",
+                "uiVersion": "step06-ui-2",
+                "assetVersion": "step05-art-audio-2",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "a10979c0-72ca-4d41-b6e2-6122975fba11"
+      }
+    }
+  ],
+  "busyExit": 1,
+  "settingsOriginalPreserved": true,
+  "alternateOriginIsolated": true
+}

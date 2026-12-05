@@ -1,0 +1,58 @@
+{
+  "records": {
+    "schemaVersion": 1,
+    "nextSequence": 2,
+    "boards": {
+      "step04-stages-3": {
+        "stageTwo": true,
+        "rows": [
+          {
+            "runId": "f3c0688f-ecc9-4441-a597-fab13d877694",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 1,
+            "reason": "all-clear",
+            "stage": 2,
+            "tick": 21277,
+            "score": 1423935,
+            "hits": 0,
+            "kills": 95,
+            "bombs": 2,
+            "maxRate": 192000,
+            "visited": [
+              true,
+              true
+            ],
+            "cleared": [
+              true,
+              true
+            ],
+            "evaluation": "銀河の魔女"
+          }
+        ]
+      }
+    },
+    "revision": "bed18272-6115-47c2-bcbd-38bbc8de5dd6"
+  },
+  "outcome": {
+    "result": {
+      "tick": 21277,
+      "reason": "all-clear",
+      "score": 1423935,
+      "stage": 2,
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "maxRate": 192000
+    },
+    "hits": 0,
+    "hash": "83b425f1"
+  }
+}

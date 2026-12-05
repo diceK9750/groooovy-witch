@@ -1,0 +1,54 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-06R1
+同期版：v1.2.17
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：06R1（Step06内の保存中断復旧・チュートリアル操作方式判定修正・全回帰・Git管理）
+状態：PARTIAL／R1-01・R1-02修正・必須再検証PASS／S06-11繰越／main統合判断待ち
+成果版：SPEC v1.2／戦闘step04-stages-3／素材組み込みstep05-art-audio-2／UI step06-ui-2
+検証：Node122/122・固定15/15・現行11入力・旧初回版9比較・Windows 3構成各184,989状態差0・保存中断4箇所と再中断・入力方式と通常速度の本編／練習
+次担当・作業：ChatGPT Chat／Private GitHubのRESULTと証拠を直接取得し独立監査・main統合可否の判断
+停止点：Step06R1。物理機器・聴感・実機性能は後続工程へ繰越
+
+【作業結果】
+- repo：diceK9750/groooovy-witch（Private、Pages無効、認証アカウント／owner diceK9750、既存origin https://github.com/diceK9750/groooovy-witch.git）
+- branch：feature/step-06-ui-storage
+- 開始HEAD：4fc0db7650e844d9dbe49514849be2d87c24a6dd。未追跡を含め開始時clean。取得差分は正式依頼とPROGRESSの2文書。7defc35115b656dfa6c030c19e45240451d29ca8へfast-forward。
+- 保存・入力ロジックの検証対象：cf797f7585cf75a86707eeb51bcc837100c841ac。画面案内の検証対象：6ad7e7aa5b9582f26f85e9a96d4443bdb2af5163。最終試験手順の検証対象：5f7fd5499a8e8016e64fd7e3600fd073eab7d6f2。以降のコミットは文書・証拠。結果コミットの終了HEAD、Private pushとGitHub読戻しはWindows版の追記を参照。
+- main基準：9d17041b8decc73115b99bc4cc4a65f0e085edd5。mainローカル／originは維持。対象featureのみPrivate push。main統合・PR・外部公開・Step07は未実施。
+
+【R1-01 保存中断復旧】
+- 修正前：正常2件と解放を保存し、guard rev-4とlocalStorage rev-3を人工的に構成。別インスタンスの新規4件と確認済み初期化はすべて失敗。旧データはバイト一致。
+- 修正後：同一Web Lock内でゲーム専用IndexedDBの版1チェックポイントを1件だけ使用。更新前後の生文字列を準備し、localStorage書込み後に確定する。準備後の旧値一致は同じ更新を再適用、新値一致は確定のみ。正常な旧文字列revisionは照合後に移行。旧schema v1、ゲーム専用キーと固定URLを維持。未知版・破損・履歴の証明不能な旧不一致では元のデータを保持する。
+- Windows実Chrome／Edgeの一時プロファイルで、準備前／準備後・書込み前／書込み後・確定前／確定後の4故障点を人工停止しページを再読込み。準備後は固定8765の通常CLIも停止・再起動し、Quota例外で復旧を再中断。解除後に一度だけ反映し、連番と解放を復元した。障害は人工注入。ブラウザプロセスの強制終了と電源断は未検証。
+- 3構成で、結果に保存確定前の表示が出ないことと、明示再試行で同じ結果が一度だけ確定することを確認。2書込みタブ＋閲覧タブで12更新、連番13、TOP10と解放を確認。Nodeで圏外・重複・別版保持・旧正常移行・拒否・破損・未来版・古いキャッシュ・復旧再中断・現行版だけの初期化を確認した。
+
+【R1-02 移動判定】
+- 修正前：タッチ課題で実際のPC移動が左パッド達成となり、逆方向もPC課題を戦場タッチで達成した。
+- 修正後：ポーズ設定と設定初期化で方式が変わると、移動課題を初期位置・0 tick・未達成に戻し、手動再開を待つ。選択中の入力方式と実移動を判定し、左パッドと戦場を別々に計上。案内は方式選択の直下に表示する。
+- Chrome headless・Edge headless・Chrome通常表示で両方向の変更、設定初期化、異方式入力の無効、中立と同時接触、左パッド優先、取消、実入力で全5課題の達成、スキップ／再試行／タイトル復帰、ランキング非書込みを確認。
+
+【回帰・実画面・性能】
+- Node v26.14.0で122/122、旧固定15/15、現行本番11/11の得点・被弾・進出・イベント・hash一致。旧初回版の比較入力9件を別途実行。30／60／120Hzも回帰。
+- Chrome 158.0.8127.108 headless・通常表示、Edge 158.0.4370.61 headlessで各184,989状態のNodeパリティに差0。3構成各旧15・素材4・撃破と音量2＋監視1・正式画面5＋監視1。固定originはChromeとEdge各2＋監視1。Windows Chrome通常表示の固定画面を再計測し、旧図形／通常素材／軽減のrAF p95はいずれも16.8ms。
+- 初回の通常速度試行は本編1,429,472点、練習2は941,395点、両方とも被弾0。機能・保存の照合後に監視で接続リセット1件。検証用ページを先に離れる手順へ修正し、全行程を再実行した。最終試行は本編1,423,935点・被弾0、hash 83b425f1、358.112秒。結果画面で保存確定、同一origin・プロファイルでのサーバー再起動後に練習2を936,981点・被弾0、hash 1ca8155fでクリア。本編記録は練習前後で一致。rAF p95/p99は16.80ms、両ボス各8枠、コンソール／ページエラーと外部要求0件。
+- 実画面は書込み未確定時の再試行、再起動後の回復済みTOP10、タッチ横画面のモード案内、本編・練習の結果とHUDを確認。物理iOS/Android/PS/Xbox・実機性能・主観聴感、他OS、原作実測・人間難度はNOT_RUN。
+- S06-01〜10と12はPASS、S06-11はPARTIAL。R1-01／02の必須試験に失敗は残っていない。P0／P1なし。型チェック／lint／ビルドの定義がない構成。51件のJS構文、差分checkと新規テキストの秘密パターン検査を実施。
+
+【成果物と保護対象】
+- 変更：data/ui.js、index.html、src/game/tutorial.js、src/main.js、src/storage/revision.js、src/storage/saves.js、tests/browser.js、tests/fixed-origin.js、tests/step06.test.js、tests/ui-browser.js、README.md、docs/PROGRESS.md、docs/STEP06R1_VERIFICATION.md、docs/results/CODEX-GW-06R1_RESULT.txt、tests/evidence/step06r1/。
+- SPEC117項目（bdda012bce9e0d766ae957c330d9cc6fec51e80d）、戦闘・固定tick・入力、素材27件とatlasのSHA-256、記録v1のキー、現行本番リプレイと過去リプレイ、Step06初回結果と検証・証拠を保全。代表照合：旧リプレイd579f5fde25a2a6d5b34c61cac0118f5e892d14a、初回RESULT ff46cab12224d61a705119c32b634f7bce9df33d、初回検証 9e6dab65abddc5c29987d771693a31fbf86ee8a1、初回証拠tree dd6ccad2666188f001ead108a8e4e0a3f6b9226b。
+- Private GitHub RESULT：docs/results/CODEX-GW-06R1_RESULT.txt。補足：docs/STEP06R1_VERIFICATION.md。証拠・手順・ハッシュ：tests/evidence/step06r1/。Windows保存先：J:\Download\20261205_200523_GROOOOVY-WITCH-20261204_CODEX-GW-06R1_v1.2.17_Codex-to-Chat_RESULT.txt。
+- ChatGPT Chatに戻り、「最新結果を取得・監査する」ボタンを押してください。結果はGitHubから直接取得する運用です。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-06R1
+同期版：v1.2.17
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：06R1（Step06内の保存中断復旧・チュートリアル操作方式判定修正・全回帰・Git管理）
+状態：PARTIAL／R1-01・R1-02修正・必須再検証PASS／S06-11繰越／main統合判断待ち
+成果版：SPEC v1.2／戦闘step04-stages-3／素材組み込みstep05-art-audio-2／UI step06-ui-2
+検証：Node122/122・固定15/15・現行11入力・旧初回版9比較・Windows 3構成各184,989状態差0・保存中断4箇所と再中断・入力方式と通常速度の本編／練習
+次担当・作業：ChatGPT Chat／Private GitHubのRESULTと証拠を直接取得し独立監査・main統合可否の判断
+停止点：Step06R1。物理機器・聴感・実機性能は後続工程へ繰越

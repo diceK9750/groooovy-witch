@@ -1,0 +1,246 @@
+{
+  "testCommit": "cf797f7585cf75a86707eeb51bcc837100c841ac",
+  "browser": "Chrome/158.0.8127.108",
+  "harnessStatus": "FAIL",
+  "exitCode": 1,
+  "globalMonitorError": "Failed to load resource: net::ERR_CONNECTION_RESET",
+  "campaign": {
+    "result": {
+      "tick": 20985,
+      "reason": "all-clear",
+      "score": 1429472,
+      "stage": 2,
+      "visited": [
+        true,
+        true
+      ],
+      "cleared": [
+        true,
+        true
+      ],
+      "maxRate": 192000
+    },
+    "hits": 0,
+    "hash": "1cf30214"
+  },
+  "stats": {
+    "elapsed": 353060,
+    "peaks": {
+      "enemies": 9,
+      "hostile": 25,
+      "shots": 19,
+      "items": 1
+    },
+    "mediaPeaks": {
+      "voices": 4,
+      "particles": 29,
+      "audioBytes": 22048176
+    },
+    "artBytes": 15517696,
+    "tracks": [
+      "road1",
+      "boss",
+      "road2"
+    ],
+    "performance": {
+      "n": 21155,
+      "median": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "p99": 16.800000000046566,
+      "over20": 6,
+      "over50": 2,
+      "over250": 1
+    },
+    "resumed": 0
+  },
+  "defeatedFrames": [
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 0,
+      "now": 170230
+    },
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 1,
+      "now": 170380.2
+    },
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 2,
+      "now": 170496.9
+    },
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 3,
+      "now": 170630.4
+    },
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 4,
+      "now": 170747.1
+    },
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 5,
+      "now": 170880.6
+    },
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 6,
+      "now": 170997.3
+    },
+    {
+      "id": "B01",
+      "phase": "transition",
+      "x": 798.2911190656525,
+      "y": 159.67486328662085,
+      "frame": 7,
+      "now": 171130.8
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 0,
+      "now": 353488.6
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 1,
+      "now": 353622.2
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 2,
+      "now": 353738.9
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 3,
+      "now": 353872.3
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 4,
+      "now": 353989.1
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 5,
+      "now": 354122.6
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 6,
+      "now": 354239.3
+    },
+    {
+      "id": "B02",
+      "phase": "result",
+      "x": 746.2809171466961,
+      "y": 439.83756670077867,
+      "frame": 7,
+      "now": 354372.8
+    }
+  ],
+  "practice": {
+    "result": {
+      "tick": 10599,
+      "reason": "practice-clear",
+      "score": 941395,
+      "stage": 2,
+      "visited": [
+        false,
+        true
+      ],
+      "cleared": [
+        false,
+        true
+      ],
+      "maxRate": 192000
+    },
+    "hits": 0,
+    "hash": "363188c7",
+    "elapsed": 176785,
+    "safetyResumes": 0
+  },
+  "confirmedRecord": {
+    "schemaVersion": 1,
+    "nextSequence": 2,
+    "boards": {
+      "step04-stages-3": {
+        "stageTwo": true,
+        "rows": [
+          {
+            "runId": "5b876ced-27c5-44a2-a5e2-c8856f1f1e86",
+            "mode": "campaign",
+            "balanceVersion": "step04-stages-3",
+            "uiVersion": "step06-ui-2",
+            "assetVersion": "step05-art-audio-2",
+            "sequence": 1,
+            "reason": "all-clear",
+            "stage": 2,
+            "tick": 20985,
+            "score": 1429472,
+            "hits": 0,
+            "kills": 100,
+            "bombs": 3,
+            "maxRate": 192000,
+            "visited": [
+              true,
+              true
+            ],
+            "cleared": [
+              true,
+              true
+            ],
+            "evaluation": "銀河の魔女"
+          }
+        ]
+      }
+    },
+    "revision": "2a47c93f-a6bc-49a9-a05d-1a6f4d3d940a"
+  },
+  "sameOriginServerRestart": true,
+  "practiceLeftCampaignStorageUnchanged": true
+}
