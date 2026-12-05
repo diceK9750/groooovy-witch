@@ -1,7 +1,9 @@
 import { engine } from '../../data/engine.js';
+import { createBattleArt } from './battle-art.js';
 
-export function createRenderer(canvas) {
+export function createRenderer(canvas, artBank) {
   const ctx = canvas.getContext('2d');
+  const art = artBank && createBattleArt(ctx, artBank);
   const { width, height, hudHeight } = engine.world;
   const { sprite, hit, bounds, pickupRadius } = engine.player;
 
@@ -128,7 +130,25 @@ export function createRenderer(canvas) {
     ctx.restore();
   }
 
+  function stageLabels(stage, onHud = false) {
+    ctx.textAlign = onHud ? 'right' : 'center';
+    ctx.fillStyle = '#c6daed';
+    ctx.font = '16px system-ui, sans-serif';
+    ctx.fillText('第' + stage.stage + '面　' + stage.name, onHud ? width - 95 : width / 2, onHud ? 34 : 78);
+    if (stage.phase === 'transition') {
+      ctx.fillStyle = '#0b1420dc';
+      ctx.fillRect(0, hudHeight, width, height - hudHeight);
+      ctx.fillStyle = '#e0f2ff';
+      ctx.font = '28px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('第2面へ　' + Math.ceil((stage.transferTicks - stage.transfer) / 60), width / 2, 290);
+    }
+  }
+
   return {
+    observe: (view, previous) => art?.observe(view, previous),
+    reset: () => art?.reset(),
+    info: () => art?.info(),
     resize(view, devicePixelRatio) {
       const dpr = Math.min(devicePixelRatio || 1, engine.maxDpr);
       const pixelWidth = Math.max(1, Math.round(view.width * dpr));
@@ -136,9 +156,21 @@ export function createRenderer(canvas) {
       if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
       if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+      ctx.imageSmoothingEnabled = false;
     },
-    draw(snapshot) {
+    draw(snapshot, options) {
       const { position, sweep, probe, combat, stage } = snapshot;
+      if (stage && artBank?.info().state === 'ready') {
+        art.draw(snapshot, options);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, hudHeight, width, height - hudHeight);
+        ctx.clip();
+        stageWarnings(snapshot);
+        ctx.restore();
+        stageLabels(stage, true);
+        return;
+      }
       ctx.fillStyle = '#132234';
       ctx.fillRect(0, hudHeight, width, height - hudHeight);
       ctx.fillStyle = '#192b40';
@@ -195,16 +227,7 @@ export function createRenderer(canvas) {
       }
       if (stage) {
         ctx.restore();
-        ctx.fillStyle = '#c6daed';
-        ctx.font = '16px system-ui, sans-serif';
-        ctx.fillText('第' + stage.stage + '面　' + stage.name, width / 2, 78);
-        if (stage.phase === 'transition') {
-          ctx.fillStyle = '#0b1420dc';
-          ctx.fillRect(0, hudHeight, width, height - hudHeight);
-          ctx.fillStyle = '#e0f2ff';
-          ctx.font = '28px system-ui, sans-serif';
-          ctx.fillText('第2面へ　' + Math.ceil((stage.transferTicks - stage.transfer) / 60), width / 2, 290);
-        }
+        stageLabels(stage);
       }
     },
   };

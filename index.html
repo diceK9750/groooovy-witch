@@ -25,7 +25,7 @@
     <section id="menu" aria-labelledby="heading">
       <div class="panel">
         <h1 id="heading">GROOOOVY WITCH!!!</h1>
-        <p class="edition">Step 04 ステージ検証版</p>
+        <p class="edition">Step 05 素材検証版</p>
         <p id="status" role="status"></p>
         <label for="mode">入力方式</label>
         <select id="mode">
@@ -54,6 +54,17 @@
           <button id="reset" type="button" hidden>最初から</button>
           <button id="back" type="button" hidden>タイトルへ</button>
         </div>
+        <details id="media-settings">
+          <summary>音声・演出</summary>
+          <div class="media-options">
+            <label>BGM <input type="range" id="music-volume" min="0" max="100" value="35"></label>
+            <label><input type="checkbox" id="music-mute"> BGMをミュート</label>
+            <label>効果音 <input type="range" id="sound-volume" min="0" max="100" value="50"></label>
+            <label><input type="checkbox" id="sound-mute"> 効果音をミュート</label>
+            <label><input type="checkbox" id="reduced-art"> 演出を軽減</label>
+            <label><input type="checkbox" id="no-glow"> 発光を軽減</label>
+          </div>
+        </details>
         <div id="pad-recovery" class="actions" hidden>
           <label for="pad-choice">再接続するパッド</label>
           <select id="pad-choice"></select>

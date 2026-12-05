@@ -1,0 +1,1075 @@
+{
+  "version": "step05-art-audio-1",
+  "files": {
+    "assets/art/actors.png": {
+      "sha256": "c1987a78d8962b8b4113f51caf19ab9374b831e348a8241466d48290d9513fc2",
+      "bytes": 54364,
+      "size": [
+        1024,
+        724
+      ]
+    },
+    "assets/art/bg1-1.png": {
+      "sha256": "55402ed10d2b12ae32ee72d136690250898b9c92d254662647458a5c9cc5d606",
+      "bytes": 3596,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bg1-2.png": {
+      "sha256": "3f89ea31f0f6817597ae1b85699f7481a2405ffaed54062577cdcba4ee4b1d42",
+      "bytes": 3292,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bg1-3.png": {
+      "sha256": "8db0555cc104d5b61f83a32ff3314b0fd64f61b84edbc2d1a2f49a35afdd3767",
+      "bytes": 3989,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bg1-4.png": {
+      "sha256": "95b49d4bdcc84b416d13340c50476ab828bf1c69c5353c0bd34e7ef9142538b1",
+      "bytes": 972,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bg2-1.png": {
+      "sha256": "9bed66b3945bd4d8ad3e8a9e7e7b799f3ed928770fc2aa32da2a31ef97928f6b",
+      "bytes": 4071,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bg2-2.png": {
+      "sha256": "df4a21fdfc59650307e3807cc1c9768fddd84e31ea5596c282101cc82667b777",
+      "bytes": 2070,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bg2-3.png": {
+      "sha256": "91ee65f320f0ede1f1297654256ced86230e835e35dc35866c3191ee073fa4be",
+      "bytes": 1822,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bg2-4.png": {
+      "sha256": "38605a12f5c606fc677abcc50d269695f41774abe2e06af02bd6622e658fd67b",
+      "bytes": 1329,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "assets/art/bosses.png": {
+      "sha256": "7b680c025adc925ba421ad184a35deca43e0c6007deae9ae4de156d839ad2d0a",
+      "bytes": 118687,
+      "size": [
+        1024,
+        1980
+      ]
+    },
+    "assets/art/magic.png": {
+      "sha256": "3254aac901a166003c3be13d694f518b5e2c9944d661414f88e1813139a15d0a",
+      "bytes": 8694,
+      "size": [
+        1024,
+        72
+      ]
+    },
+    "assets/audio/m001.ogg": {
+      "sha256": "4417c08d137ab128265e92f8811df6c5f033b7a7d469fda45cc18bae507f8830",
+      "bytes": 186593
+    },
+    "assets/audio/m002.ogg": {
+      "sha256": "da04072a70b4e39436c4b47cbb237882c3d815f50fe5fb094e7cf13a962e7454",
+      "bytes": 720925
+    },
+    "assets/audio/m003.ogg": {
+      "sha256": "af4f44bb99f193b16ee2051cd28c3f7237feb15083e6096ef95ecf00fb383ffe",
+      "bytes": 639560
+    },
+    "assets/audio/m004.ogg": {
+      "sha256": "f9a9cef4e0249ce8455e35f45de98c6bd88e8d33e255feb922e43f272f11f9d4",
+      "bytes": 480424
+    },
+    "assets/audio/se001.wav": {
+      "sha256": "21de592d6d43f4eb98569e1e345818de0ff527cede1acafcd3bef9e85f558117",
+      "bytes": 11510
+    },
+    "assets/audio/se002.wav": {
+      "sha256": "4047e3fbf2121aebab7e66e5d61b61628d0f9f98c8c4ed8c5d2bc543336d7828",
+      "bytes": 15038
+    },
+    "assets/audio/se003.wav": {
+      "sha256": "722ec5fa36fc9a97d7f6be89f980db3f363532eeb27c58e7a32e46e7f157a9a5",
+      "bytes": 15920
+    },
+    "assets/audio/se004.wav": {
+      "sha256": "6e8e754ee60a9fdb33b52d1913c790d363b51ec4993751ced4cd4cc5c9cbe8ad",
+      "bytes": 77660
+    },
+    "assets/audio/se005.wav": {
+      "sha256": "d1397b6c2ac008c0f6f7477419d23d83ddf14cd108850e324303473051d7b094",
+      "bytes": 24740
+    },
+    "assets/audio/se006.wav": {
+      "sha256": "216a98b8d308f500a29233074eb5c325e05d71ed543451f3c54a67ec009194f2",
+      "bytes": 26504
+    },
+    "assets/audio/se007.wav": {
+      "sha256": "1b52db0bf96bdedd16da7e4db539222490ac7cf317fa99b1e5064c92c3c03ba1",
+      "bytes": 42380
+    },
+    "assets/audio/se008.wav": {
+      "sha256": "5f16ed4e137438254c77ad405a4549666380c51cdaa97886cade2c58a7f74945",
+      "bytes": 40616
+    },
+    "assets/audio/se009.wav": {
+      "sha256": "b433b9672845af372f9f0655fa8cc1118c99f7d5c890a0e05e7728678ec06a1b",
+      "bytes": 24740
+    },
+    "assets/audio/se010.wav": {
+      "sha256": "50471d249c16eaf594e3f0f869f83c5d74aade5b0bc276316c21574b0a429557",
+      "bytes": 30032
+    },
+    "assets/audio/se011.wav": {
+      "sha256": "9cad084ad2626f31f8e413518443457772e2f72c9948304f902e5bd471809a97",
+      "bytes": 61784
+    },
+    "assets/audio/se012.wav": {
+      "sha256": "4f559c619123138c5ae5e126327159d832c02f56076663402cceee59420b36d4",
+      "bytes": 81188
+    }
+  },
+  "assets": {
+    "P001": {
+      "runtime": "P001",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "front": 4,
+        "rear": 4,
+        "vertical": 4,
+        "hit": 2,
+        "bomb": 6,
+        "freeze": 2
+      },
+      "anchor": [
+        36,
+        48
+      ],
+      "fps": 10
+    },
+    "E001": {
+      "runtime": "E01",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E002": {
+      "runtime": "E02",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E003": {
+      "runtime": "E03",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E004": {
+      "runtime": "E04",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E005": {
+      "runtime": "E05",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E006": {
+      "runtime": "E06",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E007": {
+      "runtime": "E07",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E008": {
+      "runtime": "E08",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E009": {
+      "runtime": "E09",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E010": {
+      "runtime": "E10",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E011": {
+      "runtime": "E11",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E012": {
+      "runtime": "E12",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E013": {
+      "runtime": "E13",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E014": {
+      "runtime": "E14",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 4,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "E015": {
+      "runtime": "E15",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 6,
+        "warning": 3,
+        "death": 4
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 9
+    },
+    "O001": {
+      "runtime": "O01",
+      "file": "assets/art/actors.png",
+      "states": {
+        "flight": 1,
+        "warning": 1
+      },
+      "anchor": [
+        24,
+        24
+      ],
+      "fps": 6
+    },
+    "B001": {
+      "runtime": "B01",
+      "file": "assets/art/bosses.png",
+      "states": {
+        "p1": 6,
+        "p1-fan": 4,
+        "p2": 6,
+        "p2-radial": 4,
+        "p3": 6,
+        "p3-fan": 4,
+        "p2-charge": 4,
+        "p3-radial": 4,
+        "death": 8
+      },
+      "anchor": [
+        64,
+        64
+      ],
+      "fps": 8
+    },
+    "B002": {
+      "runtime": "B02",
+      "file": "assets/art/bosses.png",
+      "states": {
+        "p1": 6,
+        "p1-fan": 4,
+        "p2": 6,
+        "p2-radial": 4,
+        "p3": 6,
+        "p3-fan": 4,
+        "p2-laser": 4,
+        "p3-freeze": 4,
+        "death": 8
+      },
+      "anchor": [
+        80,
+        64
+      ],
+      "fps": 8
+    },
+    "W001": {
+      "runtime": "F1",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W002": {
+      "runtime": "F2",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W003": {
+      "runtime": "F3",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W004": {
+      "runtime": "R1",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W005": {
+      "runtime": "R2",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W006": {
+      "runtime": "R3",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W007": {
+      "runtime": "V1",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W008": {
+      "runtime": "V2",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "W009": {
+      "runtime": "V3",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "I001": {
+      "runtime": "F",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "I002": {
+      "runtime": "R",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "I003": {
+      "runtime": "V",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "I004": {
+      "runtime": "ENE",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "I005": {
+      "runtime": "RATE",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX001": {
+      "runtime": "normal",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX002": {
+      "runtime": "rock",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX003": {
+      "runtime": "fire",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX003-FREEZE": {
+      "runtime": "freeze",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 1
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX004": {
+      "runtime": "laser",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 6
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX005": {
+      "runtime": "bomb",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 6
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX006": {
+      "runtime": "pickup",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 6
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX007": {
+      "runtime": "hit",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 6
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "FX008": {
+      "runtime": "kill",
+      "file": "assets/art/magic.png",
+      "states": {
+        "flight": 6
+      },
+      "anchor": [
+        16,
+        16
+      ],
+      "fps": 15
+    },
+    "M001": {
+      "file": "assets/audio/m001.ogg",
+      "frames": 1539491,
+      "rate": 44100,
+      "channels": 2,
+      "peakDbfs": -4.013,
+      "rmsDbfs": -17.036,
+      "wrapStep": 0.003344,
+      "name": "星を束ねる箒",
+      "bpm": 110,
+      "bars": 16,
+      "loop": [
+        0,
+        1539491
+      ],
+      "decoded": {
+        "frames": 1539491,
+        "rate": 44100,
+        "channels": 2,
+        "peakDbfs": -4.028,
+        "rmsDbfs": -17.019,
+        "wrapStep": 0.004408
+      }
+    },
+    "M002": {
+      "file": "assets/audio/m002.ogg",
+      "frames": 2419200,
+      "rate": 44100,
+      "channels": 2,
+      "peakDbfs": -4.013,
+      "rmsDbfs": -17.705,
+      "wrapStep": 0.001804,
+      "name": "空庭の星巡り",
+      "bpm": 140,
+      "bars": 32,
+      "loop": [
+        0,
+        2419200
+      ],
+      "decoded": {
+        "frames": 2419200,
+        "rate": 44100,
+        "channels": 2,
+        "peakDbfs": -4.054,
+        "rmsDbfs": -17.683,
+        "wrapStep": 0.006121
+      }
+    },
+    "M003": {
+      "file": "assets/audio/m003.ogg",
+      "frames": 2171077,
+      "rate": 44100,
+      "channels": 2,
+      "peakDbfs": -4.013,
+      "rmsDbfs": -18.73,
+      "wrapStep": 0.004304,
+      "name": "星蝕の回廊",
+      "bpm": 156,
+      "bars": 32,
+      "loop": [
+        0,
+        2171077
+      ],
+      "decoded": {
+        "frames": 2171077,
+        "rate": 44100,
+        "channels": 2,
+        "peakDbfs": -3.953,
+        "rmsDbfs": -18.711,
+        "wrapStep": 0.001537
+      }
+    },
+    "M004": {
+      "file": "assets/audio/m004.ogg",
+      "frames": 1587600,
+      "rate": 44100,
+      "channels": 2,
+      "peakDbfs": -4.013,
+      "rmsDbfs": -17.995,
+      "wrapStep": 0.002148,
+      "name": "星晶の決闘",
+      "bpm": 160,
+      "bars": 24,
+      "loop": [
+        0,
+        1587600
+      ],
+      "decoded": {
+        "frames": 1587600,
+        "rate": 44100,
+        "channels": 2,
+        "peakDbfs": -4.095,
+        "rmsDbfs": -17.975,
+        "wrapStep": 0.003365
+      }
+    },
+    "SE001": {
+      "file": "assets/audio/se001.wav",
+      "frames": 5733,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -14.12,
+      "wrapStep": 0.0
+    },
+    "SE002": {
+      "file": "assets/audio/se002.wav",
+      "frames": 7497,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -15.423,
+      "wrapStep": 0.0
+    },
+    "SE003": {
+      "file": "assets/audio/se003.wav",
+      "frames": 7938,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -17.186,
+      "wrapStep": 0.0
+    },
+    "SE004": {
+      "file": "assets/audio/se004.wav",
+      "frames": 38808,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -16.683,
+      "wrapStep": 0.0
+    },
+    "SE005": {
+      "file": "assets/audio/se005.wav",
+      "frames": 12348,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -16.145,
+      "wrapStep": 0.0
+    },
+    "SE006": {
+      "file": "assets/audio/se006.wav",
+      "frames": 13230,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -16.023,
+      "wrapStep": 0.0
+    },
+    "SE007": {
+      "file": "assets/audio/se007.wav",
+      "frames": 21168,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -16.508,
+      "wrapStep": 0.0
+    },
+    "SE008": {
+      "file": "assets/audio/se008.wav",
+      "frames": 20286,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -15.98,
+      "wrapStep": 0.0
+    },
+    "SE009": {
+      "file": "assets/audio/se009.wav",
+      "frames": 12348,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -15.114,
+      "wrapStep": 0.0
+    },
+    "SE010": {
+      "file": "assets/audio/se010.wav",
+      "frames": 14994,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -16.766,
+      "wrapStep": 0.0
+    },
+    "SE011": {
+      "file": "assets/audio/se011.wav",
+      "frames": 30870,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -15.987,
+      "wrapStep": 0.0
+    },
+    "SE012": {
+      "file": "assets/audio/se012.wav",
+      "frames": 40572,
+      "rate": 44100,
+      "channels": 1,
+      "peakDbfs": -5.193,
+      "rmsDbfs": -15.635,
+      "wrapStep": 0.0
+    }
+  },
+  "backgrounds": {
+    "bg1-1": {
+      "file": "assets/art/bg1-1.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "bg1-2": {
+      "file": "assets/art/bg1-2.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "bg1-3": {
+      "file": "assets/art/bg1-3.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "bg1-4": {
+      "file": "assets/art/bg1-4.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "bg2-1": {
+      "file": "assets/art/bg2-1.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "bg2-2": {
+      "file": "assets/art/bg2-2.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "bg2-3": {
+      "file": "assets/art/bg2-3.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    },
+    "bg2-4": {
+      "file": "assets/art/bg2-4.png",
+      "edgeMatch": true,
+      "size": [
+        480,
+        270
+      ]
+    }
+  },
+  "sprites": 363,
+  "repeatedFrames": [
+    [
+      "P001",
+      "flight",
+      6,
+      4
+    ],
+    [
+      "P001",
+      "front",
+      4,
+      3
+    ],
+    [
+      "P001",
+      "rear",
+      4,
+      3
+    ],
+    [
+      "P001",
+      "vertical",
+      4,
+      3
+    ],
+    [
+      "E001",
+      "flight",
+      6,
+      5
+    ],
+    [
+      "E008",
+      "flight",
+      6,
+      5
+    ],
+    [
+      "E011",
+      "flight",
+      6,
+      5
+    ],
+    [
+      "E015",
+      "flight",
+      6,
+      5
+    ],
+    [
+      "B001",
+      "p1",
+      6,
+      5
+    ],
+    [
+      "B001",
+      "p2",
+      6,
+      5
+    ],
+    [
+      "B001",
+      "p3",
+      6,
+      5
+    ],
+    [
+      "B002",
+      "p1",
+      6,
+      5
+    ],
+    [
+      "B002",
+      "p2",
+      6,
+      5
+    ],
+    [
+      "B002",
+      "p3",
+      6,
+      5
+    ]
+  ],
+  "imageDecodedBytes": 15517696,
+  "mediaBytes": 2682500
+}

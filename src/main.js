@@ -8,6 +8,8 @@ import { createStageRun } from './game/stage-run.js';
 import { controlKeys, createGamepad, createKeyboard, resolveInput } from './input/pc.js';
 import { createTouch } from './input/touch.js';
 import { createRenderer } from './render/canvas.js';
+import { createArtBank } from './media/assets.js';
+import { createGameAudio, musicFor } from './media/audio.js';
 import { layoutFor } from './render/layout.js';
 
 const byId = id => document.getElementById(id);
@@ -32,14 +34,16 @@ const padChoice = byId('pad-choice');
 const selectPad = byId('select-pad');
 const touches = byId('touch-controls');
 const attackElements = ['vertical', 'rear', 'front'].map(byId);
-const renderer = createRenderer(byId('canvas'));
+const artBank = createArtBank();
+const sound = createGameAudio();
+const renderer = createRenderer(byId('canvas'), artBank);
 const keyboard = createKeyboard();
 const gamepad = createGamepad();
 const touch = createTouch();
 const captured = new Set();
 const state = createRunState(clearInputs);
 const clock = createClock({ tick, draw, onStall: () => setReason('stall', true) });
-const currentEdition = snapshot => snapshot.stage ? 'Step 04 ステージ検証版' : snapshot.combat
+const currentEdition = snapshot => snapshot.stage ? 'Step 05 素材検証版' : snapshot.combat
   ? 'Step 03 戦闘検証版／本番ステージ・完成素材未実装'
   : 'Step 02 エンジン検証版／戦闘・素材未実装';
 const selectedFixture = new URLSearchParams(location.search).get('fixture');
@@ -47,6 +51,11 @@ if ([...fixture.options].some(option => option.value === selectedFixture)) fixtu
 const createSelected = () => fixture.value === 'stages' ? createStageRun()
   : fixture.value === 'engine' ? createEngine() : createCombat(combatFixtures[fixture.value]);
 let simulation = createSelected();
+let observed;
+const mediaControls = ['music-volume', 'sound-volume', 'music-mute', 'sound-mute', 'reduced-art', 'no-glow'].map(byId);
+const [musicVolume, soundVolume, musicMute, soundMute, reduced, noGlow] = mediaControls;
+reduced.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let visualOptions = { reduced: reduced.checked, glow: true };
 let layout;
 let pad;
 let bombPending = false;
@@ -63,17 +72,43 @@ mode.value = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').mat
 opacity.value = engine.touch.defaultOpacity;
 const useTouch = () => mode.value === 'touch';
 const running = () => state.phase === 'running';
+const production = () => fixture.value === 'stages';
+if (production()) artBank.load();
+
+function settingsChanged() {
+  sound.volume({ music: Number(musicVolume.value) / 100, effects: Number(soundVolume.value) / 100,
+    muteMusic: musicMute.checked, muteEffects: soundMute.checked });
+  visualOptions = { reduced: reduced.checked, glow: !noGlow.checked };
+}
+for (const control of mediaControls) control.addEventListener('input', settingsChanged);
+
+function titleAudio(event) {
+  if (event.isTrusted && production() && state.phase === 'title' && !state.reasons.length) {
+    sound.unlock();
+    sound.select('title');
+  }
+}
+window.addEventListener('pointerdown', titleAudio);
+window.addEventListener('keydown', titleAudio);
 
 function setReason(reason, active) {
   const wasRunning = running();
+  const startedPause = active && !state.reasons.includes(reason);
   state.setReason(reason, active);
   if (wasRunning && state.phase === 'paused') simulation.setPaused?.(true, state.reasons);
+  if (startedPause && !running()) sound.pause();
 }
 
 function resumeRun() {
   const reasons = state.reasons;
   state.resume();
-  if (running()) simulation.setPaused?.(false, reasons);
+  if (running()) {
+    simulation.setPaused?.(false, reasons);
+    if (production()) {
+      sound.unlock();
+      sound.select(musicFor(simulation.snapshot().stage));
+    }
+  }
 }
 
 function clearInputs() {
@@ -130,8 +165,22 @@ function tick() {
   attackHeld = input.attack;
   bombPending = false;
   const progress = simulation.advance(input);
+  if (production()) {
+    const previous = observed;
+    observed = simulation.snapshot();
+    if (observed.tick !== previous?.tick) {
+      renderer.observe(observed, previous);
+      sound.consume(observed, previous);
+    }
+    if (observed.stage.phase === 'transition' && previous?.stage.phase !== 'transition') sound.pause();
+    sound.select(musicFor(observed.stage));
+  }
   if (progress === false) {
     state.end();
+    if (production()) {
+      sound.reset();
+      sound.result();
+    }
     return false;
   }
   if (progress === 'boundary') {
@@ -169,8 +218,8 @@ function draw() {
     pixelRatio = devicePixelRatio;
     renderer.resize(layout.view, pixelRatio);
   }
-  const snapshot = simulation.snapshot();
-  renderer.draw(snapshot);
+  const snapshot = observed ?? simulation.snapshot();
+  renderer.draw(snapshot, visualOptions);
   const active = running();
   const title = state.phase === 'title';
   const result = state.phase === 'result';
@@ -202,7 +251,8 @@ function draw() {
   const hudElement = byId('hud');
   hudElement.dataset.combat = String(Boolean(stats));
   hudElement.dataset.stages = String(Boolean(stage));
-  if (hudElement.textContent !== hud) hudElement.textContent = hud;
+  const shownHud = stage && artBank.info().state === 'fallback' ? hud + '  仮表示' : hud;
+  if (hudElement.textContent !== shownHud) hudElement.textContent = shownHud;
   if (edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);
   start.textContent = stage ? 'ゲームを開始' : '検証を開始';
   attackElements.forEach((element, index) => { element.dataset.active = Boolean(bits & layout.attacks[index].bit); });
@@ -217,6 +267,7 @@ function draw() {
   confirm.hidden = !confirmation;
   showPadRecovery(state.phase === 'paused' && !confirmation && Boolean(pad?.disconnected));
   byId('fixture-setting').hidden = !title;
+  byId('media-settings').hidden = !stage;
   byId('touch-settings').hidden = !useTouch();
   byId('pad-warning').hidden = useTouch() || !pad?.warning;
   const blocked = state.reasons.some(reason => !clearable.includes(reason));
@@ -249,14 +300,14 @@ function draw() {
 }
 
 function navigatePad(edges) {
-  const selectors = 'button:not(:disabled), select, input';
+  const selectors = 'button:not(:disabled), select, input, summary';
   const controls = [...(confirmation ? confirm : menu).querySelectorAll(selectors)].filter(element => element.getClientRects().length);
   const focused = controls.indexOf(document.activeElement);
   if (edges.includes(9) && !resume.disabled && state.phase === 'paused' && !confirmation) resumeRun();
   else if (edges.includes(1)) goBack();
   else if (edges.includes(0)) {
     const control = controls[focused];
-    if (control?.tagName === 'BUTTON') control.click();
+    if (control?.matches('button, summary, input[type=checkbox]')) control.click();
     else if (control === mode || control === fixture) {
       control.selectedIndex = (control.selectedIndex + 1) % control.options.length;
       control.dispatchEvent(new Event('change'));
@@ -286,9 +337,17 @@ function frame(now) {
 }
 
 function startTrial() {
+  sound.reset();
+  renderer.reset();
+  observed = undefined;
   simulation = createSelected();
   state.start();
   if (!running()) simulation.setPaused?.(true, state.reasons);
+  else if (production()) {
+    sound.unlock();
+    sound.select('road1');
+    sound.begin();
+  }
   clock.reset(true);
 }
 
@@ -343,12 +402,25 @@ byId('accept').addEventListener('click', () => {
     gamepad.release();
     state.setReason('disconnect', false);
     state.title();
+    sound.reset();
+    renderer.reset();
+    observed = undefined;
     simulation = createSelected();
+    if (production() && !state.reasons.length) {
+      sound.unlock();
+      sound.select('title');
+    }
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 });
 fixture.addEventListener('change', () => {
-  if (state.phase === 'title') simulation = createSelected();
+  if (state.phase === 'title') {
+    sound.reset();
+    renderer.reset();
+    observed = undefined;
+    simulation = createSelected();
+    if (production()) artBank.load();
+  }
 });
 mode.addEventListener('change', () => {
   if (running()) return;
@@ -429,5 +501,6 @@ window.gwDiagnostics = Object.freeze({
     layout: structuredClone(layout), hitbox: { ...engine.player.hit }, pickupRadius: engine.player.pickupRadius,
   }),
   replay: () => simulation.replay(),
+  media: () => ({ art: artBank.info(), ...renderer.info(), audio: sound.info(), ...visualOptions }),
 });
 requestAnimationFrame(frame);

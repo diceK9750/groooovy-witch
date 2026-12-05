@@ -1,0 +1,253 @@
+import { engine } from '../../data/engine.js';
+import { artFrames } from '../../data/asset-frames.js';
+import { attackFamily } from '../../data/combat.js';
+
+const { width, height, hudHeight } = engine.world;
+const layerRates = [.12, .30, .60, 1].map(rate => rate * 36 / engine.time.hz);
+const weaponColors = { F: '#ffd090', R: '#94f2d9', V: '#d0b5fd' };
+const playerAttacks = { F: 'front', R: 'rear', V: 'vertical' };
+const pendingEffectLimit = 50;
+
+export function createBattleArt(ctx, bank) {
+  const patterns = new Map();
+  const scale = new DOMMatrix([2, 0, 0, 2, 0, 0]);
+  let effects = [];
+  let poses = new Map();
+  let mostRecent = 0;
+  let visibleParticles = 0;
+  let peakParticles = 0;
+
+  function sprite(id, state, age, x, y, dimensions, angle = 0, mirror = false, once = false) {
+    const meta = artFrames[id];
+    const frames = meta.states[state] ?? meta.states.flight;
+    const count = Math.floor(Math.max(0, age) * meta.fps / engine.time.hz);
+    const frame = once ? Math.min(frames.length - 1, count) : count % frames.length;
+    const [sx, sy, sw, sh] = frames[frame];
+    const [dw, dh] = dimensions ?? [sw, sh];
+    const left = -meta.anchor[0] * dw / sw;
+    const top = -meta.anchor[1] * dh / sh;
+    const image = bank.get(meta.sheet);
+    if (angle || mirror) {
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+      ctx.rotate(angle);
+      if (mirror) ctx.scale(-1, 1);
+      ctx.drawImage(image, sx, sy, sw, sh, Math.round(left), Math.round(top), dw, dh);
+      ctx.restore();
+    } else {
+      ctx.drawImage(image, sx, sy, sw, sh, Math.round(x + left), Math.round(y + top), dw, dh);
+    }
+  }
+
+  function effectsFrom(view, previous) {
+    const tick = view.tick;
+    effects = effects.filter(effect => effect.until > tick);
+    for (const [id, pose] of poses) if (pose.until <= tick) poses.delete(id);
+    const patterns = new Map();
+    for (const event of view.events) {
+      if (event.id <= mostRecent) continue;
+      mostRecent = event.id;
+      if (event.type === 'enemy-fire' && event.source.startsWith('B')) {
+        const burst = patterns.get(event.objectId) ?? { count: 0, kind: event.kind };
+        burst.count++;
+        patterns.set(event.objectId, burst);
+      }
+      if (event.type === 'kill') {
+        const killed = previous?.enemies.find(actor => actor.id === event.objectId);
+        if (killed) {
+          if (effects.length >= pendingEffectLimit) effects.shift();
+          effects.push({ id: killed.kind, x: killed.x, y: killed.y, born: tick,
+            until: tick + (killed.boss ? 60 : 26) });
+        }
+      } else if (['hit', 'pickup', 'bomb', 'stage-phase'].includes(event.type)) {
+        if (event.type === 'stage-phase') {
+          effects = [];
+          poses.clear();
+        } else {
+          if (effects.length >= pendingEffectLimit) effects.shift();
+          effects.push({ id: event.type, ...view.position, born: tick, until: tick + 23 });
+        }
+      }
+    }
+    for (const [id, burst] of patterns) {
+      const actor = view.enemies.find(candidate => candidate.id === id);
+      if (!actor) continue;
+      const kind = burst.kind === 'normal' ? ([8, 10].includes(burst.count) ? 'radial' : 'fan') : burst.kind;
+      const pose = 'p' + (actor.phase + 1) + '-' + kind;
+      if (artFrames[actor.kind].states[pose]) poses.set(id, { pose, born: tick, until: tick + 28 });
+    }
+  }
+
+  function line(points, width, color, dashed = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = dashed ? 'butt' : 'round';
+    if (dashed) ctx.setLineDash([7, 6]);
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    ctx.lineTo(points[1].x, points[1].y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function ellipse(x, y, rx, ry, color) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  function background(view, reduced) {
+    const count = reduced ? 3 : 4;
+    for (let i = 0; i < count; i++) {
+      const offset = Math.floor(view.tick * layerRates[i]) % width;
+      const id = 'bg' + view.stage.stage + '-' + (i + 1);
+      if (!patterns.has(id)) patterns.set(id, ctx.createPattern(bank.get(id), 'repeat-x'));
+      const pattern = patterns.get(id);
+      scale.e = -offset;
+      pattern.setTransform(scale);
+      ctx.fillStyle = pattern;
+      ctx.fillRect(0, 0, width, height);
+    }
+  }
+
+  function drawEffects(view, reduced, glow) {
+    const cap = reduced ? 100 : 400;
+    visibleParticles = 0;
+    for (const item of effects) {
+      const clusters = item.id.startsWith('B') ? 29 : 9;
+      if (visibleParticles + clusters > cap) continue;
+      const elapsed = view.tick - item.born;
+      const actor = artFrames[item.id].states.death;
+      const size = actor ? undefined : [26 + elapsed, 26 + elapsed];
+      sprite(item.id, actor ? 'death' : 'flight', elapsed, item.x, item.y, size, 0, false, true);
+      // Boss shatter sprites contain 29 clusters; all other overlays cap at 9.
+      visibleParticles += clusters;
+    }
+    peakParticles = Math.max(peakParticles, visibleParticles);
+    const bombAge = view.tick - view.combat.bombStart;
+    if (view.tick < view.combat.bombUntil) {
+      const radius = 24 + Math.min(42, bombAge / 3);
+      ellipse(view.position.x, view.position.y, radius, radius, '#d7b58c90');
+      if (glow && !reduced) {
+        ellipse(view.position.x, view.position.y, radius + 5, radius + 5, '#e6a18154');
+      }
+    }
+  }
+
+  function projectiles(view) {
+    for (const effect of view.effects) {
+      const color = weaponColors[effect.weapon[0]];
+      if (effect.kind === 'beam') {
+        const ends = [effect, { x: effect.endX, y: effect.y }];
+        line(ends, effect.width, '#6d435edd');
+        line(ends, effect.width * .65, color);
+        line(ends, Math.min(4, effect.width), '#fff1d7');
+      } else ellipse(effect.x, effect.y, effect.radius, effect.radius, '#d0b5fdad');
+    }
+    for (const shot of view.shots) {
+      const size = shot.band ?? [shot.radius * 2, shot.radius * 2];
+      const angle = shot.band ? 0 : Math.atan2(shot.vy, shot.vx) + (shot.weapon[0] === 'R' ? Math.PI : 0);
+      sprite(shot.weapon, 'flight', 0, shot.x, shot.y, size, angle);
+    }
+    for (const item of view.items) {
+      ellipse(item.x, item.y, item.radius, item.radius, '#8cd6bc99');
+      sprite(item.kind, 'flight', 0, item.x, item.y, [29, 29]);
+    }
+  }
+
+  function actorBoundary(enemy, color) {
+    const { x, y } = enemy;
+    if (!enemy.width) {
+      ellipse(x, y, enemy.radius, enemy.radius, color);
+      return;
+    }
+    const w = enemy.width / 2;
+    const h = enemy.height / 2;
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    for (const dx of [-1, 1]) for (const dy of [-1, 1]) {
+      const px = x + dx * w;
+      const py = y + dy * h;
+      ctx.moveTo(px - dx * 8, py);
+      ctx.lineTo(px, py);
+      ctx.lineTo(px, py - dy * 8);
+    }
+    ctx.stroke();
+  }
+
+  function actors(view) {
+    for (const enemy of view.enemies) {
+      const protectedBody = view.tick < enemy.dangerFrom;
+      const invulnerable = view.tick < enemy.invulnerableUntil;
+      let state = enemy.signal ? 'warning' : 'flight';
+      let age = view.tick - enemy.born;
+      if (enemy.boss) {
+        const base = 'p' + (enemy.phase + 1);
+        const attack = enemy.signal?.kind ?? (enemy.specialAttack && enemy.kind === 'B02' && enemy.phase === 1 ? 'laser' : null);
+        const pose = poses.get(enemy.id);
+        const special = base + '-' + attack;
+        state = artFrames[enemy.kind].states[special] ? special : pose?.pose ?? base;
+        age = pose ? view.tick - pose.born : age;
+        if (!artFrames[enemy.kind].states[state] || !state.startsWith(base)) state = base;
+      }
+      ctx.globalAlpha = protectedBody ? .72 : 1;
+      const size = enemy.width ? undefined : [Math.round(enemy.radius * 2.8), Math.round(enemy.radius * 2.8)];
+      const angle = enemy.direction === 'B' && enemy.kind === 'E15' ? Math.PI : 0;
+      sprite(enemy.kind, state, age, enemy.x, enemy.y, size, angle, enemy.direction === 'L');
+      ctx.globalAlpha = 1;
+      if (enemy.boss || protectedBody || invulnerable) {
+        actorBoundary(enemy, invulnerable ? '#b3def7dd' : protectedBody ? '#e7d3aaad' : '#ffd3baad');
+      }
+      if (enemy.kind === 'E03' && enemy.drop) {
+        sprite(enemy.drop, 'flight', 0, enemy.x + 8, enemy.y - 10, [15, 15]);
+      }
+    }
+    const { x, y } = view.position;
+    const { freezeUntil, hurtUntil, bombUntil } = view.combat;
+    const family = attackFamily(view.bits);
+    const pose = view.tick < freezeUntil ? 'freeze' : view.tick < bombUntil ? 'bomb'
+      : view.tick < hurtUntil ? 'hit' : playerAttacks[family] ?? 'flight';
+    sprite('P001', pose, view.tick, x, y);
+    ellipse(x, y, engine.player.hit.rx, engine.player.hit.ry, '#d4fff3a4');
+  }
+
+  function danger(view) {
+    for (const shot of view.hostile) {
+      if (shot.kind === 'laser') {
+        const ends = [shot, { x: shot.endX, y: shot.y }];
+        const warning = view.tick < shot.born + shot.warning;
+        line(ends, shot.width, warning ? '#d67c5c60' : '#f76c80');
+        line(ends, warning ? 2 : Math.min(6, shot.width), warning ? '#ffd39a' : '#fff2e0', warning);
+        if (!warning) sprite('laser', 'flight', view.tick - shot.born, shot.x, shot.y, [shot.width, shot.width]);
+      } else {
+        const size = shot.radius * 2;
+        ellipse(shot.x, shot.y, shot.radius, shot.radius, '#d7868fb0');
+        const angle = shot.kind === 'fire' ? Math.atan2(shot.vy, shot.vx) + Math.PI : 0;
+        sprite(shot.kind, 'flight', 0, shot.x, shot.y, [size, size], angle);
+      }
+    }
+  }
+
+  return {
+    observe: effectsFrom,
+    reset() { effects = []; poses = new Map(); mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
+    info: () => ({ particles: visibleParticles, peakParticles }),
+    draw(view, { reduced = false, glow = true } = {}) {
+      ctx.fillStyle = '#131d30';
+      ctx.fillRect(0, 0, width, height);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, hudHeight, width, height - hudHeight);
+      ctx.clip();
+      ctx.lineWidth = 1;
+      background(view, reduced);
+      drawEffects(view, reduced, glow);
+      projectiles(view);
+      actors(view);
+      danger(view);
+      ctx.restore();
+    },
+  };
+}

@@ -1,0 +1,242 @@
+import { musicFiles, soundFiles, soundPath, trackPath } from '../../data/assets.js';
+
+const basicCue = {
+  bomb: 'bomb', hit: 'hit', 'bomb-insufficient': 'insufficient', kill: 'kill', result: 'result',
+};
+const families = { F: 'front', R: 'rear', V: 'vertical' };
+const voiceLimit = 8;
+const masterLevel = .63;
+const voiceLevel = .16;
+const bytes = buffer => buffer.length * buffer.numberOfChannels * 4;
+
+export function musicFor(stage) {
+  if (!stage) return null;
+  if (stage.phase === 'road') return stage.stage === 1 ? 'road1' : 'road2';
+  return stage.phase === 'boss' ? 'boss' : null;
+}
+
+export function createGameAudio({
+  makeContext = () => new AudioContext(),
+  read = file => fetch(new URL('../../' + file, import.meta.url)),
+} = {}) {
+  let context, master, musicBus, soundBus;
+  let activating;
+  let available = false;
+  let failed = false;
+  let track = null;
+  let trackSource;
+  let trackBuffer;
+  let trackOffset = 0;
+  let trackStarted = 0;
+  let epoch = 0;
+  let session = 0;
+  let loadingTrack = Promise.resolve();
+  let latestEvent = 0;
+  let pendingCue;
+  const voices = new Set();
+  const samples = new Map();
+  const cooldowns = new Map();
+  const settings = { music: .35, effects: .50, muteMusic: false, muteEffects: false };
+  const metrics = { cues: 0, started: 0, dropped: 0, duplicates: 0, peakVoices: 0, switches: 0, decodedPeak: 0 };
+  let soundBytes = 0;
+
+  function gain(node, value) {
+    node.gain.cancelScheduledValues(context.currentTime);
+    node.gain.setTargetAtTime(value, context.currentTime, .025);
+  }
+
+  function applyVolume() {
+    if (!context) return;
+    gain(musicBus, settings.muteMusic ? 0 : settings.music);
+    gain(soundBus, settings.muteEffects ? 0 : settings.effects);
+  }
+
+  async function decode(file) {
+    const response = await read(file);
+    if (!response.ok) throw new Error('Audio unavailable');
+    return context.decodeAudioData(await response.arrayBuffer());
+  }
+
+  function stopVoice(voice) {
+    voices.delete(voice);
+    try { voice.source.stop(); } catch { /* An ended voice is already silent. */ }
+  }
+
+  function stopTrack(keepOffset) {
+    if (!trackSource) return;
+    if (keepOffset) trackOffset = (trackOffset + context.currentTime - trackStarted) % trackSource.buffer.duration;
+    const old = trackSource;
+    trackSource = undefined;
+    old.stop();
+    old.disconnect();
+  }
+
+  function startTrack(token) {
+    if (!context || !available || context.state !== 'running' || !track || trackSource) return;
+    const id = musicFiles[track];
+    loadingTrack = loadingTrack.then(async () => {
+      if (token !== epoch || trackSource || context.state !== 'running') return;
+      try {
+        if (trackBuffer?.id !== id) {
+          trackBuffer = undefined;
+          const buffer = await decode(trackPath(id));
+          if (token !== epoch || !available) return;
+          trackBuffer = { id, buffer };
+          metrics.decodedPeak = Math.max(metrics.decodedPeak, soundBytes + bytes(buffer));
+        }
+        const source = context.createBufferSource();
+        source.buffer = trackBuffer.buffer;
+        source.loop = true;
+        source.loopStart = 0;
+        source.loopEnd = source.buffer.duration;
+        source.connect(musicBus);
+        trackOffset %= source.buffer.duration;
+        trackStarted = context.currentTime;
+        source.start(0, trackOffset);
+        trackSource = source;
+        metrics.switches++;
+      } catch { failed = true; }
+    });
+  }
+
+  function select(next, { remember = false } = {}) {
+    if (track === next) return;
+    epoch++;
+    stopTrack(remember);
+    track = next;
+    if (!remember && trackBuffer?.id !== musicFiles[next]) {
+      trackOffset = 0;
+      trackBuffer = undefined;
+    }
+    if (track) startTrack(epoch);
+  }
+
+  function cue(name, tick, variant = 1, wait = false) {
+    if (!name || settings.muteEffects) return;
+    const [id, priority, gap] = soundFiles[name];
+    if (tick < (cooldowns.get(name) ?? -1)) return;
+    cooldowns.set(name, tick + gap);
+    const buffer = samples.get(id);
+    if (!available || !buffer || context.state !== 'running') {
+      if (wait && !failed) pendingCue = { name, tick, session };
+      else { metrics.cues++; metrics.dropped++; }
+      return;
+    }
+    metrics.cues++;
+    if (voices.size >= voiceLimit) {
+      const lowest = [...voices].reduce((a, b) => a.priority <= b.priority ? a : b);
+      if (priority <= lowest.priority) {
+        metrics.dropped++;
+        return;
+      }
+      stopVoice(lowest);
+      metrics.dropped++;
+    }
+    const source = context.createBufferSource();
+    const level = context.createGain();
+    level.gain.value = voiceLevel * (priority === 1 ? .65 : 1);
+    source.buffer = buffer;
+    source.playbackRate.value = variant;
+    source.connect(level).connect(soundBus);
+    const voice = { source, priority };
+    source.onended = () => {
+      voices.delete(voice);
+      source.disconnect();
+      level.disconnect();
+    };
+    voices.add(voice);
+    source.start();
+    metrics.started++;
+    metrics.peakVoices = Math.max(metrics.peakVoices, voices.size);
+  }
+
+  function startEffectsLoad() {
+    const token = session;
+    const pending = pendingCue;
+    if (!samples.size && !activating) {
+      activating = Promise.allSettled(Object.values(soundFiles).map(async ([id]) => {
+        const buffer = await decode(soundPath(id));
+        samples.set(id, buffer);
+        soundBytes += bytes(buffer);
+      })).then(entries => {
+        failed ||= entries.some(entry => entry.status === 'rejected');
+        metrics.decodedPeak = Math.max(metrics.decodedPeak, soundBytes + (trackBuffer ? bytes(trackBuffer.buffer) : 0));
+        const event = pendingCue ?? pending;
+        pendingCue = undefined;
+        if (event?.session === session && session >= token) {
+          cooldowns.delete(event.name);
+          cue(event.name, event.tick);
+        }
+      });
+    }
+  }
+
+  function unlock() {
+    try {
+      if (!context) {
+        context = makeContext();
+        master = context.createGain();
+        musicBus = context.createGain();
+        soundBus = context.createGain();
+        master.gain.value = masterLevel;
+        master.connect(context.destination);
+        musicBus.connect(master);
+        soundBus.connect(master);
+        applyVolume();
+      }
+      // Invoke resume during the trusted click/key event. No decode gates play.
+      const promise = context.state === 'running' ? Promise.resolve() : context.resume();
+      Promise.resolve(promise).then(() => {
+        available = context.state === 'running';
+        if (!available) return;
+        startEffectsLoad();
+        startTrack(epoch);
+      }).catch(() => { failed = true; });
+    } catch { failed = true; }
+  }
+
+  function hush(remember = false) {
+    session++;
+    pendingCue = undefined;
+    for (const voice of voices) stopVoice(voice);
+    select(null, { remember });
+  }
+
+  return {
+    unlock, select,
+    volume(values) { Object.assign(settings, values); applyVolume(); },
+    pause() { hush(true); },
+    reset() {
+      hush();
+      latestEvent = 0;
+      cooldowns.clear();
+      trackBuffer = undefined;
+      trackOffset = 0;
+    },
+    begin() { cue('start', 0, 1, true); },
+    result() { cue('result', 0, 1, true); },
+    consume(view, previous) {
+      for (const event of view.events) {
+        if (event.id <= latestEvent) {
+          metrics.duplicates++;
+          continue;
+        }
+        latestEvent = event.id;
+        let name = basicCue[event.type];
+        if (event.type === 'fire') name = families[event.weapon[0]];
+        if (event.type === 'pickup') {
+          name = event.kind === 'RATE' ? 'rate'
+            : (view.combat.levels[event.kind] > previous?.combat.levels[event.kind]) ? 'upgrade' : 'pickup';
+        }
+        if (name !== 'result') {
+          const variant = event.type === 'hit' && event.source === 'freeze' ? .76
+            : event.type === 'kill' && previous?.enemies.some(actor => actor.id === event.objectId && actor.boss) ? .72 : 1;
+          cue(name, view.tick, variant);
+        }
+      }
+    },
+    info: () => ({ ...metrics, tracks: trackSource ? 1 : 0, track: trackSource && track, voices: voices.size,
+      buffers: samples.size, playing: Boolean(trackSource), context: context?.state ?? 'locked', failed,
+      gains: { ...settings }, musicLoop: trackBuffer?.buffer.length ?? 0, trackSeconds: trackBuffer?.buffer.duration ?? 0 }),
+  };
+}

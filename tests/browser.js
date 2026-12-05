@@ -8,6 +8,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { startServer } from '../scripts/serve.js';
 import { createStrategy, keyboardPlan } from './stage-strategies.js';
 import { compareBrowserReplays } from './stage-cross-runtime.js';
+import { verifyBrowserAssets } from './assets-browser.js';
 
 const defaults = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -134,6 +135,12 @@ try {
   await send('Page.bringToFront');
   console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
   const replayMode = process.env.GW_STAGE_REPLAY;
+  const verifyAssets = process.env.GW_ASSET_VERIFY === '1';
+  if (verifyAssets) {
+    await send('Page.navigate', { url: origin + '/' });
+    await when('typeof gwDiagnostics !== "undefined" && !document.querySelector("#start").disabled', 'production assets title');
+    await verifyBrowserAssets({ page, when, pixels, mouse, press, screenshot, pass });
+  }
   if (replayMode) {
     await send('Page.navigate', { url: origin + '/' });
     await when('location.pathname === "/" && document.readyState === "complete"', 'replay origin ready');
@@ -146,7 +153,7 @@ try {
     await compareBrowserReplays(page, replayMode);
     pass('Actual browser modules match Node on fixed inputs');
   }
-  if (!replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!verifyAssets && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
@@ -584,7 +591,7 @@ try {
 
   }
 
-  if (!replayMode && process.env.GW_STAGE_LONG === '1') {
+  if (!verifyAssets && !replayMode && process.env.GW_STAGE_LONG === '1') {
     await send('Emulation.setTouchEmulationEnabled', { enabled: false });
     await send('Page.navigate', { url: origin + '/' });
     await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().fixtureId === "stages" && !document.querySelector("#start").disabled', 'live campaign ready');
@@ -598,15 +605,19 @@ try {
         lastFrame = now; requestAnimationFrame(track);
       }
       requestAnimationFrame(track);`);
-    await click('start');
-    const strategy = createStrategy('plan', 12);
+    await when('gwDiagnostics.media().art.state === "ready"', 'decoded production art');
+    const button = await page('(() => {const r=document.querySelector("#start").getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];})()');
+    await mouse(...button);
+    const strategy = createStrategy('plan', Number(process.env.GW_LIVE_REACTION ?? 8));
     const held = new Set();
     const peaks = { enemies: 0, hostile: 0, shots: 0, items: 0 };
+    const mediaPeaks = { voices: 0, particles: 0, audioBytes: 0 };
     const seen = new Set();
+    const heardTracks = new Set();
     const startWall = Date.now();
     let resumed = 0;
     for (;;) {
-      const view = await snap();
+      const view = await page('({...gwDiagnostics.snapshot(),media:gwDiagnostics.media()})');
       if (view.phase === 'result') break;
       assert.ok(Date.now() - startWall < 410000, 'live run exceeded 410 seconds');
       if (view.phase === 'paused' && view.reasons.every(reason => reason === 'stall')) {
@@ -625,23 +636,31 @@ try {
         await screenshot('live-' + id + '.png');
       }
       for (const kind of Object.keys(peaks)) peaks[kind] = Math.max(peaks[kind], view[kind].length);
+      mediaPeaks.voices = Math.max(mediaPeaks.voices, view.media.audio.peakVoices);
+      mediaPeaks.particles = Math.max(mediaPeaks.particles, view.media.peakParticles);
+      mediaPeaks.audioBytes = Math.max(mediaPeaks.audioBytes, view.media.audio.decodedPeak);
+      if (view.media.audio.track) heardTracks.add(view.media.audio.track);
       const keys = view.stage.phase === 'transition' ? new Set() : keyboardPlan(view, strategy(view));
       for (const code of held) if (!keys.has(code)) await key('keyUp', code, code.replace('Key', '').toLowerCase());
       for (const code of keys) if (!held.has(code)) await key('keyDown', code, code.replace('Key', '').toLowerCase());
       held.clear();
       for (const code of keys) held.add(code);
-      await wait(57);
+      await wait(38);
     }
     const liveEnd = await snap();
     for (const code of held) await key('keyUp', code, code.replace('Key', '').toLowerCase());
     const performance = await page(`(() => {
       const sorted = frameTimes.splice(0).sort((a, b) => a - b);
-      return { n: sorted.length, median: sorted[Math.floor(sorted.length / 2)], p95: sorted[Math.floor(sorted.length * .95)] };
+      return { n: sorted.length, median: sorted[Math.floor(sorted.length / 2)], p95: sorted[Math.floor(sorted.length * .95)],
+        p99: sorted[Math.floor(sorted.length * .99)], over20: sorted.filter(ms => ms > 20).length,
+        over50: sorted.filter(ms => ms > 50).length, over250: sorted.filter(ms => ms >= 250).length };
     })()`);
-    console.log('Live elapsed ms / sampled peaks / rAF intervals: ' + JSON.stringify({ elapsed: Date.now() - startWall, peaks, performance, resumed }));
+    console.log('Live elapsed ms / sampled peaks / rAF intervals: ' + JSON.stringify({ elapsed: Date.now() - startWall,
+      peaks, mediaPeaks, artBytes: (await page('gwDiagnostics.media()')).art.bytes, tracks: [...heardTracks], performance, resumed }));
     console.log('Live result: ' + JSON.stringify({ result: liveEnd.combat.result, hits: liveEnd.combat.hits, hash: liveEnd.hash }));
-    assert.ok(seen.has('1-boss'), 'reached the first boss in real browser time');
     await screenshot('live-result.png');
+    assert.equal(liveEnd.combat.result.reason, 'all-clear', 'real browser run cleared both bosses');
+    assert.deepEqual([...heardTracks].sort(), ['boss', 'road1', 'road2']);
     await click('reset');
     await click('accept');
     await when('gwDiagnostics.snapshot().stage.phase === "road" && gwDiagnostics.snapshot().combat.life === 4', 'actual result retry');
