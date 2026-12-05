@@ -37,5 +37,8 @@ D009と docs/requests/CODEX-GW-03_REQUEST.txt のS03-01〜12を必須検証と�
 ## Step 04受入（main統合・成果承認済み、物理試験繰越）
 D011と docs/requests/CODEX-GW-04_REQUEST.txt のS04-01〜12を必須検証とする。初期設計15敵全列/52波312セル/178生成tick・ID・位置/2ボス/3障害物、全種固有挙動、警告・回避・寿命・cap、2ボス全フェーズ・矩形判定・特殊攻撃、両面実進行・期限・致死優先、面間carry/3秒戦闘時間停止・入力解除、実入力による2面到達・全クリア、戦略比較・暫定調整版・リプレイ、固定tick/旧65テスト・15モデル・各13ブラウザグループ回帰、実ブラウザとGit管理。元設計/旧期待値を保全し調整版と区別。実ゲームの命中/回避と外生モデルを混同しない。物理機器NOT_RUNはStep07、原作実測・人間難易度・完成素材品質は未検証。Step05以降・完成素材・CI・公開は禁止、main統合はChat独立監査後。
 
-## Step 05受入（承認済み・Codex実行待ち）
+## Step 05受入（main統合・成果承認済み、聴感/物理試験繰越）
 D013と docs/requests/CODEX-GW-05_REQUEST.txt のS05-01〜12。docs/STEP05_ART_AUDIO_SPEC.md のG1代表素材ゲート→全素材制作・権利/manifest→描画・音声・安全load→機械検査/目視/聴取/実ブラウザ・性能比較→旧98件相当/固定15/本番11リプレイ/クロスランタイムと状態hash保全→Private Git。素材不足・品質/聴感/実機未確認はPARTIAL/BLOCKED、未達PASS禁止。素材版とゲームbalanceVersion分離、Step06以降・公開・CI禁止。結果はGitHubへ登録、Chat独立監査後のみmain統合。物理機器はStep07、正式UI/保存はStep06。
+
+## Step 06受入（承認済み・Codex実行待ち）
+D015と docs/requests/CODEX-GW-06_REQUEST.txt のS06-01〜12を必須検証。正式UI全遷移/フォーカス/操作・HUD、実入力チュートリアル、実面練習/到達解放/非本番隔離、結果評価/一度だけ保存/PNG・コピー、版別TOP10/tie/競合、schema/破損/拒否/移行/設定・記録復元と固定origin再起動、タイトルpad復旧、安全停止・R1音量/撃破回帰、旧106件相当/固定15/本番11入力・各184989状態比較、実ブラウザ/UI・保存・性能とPrivate Git管理。ゲーム戦闘版/素材27/atlas/SPEC不変、UI版分離。聴感・物理機器等は承認済み繰越のNOT_RUN/PARTIAL。Step07以降・外部公開・CI・追加課金禁止、main統合はChat独立監査後。
