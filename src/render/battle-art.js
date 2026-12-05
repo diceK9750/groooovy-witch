@@ -16,6 +16,7 @@ export function createBattleArt(ctx, bank) {
   let mostRecent = 0;
   let visibleParticles = 0;
   let peakParticles = 0;
+  let defeat;
 
   function sprite(id, state, age, x, y, dimensions, angle = 0, mirror = false, once = false) {
     const meta = artFrames[id];
@@ -54,10 +55,14 @@ export function createBattleArt(ctx, bank) {
       }
       if (event.type === 'kill') {
         const killed = previous?.enemies.find(actor => actor.id === event.objectId);
-        if (killed) {
+        if (killed?.boss) {
+          if (view.stage.cleared?.[view.stage.stage - 1]) {
+            defeat = { id: killed.kind, x: killed.x, y: killed.y, stage: view.stage.stage,
+              phase: view.stage.phase, elapsed: 0, lastPaint: null, frame: null, finished: false };
+          }
+        } else if (killed) {
           if (effects.length >= pendingEffectLimit) effects.shift();
-          effects.push({ id: killed.kind, x: killed.x, y: killed.y, born: tick,
-            until: tick + (killed.boss ? 60 : 26) });
+          effects.push({ id: killed.kind, x: killed.x, y: killed.y, born: tick, until: tick + 26 });
         }
       } else if (['hit', 'pickup', 'bomb', 'stage-phase'].includes(event.type)) {
         if (event.type === 'stage-phase') {
@@ -112,17 +117,61 @@ export function createBattleArt(ctx, bank) {
     }
   }
 
+  function updateDefeat(view, now) {
+    if (!defeat) return;
+    if (view.stage.stage !== defeat.stage || view.stage.phase !== defeat.phase) {
+      defeat = undefined;
+      return;
+    }
+    if (defeat.finished) return;
+    const { fps, states } = artFrames[defeat.id];
+    const frameMs = 1000 / fps;
+    if (defeat.phase === 'transition') {
+      defeat.elapsed = view.stage.transfer * 1000 / engine.time.hz;
+    } else if (defeat.lastPaint !== null) {
+      const gap = now - defeat.lastPaint;
+      if (gap >= engine.time.stallMs) {
+        stopDefeat();
+        return;
+      }
+      defeat.elapsed += Math.min(frameMs, Math.max(0, gap));
+    }
+    defeat.lastPaint = now;
+    const frame = Math.floor(defeat.elapsed / frameMs);
+    if (frame >= states.death.length) stopDefeat();
+    else defeat.frame = frame;
+  }
+
+  function stopDefeat() {
+    if (defeat) {
+      defeat.frame = null;
+      defeat.finished = true;
+    }
+  }
+
+  function drawDefeat() {
+    if (!defeat || defeat.frame === null) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, hudHeight, width, height - hudHeight);
+    ctx.clip();
+    // Draw above transition dimming and keep the anchor at the defeated actor.
+    const age = defeat.frame * engine.time.hz / artFrames[defeat.id].fps;
+    sprite(defeat.id, 'death', age, defeat.x, defeat.y, undefined, 0, false, true);
+    ctx.restore();
+  }
+
   function drawEffects(view, reduced, glow) {
     const cap = reduced ? 100 : 400;
-    visibleParticles = 0;
+    // Boss shatter sprites contain at most 29 clusters. Other overlays cap at 9.
+    visibleParticles = defeat?.frame != null ? 29 : 0;
     for (const item of effects) {
-      const clusters = item.id.startsWith('B') ? 29 : 9;
+      const clusters = 9;
       if (visibleParticles + clusters > cap) continue;
       const elapsed = view.tick - item.born;
       const actor = artFrames[item.id].states.death;
       const size = actor ? undefined : [26 + elapsed, 26 + elapsed];
       sprite(item.id, actor ? 'death' : 'flight', elapsed, item.x, item.y, size, 0, false, true);
-      // Boss shatter sprites contain 29 clusters; all other overlays cap at 9.
       visibleParticles += clusters;
     }
     peakParticles = Math.max(peakParticles, visibleParticles);
@@ -232,9 +281,13 @@ export function createBattleArt(ctx, bank) {
 
   return {
     observe: effectsFrom,
-    reset() { effects = []; poses = new Map(); mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
-    info: () => ({ particles: visibleParticles, peakParticles }),
-    draw(view, { reduced = false, glow = true } = {}) {
+    drawDefeat,
+    stopResultDefeat() { if (defeat?.phase === 'result') stopDefeat(); },
+    reset() { effects = []; poses.clear(); defeat = undefined; mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
+    info: () => ({ particles: visibleParticles, peakParticles,
+      defeat: defeat && { id: defeat.id, phase: defeat.phase, x: defeat.x, y: defeat.y, frame: defeat.frame } }),
+    draw(view, { reduced = false, glow = true, now = performance.now() } = {}) {
+      updateDefeat(view, now);
       ctx.fillStyle = '#131d30';
       ctx.fillRect(0, 0, width, height);
       ctx.save();

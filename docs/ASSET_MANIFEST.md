@@ -4,6 +4,8 @@
 
 全行の状態はStep 05採用。画像は目視・構造・実画面を検査、音声は合成・デコード・再生・波形を検査。人間の聴感と物理端末は未検収。UI001–010はStep 06の制作範囲。
 
+組み込み版 **step05-art-audio-2**（CODEX-GW-05R1）はB01/B02撃破8枠の表示、境界の発音順、模擬ゲームパッドでの音量更新を修正。下記は同じ27採用ファイルと原寸フレームの台帳。 [R1検証](STEP05R1_VERIFICATION.md)
+
 PNG原寸の生成は `python scripts/art-workshop.py --sheet tests/evidence/step05/contact-sheet.png`。フレームの絶対rectは `data/asset-frames.js`。音源生成は `python scripts/audio-workshop.py`。PCM WAV原本は同コマンドの `--pcm-dir` で再生成。
 
 |ID|実装ID・用途|相対パス|実寸・状態・アンカー／音声形式・ループ|

@@ -84,6 +84,10 @@ button:disabled { cursor: default; opacity: .5; }
   background: #141e2d;
   padding: clamp(10px, 3vh, 26px);
 }
+#menu[data-defeat-side="left"] { justify-items: start; }
+#menu[data-defeat-side="right"] { justify-items: end; }
+#menu[data-defeat-side]:not([data-defeat-side=""]) .panel { width: min(46%, 540px); }
+#menu[data-defeat-active="true"] { background: rgb(8 15 25 / 24%); }
 h1 { margin: 0; color: #edf6ff; font-size: clamp(1.35rem, 4.1vw, 2.35rem); }
 p { margin: .45rem 0 .85rem; }
 .edition { color: #a2e0e6; font-size: .9rem; }

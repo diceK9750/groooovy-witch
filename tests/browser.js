@@ -9,6 +9,7 @@ import { startServer } from '../scripts/serve.js';
 import { createStrategy, keyboardPlan } from './stage-strategies.js';
 import { compareBrowserReplays } from './stage-cross-runtime.js';
 import { verifyBrowserAssets } from './assets-browser.js';
+import { verifyR1 } from './assets-r1-browser.js';
 
 const defaults = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -20,7 +21,8 @@ assert.ok(executable, 'Set GW_CHROMIUM to the path of an installed Chrome/Edge e
 const evidence = await mkdtemp(join(tmpdir(), 'gw-step04-evidence-'));
 console.log('Screenshots: ' + evidence);
 const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
-const server = await startServer();
+const beforeR1 = process.env.GW_ASSET_R1_BEFORE;
+const server = await startServer(beforeR1 ? { rootPath: beforeR1 } : undefined);
 const origin = 'http://127.0.0.1:' + server.address().port;
 const browser = spawn(executable, [
   ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows',
@@ -136,6 +138,13 @@ try {
   console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
   const replayMode = process.env.GW_STAGE_REPLAY;
   const verifyAssets = process.env.GW_ASSET_VERIFY === '1';
+  const verifyDefeat = process.env.GW_ASSET_R1 === '1' || Boolean(beforeR1);
+  if (verifyDefeat) {
+    await send('Page.navigate', { url: origin + '/' });
+    await when('typeof gwDiagnostics !== "undefined" && !document.querySelector("#start").disabled', 'R1 title');
+    const checks = await verifyR1({ page, when, pixels, mouse, press, fingers, send, screenshot, pass }, Boolean(beforeR1));
+    await writeFile(join(evidence, 'r1-browser.json'), JSON.stringify({ browser: metadata.Browser, headful, before: Boolean(beforeR1), ...checks }, null, 2) + '\n');
+  }
   if (verifyAssets) {
     await send('Page.navigate', { url: origin + '/' });
     await when('typeof gwDiagnostics !== "undefined" && !document.querySelector("#start").disabled', 'production assets title');
@@ -153,7 +162,7 @@ try {
     await compareBrowserReplays(page, replayMode);
     pass('Actual browser modules match Node on fixed inputs');
   }
-  if (!verifyAssets && !replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!verifyDefeat && !verifyAssets && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
@@ -599,9 +608,15 @@ try {
     await page(`document.querySelector('#mode').value = 'pc';
       document.querySelector('#mode').dispatchEvent(new Event('change'));
       document.documentElement.requestFullscreen = () => Promise.resolve();
-      window.frameTimes = []; let lastFrame;
+      window.frameTimes = []; window.liveDefeats = []; let lastFrame; let lastDefeat;
       function track(now) {
         if (lastFrame !== undefined) frameTimes.push(now - lastFrame);
+        const defeat = gwDiagnostics.media().defeat;
+        if (defeat && defeat.frame !== null) {
+          const frame = defeat.id + '/' + defeat.frame;
+          if (frame !== lastDefeat) liveDefeats.push({ ...defeat, now });
+          lastDefeat = frame;
+        }
         lastFrame = now; requestAnimationFrame(track);
       }
       requestAnimationFrame(track);`);
@@ -648,6 +663,7 @@ try {
       await wait(38);
     }
     const liveEnd = await snap();
+    await screenshot('live-result.png');
     for (const code of held) await key('keyUp', code, code.replace('Key', '').toLowerCase());
     const performance = await page(`(() => {
       const sorted = frameTimes.splice(0).sort((a, b) => a - b);
@@ -655,12 +671,19 @@ try {
         p99: sorted[Math.floor(sorted.length * .99)], over20: sorted.filter(ms => ms > 20).length,
         over50: sorted.filter(ms => ms > 50).length, over250: sorted.filter(ms => ms >= 250).length };
     })()`);
-    console.log('Live elapsed ms / sampled peaks / rAF intervals: ' + JSON.stringify({ elapsed: Date.now() - startWall,
-      peaks, mediaPeaks, artBytes: (await page('gwDiagnostics.media()')).art.bytes, tracks: [...heardTracks], performance, resumed }));
-    console.log('Live result: ' + JSON.stringify({ result: liveEnd.combat.result, hits: liveEnd.combat.hits, hash: liveEnd.hash }));
-    await screenshot('live-result.png');
+    const stats = { elapsed: Date.now() - startWall, peaks, mediaPeaks,
+      artBytes: (await page('gwDiagnostics.media()')).art.bytes, tracks: [...heardTracks], performance, resumed };
+    const outcome = { result: liveEnd.combat.result, hits: liveEnd.combat.hits, hash: liveEnd.hash };
+    console.log('Live elapsed ms / sampled peaks / rAF intervals: ' + JSON.stringify(stats));
+    console.log('Live result: ' + JSON.stringify(outcome));
     assert.equal(liveEnd.combat.result.reason, 'all-clear', 'real browser run cleared both bosses');
     assert.deepEqual([...heardTracks].sort(), ['boss', 'road1', 'road2']);
+    await when('gwDiagnostics.media().defeat?.frame === null', 'live result defeat finished');
+    const defeats = await page('liveDefeats');
+    for (const id of ['B01', 'B02']) {
+      assert.deepEqual(defeats.filter(frame => frame.id === id).map(frame => frame.frame), [0, 1, 2, 3, 4, 5, 6, 7]);
+    }
+    await writeFile(join(evidence, 'live-r1.json'), JSON.stringify({ browser: metadata.Browser, stats, outcome, defeats }, null, 2) + '\n');
     await click('reset');
     await click('accept');
     await when('gwDiagnostics.snapshot().stage.phase === "road" && gwDiagnostics.snapshot().combat.life === 4', 'actual result retry');

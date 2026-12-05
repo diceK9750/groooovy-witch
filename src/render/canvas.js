@@ -130,7 +130,7 @@ export function createRenderer(canvas, artBank) {
     ctx.restore();
   }
 
-  function stageLabels(stage, onHud = false) {
+  function stageLabels(stage, onHud = false, showDefeat = false) {
     ctx.textAlign = onHud ? 'right' : 'center';
     ctx.fillStyle = '#c6daed';
     ctx.font = '16px system-ui, sans-serif';
@@ -139,15 +139,16 @@ export function createRenderer(canvas, artBank) {
       ctx.fillStyle = '#0b1420dc';
       ctx.fillRect(0, hudHeight, width, height - hudHeight);
       ctx.fillStyle = '#e0f2ff';
-      ctx.font = '28px system-ui, sans-serif';
+      ctx.font = (showDefeat ? 18 : 28) + 'px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('第2面へ　' + Math.ceil((stage.transferTicks - stage.transfer) / 60), width / 2, 290);
+      ctx.fillText('第2面へ　' + Math.ceil((stage.transferTicks - stage.transfer) / 60), width / 2, showDefeat ? 78 : 290);
     }
   }
 
   return {
     observe: (view, previous) => art?.observe(view, previous),
     reset: () => art?.reset(),
+    stopResultDefeat: () => art?.stopResultDefeat(),
     info: () => art?.info(),
     resize(view, devicePixelRatio) {
       const dpr = Math.min(devicePixelRatio || 1, engine.maxDpr);
@@ -168,7 +169,8 @@ export function createRenderer(canvas, artBank) {
         ctx.clip();
         stageWarnings(snapshot);
         ctx.restore();
-        stageLabels(stage, true);
+        stageLabels(stage, true, art.info().defeat?.frame != null);
+        art.drawDefeat();
         return;
       }
       ctx.fillStyle = '#132234';

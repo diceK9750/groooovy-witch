@@ -65,6 +65,7 @@ let shownPhase;
 let fullscreenWarning = '';
 let previousFullscreen = false;
 let pixelRatio;
+let frameTime;
 
 mode.value = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches ? 'touch' : 'pc';
 [size.min, size.max] = engine.touch.size;
@@ -96,7 +97,10 @@ function setReason(reason, active) {
   const startedPause = active && !state.reasons.includes(reason);
   state.setReason(reason, active);
   if (wasRunning && state.phase === 'paused') simulation.setPaused?.(true, state.reasons);
-  if (startedPause && !running()) sound.pause();
+  if (startedPause && !running()) {
+    renderer.stopResultDefeat();
+    sound.pause();
+  }
 }
 
 function resumeRun() {
@@ -168,19 +172,18 @@ function tick() {
   if (production()) {
     const previous = observed;
     observed = simulation.snapshot();
+    const transition = observed.stage.phase === 'transition' && previous?.stage.phase !== 'transition';
+    const boundary = transition || progress === false;
+    let bossKilled = false;
     if (observed.tick !== previous?.tick) {
       renderer.observe(observed, previous);
-      sound.consume(observed, previous);
+      bossKilled = sound.consume(observed, previous, boundary);
     }
-    if (observed.stage.phase === 'transition' && previous?.stage.phase !== 'transition') sound.pause();
-    sound.select(musicFor(observed.stage));
+    if (boundary) sound.boundary(observed.tick, bossKilled, progress === false);
+    else sound.select(musicFor(observed.stage));
   }
   if (progress === false) {
     state.end();
-    if (production()) {
-      sound.reset();
-      sound.result();
-    }
     return false;
   }
   if (progress === 'boundary') {
@@ -219,10 +222,15 @@ function draw() {
     renderer.resize(layout.view, pixelRatio);
   }
   const snapshot = observed ?? simulation.snapshot();
-  renderer.draw(snapshot, visualOptions);
+  renderer.draw(snapshot, { ...visualOptions, now: frameTime });
   const active = running();
   const title = state.phase === 'title';
   const result = state.phase === 'result';
+  const defeat = result && artBank.info().state === 'ready' && renderer.info().defeat;
+  const side = defeat ? (defeat.x >= engine.world.width / 2 ? 'left' : 'right') : '';
+  if (menu.dataset.defeatSide !== side) menu.dataset.defeatSide = side;
+  const animating = String(Boolean(defeat && defeat.frame !== null));
+  if (menu.dataset.defeatActive !== animating) menu.dataset.defeatActive = animating;
   const bits = attackHeld;
   const { x, y } = snapshot.position;
   const coordinates = 'tick ' + snapshot.tick + '  ·  ' + x.toFixed(1) + ', ' + y.toFixed(1) +
@@ -316,14 +324,20 @@ function navigatePad(edges) {
     const direction = edges.includes(12) || edges.includes(14) ? -1 : 1;
     const current = controls[focused];
     if (current?.type === 'range' && (edges.includes(14) || edges.includes(15))) {
+      const before = current.value;
       if (direction === 1) current.stepUp();
       else current.stepDown();
-      resize();
+      if (current.value !== before) current.dispatchEvent(new Event('input', { bubbles: true }));
     } else controls[(focused < 0 ? 0 : (focused + direction + controls.length) % controls.length)].focus();
   }
 }
 
 function frame(now) {
+  if (state.phase === 'result' && now - frameTime >= engine.time.stallMs) {
+    renderer.stopResultDefeat();
+    sound.pause();
+  }
+  frameTime = now;
   pad = useTouch() ? null : padSnapshot();
   setReason('disconnect', Boolean(pad?.disconnected));
   if (pad?.edges.length) {

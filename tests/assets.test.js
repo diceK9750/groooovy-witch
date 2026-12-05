@@ -132,7 +132,7 @@ function fakeAudio(state = 'running') {
     createGain() { return { gain:{ value:1, cancelScheduledValues(){}, setTargetAtTime(){} }, connect(next){ return next; }, disconnect(){} }; },
     createBufferSource() {
       const node={ playbackRate:{ value:1 }, connect(next){ return next; }, disconnect(){},
-        start(){ this.started=true; }, stop(){ this.stopped=true; this.onended?.(); } };
+        start(when){ this.started=true; this.when=when; }, stop(){ this.stopped=true; this.onended?.(); } };
       sources.push(node);
       return node;
     },
@@ -182,6 +182,51 @@ test('single cue per event, volume and channel isolation, voice priority, pause 
   assert.equal(musicFor({stage:1,phase:'transition'}),null);
   game.reset();
   assert.equal(game.info().tracks,0);
+});
+
+test('resolved boss kill survives boundary track stop, then result plays once and can still be stopped', async () => {
+  const { game, context, sources } = fakeAudio();
+  game.unlock();
+  game.select('boss');
+  await settle();
+  const previous = { enemies: [{ id: 4, boss: true }] };
+  const gate = { tick: 60, stage: { stage: 1, cleared: [true, false] },
+    events: [{ id: 2, type: 'kill', objectId: 4 }, { id: 3, type: 'stage-phase' }] };
+  game.consume({ tick: 59, events: [{id:1,type:'kill',objectId:2}] }, previous);
+  assert.equal(game.consume(gate, previous, true), true);
+  context.currentTime = 1;
+  game.boundary(gate.tick, true, false);
+  assert.equal(game.info().tracks, 0);
+  assert.equal(game.info().voices, 1);
+  assert.equal(sources.at(-1).playbackRate.value, .72);
+  assert.equal(sources.at(-1).when, 1);
+  assert.ok(sources.slice(0,-1).every(source => source.stopped));
+  assert.equal(game.consume(gate, previous, true), false);
+
+  const end = { tick: 120, stage: { stage: 2, cleared: [true, true] },
+    events: [{ id: 4, type: 'kill', objectId: 4 }, { id: 5, type: 'result' }] };
+  context.currentTime = 2;
+  game.boundary(end.tick, game.consume(end, previous, true), true);
+  const [kill, result] = sources.slice(-2);
+  assert.deepEqual([kill.playbackRate.value, result.playbackRate.value], [.72, 1]);
+  assert.deepEqual([kill.when, result.when], [2, 2.16]);
+  assert.equal(game.consume(end, previous, true), false);
+  assert.equal(game.info().voices, 2);
+  game.pause();
+  assert.ok(kill.stopped && result.stopped);
+  assert.equal(game.info().voices, 0);
+
+  game.reset();
+  const loss = { tick: 121, stage: { stage: 2, cleared: [true, false] },
+    events: [{ id: 6, type: 'kill', objectId: 4 }, { id: 7, type: 'result' }] };
+  context.currentTime = 2.2;
+  const before = sources.length;
+  game.boundary(loss.tick, game.consume(loss, previous, true), true);
+  assert.equal(sources.length, before + 1);
+  assert.equal(sources.at(-1).when, context.currentTime);
+  assert.equal(sources.at(-1).playbackRate.value, 1);
+  game.reset();
+  assert.equal(game.info().voices, 0);
 });
 
 test('audio unlock refusal and decode rejection leave progression callers synchronous and silent', async () => {

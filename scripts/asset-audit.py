@@ -8,6 +8,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'step05-art-audio-1'
+PRESENTATION_VERSION = 'step05-art-audio-2'
 FX = ['normal','rock','fire','laser','bomb','pickup','hit','kill','freeze']
 EFFECTS = ['前射撃','後射撃','上下射撃','ボム','被弾','取得','強化','RATEUP','ENE不足','撃破','開始','結果']
 
@@ -97,6 +98,7 @@ def manifest(info):
         '# 素材台帳 Step 05', '',
         f'素材版 **{VERSION}**。承認 D013/D014。確認日 2026-12-05 JST。画像はCodexがこの案件用に原寸作画し、音楽とSEはCodexがこの案件用の作曲データから合成した。規格・採用画像・音源・再現ソースをPrivate featureに収録。新規有料サービス、外部画像・曲・サンプル・モデルの使用は0件。既存素材の許諾やライセンスに依存しない。今回の利用範囲は案件のPrivate検証。', '',
         '全行の状態はStep 05採用。画像は目視・構造・実画面を検査、音声は合成・デコード・再生・波形を検査。人間の聴感と物理端末は未検収。UI001–010はStep 06の制作範囲。', '',
+        f'組み込み版 **{PRESENTATION_VERSION}**（CODEX-GW-05R1）はB01/B02撃破8枠の表示、境界の発音順、模擬ゲームパッドでの音量更新を修正。下記は同じ27採用ファイルと原寸フレームの台帳。 [R1検証](STEP05R1_VERIFICATION.md)', '',
         'PNG原寸の生成は `python scripts/art-workshop.py --sheet tests/evidence/step05/contact-sheet.png`。フレームの絶対rectは `data/asset-frames.js`。音源生成は `python scripts/audio-workshop.py`。PCM WAV原本は同コマンドの `--pcm-dir` で再生成。', '',
         '|ID|実装ID・用途|相対パス|実寸・状態・アンカー／音声形式・ループ|',
         '|---|---|---|---|',

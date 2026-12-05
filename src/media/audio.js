@@ -111,7 +111,7 @@ export function createGameAudio({
     if (track) startTrack(epoch);
   }
 
-  function cue(name, tick, variant = 1, wait = false) {
+  function cue(name, tick, variant = 1, wait = false, delay = 0) {
     if (!name || settings.muteEffects) return;
     const [id, priority, gap] = soundFiles[name];
     if (tick < (cooldowns.get(name) ?? -1)) return;
@@ -145,7 +145,7 @@ export function createGameAudio({
       level.disconnect();
     };
     voices.add(voice);
-    source.start();
+    source.start(context.currentTime + delay);
     metrics.started++;
     metrics.peakVoices = Math.max(metrics.peakVoices, voices.size);
   }
@@ -214,14 +214,19 @@ export function createGameAudio({
       trackOffset = 0;
     },
     begin() { cue('start', 0, 1, true); },
-    result() { cue('result', 0, 1, true); },
-    consume(view, previous) {
+    consume(view, previous, boundary = false) {
+      let bossKilled = false;
       for (const event of view.events) {
         if (event.id <= latestEvent) {
           metrics.duplicates++;
           continue;
         }
         latestEvent = event.id;
+        const bossKill = event.type === 'kill' && previous?.enemies.some(actor => actor.id === event.objectId && actor.boss);
+        if (boundary) {
+          bossKilled ||= Boolean(bossKill && view.stage.cleared[view.stage.stage - 1]);
+          continue;
+        }
         let name = basicCue[event.type];
         if (event.type === 'fire') name = families[event.weapon[0]];
         if (event.type === 'pickup') {
@@ -230,13 +235,23 @@ export function createGameAudio({
         }
         if (name !== 'result') {
           const variant = event.type === 'hit' && event.source === 'freeze' ? .76
-            : event.type === 'kill' && previous?.enemies.some(actor => actor.id === event.objectId && actor.boss) ? .72 : 1;
+            : bossKill ? .72 : 1;
           cue(name, view.tick, variant);
         }
       }
+      return bossKilled;
+    },
+    boundary(tick, bossKilled, result) {
+      hush();
+      if (bossKilled) {
+        cooldowns.delete('kill');
+        cue('kill', tick, .72);
+      }
+      if (result) cue('result', tick, 1, true, bossKilled ? .16 : 0);
     },
     info: () => ({ ...metrics, tracks: trackSource ? 1 : 0, track: trackSource && track, voices: voices.size,
       buffers: samples.size, playing: Boolean(trackSource), context: context?.state ?? 'locked', failed,
+      buses: { music: musicBus?.gain.value, effects: soundBus?.gain.value },
       gains: { ...settings }, musicLoop: trackBuffer?.buffer.length ?? 0, trackSeconds: trackBuffer?.buffer.duration ?? 0 }),
   };
 }
