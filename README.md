@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-本番2面の現行版 `step04-stages-3` はStep04R1の修正・自動再検証・Chat独立監査を完了し、main統合可と判定（物理スマホ/パッドはStep07へ繰越のため全体PARTIAL）。B01終盤6秒周期/交互発射、固定入力11件の最終得点・進出・終了hashをChatでも再現。 [R1検証記録](docs/STEP04R1_VERIFICATION.md) [Chat独立監査](docs/STEP04_CHAT_AUDIT.md)。Step04成果承認・Step05開始承認待ち。基準は統合後のmain。完成素材・公開は禁止。
+Step00〜04R1成果承認済み。本番2面はmainに統合済みのstep04-stages-3（物理試験はStep07へ繰越）。現在はStep05素材制作・組み込み・品質性能検証のみ承認済み、Codex実行待ち。現行mainはまだ仮図形版、完成素材0件。 [制作規格](docs/STEP05_ART_AUDIO_SPEC.md) [正式依頼](docs/requests/CODEX-GW-05_REQUEST.txt)。Step06以降・外部公開は禁止。
 
 ## Step 04 ステージ検証版
 
