@@ -121,3 +121,7 @@ Chatが [正式依頼](requests/CODEX-GW-07_REQUEST.txt) を策定。07A〜F: J:
 総合PARTIAL（8 PASS、4 PARTIAL）。117項目は95 PASS、22 PARTIAL。Node124/124、固定15/15、現行11入力、Windows3構成で各184,989状態差0。通常速度で本編1,384,637点、サーバー再起動後の練習2は942,530点。両方被弾0で、練習前後の記録は一致。物理PS/Xbox/iOS/Androidの候補は未検出。聴感・人間難度はNOT_RUN。テスト専用手動CIは設計とローカル検証まで。枠と費用の確認が取れず、ホストCI起動は保留。
 
 次担当はChatGPT Chat。Private GitHubからRESULTと証拠を取得し独立監査、物理・主観の残件とCI利用枠を確認する。Step 07で停止。 [RESULT](results/CODEX-GW-07_RESULT.txt) [検証](STEP07_VERIFICATION.md) [対応表](STEP07_TRACEABILITY.md) [実機検収](STEP07_DEVICE_CHECK.md) [証拠SHA-256](../tests/evidence/step07/sha256.json)
+
+## 最新状態：Step07 Chat独立監査・品質候補統合判断（同期v1.2.20、2026-12-06 JST）
+GitHub直接取得、承認main 98821d02a50298ef92d1c07607b711fb16b71d40、検証対象 1f1c636cf19ca932c68bbfa3ec36b76484325540、初回結果 2882c26c921f2fdd3d004cd585f0760352aebeb1。SPEC117/素材27/戦闘/入力/旧証拠保全。対応表117全番号/95 PASS/22 PARTIAL照合、旧11入力全項目一致、Chat実行7/7・静的2/2。Codex124/124、固定15/15、Windows3構成各184989状態、性能前後、非secure互換、全クリア/練習証拠を確認。CI手動のみ、公式Action固定SHA直接照合、実run0、費用枠未確認。物理候補0・主観等未検証。8 PASS/4 PARTIAL、既知P0/P1阻害なしの判断、D017/D018により候補のmain統合可、総合PARTIALを維持。監査 [STEP07_CHAT_AUDIT.md](STEP07_CHAT_AUDIT.md) commit 919c573b8cd489d667ae6796e9f49a303124b652。統合結果はGit履歴・Chat報告で確認。No.019既定OFF設定化は実装済み、原作未確認。
+次は検収専用の一括試聴と操作結果集約（第2面解放や全クリアをユーザーに要求しない）、CI利用枠再確認、残実機の安全な経路確認だけ。 [CODEX-GW-07R1_REQUEST.txt](requests/CODEX-GW-07R1_REQUEST.txt) commit 4755b74b844ec9c0474bd96924ff640bceb05a2e。Codex新main取得・feature/step-07-final-checkで実行待ち。今回Chat追加は文書のみ。Step07候補統合は総合完成/成果承認ではない。ユーザー必須操作を最少化、J:\AI\Temp配下、結果確認ボタン。Step08以降、完成ZIP・Release/tag・外部公開/配布・追加課金禁止。基準工程の成果承認は7/9維持。
