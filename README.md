@@ -13,9 +13,9 @@
 
 ## 現在の状態
 
-Step00〜04R1成果承認済み。本番2面はmainに統合済みのstep04-stages-3（物理試験はStep07へ繰越）。現在はStep05素材制作・組み込み・品質性能検証のみ承認済み、Codex実行待ち。現行mainはまだ仮図形版、完成素材0件。 [制作規格](docs/STEP05_ART_AUDIO_SPEC.md) [正式依頼](docs/requests/CODEX-GW-05_REQUEST.txt)。Step06以降・外部公開は禁止。
+Step 05素材版 `step05-art-audio-1` は `feature/step-05-assets`。本番2面にリュミナ、敵・ボス、4層背景、オリジナルBGM4曲とSE12種を組み込んだ。ゲームルールは承認済みの `step04-stages-3`。ChatGPT Chatの独立監査待ち。 [検証記録](docs/STEP05_VERIFICATION.md)
 
-## Step 04 ステージ検証版
+## Step 05 素材検証版
 
 Windows PowerShell で `npm.cmd start` を実行し、表示された `http://127.0.0.1:<port>` を Chrome または Edge で開く。空きポートは自動選択。終了はサーバーを起動したターミナルで Ctrl+C。Node.js は v26.14.0 で検証済み。依存のインストールは不要。
 
@@ -23,11 +23,13 @@ Windows PowerShell で `npm.cmd start` を実行し、表示された `http://12
 - モード欄の「Step 03 戦闘・取得」「Step 03 Lv3・ボム」「Step 03 被弾・凍結」と「Step 02 入力・判定」で旧検証を起動できる。診断直通はそれぞれ `/?fixture=trial`、`/?fixture=arsenal`、`/?fixture=hazards`、`/?fixture=engine`。
 - PCはWASD／矢印で移動、J/Z・K/X・L/Cで後・上下・前の攻撃、Space/Vでボム、Escで停止。標準マッピングのパッドも利用可。横画面のタッチは左の移動パッドか戦闘領域を使い、右の矢印と星で攻撃・ボムを操作する。停止中にサイズと不透明度を調整できる。
 - 停止理由が解消したら「再開」を選択。再現入力は開発者コンソールの `gwDiagnostics.replay()` で確認できる。
+- 最初のクリックまたはキー操作から音声を開始する。タイトル・ポーズの「音声・演出」でBGMと効果音の音量・ミュート、演出と発光の軽減を変更できる。調整は現在のセッションに限る。
 - `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で現行版の保存済み11試行を再検証できる。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。
 - `npm.cmd run test:browser` はChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeは `GW_CHROMIUM` に実行ファイルを指定し、Chrome通常表示は `GW_HEADFUL=1` を指定する。本番の長時間走行は `GW_STAGE_LONG=1` を指定する。
 - PowerShellで `$env:GW_STAGE_REPLAY='current'; npm.cmd run test:browser` を実行すると、同じ固定入力の進行・イベント・ハッシュをNodeとChromiumで比較できる。
+- `$env:GW_ASSET_VERIFY='1'; npm.cmd run test:browser` で素材ロード、音声、画面と描画性能の比較を実行できる。 [素材台帳と再生成手順](docs/ASSET_MANIFEST.md)
 
-画面は仮図形を使用。 [CODEX-GW-04R1 RESULT](docs/results/CODEX-GW-04R1_RESULT.txt) [初回の検証記録](docs/STEP04_VERIFICATION.md)
+[CODEX-GW-05 RESULT](docs/results/CODEX-GW-05_RESULT.txt) · [全素材のコンタクトシート](tests/evidence/step05/contact-sheet.png)
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 

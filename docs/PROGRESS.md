@@ -59,6 +59,12 @@ Step04: Codex実行待ち。正式依頼 [CODEX-GW-04_REQUEST.txt](requests/CODE
 GitHubから添付なしでR1 RESULTを直接取得、同期欄・最終feature 6397578a1c4fc492a519a31e4302a2f5ab267180・承認main eb604f8ea8c012eded6bf053f60ffb7f19d4a64b・検証対象 eb81a22266606f6431b505648d1f0ec516d41e2f・Private・既知10blob・SPEC117項目を照合。旧新gzipの独立SHA256一致。ChatはGitHubの13モジュールを隔離JS環境で接続し、B01終盤360tick周期と72tick間隔12組厳密交互を実行確認、R1-01/02解消。新リプレイ11件/184989状態分を初期状態から通常入力で再生、終了summary/進出summary/結果/イベント数/最終hash11/11一致、7件全面クリア。R1-03は試験範囲で解消。Codex報告98/98・旧固定15/15・3環境各15/15・Node対Chrome/Edge各184989状態・Chrome通常速度全クリア1件。Windows版追記/スクリーンショット未取得、リモートHEADは直接確認。受入11 PASS/1 PARTIAL、物理機器はStep07へ繰越、原作・人間難度・他OS/JSエンジンは未確認。
 詳細 [STEP04_CHAT_AUDIT.md](STEP04_CHAT_AUDIT.md)、監査commit 795e2bd19d09fefc103851c5af91f5437f14aaeb。D011/D012範囲で本番step04-stages-3のmainへのfast-forwardを可と判定。実際の統合結果はGit履歴・Chat報告で照合。今回コード・設定・試験・承認SPEC不変。Windows新main同期未確認、Step04総合PARTIAL・成果承認待ち。Step05以降・完成素材・CI・外部公開/配布は禁止。次担当はユーザーの成果/次工程承認（別承認後Chatが依頼登録）。基準工程到達5/9（統合成功時、工数/完成率ではない）。以後RESULTは原則GitHub直接取得、GitHub未登録等で必要な場合だけ添付。
 
-## 最新状態：Step05承認・実行依頼（同期v1.2.13、2026-12-05 JST）
+## Step05承認・実行依頼（同期v1.2.13、2026-12-05 JST）
 Step00〜04R1の成果・main統合はユーザー承認済み。本番基準 20907b22c8b52743122a620ad549c5520614b338 / step04-stages-3、11 PASS/1 PARTIAL、独立リプレイ11/11一致。未検証の物理機器はStep07、正式UI/保存/タイトル回復はStep06、原作・人間難度・他OS/全入力再現は未確認。D013/D014によりStep05のみ承認。
 Chatが [制作規格](STEP05_ART_AUDIO_SPEC.md) と [正式依頼](requests/CODEX-GW-05_REQUEST.txt) を策定。素材0件（Step01設計から制作未着手）、品質・音声・性能未検証。次担当Codex、最新origin/mainを安全取得、feature/step-05-assets で既存AI経路監査→代表素材品質ゲート→制作・組み込み・全回帰/実画面/音声性能検証→Private push/RESULT→停止。ゲーム版維持・assetVersion分離、98件相当/固定15/現行11リプレイ、直接取得用GitHub証拠。完了時にユーザーへ「結果確認」を案内、添付原則不要。Chat独立監査までmain統合禁止。Step06以降・外部公開・CI・追加課金禁止。基準工程到達5/9（工数/完成率ではない）。
+
+## 最新状態　Step05 Codex制作・検証（同期v1.2.13）
+
+承認main `2c5da44` をfast-forward同期。検証対象 `a4d32138d6849458c664195e2057bea9d8ade12c`。05A経路確認、05B代表の作画・波形・ループ検証、05C全採用素材、05D組み込み、05E回帰・性能、05F台帳・検証・RESULTを記録。素材版 `step05-art-audio-1`。PNG11・音源16、リュミナ、敵15種、ボス2種、両面4層、武器9・取得5・FX、BGM4・SE12を採用。Private push・読戻し・終了HEADはWindows RESULTへ追記。
+
+総合 PARTIAL（8 PASS、4 PARTIAL）。Node105/105、旧固定15/15、旧入力11/11、NodeとChrome/Edge各184,989状態、Windows既存各15/15・素材各4/4。Chrome通常速度で1,433,929点・被弾0・両面クリア。戦闘版 `step04-stages-3` とSPEC117項目を保全。聴感と物理実機は未検収、物理機器はStep07。次担当はChatGPT Chat。GitHubから [Step05 RESULT](results/CODEX-GW-05_RESULT.txt) と [検証記録](STEP05_VERIFICATION.md) を直接取得し、独立監査とmain統合判断を行う。
