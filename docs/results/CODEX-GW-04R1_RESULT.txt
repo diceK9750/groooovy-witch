@@ -1,0 +1,60 @@
+【進行同期／冒頭】
+案件ID　GROOOOVY-WITCH-20261204
+依頼ID　CODEX-GW-04R1
+同期版　v1.2.11
+送信元→送信先　Codex→ChatGPT Chat
+対象Step　04R1 ボス挙動修正・決定論監査・再検証・Git管理
+状態　PARTIAL／R1-01・02修正、R1-03 Windows環境で解消確認／独立監査待ち
+成果版　SPEC v1.2／新本番 step04-stages-3／旧本番 step04-stages-2 保全
+検証　Node98/98・旧固定15/15・3ブラウザ各15/15、固定入力11/11×2比較・各184,989状態。両面クリア7＋Chrome通常速度1、物理機器NOT_RUN
+最先行AI　Codex
+次担当　ChatGPT ChatがPrivate featureを独立監査し、main統合可否を判断
+同期判定　D011/D012、承認main eb604f8、R1依頼a7f91deを照合済み
+
+【Gitと正本】
+Private repo diceK9750/groooovy-witch、Windows J:\Codex\groooovy-witch、branch feature/step-04-stages。
+開始前HEAD 30c7741f0d0b4290ec24bb4cb30e06dfc5153154（clean）→ 依頼・進捗文書2件のみの最新feature a7f91ded80301b6240b67e6e34fd4387eb4ea49d へff-only。D011/D012、認証owner・origin、Private/Pages、承認main eb604f8ea8c012eded6bf053f60ffb7f19d4a64b を照合。
+検証対象HEAD eb81a22266606f6431b505648d1f0ec516d41e2f。終了HEAD・Private push・GitHub blob/remote・clean実測はWindows版末尾へ追記。GitHub正本 docs/results/CODEX-GW-04R1_RESULT.txt、補足 docs/STEP04R1_VERIFICATION.md。main統合はChat独立監査待ち。公開・完成素材・Step05以降・CI・権限変更は未実施。
+
+【R1-01/02/03】
+R1-01 PASS。Windows Node修正前はB01終盤の360tick後に302.5462px差、480tick後に元の座標。新版で初・中盤480tick、終盤360tick。HP65%・30%境界、42tickの動作停止・無敵・接触保護、同位相での再開を確認。突進中断時も再開tickの位置を維持し、120tickの暫定補間で軌道に合流。
+R1-02 PASS。旧の第6組と第11組で扇が連続。新版は72tickごとの扇7発・放射8発の厳密交互を12組連続検査。角度刻み10°／45°、速度140px/s。B01突進の警告・危険幅・復帰・B02の回帰を検証。
+R1-03 PASS（検証環境内）。旧Windows Node v26.14.0は保存済み9/9の全telemetryとhashに一致。Chrome/Edgeの実ES modulesへの同入力再生は旧9/9でtick678に初回差。E02のYがNode 64.82308546376021、Chrome/Edge 64.82308546376022。素のMath.sin式で差を再現し、旧生JSONの累積hashが座標差に反応したと確認。整数ledger・進行・イベント・結果は旧比較で一致。新版は有限非整数をhash入力だけ10⁻⁶単位へ正規化。判定・進行の精度と旧診断は保全。新版の11/11入力、各184,989状態をChrome/EdgeそれぞれNodeと照合して差0。Chat隔離JSのwrapper/cloneの寄与と別OS・別エンジンは未検証。
+
+【実入力・再検証】
+旧入力9試行の再投入では新版で2試行が第2面へ進出、全クリア0。ボス軌道変更で旧入力の狙いが後続場面とずれた。同じ攻略ルールで攻略入力を再生成し、前回相当9試行＋進出境界2試行の計11試行中7試行が両面クリア。代表は進出458,190点・被弾0・tick10549・hash b9d3795a、最終1,420,920点・被弾0・tick21140・hash de36c187。324,924点・被弾2で進出、259,597点・被弾3で第1面クリア未進出を普通の入力で再現。
+代表の内訳は敵943,270／ボス448,000／ノーミス18,500／ノーダメージ0／ランク7,000／高速750／ENE MAX3,400。最大/最終RATE32.00、通常敵100撃破/78逃走、B01/B02 1,549/1,591tick、両ボス3フェーズ、ボム4・実効276ダメージ。武器Lv別・敵別・生成や回避の内訳は補足・gzipに保存。11試行のピーク9敵/31敵弾/31自機弾/1アイテム、cap抑制0。石板の安全中止1件を識別。基礎点、HP、倍率、ウェーブと20万点条件を保全。
+Chrome headlessの通常速度試行はCDPキーボード入力・実時間365.435秒。進出455,181点・被弾0、全クリア1,373,201点・被弾0・tick21711・hash b214a630。rAF中央値16.70ms/p95 16.80ms、21,886標本、ピーク9/28/20/1。開始時stall停止1回を通常メニューで復帰。再試行、console/page error 0・外部ページ通信0。全クリア画像 %TEMP%\gw-step04-evidence-Lvd3wt\live-result.png。
+Node98/98（旧93＋追加5）、旧固定15/15・第22波0.7秒・ケース13ランク5,000、15敵/52波312セル/178個体、30/60/120Hz相当、JS構文33・差分・資格情報パターン検査。Chrome headless・Edge headless・Chrome通常表示は各15/15。追加固定再生はChrome/Edge各2/2グループ、通常速度走行はChrome headless別途2/2グループ。
+
+【版・再現】
+旧 step04-stages-2、検証commit16d2566、tests/evidence/step04-replays.json.gz、SHA256 82e1c45e44fe84a787043ebeaaa6f87ee23bb98ab77d88445dbea9e2a30bd3f4。初回RESULTとVERIFICATIONを保全。
+新 step04-stages-3、tests/evidence/step04r1-replays.json.gz、SHA256 d0370fd4bf88914ccf6c15730290b30794512f6a1635a630ccf123cf60b58afe。seed 0x47573101/0x47573102。node tests/stage-replay.js で新版、同 --compare-old で旧入力比較。固定比較は PowerShell で $env:GW_STAGE_REPLAY='current'; npm.cmd run test:browser。通常速度は別ターミナルで $env:GW_STAGE_LONG='1'; npm.cmd run test:browser。
+
+【受入】
+S04-01 PASS 同期・承認・Private/Pages・正本
+S04-02 PASS 165＋312セル・178個体・両ボス・石板
+S04-03 PASS 全敵挙動、旧敵弾とHP・得点
+S04-04 PASS 予兆・接触・上限・危険時延期と中止
+S04-05 PASS B01の周期・交互・連続性、B02全回帰
+S04-06 PASS 面進行・20万点・被弾2/3・致死優先
+S04-07 PASS carry、180表示tick、停止・再開・リトライ
+S04-08 PASS 通常入力7件進出／両面クリア、Chrome通常速度1件
+S04-09 PASS 旧9→新11再比較、得点・敵・武器・ボム・回避
+S04-10 PASS Windows Node/Chrome/Edge同版毎tick一致と旧固定・固定時計
+S04-11 PARTIAL Windows検証完了、物理iOS/Android/PS/XboxはStep07繰越
+S04-12 PASS 旧版・正本保全、差分精査、Private pushと読戻しの実測はWindows追記
+総合11 PASS、1 PARTIAL。既知P0/P1は再現なし。原作内部値、人間難度、完成素材品質は未検証。次担当ChatGPT Chat。独立監査後にmain統合可否を判断。R1で停止。
+
+【進行同期／末尾】
+案件ID　GROOOOVY-WITCH-20261204
+依頼ID　CODEX-GW-04R1
+同期版　v1.2.11
+送信元→送信先　Codex→ChatGPT Chat
+対象Step　04R1 ボス挙動修正・決定論監査・再検証・Git管理
+状態　PARTIAL／R1-01・02修正、R1-03 Windows環境で解消確認／独立監査待ち
+成果版　SPEC v1.2／新本番 step04-stages-3／旧本番 step04-stages-2 保全
+検証　Node98/98・旧固定15/15・3ブラウザ各15/15、固定入力11/11×2比較・各184,989状態。両面クリア7＋Chrome通常速度1、物理機器NOT_RUN
+最先行AI　Codex
+次担当　ChatGPT ChatがPrivate featureを独立監査し、main統合可否を判断
+同期判定　D011/D012、承認main eb604f8、R1依頼a7f91deを照合済み

@@ -46,5 +46,11 @@ Step04: Codex実行待ち。正式依頼 [CODEX-GW-04_REQUEST.txt](requests/CODE
 
 総合 PARTIAL（11 PASS、1 PARTIAL）。Node 93/93、旧固定イベント15/15、Windows Chrome/Edge headless・Chrome通常表示各15/15。Nodeの通常入力で全クリア6試行、Chrome通常速度のキーボード試行で1,379,132点・被弾0。物理iOS/Android/PS/XboxはStep07繰越、原作内部値と人間の難度は未検証。次担当はChatGPT Chat。Private featureを独立監査し、main統合可否を判断する。 [RESULT](results/CODEX-GW-04_RESULT.txt) [検証記録](STEP04_VERIFICATION.md)
 
-## 最新状態 Step04 Chat独立監査・R1依頼（同期v1.2.11、2026-12-05 JST）
+## Step04 Chat独立監査・R1依頼（同期v1.2.11、2026-12-05 JST）
 初回最終feature 30c7741f0d0b4290ec24bb4cb30e06dfc5153154、承認main eb604f8ea8c012eded6bf053f60ffb7f19d4a64b、RESULT/検証/SPEC117行/旧試験保全、Private確認。Codex報告Node93/93・3環境各15/15・通常入力全面クリア6＋Chrome実時間1。Chat独立実コード試験でB01第3フェーズが480tick（設計360）・発射組7,8,7,8,7,7,8,7（設計厳密交互）と確認、R1-01/02修正必須。GitHub gzipのSHA256一致、13モジュールを独立JS環境で通常入力9件再生し得点/被弾/結果/event件数一致、状態hashは9/9相違（native Node比較でなくwrapper/clone/実行環境未分離、R1-03調査）。S04-05要修正、S04-08/09/10は修正後の再検証、S04-11物理はStep07繰越。総合PARTIAL、main統合保留。依頼 [CODEX-GW-04R1_REQUEST.txt](requests/CODEX-GW-04R1_REQUEST.txt)、登録commit 880011e140bf29fe029f221ffe924767cf9023a4。次担当Codex: 最新feature安全取得、必要最小限修正・決定論調査・旧新実入力再検証・全回帰・Private push/RESULT・停止。新本番版/旧証拠を区別。今回文書のみ、ゲームコード/SPEC/main変更なし。Step05以降・完成素材・CI・外部公開は禁止。
+
+## 最新状態　Step04R1 Codex再検証（同期v1.2.11）
+
+`a7f91de` へfast-forward同期。検証対象 `eb81a22266606f6431b505648d1f0ec516d41e2f`、新本番 `step04-stages-3`。R1-01/02はB01の480/480/360tick、終盤72tick間隔の厳密な扇/放射交互、遷移の位置・位相連続性を修正。R1-03は旧版tick678のE02の正弦由来の精度差をWindows Node/Chrome/Edgeで再現。現行版はハッシュ入力の数値正規化後に11/11入力、各184,989状態の一致を確認。
+
+総合 PARTIAL（11 PASS、1 PARTIAL）。Node98/98、旧固定15/15、Windowsブラウザ各15/15、通常入力の両面クリア7件。Chrome通常速度の別試行で1,373,201点・被弾0。物理機器はStep07、原作内部値と人間難度は未検証。初回の報告・リプレイを保全。Private push・読戻し・終了HEADはWindows版RESULTへ追記。次担当はChatGPT Chatの独立監査とmain統合判断。 [R1 RESULT](results/CODEX-GW-04R1_RESULT.txt) [補足検証](STEP04R1_VERIFICATION.md)

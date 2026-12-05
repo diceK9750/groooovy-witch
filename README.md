@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step 04の本番2面は `feature/step-04-stages` で動作する。通常入力のリプレイとWindows Chromeの通常速度の両方で全クリアを確認。ChatGPT Chatの独立監査待ち。物理スマホとパッドはStep 07へ繰越。 [検証記録](docs/STEP04_VERIFICATION.md)
+本番2面の現行版は `feature/step-04-stages` の `step04-stages-3`。Step 04R1で第1面ボスの終盤挙動を修正し、Windows Node・Chrome・Edgeで同じ入力の状態ハッシュを照合した。ChatGPT Chatの独立監査待ち。物理スマホとパッドはStep 07へ繰越。 [R1検証記録](docs/STEP04R1_VERIFICATION.md)
 
 ## Step 04 ステージ検証版
 
@@ -23,10 +23,11 @@ Windows PowerShell で `npm.cmd start` を実行し、表示された `http://12
 - モード欄の「Step 03 戦闘・取得」「Step 03 Lv3・ボム」「Step 03 被弾・凍結」と「Step 02 入力・判定」で旧検証を起動できる。診断直通はそれぞれ `/?fixture=trial`、`/?fixture=arsenal`、`/?fixture=hazards`、`/?fixture=engine`。
 - PCはWASD／矢印で移動、J/Z・K/X・L/Cで後・上下・前の攻撃、Space/Vでボム、Escで停止。標準マッピングのパッドも利用可。横画面のタッチは左の移動パッドか戦闘領域を使い、右の矢印と星で攻撃・ボムを操作する。停止中にサイズと不透明度を調整できる。
 - 停止理由が解消したら「再開」を選択。再現入力は開発者コンソールの `gwDiagnostics.replay()` で確認できる。
-- `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で保存済み本番9試行を再検証できる。
+- `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で現行版の保存済み11試行を再検証できる。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。
 - `npm.cmd run test:browser` はChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeは `GW_CHROMIUM` に実行ファイルを指定し、Chrome通常表示は `GW_HEADFUL=1` を指定する。本番の長時間走行は `GW_STAGE_LONG=1` を指定する。
+- PowerShellで `$env:GW_STAGE_REPLAY='current'; npm.cmd run test:browser` を実行すると、同じ固定入力の進行・イベント・ハッシュをNodeとChromiumで比較できる。
 
-画面は仮図形を使用。検証の根拠と承認待ちの事項は [CODEX-GW-04 RESULT](docs/results/CODEX-GW-04_RESULT.txt) を参照。
+画面は仮図形を使用。 [CODEX-GW-04R1 RESULT](docs/results/CODEX-GW-04R1_RESULT.txt) [初回の検証記録](docs/STEP04_VERIFICATION.md)
 
 承認対象リポジトリ: `diceK9750/groooovy-witch`（Privateのみ）。外部公開、GitHub Pages、友人への配布、既存の別リポジトリ変更は禁止。ゲーム内の登録・広告・課金は予定しない。
 
