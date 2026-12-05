@@ -158,6 +158,7 @@ export async function verifyBrowserAssets({ page, when, pixels, mouse, press, sc
   await when('gwDiagnostics.media().audio.track === "road1" && gwDiagnostics.media().audio.started >= 1', 'road music and start SE');
   await press('Escape','Escape');
   await when('gwDiagnostics.snapshot().phase === "paused" && gwDiagnostics.media().audio.tracks === 0 && gwDiagnostics.media().audio.voices === 0 && !document.querySelector("#resume").hidden','pause silences all sources');
+  await click('#open-settings');
   await page(`document.getElementById('media-settings').open=true;
     for (const [id, value] of [['music-volume',27],['sound-volume',17],['sound-mute',true],['reduced-art',true],['no-glow',true]]) {
       const input = document.getElementById(id);
@@ -169,6 +170,7 @@ export async function verifyBrowserAssets({ page, when, pixels, mouse, press, sc
   assert.equal(paused.reduced,true);
   assert.equal(paused.glow,false);
   await page('document.getElementById("media-settings").open=false');
+  await click('#settings-pane [data-close-screen]');
   await when('document.querySelector("#resume").getClientRects().length && !document.querySelector("#resume").disabled', 'resume button visible');
   await click('#resume');
   try {

@@ -3,8 +3,8 @@ import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
 
-export function createStageDirector(rules) {
-  let index = 0;
+export function createStageDirector(rules, practice = 0) {
+  let index = practice === 2 ? 1 : 0;
   let phase = 'road';
   let phaseStart = 0;
   let phaseTick = 0;
@@ -14,8 +14,8 @@ export function createStageDirector(rules) {
   let schedule = stageSchedule(index, rules);
   let announced = scheduleByWarning(schedule);
   const cleared = [false, false];
-  const visited = [true, false];
-  let maxRate = rules.rate.minimum;
+  const visited = [index === 0, index === 1];
+  let maxRate = practice === 2 ? rules.rate.scale * 16 : rules.rate.minimum;
   let bossView = null;
 
   function scheduleByWarning(actors) {
@@ -89,14 +89,14 @@ export function createStageDirector(rules) {
       emit('stage-phase', { stage: index + 1, phase });
     } else if (phase === 'boss' && state.bossDefeated) {
       cleared[index] = true;
-      if (index === 0 && canEnterStageTwo(state)) {
+      if (!practice && index === 0 && canEnterStageTwo(state)) {
         phase = 'transition';
         clear('transition');
         emit('stage-phase', { stage: 1, phase, duration: rules.transferTicks });
         return true;
       }
       phase = 'result';
-      finish(index === 0 ? 'stage-one-clear' : 'all-clear');
+      finish(practice ? 'practice-clear' : index === 0 ? 'stage-one-clear' : 'all-clear');
     } else if (phase === 'boss' && phaseTick === rules.bossTicks) {
       phase = 'result';
       finish('boss-timeout');
@@ -148,4 +148,11 @@ export const createStageRun = () => createStageSimulation();
 export function createStageSimulation(rules = stageRules) {
   return createCombat({ id: 'stages', spawns: [] },
     stages[0].seed, rules, createStageDirector(rules));
+}
+
+export function createPracticeRun(stage) {
+  if (stage !== 1 && stage !== 2) throw new RangeError('Practice stage');
+  const initial = stage === 2 ? { levels: { F: 3, R: 3, V: 3 }, ene: 100, rate: stageRules.rate.scale * 16 } : {};
+  return createCombat({ id: 'practice-' + stage, initial, spawns: [] },
+    stages[stage - 1].seed, stageRules, createStageDirector(stageRules, stage));
 }

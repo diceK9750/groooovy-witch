@@ -173,6 +173,7 @@ async function padAudio({ page, when, pixels, mouse, press, fingers, send, scree
     }
   };
   await bus(.35, .50);
+  if (!before) await click('#open-settings');
   await page('document.querySelector("#media-settings summary").focus()');
   await page('padStep(0)');
   assert.equal(await page('document.querySelector("#media-settings").open'), true);
@@ -223,10 +224,12 @@ async function padAudio({ page, when, pixels, mouse, press, fingers, send, scree
   assert.ok(mouseLevel > 0 && mouseLevel < 100);
   await bus(mouseLevel / 100,.49);
   await page('document.querySelector("#media-settings").open=false; document.documentElement.requestFullscreen=()=>Promise.resolve()');
+  await click('#settings-pane [data-close-screen]');
   await click('#start');
   await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().tick > 3', 'pad volume start and neutral sample');
   await page('padStep(9)');
   await when('gwDiagnostics.snapshot().phase === "paused" && !document.querySelector("#resume").hidden', 'pad volume pause');
+  await click('#open-settings');
   await page('document.querySelector("#media-settings").open=true; document.getElementById("sound-volume").focus()');
   assert.equal(await page('document.activeElement.id'), 'sound-volume');
   await page('padStep(15)');
@@ -234,6 +237,7 @@ async function padAudio({ page, when, pixels, mouse, press, fingers, send, scree
   assert.equal(paused.effects, 50);
   assert.equal(paused.gains.effects, .50);
   assert.deepEqual(paused.targets[1], { value:.5, timeConstant:.025 });
+  await click('#settings-pane [data-close-screen]');
   await page('padStep(9)');
   await when('gwDiagnostics.snapshot().phase === "running"', 'pad volume resume');
   const started = await page('gwDiagnostics.media().audio.started');
@@ -245,6 +249,7 @@ async function padAudio({ page, when, pixels, mouse, press, fingers, send, scree
   await when('gwDiagnostics.snapshot().phase === "paused"', 'touch settings pause');
   await send('Emulation.setTouchEmulationEnabled', { enabled:true,maxTouchPoints:5 });
   await pixels(844,390,2,true);
+  await click('#open-settings');
   await page(`document.querySelector('#mode').value='touch';
     document.querySelector('#mode').dispatchEvent(new Event('change'));
     document.querySelector('#media-settings').open=true;`);

@@ -130,11 +130,11 @@ export function createRenderer(canvas, artBank) {
     ctx.restore();
   }
 
-  function stageLabels(stage, onHud = false, showDefeat = false) {
+  function stageLabels(stage, onHud = false, showDefeat = false, domHud = false) {
     ctx.textAlign = onHud ? 'right' : 'center';
     ctx.fillStyle = '#c6daed';
     ctx.font = '16px system-ui, sans-serif';
-    ctx.fillText('第' + stage.stage + '面　' + stage.name, onHud ? width - 95 : width / 2, onHud ? 34 : 78);
+    if (!domHud) ctx.fillText('第' + stage.stage + '面　' + stage.name, onHud ? width - 95 : width / 2, onHud ? 34 : 78);
     if (stage.phase === 'transition') {
       ctx.fillStyle = '#0b1420dc';
       ctx.fillRect(0, hudHeight, width, height - hudHeight);
@@ -169,7 +169,7 @@ export function createRenderer(canvas, artBank) {
         ctx.clip();
         stageWarnings(snapshot);
         ctx.restore();
-        stageLabels(stage, true, art.info().defeat?.frame != null);
+        stageLabels(stage, true, art.info().defeat?.frame != null, options?.domHud);
         art.drawDefeat();
         return;
       }
@@ -229,7 +229,7 @@ export function createRenderer(canvas, artBank) {
       }
       if (stage) {
         ctx.restore();
-        stageLabels(stage);
+        stageLabels(stage, false, false, options?.domHud);
       }
     },
   };

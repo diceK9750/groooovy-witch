@@ -10,6 +10,8 @@ import { createStrategy, keyboardPlan } from './stage-strategies.js';
 import { compareBrowserReplays } from './stage-cross-runtime.js';
 import { verifyBrowserAssets } from './assets-browser.js';
 import { verifyR1 } from './assets-r1-browser.js';
+import { verifyUi } from './ui-browser.js';
+import { fixedOrigin, verifyFixedOrigin } from './fixed-origin.js';
 
 const defaults = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -22,7 +24,9 @@ const evidence = await mkdtemp(join(tmpdir(), 'gw-step04-evidence-'));
 console.log('Screenshots: ' + evidence);
 const profile = await mkdtemp(join(tmpdir(), 'gw-step02-browser-'));
 const beforeR1 = process.env.GW_ASSET_R1_BEFORE;
-const server = await startServer(beforeR1 ? { rootPath: beforeR1 } : undefined);
+const beforeUi = process.env.GW_STEP06_BEFORE;
+const beforeRoot = beforeR1 || beforeUi;
+const server = await startServer(beforeRoot ? { rootPath: beforeRoot } : undefined);
 const origin = 'http://127.0.0.1:' + server.address().port;
 const browser = spawn(executable, [
   ...(headful ? ['--window-size=1280,800', '--disable-backgrounding-occluded-windows',
@@ -51,7 +55,7 @@ async function until(attempt, label, timeout = 6000) {
   throw new Error('Timed out: ' + label);
 }
 
-function send(method, params = {}) {
+function send(method, params = {}, sessionId) {
   const id = ++messageId;
   return new Promise((done, reject) => {
     const timer = setTimeout(() => {
@@ -63,14 +67,23 @@ function send(method, params = {}) {
       if (packet.error) reject(new Error(method + ': ' + packet.error.message));
       else done(packet.result);
     });
-    socket.send(JSON.stringify({ id, method, params }));
+    socket.send(JSON.stringify({ id, method, params, sessionId }));
   });
 }
 
-async function page(expression) {
-  const response = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+async function page(expression, sessionId) {
+  const response = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId);
   if (response.exceptionDetails) throw new Error(response.exceptionDetails.exception?.description ?? response.exceptionDetails.text);
   return response.result.value;
+}
+async function otherTab() {
+  const { targetId } = await send('Target.createTarget', { url:origin + '/', background:true });
+  const { sessionId } = await send('Target.attachToTarget', { targetId, flatten:true });
+  await until(() => page('typeof gwDiagnostics !== "undefined"', sessionId), 'second tab loaded');
+  return {
+    evaluate: expression => page(expression, sessionId),
+    close: () => send('Target.closeTarget', { targetId }),
+  };
 }
 const snap = () => page('gwDiagnostics.snapshot()');
 const when = (expression, label, timeout) => until(() => page(expression), label, timeout);
@@ -97,6 +110,14 @@ async function press(code, label) {
 async function mouse(x, y) {
   await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
   await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+}
+async function drive(view, strategy, held) {
+  const next = !view || view.stage.phase === 'transition' ? new Set() : keyboardPlan(view, strategy(view));
+  for (const code of held) if (!next.has(code)) await key('keyUp', code, code.replace('Key', '').toLowerCase());
+  for (const code of next) if (!held.has(code)) await key('keyDown', code, code.replace('Key', '').toLowerCase());
+  held.clear();
+  for (const code of next) held.add(code);
+  if (view) await wait(38);
 }
 const fingers = (type, points = []) => send('Input.dispatchTouchEvent', {
   type, touchPoints: points.map(({ id, x, y }) => ({ id, x, y, radiusX: 2, radiusY: 2 })),
@@ -127,7 +148,9 @@ try {
     else if (packet.method === 'Log.entryAdded' && packet.params.entry.level === 'error') errors.push(packet.params.entry.text);
     else if (packet.method === 'Runtime.consoleAPICalled' && packet.params.type === 'error') errors.push(packet.params.args);
     else if (packet.method === 'Network.requestWillBeSent' && !packet.params.request.url.startsWith(origin + '/') &&
-      !packet.params.request.url.startsWith('data:')) failedRequests.push(packet.params.request.url);
+      !(process.env.GW_STEP06_FIXED === '1' && packet.params.request.url.startsWith(fixedOrigin + '/')) &&
+      !packet.params.request.url.startsWith('data:') &&
+      !packet.params.request.url.startsWith('blob:' + origin + '/')) failedRequests.push(packet.params.request.url);
   });
   await new Promise((ready, reject) => {
     socket.addEventListener('open', ready, { once: true });
@@ -139,6 +162,21 @@ try {
   const replayMode = process.env.GW_STAGE_REPLAY;
   const verifyAssets = process.env.GW_ASSET_VERIFY === '1';
   const verifyDefeat = process.env.GW_ASSET_R1 === '1' || Boolean(beforeR1);
+  const verifyFormal = process.env.GW_STEP06 === '1' || Boolean(beforeUi);
+  const verifyFixed = process.env.GW_STEP06_FIXED === '1';
+  if (verifyFixed) {
+    const checks = await verifyFixedOrigin({ page, until, send, alternateOrigin:origin, pass, screenshot });
+    await writeFile(join(evidence,'fixed-origin.json'), JSON.stringify({ browser:metadata.Browser, ...checks },null,2) + '\n');
+  }
+  if (verifyFormal) {
+    await send('Page.navigate', { url:origin + '/' });
+    await when('typeof gwDiagnostics !== "undefined"', 'UI ready');
+    const proofs = await verifyUi({ page, when, pixels, mouse, press, fingers, send, screenshot, pass, otherTab,
+      evidence, until,before:Boolean(beforeUi) });
+    const { preview, ...observations } = proofs;
+    if (preview) await writeFile(join(evidence,'result-card.png'), Buffer.from(preview,'base64'));
+    await writeFile(join(evidence,'step06-ui.json'), JSON.stringify({ browser:metadata.Browser, headful, ...observations },null,2) + '\n');
+  }
   if (verifyDefeat) {
     await send('Page.navigate', { url: origin + '/' });
     await when('typeof gwDiagnostics !== "undefined" && !document.querySelector("#start").disabled', 'R1 title');
@@ -162,7 +200,7 @@ try {
     await compareBrowserReplays(page, replayMode);
     pass('Actual browser modules match Node on fixed inputs');
   }
-  if (!verifyDefeat && !verifyAssets && !replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
@@ -684,10 +722,65 @@ try {
       assert.deepEqual(defeats.filter(frame => frame.id === id).map(frame => frame.frame), [0, 1, 2, 3, 4, 5, 6, 7]);
     }
     await writeFile(join(evidence, 'live-r1.json'), JSON.stringify({ browser: metadata.Browser, stats, outcome, defeats }, null, 2) + '\n');
+    const records = await when(`(() => {
+      const value = JSON.parse(localStorage.getItem('groooovy-witch:records:v1'));
+      const board = value?.boards['step04-stages-3'];
+      return board?.rows.length ? value : null;
+    })()`, 'campaign storage');
+    assert.equal(records.boards['step04-stages-3'].stageTwo, true);
+    assert.equal(records.boards['step04-stages-3'].rows.length, 1);
+    assert.equal(records.boards['step04-stages-3'].rows[0].score, liveEnd.combat.score);
+    await click('open-records');
+    await when('document.querySelector("#record-list li")?.textContent.includes("全クリア")', 'record visible from result');
+    await screenshot('live-record.png');
+    await page('document.querySelector("#records-pane [data-close-screen]").click()');
+    assert.deepEqual(await page('JSON.parse(localStorage.getItem("groooovy-witch:records:v1"))'), records);
+    await writeFile(join(evidence, 'live-campaign-record.json'), JSON.stringify({ records, outcome }, null, 2) + '\n');
     await click('reset');
     await click('accept');
     await when('gwDiagnostics.snapshot().stage.phase === "road" && gwDiagnostics.snapshot().combat.life === 4', 'actual result retry');
     pass('Live browser campaign progression, terminal result and retry with CDP keyboard events');
+    if (process.env.GW_PRACTICE_LONG === '1') {
+      await send('Page.reload');
+      await when('typeof gwDiagnostics !== "undefined" && gwDiagnostics.snapshot().phase === "title" && !document.querySelector("#start").disabled', 'reloaded campaign title');
+      await click('open-practice');
+      await when('!document.getElementById("practice-2").disabled', 'real campaign unlock restored');
+      await screenshot('unlocked-practice.png');
+      await page('document.documentElement.requestFullscreen = () => Promise.resolve()');
+      await click('practice-2');
+      const practiceStart = await when('gwDiagnostics.snapshot().phase === "running" && gwDiagnostics.snapshot().runMode === "practice-2" && gwDiagnostics.snapshot()', 'practice 2');
+      assert.equal(practiceStart.stage.stage, 2);
+      assert.equal(practiceStart.combat.life, 4);
+      assert.deepEqual(practiceStart.combat.levels, { F:3, R:3, V:3 });
+      assert.equal(practiceStart.combat.ene, 100);
+      assert.equal(practiceStart.combat.score, 0);
+      const practiceStrategy = createStrategy('plan', 8);
+      const practiceWall = Date.now();
+      const practiceHeld = new Set();
+      let safetyResumes = 0;
+      for (;;) {
+        const view = await snap();
+        if (view.phase === 'result') break;
+        assert.ok(Date.now() - practiceWall < 230000, 'practice run exceeded 230 seconds');
+        if (view.phase === 'paused' && view.reasons.every(reason => reason === 'stall')) {
+          await drive(null, practiceStrategy, practiceHeld);
+          await click('resume');
+          safetyResumes++;
+          continue;
+        }
+        assert.equal(view.phase,'running',JSON.stringify(view.reasons));
+        await drive(view, practiceStrategy, practiceHeld);
+      }
+      await drive(null, practiceStrategy, practiceHeld);
+      const end = await snap();
+      assert.equal(end.combat.result.reason, 'practice-clear', 'practice 2 ends after its own boss');
+      assert.deepEqual(await page('JSON.parse(localStorage.getItem("groooovy-witch:records:v1"))'), records);
+      await screenshot('practice-2-result.png');
+      await writeFile(join(evidence, 'live-storage.json'), JSON.stringify({ records, practiceStart: {
+        stats:practiceStart.combat, stage:practiceStart.stage.stage, seed:practiceStart.stage.seed
+      }, practiceEnd: { result:end.combat.result, hits:end.combat.hits, hash:end.hash, elapsed:Date.now()-practiceWall, safetyResumes } }, null, 2) + '\n');
+      pass('Real campaign storage and reload unlock, real Stage 2 practice clear, records unaffected by practice');
+    }
   }
 
   assert.deepEqual(errors, [], 'console / page errors');

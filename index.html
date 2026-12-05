@@ -6,6 +6,7 @@
   <title>GROOOOVY WITCH!!!</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles/engine.css">
+  <link rel="stylesheet" href="./styles/winter-ui.css">
 </head>
 <body>
   <main id="surface">
@@ -13,6 +14,11 @@
       <canvas id="canvas" aria-label="ゲーム画面"></canvas>
       <div id="field" aria-hidden="true"></div>
       <div id="hud" aria-label="ゲーム情報"></div>
+      <div id="flight-hud" hidden aria-label="戦闘情報">
+        <div><span id="flight-life"></span><span id="flight-rate"></span><span id="flight-ene"></span><span class="energy-track"><meter id="energy-meter" min="0" max="300" low="100" high="200" optimum="300" aria-label="ENE、ボム消費は100"></meter></span></div>
+        <div><span id="flight-score"></span><span id="flight-levels"></span><span id="flight-stage"></span></div>
+        <div><span id="flight-hits"></span><span id="flight-goal"></span><span id="flight-status"></span></div>
+      </div>
     </div>
     <div id="touch-controls" hidden>
       <div id="pad" class="touch-control" aria-label="移動パッド">✛</div>
@@ -25,8 +31,48 @@
     <section id="menu" aria-labelledby="heading">
       <div class="panel">
         <h1 id="heading">GROOOOVY WITCH!!!</h1>
-        <p class="edition">Step 05 素材検証版</p>
+        <p class="edition" hidden></p>
         <p id="status" role="status"></p>
+        <p id="save-notice" role="status" hidden></p>
+        <div id="menu-primary">
+        <div id="title-art" aria-hidden="true"><canvas id="title-character" width="72" height="64"></canvas></div>
+        <p id="control-summary"></p>
+        <p id="instructions"></p>
+        <div class="actions" id="run-actions">
+          <button id="start" type="button">ゲームを開始</button>
+          <button id="resume" type="button" hidden>再開</button>
+          <button id="reset" type="button" hidden>最初から</button>
+          <button id="back" type="button" hidden>タイトルへ</button>
+          <button id="next-lesson" type="button" hidden>次の課題</button>
+          <button id="skip-lesson" type="button" hidden>課題を飛ばす</button>
+        </div>
+        <nav class="actions" id="hub-actions" aria-label="メニュー">
+          <button id="open-tutorial" type="button">チュートリアル</button>
+          <button id="open-practice" type="button">練習</button>
+          <button id="open-records" type="button">記録</button>
+          <button id="open-settings" type="button">設定</button>
+        </nav>
+        <div id="diagnostic-settings"></div>
+        <div id="result-content" hidden>
+          <pre id="result-lines"></pre>
+          <div class="actions">
+            <button id="copy-result" type="button">結果をコピー</button>
+            <button id="png-result" type="button">PNGを作成</button>
+            <a id="save-png" download="groooovy-witch-result.png" hidden>PNGを保存</a>
+          </div>
+          <p id="export-notice" role="status"></p>
+          <textarea id="result-text" readonly aria-label="結果テキスト" hidden></textarea>
+          <img id="result-preview" alt="結果カード" hidden>
+        </div>
+        <pre id="details" hidden></pre>
+        </div>
+        <div id="settings-pane" class="subscreen" hidden>
+          <h2>設定</h2>
+          <div id="settings-slot"></div>
+          <button id="reset-settings" type="button">設定を初期化</button>
+          <button type="button" data-close-screen>戻る</button>
+        </div>
+        <div id="settings-controls">
         <label for="mode">入力方式</label>
         <select id="mode">
           <option value="pc">キーボード・ゲームパッド</option>
@@ -47,13 +93,6 @@
           <label>サイズ <input id="size" type="range" min="75" max="150" value="100"> <output id="size-value">100%</output></label>
           <label>不透明度 <input id="opacity" type="range" min="30" max="100" value="65"> <output id="opacity-value">65%</output></label>
         </fieldset>
-        <p id="instructions"></p>
-        <div class="actions">
-          <button id="start" type="button">ゲームを開始</button>
-          <button id="resume" type="button" hidden>再開</button>
-          <button id="reset" type="button" hidden>最初から</button>
-          <button id="back" type="button" hidden>タイトルへ</button>
-        </div>
         <details id="media-settings">
           <summary>音声・演出</summary>
           <div class="media-options">
@@ -65,18 +104,42 @@
             <label><input type="checkbox" id="no-glow"> 発光を軽減</label>
           </div>
         </details>
+        </div>
+        <div id="tutorial-pane" class="subscreen" hidden>
+          <h2>チュートリアル</h2>
+          <p>操作を試す5つの課題。ボム課題はENE100、強化課題はFの結晶から始まります。記録は対象外です。</p>
+          <div class="actions" id="lesson-choices"></div>
+          <button type="button" data-close-screen>戻る</button>
+        </div>
+        <div id="practice-pane" class="subscreen" hidden>
+          <h2>練習</h2>
+          <p>各面の道中からボスまで練習できます。スコアは記録対象外です。</p>
+          <button id="practice-1" type="button">第1面　天空の魔法庭園</button>
+          <p>LIFE 4／F・R・V Lv1／ENE 0／RATE 1.00</p>
+          <button id="practice-2" type="button">第2面　星晶の魔城</button>
+          <p id="practice-lock"></p>
+          <button type="button" data-close-screen>戻る</button>
+        </div>
+        <div id="records-pane" class="subscreen" hidden>
+          <h2>ローカル記録 TOP10</h2>
+          <p>記録はこのブラウザに保存されます。第2面の解放は記録初期化後も保持します。</p>
+          <label for="record-version">戦闘版</label> <select id="record-version"></select>
+          <ol id="record-list"></ol>
+          <p id="record-empty">記録がありません。</p>
+          <button id="reset-records" type="button">現行版の記録を初期化</button>
+          <button type="button" data-close-screen>戻る</button>
+        </div>
         <div id="pad-recovery" class="actions" hidden>
           <label for="pad-choice">再接続するパッド</label>
           <select id="pad-choice"></select>
           <button id="select-pad" type="button">パッドを選択</button>
           <button id="release-pad" type="button">キーボードで続ける</button>
         </div>
-        <div id="confirm" hidden>
+        <div id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-text" hidden>
           <p id="confirm-text"></p>
           <button id="accept" type="button">実行</button>
           <button id="cancel" type="button">キャンセル</button>
         </div>
-        <pre id="details" hidden></pre>
       </div>
     </section>
     <p id="pad-warning" role="status" hidden>標準マッピング非対応のパッドを検出しました。キーボードで操作できます。</p>

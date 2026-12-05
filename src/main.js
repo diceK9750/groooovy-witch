@@ -1,16 +1,24 @@
 import { engine } from '../data/engine.js';
 import { combatFixtures } from '../data/combat-fixtures.js';
+import { artFrames } from '../data/asset-frames.js';
+import { assetVersion } from '../data/assets.js';
+import { endingNames, evaluation, lessons, modeNames, uiVersion } from '../data/ui.js';
 import { createClock } from './core/clock.js';
 import { attackName, createEngine } from './core/engine.js';
 import { createRunState } from './core/run-state.js';
 import { createCombat } from './game/combat.js';
-import { createStageRun } from './game/stage-run.js';
+import { createPracticeRun, createStageRun } from './game/stage-run.js';
+import { createTutorialRun } from './game/tutorial.js';
 import { controlKeys, createGamepad, createKeyboard, resolveInput } from './input/pc.js';
 import { createTouch } from './input/touch.js';
 import { createRenderer } from './render/canvas.js';
 import { createArtBank } from './media/assets.js';
 import { createGameAudio, musicFor } from './media/audio.js';
 import { layoutFor } from './render/layout.js';
+import { balanceVersion, createSaves, defaultSettings, recordsKey } from './storage/saves.js';
+import { createScreens } from './ui/screens.js';
+import { resultExport, resultLines } from './ui/result.js';
+import { drawHud, setText } from './ui/hud.js';
 
 const byId = id => document.getElementById(id);
 const surface = byId('surface');
@@ -43,50 +51,113 @@ const touch = createTouch();
 const captured = new Set();
 const state = createRunState(clearInputs);
 const clock = createClock({ tick, draw, onStall: () => setReason('stall', true) });
-const currentEdition = snapshot => snapshot.stage ? 'Step 05 素材検証版' : snapshot.combat
+const currentEdition = snapshot => snapshot.stage ? '本編の動作診断' : snapshot.combat
   ? 'Step 03 戦闘検証版／本番ステージ・完成素材未実装'
   : 'Step 02 エンジン検証版／戦闘・素材未実装';
 const selectedFixture = new URLSearchParams(location.search).get('fixture');
-if ([...fixture.options].some(option => option.value === selectedFixture)) fixture.value = selectedFixture;
+const diagnosticEntry = [...fixture.options].some(option => option.value === selectedFixture);
+if (diagnosticEntry) fixture.value = selectedFixture;
 const createSelected = () => fixture.value === 'stages' ? createStageRun()
   : fixture.value === 'engine' ? createEngine() : createCombat(combatFixtures[fixture.value]);
-let simulation = createSelected();
+let simulation = diagnosticEntry ? createSelected() : createStageRun();
 let observed;
 const mediaControls = ['music-volume', 'sound-volume', 'music-mute', 'sound-mute', 'reduced-art', 'no-glow'].map(byId);
 const [musicVolume, soundVolume, musicMute, soundMute, reduced, noGlow] = mediaControls;
-reduced.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let visualOptions = { reduced: reduced.checked, glow: true };
+const defaults = defaultSettings(navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches ? 'touch' : 'pc',
+  matchMedia('(prefers-reduced-motion: reduce)').matches);
+const saves = createSaves({ openStorage: () => window.localStorage, locks: navigator.locks, defaults });
+const screens = createScreens({ menu, saves, launch: startRequested, ask, canLaunch: () => state.phase === 'title' });
+const exporter = resultExport({ output:byId('result-text'), preview:byId('result-preview'),
+  notice:byId('export-notice'), fallback:byId('save-png'), getLines: () => lines(),
+  getArt: () => artBank.info().state === 'ready' ? artBank.get('bg1-1') : null });
+byId('copy-result').addEventListener('click', () => exporter.copy());
+byId('png-result').addEventListener('click', () => exporter.png());
+window.addEventListener('storage', event => { if (event.key === recordsKey) saves.reloadRecords(); });
+let visualOptions;
 let layout;
 let pad;
+let inputMode;
+let runMode = diagnosticEntry ? 'diagnostic' : 'campaign';
+let runFixture = diagnosticEntry ? fixture.value : 'stages';
+let tutorialIndex = 0;
+let runId;
+let unlockedThisRun = false;
+let resultInfo;
+let storageStatus;
+let settingsTimer;
+const changedSettings = new Set();
+const settingFields = {
+  'mode':'mode', 'size':'size', 'opacity':'opacity', 'music-volume':'music', 'sound-volume':'effects',
+  'music-mute':'muteMusic', 'sound-mute':'muteEffects', 'reduced-art':'reduced', 'no-glow':'noGlow',
+};
 let bombPending = false;
 let attackHeld = 0;
 let confirmation = null;
+let confirmOpener;
 let shownPhase;
 let fullscreenWarning = '';
 let previousFullscreen = false;
 let pixelRatio;
 let frameTime;
 
-mode.value = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches ? 'touch' : 'pc';
 [size.min, size.max] = engine.touch.size;
 [opacity.min, opacity.max] = engine.touch.opacity;
-opacity.value = engine.touch.defaultOpacity;
-const useTouch = () => mode.value === 'touch';
+const useTouch = () => inputMode === 'touch';
 const running = () => state.phase === 'running';
-const production = () => fixture.value === 'stages';
-if (production()) artBank.load();
+const production = () => runMode !== 'diagnostic' || runFixture === 'stages';
+
+function applySettings(values) {
+  mode.value = inputMode = values.mode;
+  size.value = values.size;
+  opacity.value = values.opacity;
+  musicVolume.value = values.music;
+  soundVolume.value = values.effects;
+  musicMute.checked = values.muteMusic;
+  soundMute.checked = values.muteEffects;
+  reduced.checked = values.reduced;
+  noGlow.checked = values.noGlow;
+  settingsChanged();
+}
+
+function flushSettings() {
+  if (settingsTimer === undefined) return;
+  clearTimeout(settingsTimer);
+  settingsTimer = undefined;
+  saves.writeSettings({ schemaVersion: 1, mode:inputMode, size:Number(size.value), opacity:Number(opacity.value),
+    music:Number(musicVolume.value), effects:Number(soundVolume.value), muteMusic:musicMute.checked,
+    muteEffects:soundMute.checked, reduced:reduced.checked, noGlow:noGlow.checked }, false, [...changedSettings]);
+  changedSettings.clear();
+}
+
+function scheduleSettings(control) {
+  changedSettings.add(settingFields[control.id]);
+  clearTimeout(settingsTimer);
+  settingsTimer = setTimeout(flushSettings, 160);
+}
 
 function settingsChanged() {
   sound.volume({ music: Number(musicVolume.value) / 100, effects: Number(soundVolume.value) / 100,
     muteMusic: musicMute.checked, muteEffects: soundMute.checked });
   visualOptions = { reduced: reduced.checked, glow: !noGlow.checked };
 }
-for (const control of mediaControls) control.addEventListener('input', settingsChanged);
+for (const control of mediaControls) control.addEventListener('input', () => {
+  settingsChanged();
+  scheduleSettings(control);
+});
+applySettings(saves.settings());
+if (production()) artBank.load().then(loaded => {
+  if (!loaded) return;
+  const portrait = byId('title-character');
+  const { sheet, states } = artFrames.P001;
+  portrait.getContext('2d').drawImage(artBank.get(sheet), ...states.flight[2], 0, 0, portrait.width, portrait.height);
+});
 
 function titleAudio(event) {
   if (event.isTrusted && production() && state.phase === 'title' && !state.reasons.length) {
     sound.unlock();
     sound.select('title');
+  } else if (event.isTrusted && production() && running() && sound.info().context !== 'running') {
+    sound.unlock();
   }
 }
 window.addEventListener('pointerdown', titleAudio);
@@ -104,6 +175,8 @@ function setReason(reason, active) {
 }
 
 function resumeRun() {
+  if (screens.screen() !== 'primary' || confirmation) return;
+  flushSettings();
   const reasons = state.reasons;
   state.resume();
   if (running()) {
@@ -157,7 +230,9 @@ function resize() {
 
 function padSnapshot() {
   try {
-    return gamepad.poll(navigator.getGamepads?.() ?? []);
+    const devices = navigator.getGamepads?.() ?? [];
+    return { ...gamepad.poll(devices), connected: Array.from(devices).some(device =>
+      device?.mapping === 'standard' && device.connected !== false) };
   } catch {
     return gamepad.poll([]);
   }
@@ -165,7 +240,7 @@ function padSnapshot() {
 
 function tick() {
   const touchInput = useTouch() ? touch.snapshot(layout) : null;
-  const input = resolveInput(keyboard.snapshot(), pad, touchInput, mode.value, bombPending);
+  const input = resolveInput(keyboard.snapshot(), pad, touchInput, inputMode, bombPending);
   attackHeld = input.attack;
   bombPending = false;
   const progress = simulation.advance(input);
@@ -181,8 +256,13 @@ function tick() {
     }
     if (boundary) sound.boundary(observed.tick, bossKilled, progress === false);
     else sound.select(musicFor(observed.stage));
+    if (runMode === 'campaign' && !unlockedThisRun && observed.stage.stage === 2 && observed.stage.phase === 'road') {
+      unlockedThisRun = true;
+      queueMicrotask(() => saves.unlock());
+    }
   }
   if (progress === false) {
+    if (runMode === 'campaign' || runMode.startsWith('practice-')) finishResult(observed);
     state.end();
     return false;
   }
@@ -192,10 +272,25 @@ function tick() {
   }
 }
 
-const endings = {
-  'game-over': 'ゲームオーバー', 'trial-complete': '試行完了', 'boss-timeout': 'ボス戦の時間切れ',
-  'stage-one-clear': '第1面クリア・第2面未進出', 'all-clear': '全クリア',
-};
+function finishResult(snapshot) {
+  const { stage, combat, tick } = snapshot;
+  const info = { runId, mode:runMode, balanceVersion, assetVersion, uiVersion, tick, stage:stage.stage,
+    visited:stage.visited, cleared:stage.cleared, maxRate:stage.maxRate, reason:combat.result.reason,
+    score:combat.score, hits:combat.hits, kills:combat.kills, bombs:combat.bombCount, evaluation:evaluation(combat.score) };
+  resultInfo = info;
+  storageStatus = runMode === 'campaign' ? '記録を照合中…' : '練習結果・記録対象外';
+  if (runMode === 'campaign') queueMicrotask(async () => {
+    const stored = await saves.record(info);
+    if (resultInfo !== info) return;
+    const place = saves.board().rows.findIndex(row => row.runId === info.runId) + 1;
+    storageStatus = (place ? 'TOP10 第' + place + '位' : 'TOP10 圏外') +
+      (stored ? '／記録更新済み' : '／保存不可・セッション内のみ');
+  });
+}
+
+function lines() {
+  return resultInfo ? resultLines(resultInfo, storageStatus) : [];
+}
 const reasonNames = {
   manual: '手動停止', blur: 'フォーカス喪失', hidden: 'バックグラウンド', pagehide: 'ページ離脱',
   portrait: '端末を横向きにしてください', layout: '操作部を配置できる画面サイズが必要です',
@@ -222,14 +317,15 @@ function draw() {
     renderer.resize(layout.view, pixelRatio);
   }
   const snapshot = observed ?? simulation.snapshot();
-  renderer.draw(snapshot, { ...visualOptions, now: frameTime });
+  const formal = !diagnosticEntry;
+  renderer.draw(snapshot, { ...visualOptions, now: frameTime, domHud: formal });
   const active = running();
   const title = state.phase === 'title';
   const result = state.phase === 'result';
   const defeat = result && artBank.info().state === 'ready' && renderer.info().defeat;
-  const side = defeat ? (defeat.x >= engine.world.width / 2 ? 'left' : 'right') : '';
+  const side = defeat && screens.screen() === 'primary' ? (defeat.x >= engine.world.width / 2 ? 'left' : 'right') : '';
   if (menu.dataset.defeatSide !== side) menu.dataset.defeatSide = side;
-  const animating = String(Boolean(defeat && defeat.frame !== null));
+  const animating = String(Boolean(side && defeat.frame !== null));
   if (menu.dataset.defeatActive !== animating) menu.dataset.defeatActive = animating;
   const bits = attackHeld;
   const { x, y } = snapshot.position;
@@ -261,11 +357,17 @@ function draw() {
   hudElement.dataset.stages = String(Boolean(stage));
   const shownHud = stage && artBank.info().state === 'fallback' ? hud + '  仮表示' : hud;
   if (hudElement.textContent !== shownHud) hudElement.textContent = shownHud;
-  if (edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);
-  start.textContent = stage ? 'ゲームを開始' : '検証を開始';
+  hudElement.hidden = formal;
+  byId('flight-hud').hidden = !formal || title;
+  if (formal && stage && !title) drawHud(snapshot, runMode, artBank.info().state === 'fallback');
+  edition.hidden = formal;
+  if (!formal && edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);
+  setText('start', stage ? 'ゲームを開始' : '検証を開始');
   attackElements.forEach((element, index) => { element.dataset.active = Boolean(bits & layout.attacks[index].bit); });
 
   menu.hidden = active;
+  if (menu.dataset.phase !== state.phase) menu.dataset.phase = state.phase;
+  if (menu.dataset.formal !== String(formal)) menu.dataset.formal = String(formal);
   touches.hidden = !active || !useTouch();
   pause.hidden = !active;
   start.hidden = !title;
@@ -273,35 +375,53 @@ function draw() {
   reset.hidden = title;
   back.hidden = title;
   confirm.hidden = !confirmation;
-  showPadRecovery(state.phase === 'paused' && !confirmation && Boolean(pad?.disconnected));
-  byId('fixture-setting').hidden = !title;
-  byId('media-settings').hidden = !stage;
-  byId('touch-settings').hidden = !useTouch();
+  showPadRecovery(!active && !confirmation && Boolean(pad?.disconnected));
+  byId('fixture-setting').hidden = formal || !title;
+  byId('media-settings').hidden = !formal && !stage;
+  byId('touch-settings').hidden = !useTouch() && !formal;
+  mode.disabled = result;
+  byId('reset-settings').disabled = result;
   byId('pad-warning').hidden = useTouch() || !pad?.warning;
   const blocked = state.reasons.some(reason => !clearable.includes(reason));
   resume.disabled = blocked;
   start.disabled = blocked;
+  screens.update(state.phase, !formal, blocked);
+  byId('hub-actions').hidden = !formal;
+  for (const id of ['open-tutorial','open-practice']) byId(id).hidden = !title;
+  byId('open-records').hidden = !title && !result;
+  byId('control-summary').hidden = !formal || !title;
+  byId('save-notice').hidden = !formal || !saves.notice();
+  setText('save-notice', saves.notice());
+  byId('result-content').hidden = !result || !resultInfo;
+  byId('next-lesson').hidden = !result || !snapshot.tutorial?.complete || tutorialIndex >= lessons.length - 1;
+  byId('skip-lesson').hidden = !snapshot.tutorial || tutorialIndex >= lessons.length - 1 || active || result;
   if (!active) {
     const messages = [...state.reasons.map(reason => reasonNames[reason]), fullscreenWarning].filter(Boolean);
-    const message = result ? endings[stats.result.reason]
+    const message = result ? endingNames[stats.result.reason]
       : messages.join(' ／ ') || (title ? '' : '入力を離してから再開できます。');
     if (status.textContent !== message) status.textContent = message;
-    byId('instructions').textContent = useTouch()
+    setText('instructions', snapshot.tutorial?.hint ?? (useTouch()
       ? 'パッドまたは画面をタッチして移動。↕・←・→は長押し、★はタップ。'
-      : 'WASD / 矢印で移動。J/Z 後、K/X 上下、L/C 前、Space/V ボム、Esc ポーズ。';
+      : 'WASD / 矢印で移動。J/Z 後、K/X 上下、L/C 前、Space/V ボム、Esc ポーズ。'));
+    const padLabel = useTouch() ? 'タッチ' : 'キーボード' + (pad?.disconnected ? '／パッド切断'
+      : pad?.connected ? '＋標準パッド' : pad?.warning ? '／非標準パッド' : '／標準パッド未接続');
+    setText('control-summary', padLabel + '　BGM ' + (musicMute.checked ? 'ミュート' : musicVolume.value + '%') +
+      '　SE ' + (soundMute.checked ? 'ミュート' : soundVolume.value + '%'));
+    if (resultInfo) setText('result-lines', lines().join('\n'));
     const details = byId('details');
-    details.hidden = title;
-    details.textContent = stage
+    details.hidden = title || formal;
+    if (!formal) setText('details', stage
       ? hud + '\n第' + stage.stage + '面　' + stage.name +
         '\n最大RATE ' + (stage.maxRate / 6000).toFixed(2) + '　通常敵撃破 ' + stats.kills + '　ボム ' + stats.bombCount
       : (stats ? hud + '\n' + coordinates + '\nENE内部値 ' + stats.ene + '/300\n' : hud + '\n') +
       '判定楕円 10×6 / 取得半径 18（暫定）\nイベント ' + snapshot.eventCount +
-      ' 件　' + events + '\n状態ハッシュ ' + snapshot.hash;
+      ' 件　' + events + '\n状態ハッシュ ' + snapshot.hash);
   }
   if (state.phase !== shownPhase) {
     shownPhase = state.phase;
     if (active) document.activeElement?.blur();
-    else (result ? reset : blocked ? mode : title ? start : resume).focus({ preventScroll: true });
+    else (pad?.disconnected ? padChoice.disabled ? byId('release-pad') : padChoice
+      : result ? reset : blocked && formal ? byId('open-settings') : blocked ? mode : title ? start : resume).focus({ preventScroll: true });
   } else if (!active && !blocked && document.activeElement === document.body) {
     (result ? reset : title ? start : resume).focus({ preventScroll: true });
   }
@@ -309,14 +429,15 @@ function draw() {
 
 function navigatePad(edges) {
   const selectors = 'button:not(:disabled), select, input, summary';
-  const controls = [...(confirmation ? confirm : menu).querySelectorAll(selectors)].filter(element => element.getClientRects().length);
+  const controls = [...(confirmation ? confirm : menu).querySelectorAll(selectors)]
+    .filter(element => !element.closest('[inert]') && element.getClientRects().length);
   const focused = controls.indexOf(document.activeElement);
   if (edges.includes(9) && !resume.disabled && state.phase === 'paused' && !confirmation) resumeRun();
   else if (edges.includes(1)) goBack();
   else if (edges.includes(0)) {
     const control = controls[focused];
     if (control?.matches('button, summary, input[type=checkbox]')) control.click();
-    else if (control === mode || control === fixture) {
+    else if (control === mode || control === fixture || control === byId('record-version')) {
       control.selectedIndex = (control.selectedIndex + 1) % control.options.length;
       control.dispatchEvent(new Event('change'));
     }
@@ -328,6 +449,12 @@ function navigatePad(edges) {
       if (direction === 1) current.stepUp();
       else current.stepDown();
       if (current.value !== before) current.dispatchEvent(new Event('input', { bubbles: true }));
+    } else if (current?.matches('select') && (edges.includes(14) || edges.includes(15))) {
+      const next = Math.min(current.options.length - 1, Math.max(0, current.selectedIndex + direction));
+      if (next !== current.selectedIndex) {
+        current.selectedIndex = next;
+        current.dispatchEvent(new Event('change'));
+      }
     } else controls[(focused < 0 ? 0 : (focused + direction + controls.length) % controls.length)].focus();
   }
 }
@@ -351,23 +478,40 @@ function frame(now) {
 }
 
 function startTrial() {
+  flushSettings();
+  screens.close(false);
   sound.reset();
   renderer.reset();
+  exporter.clear();
   observed = undefined;
-  simulation = createSelected();
+  runId = production() ? crypto.randomUUID() : undefined;
+  resultInfo = undefined;
+  unlockedThisRun = false;
+  if (runMode === 'tutorial') simulation = createTutorialRun(tutorialIndex, inputMode);
+  else if (runMode.startsWith('practice-')) simulation = createPracticeRun(Number(runMode.at(-1)));
+  else if (runMode === 'campaign') simulation = createStageRun();
+  else simulation = runFixture === 'stages' ? createStageRun()
+    : runFixture === 'engine' ? createEngine() : createCombat(combatFixtures[runFixture]);
   state.start();
   if (!running()) simulation.setPaused?.(true, state.reasons);
   else if (production()) {
     sound.unlock();
-    sound.select('road1');
+    sound.select(runMode === 'practice-2' ? 'road2' : 'road1');
     sound.begin();
   }
   clock.reset(true);
 }
 
-start.addEventListener('click', () => {
+function startRequested(requested, index = 0) {
+  if (state.phase !== 'title' || start.disabled || confirmation) return;
+  if (requested === 'practice-2' && !saves.board().stageTwo) return;
+  runMode = diagnosticEntry ? 'diagnostic' : requested;
+  runFixture = diagnosticEntry ? fixture.value : 'stages';
+  tutorialIndex = index;
   fullscreenWarning = '';
-  try {
+  if (!navigator.userActivation?.isActive) {
+    fullscreenWarning = '通常表示で開始します。音が出ない場合はクリックまたはキーで音声を有効にできます。';
+  } else try {
     const attempt = document.documentElement.requestFullscreen?.();
     if (attempt) attempt.catch(() => { fullscreenWarning = '全画面にできなかったため、通常表示で続行します。'; });
     else fullscreenWarning = 'このブラウザは全画面化に対応していません。';
@@ -375,43 +519,73 @@ start.addEventListener('click', () => {
     fullscreenWarning = '全画面にできなかったため、通常表示で続行します。';
   }
   startTrial();
-});
+}
+start.addEventListener('click', () => startRequested('campaign'));
+function nextLesson() {
+  if (runMode !== 'tutorial' || tutorialIndex >= lessons.length - 1 || running()) return;
+  tutorialIndex++;
+  startTrial();
+}
+byId('next-lesson').addEventListener('click', nextLesson);
+byId('skip-lesson').addEventListener('click', nextLesson);
 resume.addEventListener('click', () => { if (!confirmation) resumeRun(); });
 pause.addEventListener('click', () => { if (running()) setReason('manual', true); });
 selectPad.addEventListener('click', () => {
-  if (state.phase === 'paused' && !confirmation && padChoice.value !== '') gamepad.select(Number(padChoice.value));
+  if (!running() && !confirmation && padChoice.value !== '') gamepad.select(Number(padChoice.value));
 });
 byId('release-pad').addEventListener('click', () => {
-  if (state.phase !== 'paused' || confirmation || !state.reasons.includes('disconnect')) return;
+  if (running() || confirmation || !state.reasons.includes('disconnect')) return;
   gamepad.useKeyboard();
   state.setReason('disconnect', false);
   clearInputs();
   // Leave the run paused after relinquishing pad ownership.
-  resume.disabled = state.reasons.some(reason => !clearable.includes(reason));
-  if (!resume.disabled) resume.focus();
+  (state.phase === 'title' ? start : state.phase === 'result' ? reset : resume).focus();
 });
 
-function ask(action) {
+function setDialog(visible) {
+  confirm.hidden = !visible;
+  for (const section of menu.querySelectorAll('#menu-primary, .subscreen, #pad-recovery')) section.inert = visible;
+}
+
+function ask(action, trigger = document.activeElement) {
+  if (confirmation || running()) return;
   confirmation = action;
-  byId('confirm-text').textContent = action === 'reset' ? 'この試行を破棄して最初から始めますか？' : 'この試行を破棄してタイトルへ戻りますか？';
-  confirm.hidden = false;
+  confirmOpener = trigger;
+  const text = { reset:'この試行を破棄して最初から始めますか？', back:'タイトルへ戻りますか？',
+    records:'現行ルールの記録だけを初期化しますか？ 第2面の解放は保持します。',
+    settings:'入力・音声・演出の設定を初期化しますか？' };
+  setText('confirm-text', text[action]);
+  setDialog(true);
   byId('cancel').focus();
 }
 
 function goBack() {
   if (confirmation) {
     confirmation = null;
-    confirm.hidden = true;
-    back.focus();
-  } else if (state.phase === 'paused' || state.phase === 'result') ask('back');
+    setDialog(false);
+    confirmOpener?.focus();
+  } else if (screens.close()) flushSettings();
+  else if (state.phase === 'paused' || state.phase === 'result') ask('back', back);
 }
-reset.addEventListener('click', () => ask('reset'));
-back.addEventListener('click', () => ask('back'));
+reset.addEventListener('click', () => ask('reset', reset));
+back.addEventListener('click', () => ask('back', back));
 byId('cancel').addEventListener('click', goBack);
 byId('accept').addEventListener('click', () => {
   const action = confirmation;
   confirmation = null;
+  setDialog(false);
+  flushSettings();
   if (action === 'reset') startTrial();
+  if (action === 'settings') {
+    saves.writeSettings(defaults, true);
+    applySettings(defaults);
+    changeInputMode();
+    confirmOpener?.focus();
+  }
+  if (action === 'records') {
+    saves.resetRecords();
+    confirmOpener?.focus();
+  }
   if (action === 'back') {
     gamepad.release();
     state.setReason('disconnect', false);
@@ -419,7 +593,11 @@ byId('accept').addEventListener('click', () => {
     sound.reset();
     renderer.reset();
     observed = undefined;
-    simulation = createSelected();
+    runMode = diagnosticEntry ? 'diagnostic' : 'campaign';
+    runFixture = diagnosticEntry ? fixture.value : 'stages';
+    simulation = diagnosticEntry ? createSelected() : createStageRun();
+    resultInfo = undefined;
+    exporter.clear();
     if (production() && !state.reasons.length) {
       sound.unlock();
       sound.select('title');
@@ -428,29 +606,47 @@ byId('accept').addEventListener('click', () => {
   }
 });
 fixture.addEventListener('change', () => {
-  if (state.phase === 'title') {
+  if (diagnosticEntry && state.phase === 'title') {
     sound.reset();
     renderer.reset();
     observed = undefined;
     simulation = createSelected();
+    runFixture = fixture.value;
     if (production()) artBank.load();
   }
 });
-mode.addEventListener('change', () => {
-  if (running()) return;
+function changeInputMode() {
+  inputMode = mode.value;
   gamepad.release();
   state.setReason('disconnect', false);
   clearInputs();
   resize();
+}
+mode.addEventListener('change', () => {
+  if (running() || state.phase === 'result') { mode.value = inputMode; return; }
+  changeInputMode();
+  scheduleSettings(mode);
 });
-size.addEventListener('input', resize);
-opacity.addEventListener('input', resize);
+for (const range of [size, opacity]) range.addEventListener('input', () => {
+  resize();
+  scheduleSettings(range);
+});
 
 window.addEventListener('keydown', event => {
   if (!running()) {
-    if (event.code === 'Escape' && !event.repeat && ['paused', 'result'].includes(state.phase)) {
+    if (event.repeat && (event.code === 'Enter' || event.code === 'Space') &&
+        event.target.matches('button, summary, input[type=checkbox]')) event.preventDefault();
+    if (confirmation && event.code === 'Tab') {
+      event.preventDefault();
+      (document.activeElement === byId('cancel') ? byId('accept') : byId('cancel')).focus();
+    }
+    if (event.code === 'Escape' && !event.repeat) {
       event.preventDefault();
       goBack();
+    }
+    if (event.code.startsWith('Arrow') && event.target.matches('button, summary, h2')) {
+      event.preventDefault();
+      navigatePad([{ ArrowUp:12, ArrowDown:13, ArrowLeft:14, ArrowRight:15 }[event.code]]);
     }
     return;
   }
@@ -496,7 +692,10 @@ surface.addEventListener('contextmenu', event => {
 
 window.addEventListener('blur', () => setReason('blur', true));
 window.addEventListener('focus', () => setReason('blur', false));
-window.addEventListener('pagehide', () => setReason('pagehide', true));
+window.addEventListener('pagehide', () => {
+  flushSettings();
+  setReason('pagehide', true);
+});
 window.addEventListener('pageshow', () => setReason('pagehide', false));
 document.addEventListener('visibilitychange', () => setReason('hidden', document.hidden));
 document.addEventListener('fullscreenchange', () => {
@@ -510,7 +709,7 @@ new ResizeObserver(resize).observe(surface);
 resize();
 window.gwDiagnostics = Object.freeze({
   snapshot: () => ({
-    ...simulation.snapshot(), phase: state.phase, reasons: state.reasons, mode: mode.value,
+    ...simulation.snapshot(), phase: state.phase, reasons: state.reasons, mode: inputMode, runMode,
     attackHeld, clock: clock.snapshot(),
     layout: structuredClone(layout), hitbox: { ...engine.player.hit }, pickupRadius: engine.player.pickupRadius,
   }),

@@ -13,7 +13,7 @@ const binaryHeader = {
   wav: buffer => buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WAVE',
 };
 
-export async function startServer({ rootPath = fileURLToPath(root) } = {}) {
+export async function startServer({ rootPath = fileURLToPath(root), port = 0 } = {}) {
   const base = await realpath(rootPath);
   const server = createServer(async (request, response) => {
     try {
@@ -48,11 +48,16 @@ export async function startServer({ rootPath = fileURLToPath(root) } = {}) {
   });
   return new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(0, '127.0.0.1', () => resolve(server));
+    server.listen(port, '127.0.0.1', () => resolve(server));
   });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const server = await startServer();
-  console.log('http://127.0.0.1:' + server.address().port);
+  try {
+    const server = await startServer({ port: 8765 });
+    console.log('http://127.0.0.1:' + server.address().port + '/');
+  } catch (error) {
+    console.error(error.code === 'EADDRINUSE' ? '127.0.0.1:8765 は使用中です。ゲームの起動を中止しました。' : error.message);
+    process.exitCode = 1;
+  }
 }

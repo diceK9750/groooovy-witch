@@ -1,0 +1,33 @@
+import { stageRules } from '../../data/stages.js';
+import { modeNames } from '../../data/ui.js';
+
+export const setText = (id, value) => {
+  const element = document.getElementById(id);
+  if (element.textContent !== value) element.textContent = value;
+};
+
+export function drawHud(snapshot, mode, fallback) {
+  const { combat: stats, stage, tick, tutorial } = snapshot;
+  setText('flight-life', 'LIFE ' + stats.life);
+  setText('flight-rate', 'RATE ' + stats.rateText);
+  setText('flight-ene', 'ENE ' + stats.enePercent + '%');
+  const meter = document.getElementById('energy-meter');
+  if (meter.value !== stats.ene) meter.value = stats.ene;
+  setText('flight-score', 'SCORE ' + stats.score.toLocaleString('ja-JP'));
+  setText('flight-levels', 'F' + stats.levels.F + ' R' + stats.levels.R + ' V' + stats.levels.V);
+  const label = tutorial ? '課題 ' + (tutorial.index + 1) + '　' + stage.name
+    : '第' + stage.stage + '面　' + (stage.phase === 'boss' && stage.boss
+      ? 'BOSS ' + stage.boss.hp + '/' + stage.boss.maxHp + '　P' + stage.boss.phase
+      : stage.phase === 'road' ? Math.max(0, Math.ceil((stageRules.roadTicks - stage.phaseTick) / 60)) + '秒' : stage.name);
+  setText('flight-stage', label);
+  setText('flight-hits', '被弾 ' + stats.hits);
+  setText('flight-goal', mode === 'campaign' && stage.stage === 1
+    ? (stage.phase === 'transition' ? '第2面進出' :
+      '進出条件　20万点 ' + (stats.score >= 200000 ? '○' : '未達') + '／被弾2以下 ' + (stats.hits <= 2 ? '○' : '未達'))
+    : mode === 'campaign' ? '' : modeNames[mode]);
+  const timers = [['ボム',stats.bombUntil], ['無敵',stats.hurtUntil], ['凍結',stats.freezeUntil]]
+    .filter(([,end]) => tick < end).map(([name]) => name);
+  if (snapshot.notice) timers.push('ENE不足');
+  if (fallback) timers.push('仮表示');
+  setText('flight-status', [...timers, tutorial?.hint].filter(Boolean).join('　'));
+}

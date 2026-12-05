@@ -1,0 +1,149 @@
+/* Step 06 moonlit garden menu and compact in-play HUD. */
+:root {
+  --night: #100e20;
+  --ink: #1a1730;
+  --lilac: #dccbf0;
+  --line: #64567c;
+  --gold: #ffe1a6;
+  --mint: #97e4cc;
+}
+#menu[data-formal="true"] {
+  background-color: rgb(11 9 24 / 82%);
+}
+#menu[data-formal="true"][data-phase="title"][data-screen="primary"] {
+  background:
+    radial-gradient(ellipse at 78% 35%, #d7bafa24, transparent 58%),
+    linear-gradient(90deg, #120f25f2 8%, #151128bc 49%, #21183814 100%),
+    url("../assets/art/bg1-4.png") center / cover,
+    url("../assets/art/bg1-3.png") center / cover,
+    url("../assets/art/bg1-1.png") center / cover;
+  image-rendering: pixelated;
+}
+#menu[data-formal="true"][data-defeat-active="true"] { background: rgb(8 15 25 / 24%); }
+#menu[data-formal="true"] .panel {
+  position: relative;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #17142a;
+  box-shadow: 0 1px 0 5px #17142a, 0 0 0 6px #423755, 0 18px 45px #05030c8c;
+  padding: clamp(15px, 3vw, 34px);
+  color: var(--lilac);
+}
+#menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel {
+  width: min(100%, 950px);
+  min-height: min(460px, 75vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(90deg, #141126 25%, #19142eae 62%, #1e183292);
+}
+#menu[data-formal="true"] h1 {
+  color: var(--gold);
+  font: 700 clamp(1.65rem, 4.6vw, 4.45rem)/.98 Georgia, 'Yu Mincho', serif;
+  letter-spacing: .035em;
+  overflow-wrap: anywhere;
+  text-shadow: 3px 3px #3a254d;
+}
+#menu[data-formal="true"]:not([data-phase="title"]) h1,
+#menu[data-formal="true"]:not([data-screen="primary"]) h1 { font-size: clamp(1.1rem, 2.5vw, 2rem); }
+#menu[data-formal="true"] h2 { color: #f4eaff; font-weight: 600; margin-bottom: .6rem; }
+#menu[data-formal="true"] button,
+#menu[data-formal="true"] select,
+#menu[data-formal="true"] summary,
+#save-png {
+  min-height: 44px;
+}
+#menu[data-formal="true"] button,
+#menu[data-formal="true"] select,
+#save-png {
+  color: #f2e5fa;
+  background: #281f3e;
+  border-color: #73628c;
+  border-radius: 4px;
+}
+#menu[data-formal="true"] :is(button, select, a):hover { border-color: var(--gold); }
+#menu[data-formal="true"] :is(#start,#resume) {
+  color: #20142e;
+  font-weight: 750;
+  background: var(--gold);
+  border-color: #fff0c9;
+}
+#menu[data-formal="true"] #control-summary { margin-top: 1.15rem; color: var(--mint); }
+#menu[data-formal="true"] #instructions { line-height: 1.5; }
+#menu[data-phase="title"] #hub-actions { max-width: 32rem; }
+#title-art { display: none; }
+#menu[data-formal="true"][data-phase="title"][data-screen="primary"] #title-art {
+  display: block;
+  position: absolute;
+  z-index: 0;
+  width: clamp(105px, 23vw, 250px);
+  right: 4%;
+  bottom: 17%;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 20px #170f2c);
+}
+#title-art canvas { image-rendering: pixelated; }
+#menu-primary > :not(#title-art) { position: relative; }
+#menu[data-formal="true"] #status { color: #ffdfa0; }
+#save-notice { color: #ffce8b; font-size: .88rem; }
+.subscreen { line-height: 1.55; }
+.subscreen > button { margin: .25rem .15rem .2rem 0; }
+#record-list { padding-left: 2rem; }
+#record-list li { padding: .38rem 0; border-bottom: 1px solid var(--line); }
+#record-list strong { color: var(--gold); font-variant-numeric: tabular-nums; }
+#result-lines { white-space: pre-wrap; font: .9rem/1.42 system-ui; }
+#result-text { color: #f4eaff; width: 100%; min-height: 8rem; background: #100e20; }
+#result-preview { width: 100%; display: block; margin-top: .5rem; }
+#save-png { display: inline-grid; place-items: center; padding: 0 .55rem; }
+#settings-pane fieldset { margin: .7rem 0; }
+#settings-pane input[type="range"] { accent-color: var(--mint); min-height: 28px; }
+#settings-pane .media-options { margin: .1rem 0 .8rem; }
+#settings-pane .media-options label { min-height: 44px; }
+#flight-hud {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% * 56 / 540);
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  padding: 0 clamp(3px, 1vw, 12px);
+  padding-right: min(82px, 12vw);
+  color: #efe7fa;
+  background: #171527;
+  border-bottom: 1px solid #625177;
+  font: clamp(6px, min(1.25vw, 2.4vh), 15px)/1.03 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  overflow: hidden;
+}
+#flight-hud div { display: flex; align-items: center; gap: .65em; min-width: 0; }
+#flight-hud span { white-space: nowrap; }
+#flight-hud #flight-stage, #flight-hud #flight-status { white-space: normal; }
+#flight-life, #flight-score { color: var(--gold); font-weight: 750; }
+#flight-goal, #flight-ene, #flight-rate { color: var(--mint); }
+#energy-meter { width: 6em; height: 1.12em; accent-color: var(--mint); }
+.energy-track { position: relative; display: inline-flex; }
+.energy-track::after {
+  content: '';
+  position: absolute;
+  left: 33.333%;
+  top: 18%;
+  bottom: 18%;
+  border-left: 1px solid var(--gold);
+}
+#flight-status { color: #ffdaa6; }
+@media (min-width: 850px) {
+  #flight-hud { grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 1.55em; font-size: clamp(12px, 1.4vw, 18px); }
+  #flight-hud div { flex-wrap: wrap; align-content: center; }
+}
+@media (max-width: 650px), (orientation: portrait) {
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel { min-height: 0; }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #title-art { display: none; }
+}
+@media (max-width: 600px) {
+  #menu[data-formal="true"][data-defeat-side]:not([data-defeat-side=""]) .panel {
+    width: min(61%, 540px);
+    padding: 10px;
+  }
+  #menu[data-formal="true"] #result-lines { font-size: .76rem; }
+}
