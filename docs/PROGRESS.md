@@ -101,3 +101,11 @@ Chatが [正式依頼](requests/CODEX-GW-06_REQUEST.txt) を策定。UI001–010
 `7defc35` にfast-forward同期。R1-01はゲーム専用の準備・確定記録を使い、4箇所の中断と復旧の再中断をChrome・Edgeで再検証。R1-02は入力方式が変わると移動課題を初期位置からやり直し、異方式の誤達成を防ぐ。UI `step06-ui-2`、最終検証対象 `5f7fd5499a8e8016e64fd7e3600fd073eab7d6f2`。SPEC117項目、戦闘 `step04-stages-3`、素材 `step05-art-audio-2`、素材27件と初回報告・証拠を保全。
 
 総合PARTIAL（11 PASS、1 PARTIAL）。Node122/122、固定15/15、現行11入力、Windows 3構成で各184,989状態一致。通常速度で本編1,423,935点、再起動後の練習2は936,981点、両方とも被弾0。保存が確定し、練習の前後で本編記録は一致。物理機器・実機性能・聴感はNOT_RUN。次担当はChatGPT Chat。Private GitHubからRESULTと証拠を直接取得し、独立監査とmain統合可否を判断する。Step06R1で停止。 [RESULT](results/CODEX-GW-06R1_RESULT.txt) [検証](STEP06R1_VERIFICATION.md) [証拠SHA-256](../tests/evidence/step06r1/sha256.json)
+
+## 最新状態：Step06R1 Chat独立監査・統合判断（同期v1.2.18、2026-12-05 JST）
+GitHub直接取得、初回feature 4fc0db7650e844d9dbe49514849be2d87c24a6dd、依頼基点 7defc35115b656dfa6c030c19e45240451d29ca8、最終試験手順 5f7fd5499a8e8016e64fd7e3600fd073eab7d6f2、R1結果HEAD cb8faa95f7ea4ee65324a0002853e809892abcdc、承認main 9d17041b8decc73115b99bc4cc4a65f0e085edd5。Private、SPEC117、保護対象/戦闘/素材27/atlas/旧リプレイ/初回証拠不変。Chat独立14/14 PASS（実ソース17件、模擬storage/lock/guard/input/DOM、保存4条件・再中断・圏外/別タブ・旧形式/不一致、チュートリアル6条件）。Windows固定origin2/UI3のJSONを5/5照合、実時間本編/練習record一致・再起動（テストorigin）・画像3点目視。R1-01/02解消。Codex報告122/122、固定15/15、11/11、各184989状態、実時間本編1423935点/被弾0・練習2 936981点/被弾0。物理故障/電源断、物理端末、聴感、人間難度等未検証。未知不整合は保全。受入11 PASS/1 PARTIAL、FAIL0。詳細 [STEP06_CHAT_AUDIT.md](STEP06_CHAT_AUDIT.md)、監査commit fda6c9a46118221070b679f30288f21124c0d5ab。D015/D016範囲でstep06-ui-2のmainへのfast-forwardを可と判定。実際の統合結果はGit履歴・Chat報告で照合。今回文書4件のみ、実行コード・SPEC・素材・試験不変。Windows新main同期未確認。Step06成果承認・Step07別承認待ち、Step07以降/公開/CI/配布は禁止。基準工程到達7/9（統合成功時、工数/完成率ではない）。
+
+## 最新ユーザー運用指示（2026-12-05 JST）
+- ユーザー運用指示（2026-12-05 JST）: 今後Windowsで生成する作業用・一時・受け渡し用フォルダはすべて J:\AI\Temp 配下。案件ID/依頼ID/実保存JSTで固有の作業ディレクトリを作る（例 J:\AI\Temp\GROOOOVY-WITCH-20261204\CODEX-GW-07_yyyymmdd_hhmmss\Work, Tests, Relay）。ブラウザ一時プロファイル、検証用キャッシュ、ダウンロード試験、展開・中間ファイル、テスト一時出力も同配下。必要時は実行プロセス単位のTEMP/TMPまたは明示パスを設定し、OS/グローバル設定は変えない。存在しなければ作成、書込可否/正規化パス/リンク先を確認。不可なら該当操作停止し報告、無断で別の場所に作らない。既存リポジトリ・インストール先・正本・既存データ・別途指定の正式納品先を変更/移動/削除しない。正式RESULTはGitHub正本を優先し、別途指定の実Windowsダウンロード既知フォルダへの最終報告ファイルは従来の指定を維持する。一時フォルダ運用変更のための既存データの移動は禁止。
+- ユーザー操作削減: 結果待ちのChat回答末尾には「最新結果を取得・監査する」ボタンを配置。Codexは完了時にChatへ戻ってそのボタンを押すよう案内する。GitHubのRESULT・証拠を直接取得し、ユーザーの文字入力/添付は原則不要（GitHub不可時のみ代替）。
+運用文書に反映済み。Windows上のフォルダ作成・既存データ移動/削除は未実施。
