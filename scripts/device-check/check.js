@@ -61,8 +61,9 @@ async function play(track, mode, signal) {
     listen('ended', () => finish());
     listen('timeupdate', () => {
       const time = audio.currentTime;
+      // A seek can land slightly before the requested time. A jump back to the opening confirms a wrap.
       if ((mode === 'short' && track.kind === 'bgm' && time >= 4) ||
-          (mode === 'seam' && time < seamStart && time >= 1.25)) finish();
+          (mode === 'seam' && time < seamStart - 0.5 && time >= 1.25)) finish();
     });
     audio.dataset.track = track.id;
     audio.volume = Number(ui('volume').value) / 100;

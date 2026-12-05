@@ -132,7 +132,10 @@ try {
     return until(async () => {
       const state = await check(audioState);
       return state.track === id && !state.paused && state.time > 0 && state;
-    }, id + ' playback');
+    }, id + ' playback').catch(async error => {
+      const state = await check(`({ ...${audioState}, status: document.querySelector('#audio-status').textContent })`);
+      throw new Error(`${error.message}: ${JSON.stringify(state)}`, { cause: error });
+    });
   };
   for (const { id } of tracks) {
     await click(select(id));
@@ -140,15 +143,19 @@ try {
     await click('#stop');
     assert.equal((await check(audioState)).src, null);
   }
-  await click(select('m001', 'seam'));
-  const seam = await started('m001');
-  assert.equal(seam.loop, true);
-  assert.ok(seam.time >= seam.duration - 1.55, JSON.stringify(seam));
-  const wrapped = await until(async () => {
-    const state = await check(audioState);
-    return !state.paused && state.time > 0.1 && state.time < 1 && state.time;
-  }, 'native loop wraps');
-  await until(() => check(`document.querySelector('#stop').disabled`), 'loop sample ends');
+  const seams = [];
+  for (const { id } of tracks.filter(track => track.kind === 'bgm')) {
+    await click(select(id, 'seam'));
+    const seam = await started(id);
+    assert.equal(seam.loop, true);
+    assert.ok(seam.time >= seam.duration - 1.55, JSON.stringify(seam));
+    const wrapped = await until(async () => {
+      const state = await check(audioState);
+      return !state.paused && state.time > 0.1 && state.time < 1 && state.time;
+    }, id + ' native loop wraps');
+    await until(() => check(`document.querySelector('#stop').disabled`), 'loop sample ends');
+    seams.push({ id, duration: seam.duration, nearEndSample: seam.time, afterWrapSample: wrapped });
+  }
   await click(select('m002', 'full'));
   await started('m002');
   await check(`document.querySelector('#volume').value = 15; document.querySelector('#volume').dispatchEvent(new Event('input'))`);
@@ -178,7 +185,7 @@ try {
     .observe(document.querySelector('#audio-status'), { childList: true });`);
   await click('#play-all');
   await until(() => check(`document.querySelector('#audio-status').textContent.includes('全16音の再生を終了')`), 'all tracks finish', 45000);
-  const sequence = await check(`sequence.map(line => line.match(/^(?:\d+\/16) (\w+)/)?.[1]).filter(Boolean)`);
+  const sequence = await check(`sequence.filter(line => line.includes('/16 ')).map(line => line.split(' ')[1])`);
   assert.deepEqual(sequence, tracks.map(track => track.id));
 
   await click(select('m004', 'full'));
@@ -220,8 +227,8 @@ try {
   assert.equal((await reportFiles()).length, 1);
   const evidence = { synthetic: true, commit, browser: version.product, executable: executable.split('/').at(-1),
     ids: tracks.map(track => track.id), secureContext: true, volume: 0.1, sequence,
-    seam: { id: 'm001', duration: seam.duration, openingSample: seam.time, afterWrapSample: wrapped },
-    checks: ['16 approved asset hashes', '16 individual plays and stops', 'native loop wrap and stop', 'full ending',
+    seams,
+    checks: ['16 approved asset hashes', '16 individual plays and stops', '4 native loop wraps and stops', 'full ending',
       'single player on track switch', 'resource failure shown', 'automatic sequence', 'same-session game and movement lesson',
       'normal QA URLs refused', 'normal save stays unchanged', 'local UTF-8 only with explicit submission', 'navigation stops playback'] };
   await writeFile(join(session, 'qa-browser.json'), JSON.stringify(evidence, null, 2) + '\n');
