@@ -71,3 +71,9 @@ Chatが [制作規格](STEP05_ART_AUDIO_SPEC.md) と [正式依頼](requests/COD
 
 ## 最新状態 Step05 Chat独立監査・R1依頼（同期v1.2.14、2026-12-05 JST）
 RESULTをGitHub直接取得、初回feature a568a551126709dc0f6c9ca79036d20a306e5637、承認main 2c5da443de821552c1bc296709c97d61bc008065、検証対象 a4d32138d6849458c664195e2057bea9d8ade12c、SPEC117行・保護コード/旧証拠不変、Privateを確認。Codex報告105/105・旧固定15/15・11入力・3ブラウザ各15+4・全クリア。Chat独立で27ファイルbyte SHA256/容量全一致、PNG11寸法、WAV12 PCM、OGG4ヘッダ/終端granule、10画像目視。素材自体は採用可。R1-01: B01進出時death effect消去0/8、B02結果時tick停止1/8を実装の模擬Canvas描画で再現。R1-02: 模擬pad range35→37でも内部音量35、inputイベント未発火をnavigatePadで再現。S05-03/06要修正、S05-02/05/10/11聴感・物理未検収PARTIAL維持。独立Node/Windows全回帰・聴取をChatで実施したわけではない。総合PARTIAL/main統合保留。正式依頼 [CODEX-GW-05R1_REQUEST.txt](requests/CODEX-GW-05R1_REQUEST.txt)、登録commit 0499d1e245707dcead67a694e9ebec67f2c47743。次担当Codex、最新feature取得→2件修正・全回帰・GitHub証拠/RESULT・ユーザー結果確認案内・停止。今回文書2件のみ、素材/ゲーム/設定/SPEC/main不変。Step06以降・外部公開禁止。
+
+## 最新状態 Step 05R1 Windows修正・再検証（同期v1.2.14）
+
+`22c8e2a` にfast-forward同期。R1-01はB01進出、B01未進出、B02全クリアのCanvas描画を0/8・1/8・1/8から各8/8に修正。R1-02は模擬ゲームパッドでBGM 35→37後に設定.37・実gain .3690～.3691を確認。検証対象 `1daff006dc9f58f0f1453a2c757c0c94a140db82`、組み込み版 `step05-art-audio-2`。素材27件・戦闘版 `step04-stages-3`・承認SPEC117行・旧リプレイと初回報告を保全。
+
+総合 PARTIAL、8 PASS/4 PARTIAL。Node106/106、旧固定15/15、旧入力11/11、Windows3ブラウザ構成で既存15・素材4・R1機能2。Chrome/Edgeの固定比較は各184,989状態一致。Chrome通常速度は1,176,802点・被弾2で全クリア。聴感の検収、物理iOS/Android/PS/Xboxは未実施。終了HEADとpush読戻しはWindows版RESULTに追記。次担当はChatGPT Chatの独立監査とmain統合判断。 [R1 RESULT](results/CODEX-GW-05R1_RESULT.txt) [R1検証](STEP05R1_VERIFICATION.md)
