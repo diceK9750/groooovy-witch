@@ -146,9 +146,11 @@ try {
   const seams = [];
   for (const { id } of tracks.filter(track => track.kind === 'bgm')) {
     await click(select(id, 'seam'));
-    const seam = await started(id);
+    const seam = await until(async () => {
+      const state = await check(audioState);
+      return state.track === id && !state.paused && state.time >= state.duration - 1.55 && state;
+    }, id + ' reaches its ending after the seek', 4000);
     assert.equal(seam.loop, true);
-    assert.ok(seam.time >= seam.duration - 1.55, JSON.stringify(seam));
     const wrapped = await until(async () => {
       const state = await check(audioState);
       return !state.paused && state.time > 0.1 && state.time < 1 && state.time;
