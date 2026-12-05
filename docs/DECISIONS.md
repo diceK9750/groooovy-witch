@@ -47,3 +47,11 @@ docs/requests/CODEX-GW-03_REQUEST.txt をmainに登録し、Codexは feature/ste
 許可: 15敵・2面・2ボス・障害物・進行・実入力バランス検証と暫定値の根拠付き改善、仮図形・最小限の検証表示・リプレイ・Private Git管理。未検証繰越を承認、原作値は暫定。Step05以降、完成素材、CI、公開/配布は禁止。
 ## D012 AIによるStep04実行方法
 docs/requests/CODEX-GW-04_REQUEST.txt をmainへ登録し、Codexは feature/step-04-stages で本番2面を実装。旧Step02/03/R1全回帰と固定モデル15件を保全。初期設計15敵/52波全列/178生成tick・ID・位置・ドロップを機械照合して転記ミスを防ぐ。実際の通常入力による20万点/被弾2回以下・両面クリアの再現ログを必須目標にし、外生イベント/試験fixtureと区別。仮値の調整は版・理由・前後比較・回帰を保存し上位仕様を変更しない。物理機器はStep07、タイトル回復はStep06。Private push/readback/RESULT後停止、main統合はChat独立監査後。完成素材・公開・権限・他repo変更なし。
+
+## D013 Step04/04R1成果承認・Step05実行承認（2026-12-05）
+案件 GROOOOVY-WITCH-20261204 / CODEX-GW-05 / 同期v1.2.13。承認済み本番基準 20907b22c8b52743122a620ad549c5520614b338。11 PASS/1 PARTIAL、独立再生11/11、R1-01/02/03は検証範囲で解消。監査 docs/STEP04_CHAT_AUDIT.md。
+ユーザー承認文:
+> Step 04およびStep 04R1の実装・検証・独立監査・main統合結果を承認します。未検証事項は後続工程へ繰り越します。Step 05のグラフィック・音楽制作について、最適なAIの役割分担、素材制作、組み込み、品質・性能検証、改善・Git管理を承認します。Step 06以降と外部公開は禁止します。
+許可: Step05の画像・音楽/効果音・AI分担・組み込み・品質性能検証・改善・Private Git管理。物理機器/原作/人間難度の未検証繰越。Step06以降、外部公開/配布、CI、新規課金、権限/他repo変更は禁止。
+## D014 AIによるStep05実行方法
+docs/STEP05_ART_AUDIO_SPEC.md と docs/requests/CODEX-GW-05_REQUEST.txt を正本へ。Chatがアート/音楽制作監督と監査、Codexが既存経路の実可用性・権利/費用確認、ピクセル作画/加工・独自作曲/合成・統合・試験・Git。専門AIは品質向上と直接連携が確認できる場合に選択。新規費用・機密送信・無断環境変更なし。代表基準sprite/背景/音先行ゲート、必要なら改善またはChatへ依頼、合格後量産。ゲームbalanceVersion step04-stages-3不変、assetVersion分離、旧98/15/11再現全回帰、素材版/生成元/権利/sha256/証拠。専用 feature/step-05-assets でPrivate push、main統合はChat独立監査後。完了時ユーザーに「結果確認」を促す。GitHub RESULT直接取得を標準、添付は失敗時のみ。Step06以降・公開禁止。
