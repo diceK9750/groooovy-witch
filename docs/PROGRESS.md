@@ -184,3 +184,6 @@ D025 [監査正本](STEP07R3F_CHAT_AUDIT.md)・[新規独自ステージ提案](
 
 ## 最新状態：Step07R3F Antigravity CLIへ担当変更（v1.2.30、2026-12-06 JST）
 D026ユーザー指示。D024の原作再現性重視は維持、R3G独自ステージ案未承認。CodexのR3FはPARTIAL/本編未達、再実行しない。汎用候補b3d3fbb6、独立9試験・42再生済み、実機全回帰前。次担当Antigravity CLI（agy）。[正式依頼](requests/AGY-GW-07R3F_REQUEST.txt) にて対応可能範囲を独立評価し、汎用基盤の実機検証と許容される実装・AI試験・改善を続行。重要な範囲外判断のみ事前確認。実行待ち、既存版step07-fidelity-r3e-1維持、原作再現性PARTIAL。Private/旧固定ref/旧版/証拠保全。Step08・公開・追加課金・ホストCI禁止。ユーザー検収保留。
+
+## 最新状態：Antigravity直接起動（v1.2.31／D027）
+AGY-GW-07R3Fの搬送・起動・回収をGrok Bot/AI Relay経由から直接CLI・Private GitHubへ変更。旧経路v1.2.30失効。実行結果の確認先：[ゲーム制作]STG2（https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589）。ユーザーのPCで単体起動ファイルを実行。実起動と本編改修は未確認。既存試験・汎用候補・原作重視・ユーザー検収保留・全禁止事項を維持。
