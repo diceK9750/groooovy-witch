@@ -59,3 +59,6 @@ R3Dの限定改善（後方槍貫通・ボム中通常射撃・第1面初陣・H
 
 ## 最新進捗（v1.2.30）
 R3Fの担当をAntigravity CLIに変更。D024の原作ゲーム性重視を維持し、独自ステージ案は未承認。[AGY-GW-07R3F正式依頼](docs/requests/AGY-GW-07R3F_REQUEST.txt) に基づき対応可能範囲の評価、汎用基盤の実機検証、許容される実装・改善を実施。原作再現性PARTIAL、実行待ち、ユーザー検収保留。Step08・公開・追加課金禁止。
+
+## 実行経路更新（v1.2.31）
+AGY-GW-07R3FはGrok Botを介さずAntigravity CLIで直接実行。旧経路は失効。結果確認先：[ゲーム制作]STG2（https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589）。
