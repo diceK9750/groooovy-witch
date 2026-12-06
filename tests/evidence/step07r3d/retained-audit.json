@@ -2,7 +2,7 @@
   "scope": "A-C独立監査15項目の再照合。旧mainの実コードと候補実コードを別々にimport。原作一致の判定は含まない。",
   "command": "node tests/step07r3d-audit.mjs <clean checkout of baseline>",
   "baseline": "f1b37350bc5a6eb529fe50a385dc714788b56d50",
-  "candidateCode": "50516525ee5512887f61d94bf2a1f7b62d89d01a",
+  "candidateCode": "e6598845fc1dde9c881b65f476b5a52d7fffe87c",
   "versions": [
     "step04-stages-3",
     "step07-fidelity-r3d-1"
