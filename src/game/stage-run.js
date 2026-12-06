@@ -1,4 +1,4 @@
-import { bosses, legacyStageRules, r3dStageRules, stageRules, stageSchedule, stages } from '../../data/stages.js';
+import { bosses, legacyStageRules, r3dStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
 import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
@@ -54,7 +54,7 @@ export function createStageDirector(rules, practice = 0) {
       if (phaseTick < entry.due) return true;
       const fixed = spec.direction === 'fixed';
       if (fixed && Math.hypot(position.x - spec.x, position.y - spec.y) < rules.warning.safeDistance) {
-        if (entry.delays === rules.warning.delayLimit || entry.due + rules.warning.fixed > rules.roadTicks) {
+        if (entry.delays === rules.warning.delayLimit || entry.due + rules.warning.fixed > roadTicksFor(rules, index)) {
           emit('spawn-cancelled', { scheduledId: spec.scheduledId, reason: 'unsafe' });
           return false;
         }
@@ -80,7 +80,7 @@ export function createStageDirector(rules, practice = 0) {
       phase = 'result';
       return;
     }
-    if (phase === 'road' && phaseTick === rules.roadTicks) {
+    if (phase === 'road' && phaseTick === roadTicksFor(rules, index)) {
       state.quickChain = 0;
       clear('boss');
       phaseStart = tick;
@@ -124,11 +124,13 @@ export function createStageDirector(rules, practice = 0) {
   return {
     get phase() { return phase; },
     get phaseTick() { return phaseTick; },
+    get roadTicks() { return roadTicksFor(rules, index); },
     prepare, complete, displayTick,
     update(actor, context) { if (actor.boss) updateBoss(actor, context); else updateEnemy(actor, context); },
     resultState: () => ({ stage: index + 1, visited: [...visited], cleared: [...cleared], maxRate }),
     snapshot: () => ({
       stage: index + 1, name: stages[index].name, phase, phaseTick, phaseStart, maxRate,
+      ...(rules.roadTicksByStage !== undefined && { roadTicks: roadTicksFor(rules, index) }),
       visited: [...visited], cleared: [...cleared], transfer, transferTicks: rules.transferTicks, cursor,
       seed: stages[index].seed,
       boss: bossView && { name: bossView.name, hp: bossView.hp, maxHp: bossView.maxHp, phase: bossView.phase + 1 },
