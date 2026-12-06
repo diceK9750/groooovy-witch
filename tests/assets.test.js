@@ -248,7 +248,7 @@ test('audio unlock refusal and decode rejection leave progression callers synchr
 });
 
 test('normal and muted media consume the same complete production replay without changing state or rewards', async () => {
-  const sample = readReplays().find(run => run.name === 'plan' && run.reaction === 6);
+  const sample = readReplays('candidate').find(run => run.name === 'plan' && run.reaction === 6);
   for (const muted of [false, true]) {
     const { game, context } = fakeAudio();
     game.volume({ muteMusic: muted, muteEffects: muted });

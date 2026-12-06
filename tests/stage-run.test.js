@@ -1,14 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { stageRules, stageSchedule } from '../data/stages.js';
+import { legacyStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { createClock } from '../src/core/clock.js';
 import { stageHashJson } from '../src/core/determinism.js';
 import { createLedger } from '../src/game/combat-rules.js';
-import { createStageDirector, createStageRun, createStageSimulation } from '../src/game/stage-run.js';
+import { createStageDirector, createStageReplay, createStageRun, createStageSimulation } from '../src/game/stage-run.js';
 import { actions, readReplays, replayRun } from './stage-replay.js';
 import { createStrategy } from './stage-strategies.js';
 
 const campaign = readReplays().find(run => run.name === 'plan' && run.reaction === 15);
+test('campaign replay routes each known version explicitly and rejects unknown inputs', () => {
+  for (const rules of [legacyStageRules, stageRules]) {
+    assert.equal(createStageReplay(rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
+  }
+  assert.throws(() => createStageReplay('unknown'), RangeError);
+});
 const carryFields = ['life', 'levels', 'ene', 'rate', 'score', 'enemyScore', 'bossScore', 'kills', 'hits',
   'bonuses', 'ranks', 'safeTicks', 'fullTicks', 'bombCount'];
 const carry = view => Object.fromEntries(carryFields.map(key => [key, view.combat[key]]));
@@ -65,7 +71,7 @@ test('production start and independent retries restore all state, seed and input
 });
 
 test('first road warnings start 30 ticks before exact spawn, and all born actors have 30-tick contact grace', () => {
-  const run = createStageRun();
+  const run = createStageSimulation(legacyStageRules);
   for (let i = 1; i <= 180; i++) {
     run.advance({ target: { x: 924, y: 246 } });
     if (i === 149) assert.equal(run.snapshot().stage.warnings.length, 0);
@@ -143,7 +149,7 @@ test('actual unfinished boss hits the configured deadline without a boss reward 
 });
 
 test('real run retains complete scoring and timing ledger across repeated stops in the 180-display-tick transition', () => {
-  const run = createStageRun();
+  const run = createStageReplay(campaign.replay.balanceVersion);
   let beforeTransfer;
   let afterTransfer;
   let stoppedAt;
@@ -209,7 +215,7 @@ test('the archived normal input traverses both roads, both bosses and all planne
   assert.deepEqual(telemetry.suppressed, {});
   for (const stage of [0, 1]) {
     const start = stage ? telemetry.gate.tick : 0;
-    for (const actor of stageSchedule(stage)) {
+    for (const actor of stageSchedule(stage, legacyStageRules)) {
       const actual = telemetry.spawns[actor.scheduledId];
       const cancelled = telemetry.cancelled.some(([id, reason]) => id === actor.scheduledId && reason === 'unsafe');
       if (cancelled) assert.equal(actor.direction, 'fixed');
@@ -228,7 +234,7 @@ test('the archived normal input traverses both roads, both bosses and all planne
 
 test('the full normal-input hash is independent of 30/60/120 Hz scheduling including pause and stage transfer', () => {
   for (const fps of [30, 60, 120]) {
-    const run = createStageRun();
+    const run = createStageReplay(campaign.replay.balanceVersion);
     const commands = actions(campaign.replay);
     let next = commands.next();
     const clock = createClock({

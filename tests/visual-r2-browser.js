@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { combat } from '../data/combat.js';
-import { createStageRun } from '../src/game/stage-run.js';
+import { createStageReplay } from '../src/game/stage-run.js';
 import { fireWeapon, moveShot } from '../src/game/weapons.js';
 import { actions, readReplays } from './stage-replay.js';
 
 function prepareScenes() {
-  const run = createStageRun();
   const replay = readReplays().find(item => item.name === 'plan' && item.reaction === 12);
+  const run = createStageReplay(replay.replay.balanceVersion);
   const scenes = {};
   let view = run.snapshot();
   const keep = (key, rank) => {
@@ -26,7 +26,7 @@ function prepareScenes() {
   }
   assert.equal(view.hash, replay.outcome.hash);
   // Keep authored states inspectable even when the successful replay avoids an effect.
-  const initial = createStageRun().snapshot();
+  const initial = createStageReplay(replay.replay.balanceVersion).snapshot();
   for (const [name, timer] of Object.entries({ hit: 'hurtUntil', freeze: 'freezeUntil', bomb: 'bombUntil' })) {
     scenes[name] ??= { synthetic: true, view: { ...initial, tick: 240,
       combat: { ...initial.combat, [timer]: 300, bombStart: 236 } } };

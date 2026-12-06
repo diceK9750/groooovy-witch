@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { startServer } from '../scripts/serve.js';
+import { stageSchedule } from '../data/stages.js';
 import { createStrategy, keyboardPlan } from './stage-strategies.js';
 import { compareBrowserReplays } from './stage-cross-runtime.js';
 import { verifyBrowserAssets } from './assets-browser.js';
@@ -177,6 +178,12 @@ try {
   const verifyDefeat = process.env.GW_ASSET_R1 === '1' || Boolean(beforeR1);
   const verifyFormal = process.env.GW_STEP06 === '1' || Boolean(beforeUi);
   const verifyFixed = process.env.GW_STEP06_FIXED === '1';
+  const verifyFidelity = process.env.GW_FIDELITY_INPUT === '1';
+  if (verifyFidelity) {
+    const { verifyFidelityInputs } = await import('./fidelity-browser.js');
+    const checks = await verifyFidelityInputs({ page, when, send, key, fingers, screenshot, origin, pass });
+    await writeFile(join(evidence, 'fidelity-input.json'), JSON.stringify({ browser: metadata.Browser, checks }, null, 2) + '\n');
+  }
   if (visualOrigin) {
     const result = await verifyVisualR2({ page, when, send, origin, beforeOrigin: visualOrigin, evidence, screenshot, press });
     await writeFile(join(evidence, 'visual-r2.json'), JSON.stringify({ browser: metadata.Browser, ...result }, null, 2) + '\n');
@@ -226,7 +233,7 @@ try {
     await compareBrowserReplays(page, replayMode);
     pass('Actual browser modules match Node on fixed inputs');
   }
-  if (!visualOrigin && !verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!verifyFidelity && !visualOrigin && !verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {
@@ -644,7 +651,7 @@ try {
   await page('document.documentElement.requestFullscreen = () => Promise.reject(new Error("fullscreen denied by test"));');
   await click('start');
   await key('keyDown', 'ArrowUp', 'ArrowUp');
-  await when('gwDiagnostics.snapshot().position.y < 251', 'production keyboard movement');
+  await when(`gwDiagnostics.snapshot().position.y <= ${stageSchedule(0)[0].y + 3}`, 'move into the opening formation lane');
   await key('keyUp', 'ArrowUp', 'ArrowUp');
   await key('keyDown', 'KeyL', 'l');
   await when('gwDiagnostics.snapshot().shots.some(shot => shot.weapon === "F1")', 'production front shot');
@@ -748,15 +755,16 @@ try {
       assert.deepEqual(defeats.filter(frame => frame.id === id).map(frame => frame.frame), [0, 1, 2, 3, 4, 5, 6, 7]);
     }
     await writeFile(join(evidence, 'live-r1.json'), JSON.stringify({ browser: metadata.Browser, stats, outcome, defeats }, null, 2) + '\n');
+    const balanceVersion = liveEnd.balanceVersion;
     const records = await when(`(() => {
       const value = JSON.parse(localStorage.getItem('groooovy-witch:records:v1'));
-      const board = value?.boards['step04-stages-3'];
+      const board = value?.boards[${JSON.stringify(balanceVersion)}];
       return board?.rows.length ? value : null;
     })()`, 'campaign storage');
     await when('document.querySelector("#result-lines").textContent.includes("記録更新済み")', 'campaign commit acknowledged by result');
-    assert.equal(records.boards['step04-stages-3'].stageTwo, true);
-    assert.equal(records.boards['step04-stages-3'].rows.length, 1);
-    assert.equal(records.boards['step04-stages-3'].rows[0].score, liveEnd.combat.score);
+    assert.equal(records.boards[balanceVersion].stageTwo, true);
+    assert.equal(records.boards[balanceVersion].rows.length, 1);
+    assert.equal(records.boards[balanceVersion].rows[0].score, liveEnd.combat.score);
     await click('open-records');
     await when('document.querySelector("#record-list li")?.textContent.includes("全クリア")', 'record visible from result');
     await screenshot('live-record.png');

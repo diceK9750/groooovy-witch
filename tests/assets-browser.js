@@ -50,11 +50,16 @@ async function decodeSamples() {
   return { output, mixPeak: worst, mixPeakDbfs: 20 * Math.log10(worst) };
 }
 
-async function prepareGallery(replay) {
+async function prepareGallery(replay, options) {
   const { createStageRun } = await import('/src/game/stage-run.js');
   const { createArtBank } = await import('/src/media/assets.js');
   const { createRenderer } = await import('/src/render/canvas.js');
   const run = createStageRun();
+  const art = createArtBank();
+  if (!await art.load()) throw new Error('Gallery art decode failed');
+  const playback = createRenderer(document.createElement('canvas'), art);
+  playback.resize({ width: 960, height: 540 }, 1);
+  let sampledFrames = 0;
   const scenes = {};
   let cursor = 0;
   let used = 0;
@@ -76,6 +81,13 @@ async function prepareGallery(replay) {
       }
       const previous = view;
       view = run.snapshot();
+      if (view.tick !== previous.tick) {
+        playback.observe(view, previous);
+        if (view.tick % 60 === 0 || view.stage.phase !== previous.stage.phase) {
+          playback.draw(view, { ...options, now: view.tick * 1000 / 60 });
+          sampledFrames++;
+        }
+      }
       if (view.stage.phase === 'road' || view.stage.phase === 'boss') {
         const scene = view.stage.phase + view.stage.stage;
         const count = view.hostile.length + view.enemies.length;
@@ -86,8 +98,8 @@ async function prepareGallery(replay) {
       }
     }
   }
-  const art = createArtBank();
-  if (!await art.load()) throw new Error('Gallery art decode failed');
+  const result = { hash:view.hash, result:view.combat.result, sampledFrames, eventCount:view.eventCount };
+  if (options.reduced) return result;
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.7778vh);height:auto;aspect-ratio:16/9';
   document.body.append(canvas);
@@ -137,7 +149,7 @@ async function prepareGallery(replay) {
   const gl = document.createElement('canvas').getContext('webgl');
   const debug = gl?.getExtension('WEBGL_debug_renderer_info');
   const device = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : 'unavailable';
-  return { hash:view.hash, result:view.combat.result, art:art.info(), device,
+  return { ...result, art:art.info(), device,
     scenes:Object.fromEntries(Object.entries(scenes).map(([key,item])=>[key,[item.view.tick,item.view.hostile.length]])) };
 }
 
@@ -194,8 +206,12 @@ export async function verifyBrowserAssets({ page, when, pixels, mouse, press, sc
   console.log('Browser decode and eight-voice mix ' + JSON.stringify(pcm));
   pass('Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom');
 
-  const campaign=readReplays().find(run=>run.name==='plan' && run.reaction===6);
-  const gallery=await page(`(${prepareGallery.toString()})(${JSON.stringify(campaign.replay)})`);
+  const campaign=readReplays('candidate').find(run=>run.name==='plan' && run.reaction===6);
+  const renderReplay = options => page(`(${prepareGallery.toString()})(${JSON.stringify(campaign.replay)},${JSON.stringify(options)})`);
+  const reduced = await renderReplay({ reduced:true, glow:false });
+  const gallery = await renderReplay({ reduced:false, glow:true });
+  assert.deepEqual(reduced, { hash:gallery.hash, result:gallery.result, sampledFrames:gallery.sampledFrames, eventCount:gallery.eventCount });
+  assert.equal(gallery.eventCount,campaign.outcome.telemetry.eventCount);
   assert.equal(gallery.hash,campaign.outcome.hash);
   assert.equal(gallery.result.reason,'all-clear');
   console.log('Gallery tick samples / device ' + JSON.stringify(gallery));

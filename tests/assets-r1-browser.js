@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createStageRun, createStageSimulation } from '../src/game/stage-run.js';
+import { createStageReplay, createStageSimulation } from '../src/game/stage-run.js';
 import { stageRules } from '../data/stages.js';
 import { actions, readReplays } from './stage-replay.js';
 import { createStrategy } from './stage-strategies.js';
@@ -8,7 +8,7 @@ function boundaries() {
   const cases = {};
   for (const reaction of [6, 24]) {
     const sample = readReplays().find(run => run.name === 'plan' && run.reaction === reaction);
-    const run = createStageRun();
+    const run = createStageReplay(sample.replay.balanceVersion);
     let view = run.snapshot();
     for (const action of actions(sample.replay)) {
       const previous = view;
@@ -38,7 +38,7 @@ function boundaries() {
     assert.equal(view.hash, sample.outcome.hash);
   }
   const failure = readReplays().find(run => run.name === 'idle');
-  const run = createStageRun();
+  const run = createStageReplay(failure.replay.balanceVersion);
   let view = run.snapshot();
   for (const action of actions(failure.replay)) {
     const previous = view;

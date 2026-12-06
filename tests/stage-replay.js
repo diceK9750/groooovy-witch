@@ -2,12 +2,14 @@ import { strict as assert } from 'node:assert';
 import { pathToFileURL } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
-import { createStageRun } from '../src/game/stage-run.js';
+import { legacyStageRules, stageRules } from '../data/stages.js';
+import { createStageReplay, createStageRun } from '../src/game/stage-run.js';
 import { createStrategy } from './stage-strategies.js';
 
 const evidence = new URL('./evidence/', import.meta.url);
 const previousArchive = new URL('step04-replays.json.gz', evidence);
 const archive = new URL('step04r1-replays.json.gz', evidence);
+const candidateArchive = new URL('step07r3d/candidate-replays.json.gz', evidence);
 const limits = { enemies: 32, hostile: 256, shots: 128, items: 64 };
 const phases = ['road', 'boss'];
 const add = (set, key, count = 1) => { set[key] = (set[key] ?? 0) + count; };
@@ -152,7 +154,7 @@ export function* actions(replay) {
 }
 
 export function replayRun(recorded, options = {}) {
-  const run = options.run ?? createStageRun();
+  const run = options.run ?? createStageReplay(recorded.replay.balanceVersion);
   const stats = monitor();
   let view = run.snapshot();
   for (const action of actions(recorded.replay)) {
@@ -167,12 +169,13 @@ export function replayRun(recorded, options = {}) {
 }
 
 export function readReplays(mode = 'current') {
-  assert.ok(['old', 'current'].includes(mode), 'unknown replay archive');
-  return JSON.parse(gunzipSync(readFileSync(mode === 'old' ? previousArchive : archive)));
+  const archives = { old: previousArchive, current: archive, candidate: candidateArchive };
+  assert.ok(Object.hasOwn(archives, mode), 'unknown replay archive');
+  return JSON.parse(gunzipSync(readFileSync(archives[mode])));
 }
 
-function compareOriginalInputs(recorded) {
-  const run = createStageRun();
+function compareCombatInputs(recorded, version) {
+  const run = createStageReplay(version);
   const stats = monitor();
   let view = run.snapshot();
   for (const action of actions(recorded.replay)) {
@@ -196,13 +199,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const checks = [['idle', 0], ['front', 0], ['react', 15], ['held', 15], ['plan', 6], ['plan', 12], ['plan', 15],
     ['plan', 21], ['plan', 35], ['plan', 24], ['plan', 30]];
   const compare = process.argv.includes('--compare-old');
-  const runs = record ? checks.map(([name, reaction]) => recordStrategy(name, reaction)) : readReplays(compare ? 'old' : 'current');
+  const applyLegacy = process.argv.includes('--apply-legacy');
+  const candidate = process.argv.includes('--candidate');
+  if ([compare, applyLegacy, candidate].filter(Boolean).length > 1) throw new Error('Select one replay comparison.');
+  if (record && !candidate) throw new Error('Use --candidate --record to capture the new battle version.');
+  const runs = record ? checks.map(([name, reaction]) => recordStrategy(name, reaction))
+    : readReplays(compare ? 'old' : candidate ? 'candidate' : 'current');
   for (const run of runs) {
-    if (compare) {
+    if (compare || applyLegacy) {
       const old = run.outcome;
       console.log(JSON.stringify({ name: run.name, reaction: run.reaction,
         old: { score: old.score, hits: old.hits, tick: old.tick, reason: old.result.reason, hash: old.hash },
-        current: compareOriginalInputs(run) }));
+        current: compareCombatInputs(run, applyLegacy ? stageRules.balanceVersion : legacyStageRules.balanceVersion) }));
       continue;
     }
     assert.deepEqual(replayRun(run), run.outcome);
@@ -211,7 +219,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       gate: telemetry.gate, weapons: telemetry.weapons, pickups: telemetry.pickups, attacks: telemetry.attacks, bombs: telemetry.bombs.length }));
   }
   if (record) {
-    mkdirSync(evidence, { recursive: true });
-    writeFileSync(archive, gzipSync(JSON.stringify(runs), { level: 9 }));
+    mkdirSync(new URL('./', candidateArchive), { recursive: true });
+    writeFileSync(candidateArchive, gzipSync(JSON.stringify(runs), { level: 9 }));
   }
 }

@@ -1,3 +1,4 @@
+import { balanceVersion } from '../src/storage/saves.js';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -109,7 +110,7 @@ async function verifyRecovery({ page, until, send, restart, pass, screenshot }) 
       return value.raw===expected && value.checkpoint.state==='committed' ? value : null;
     },'restart transaction recovery');
     const records=JSON.parse(restored.raw);
-    const board=records.boards['step04-stages-3'];
+    const board=records.boards[balanceVersion];
     assert.equal(restored.checkpoint.revision,records.revision);
     assert.equal(records.nextSequence,JSON.parse(initial.raw).nextSequence+(index===0?0:1));
     assert.equal(board.rows.filter(row=>row.runId==='recovery-'+index).length,index===0?0:1);
@@ -156,7 +157,7 @@ export async function verifyFixedOrigin({ page, until, send, alternateOrigin, pa
         evaluation:evaluation(511205)});
       return JSON.parse(localStorage.getItem('groooovy-witch:records:v1'));
     })()`);
-    assert.equal(example.boards['step04-stages-3'].rows.length,1);
+    assert.equal(example.boards[balanceVersion].rows.length,1);
     await until(()=>page('JSON.parse(localStorage.getItem("groooovy-witch:settings:v1"))?.music === 61'),'saved slider value');
     await send('Page.navigate',{url:alternateOrigin+'/'});
     await until(()=>page('location.origin === ' + JSON.stringify(alternateOrigin) + ' && typeof gwDiagnostics !== "undefined"'), 'isolated alternate origin');

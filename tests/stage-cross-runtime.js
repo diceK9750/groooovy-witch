@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readReplays } from './stage-replay.js';
-import { createStageRun } from '../src/game/stage-run.js';
+import { createStageReplay } from '../src/game/stage-run.js';
 import { hash } from '../src/core/determinism.js';
 
 // This function executes unchanged in Node and CDP. Import the real browser
@@ -75,11 +75,12 @@ export async function compareBrowserReplays(page, mode) {
   const runs = readReplays(mode);
   for (const { name, reaction, replay, outcome } of runs) {
     const expression = async index => page(`(async () => {
-      const { createStageRun } = await import('/src/game/stage-run.js');
+      const { createStageReplay } = await import('/src/game/stage-run.js');
       const { hash } = await import('/src/core/determinism.js');
-      return (${traceReplay.toString()})(createStageRun, hash, ${JSON.stringify(replay)}, ${index});
+      return (${traceReplay.toString()})(() => createStageReplay(${JSON.stringify(replay.balanceVersion)}), hash, ${JSON.stringify(replay)}, ${index});
     })()`);
-    const nodeTrace = traceReplay(createStageRun, hash, replay);
+    const createRun = () => createStageReplay(replay.balanceVersion);
+    const nodeTrace = traceReplay(createRun, hash, replay);
     assert.equal(nodeTrace.hashes.slice(-8), outcome.hash);
     const browserTrace = await expression(-1);
     const rawAt = firstDigestMismatch(nodeTrace.hashes, browserTrace.hashes);
@@ -92,7 +93,7 @@ export async function compareBrowserReplays(page, mode) {
       continue;
     }
     const at = rawAt < 0 ? decisionAt : rawAt;
-    const nodeState = traceReplay(createStageRun, hash, replay, at);
+    const nodeState = traceReplay(createRun, hash, replay, at);
     const browserState = await expression(at);
     const decision = { sameBoundaries: !firstMismatch(nodeTrace.boundaries, browserTrace.boundaries),
       sameResult: !firstMismatch(nodeTrace.result, browserTrace.result), events: [nodeTrace.events, browserTrace.events] };

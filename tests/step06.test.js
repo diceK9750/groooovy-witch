@@ -80,6 +80,21 @@ test('locked latest-value merge keeps rank ties, only ten, and rejects repeat or
   assert.deepEqual(a.board().rows,[]);
 });
 
+test('candidate score, unlock and reset keep the previous campaign board intact across reload', async () => {
+  const { data, store } = fakeStorage();
+  const oldVersion = 'step04-stages-3';
+  const oldBoard = { stageTwo:true, rows:[{ ...row(1), balanceVersion:oldVersion, sequence:1 }] };
+  data.set(recordsKey, JSON.stringify({ schemaVersion:1, nextSequence:2, boards:{ [oldVersion]:oldBoard } }));
+  const saves = store();
+  assert.deepEqual(saves.board(), { stageTwo:false, rows:[] });
+  assert.equal(await saves.record({ ...row(2), balanceVersion:oldVersion }),false);
+  assert.equal(await saves.record(row(2)),true);
+  assert.equal(store().board().rows[0].balanceVersion,balanceVersion);
+  assert.deepEqual(JSON.parse(data.get(recordsKey)).boards[oldVersion],oldBoard);
+  assert.equal(await saves.resetRecords(),true);
+  assert.deepEqual(JSON.parse(data.get(recordsKey)).boards[oldVersion],oldBoard);
+});
+
 test('result validation distinguishes each legitimate campaign ending and rejects duplicate persisted rows', () => {
   const records = [
     row(1),
@@ -304,7 +319,7 @@ test('evaluation thresholds and share numbers agree, with independent completion
 });
 
 test('practice 1 runs the real first stage and stops at the boss without the production transfer', () => {
-  const sample=readReplays().find(run=>run.name==='plan'&&run.reaction===6);
+  const sample=readReplays('candidate').find(run=>run.name==='plan'&&run.reaction===6);
   const run=createPracticeRun(1);
   assert.deepEqual(run.snapshot().combat.levels,{ F:1,R:1,V:1 });
   for(const action of actions(sample.replay)){

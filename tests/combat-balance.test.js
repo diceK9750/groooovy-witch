@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { stageSchedule } from '../data/stages.js';
 import { beginCombatTick, canEnterStageTwo, createLedger, endCombatTick } from '../src/game/combat-rules.js';
 
 // Fixed Step 01 arithmetic fixture. The battle runtime does not load this table.
@@ -131,7 +132,7 @@ test('all 73 generated identities and spawn ticks match the rounded canonical sc
   assert.deepEqual(enemies.filter(enemy => enemy.wave === 22).map(enemy => enemy.born), [7560, 7602, 7644, 7686]);
 });
 
-function simulate(strategy, hits, half, ratio) {
+function simulate(strategy, hits, half, ratio, schedule = enemies) {
   const s = createLedger();
   const events = new Map();
   const held = new Uint8Array(road + 1);
@@ -140,7 +141,7 @@ function simulate(strategy, hits, half, ratio) {
     return events.get(tick);
   };
   let ordinary = 0;
-  for (const enemy of enemies) {
+  for (const enemy of schedule) {
     if (enemy.kind !== 3) ordinary++;
     const skip = strategy === 'none' || (strategy === 'plan' && [1, 2, 4].includes(enemy.wave)) ||
       (half && enemy.kind !== 3 && ordinary % 2 === 0);
@@ -205,4 +206,22 @@ test('corrected case 13 matches exact RATE units, attack ticks and bonus subtota
   assert.equal(heldTicks, 2098);
   assert.equal(rateUnits, 118397);
   assert.equal(result[5].reduce((sum, points) => sum + points, 0), 13250);
+});
+
+test('candidate opening uses the active schedule for all fifteen fixed ledger scenarios', () => {
+  const schedule = stageSchedule(0).map((actor, index) => ({
+    id: index + 1, wave: actor.wave, kind: Number(actor.kind.slice(1)), born: actor.due,
+    base: actor.base, ene: actor.ene, drop: actor.drop,
+  }));
+  const observed = cases.map(([strategy, hits, half, ratio]) => simulate(strategy, hits, half, ratio, schedule).result);
+  for (const [i, result] of observed.entries()) {
+    const expected = cases[i].slice(4);
+    // Half of the opening formation escapes at different times. Only the
+    // two continuous-fire, half-kill ledgers gain four enemy points.
+    if (i === 9 || i === 10) {
+      expected[3] += 4;
+      expected[6] += 4;
+    }
+    assert.deepEqual(result, expected, 'case ' + (i + 1));
+  }
 });

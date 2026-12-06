@@ -270,6 +270,7 @@ export async function verifyUi({ page, when, pixels, mouse, press, fingers, send
   const results = await Promise.all([first.evaluate(`(${firstWindow})({offset:0,count:6})`), second.evaluate(`(${firstWindow})({offset:6,count:6})`)]);
   assert.ok(results.flat().every(Boolean));
   const readRecords = `JSON.parse(localStorage.getItem('${recordsKey}'))`;
+  const balanceVersion = await page(`import("/src/storage/saves.js").then(module => module.balanceVersion)`);
   let loaded;
   try {
     loaded = await when(`(${readRecords})?.nextSequence === 13 && (${readRecords})`, 'persistent two-tab updates');
@@ -277,15 +278,15 @@ export async function verifyUi({ page, when, pixels, mouse, press, fingers, send
     const values = await Promise.all([page(readRecords),first.evaluate(readRecords),second.evaluate(readRecords)]);
     throw new Error('Record state in observer and writers: ' + JSON.stringify(values), { cause:error });
   }
-  assert.equal(loaded.boards['step04-stages-3'].rows.length,10);
-  assert.equal(loaded.boards['step04-stages-3'].rows[0].score,122000);
-  assert.equal(loaded.boards['step04-stages-3'].stageTwo,true);
+  assert.equal(loaded.boards[balanceVersion].rows.length,10);
+  assert.equal(loaded.boards[balanceVersion].rows[0].score,122000);
+  assert.equal(loaded.boards[balanceVersion].stageTwo,true);
   await when('document.querySelector("#record-list").children.length===10','live storage event');
   await screenshot('records.png');
   await button('#reset-records');
   await button('#accept');
-  await when(`JSON.parse(localStorage.getItem('${recordsKey}')).boards['step04-stages-3'].rows.length===0`,'current board reset');
-  assert.equal(await page(`JSON.parse(localStorage.getItem('${recordsKey}')).boards['step04-stages-3'].stageTwo`),true);
+  await when(`JSON.parse(localStorage.getItem('${recordsKey}')).boards[${JSON.stringify(balanceVersion)}].rows.length===0`,'current board reset');
+  assert.equal(await page(`JSON.parse(localStorage.getItem('${recordsKey}')).boards[${JSON.stringify(balanceVersion)}].stageTwo`),true);
   await first.close();
   await second.close();
   await close();
