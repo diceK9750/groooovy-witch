@@ -34,8 +34,8 @@ function execute(action, run) {
   return run.advance(action.input);
 }
 
-function stageHarness(initial = {}) {
-  const director = createStageDirector(stageRules);
+function stageHarness(initial = {}, rules = stageRules, practice = 0) {
+  const director = createStageDirector(rules, practice);
   const state = Object.assign(createLedger(), initial);
   const events = [];
   const clearLog = [];
@@ -146,6 +146,25 @@ test('actual unfinished boss hits the configured deadline without a boss reward 
   assert.deepEqual(view.stage.visited, [true, false]);
   assert.equal(run.advance({ attack: 1, bomb: true }), false);
   assert.deepEqual(run.snapshot(), view);
+});
+
+test('a surviving second boss times out on the same last tick in both rule versions', () => {
+  for (const rules of [legacyStageRules, stageRules]) {
+    const { director, prepare, complete, state } = stageHarness({}, rules, 2);
+    prepare(rules.roadTicks);
+    complete();
+    prepare(rules.roadTicks + 1);
+    complete();
+    assert.equal(director.snapshot().boss.hp, 1500);
+    prepare(rules.roadTicks + rules.bossTicks - 1);
+    complete();
+    assert.equal(director.phase, 'boss');
+    prepare(rules.roadTicks + rules.bossTicks);
+    complete();
+    assert.equal(state.result.reason, 'boss-timeout');
+    assert.equal(state.bossScore, 0);
+    assert.deepEqual(director.resultState().cleared, [false, false]);
+  }
 });
 
 test('real run retains complete scoring and timing ledger across repeated stops in the 180-display-tick transition', () => {
