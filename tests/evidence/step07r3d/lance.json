@@ -1,0 +1,17 @@
+{
+  "request": "CODEX-GW-07R3D D1-01",
+  "basis": {
+    "id": "A03",
+    "url": "https://w.atwiki.jp/talesofdic/pages/2395.html",
+    "section": "ファンタジア(PS)",
+    "checkedJST": "2026-12-06",
+    "observation": "PSミニゲームの後方Lv3で槍が貫通するとの記述。個数・威力・上限は原作実測なし。"
+  },
+  "baseline": "f1b37350bc5a6eb529fe50a385dc714788b56d50",
+  "probe": "tests/fidelity-lance.test.js",
+  "probeSha256LF": "3d7b372874d2af36c8c149d22bcdcb8390e6b87600820c942700bad947d725ae",
+  "command": "node --test tests/fidelity-lance.test.js",
+  "red": { "passed": 3, "failed": 4, "failingSubtests": [1, 2, 6, 7], "alignedTargetsHP": [92, 100] },
+  "green": { "passed": 7, "failed": 0, "alignedTargetsHP": [92, 92], "damagePerTarget": [6, 2], "singleSpearSameTickEnemyIds": [2, 3, 1] },
+  "interpretation": "同じ後方槍で異なる敵へ通過。1本につき同一敵への命中は1回。破壊不能・無敵対象は従来どおり遮断。前方補助と他8武器は従来どおり。現行値を暫定維持。描画試験は実レンダラの図形描画呼出しを検査。"
+}

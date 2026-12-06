@@ -5,7 +5,7 @@ import { hash, stageHashJson, xorshift } from '../core/determinism.js';
 import { movePlayer, zero } from './player.js';
 import { circleRectTime, circleTime, ellipseCircleContact, ellipseLaserContact, ellipseRectContact, isRectangle } from './combat-collision.js';
 import { beginCombatTick, createLedger, endCombatTick, enePercent, finishCombat, rateDisplay } from './combat-rules.js';
-import { beamContact, fireWeapon, moveShot, shotContact, weaponDamage } from './weapons.js';
+import { beamContact, fireWeapon, lanceContacts, moveShot, shotContact, weaponDamage } from './weapons.js';
 
 const { width, height, hudHeight } = engine.world;
 const hz = engine.time.hz;
@@ -127,7 +127,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     }
     const volleyId = nextId();
     volleys.set(volleyId, new Map());
-    const fired = fireWeapon(position, weapon, volleyId, nextId, config);
+    const fired = fireWeapon(position, weapon, volleyId, nextId, config, rules.rearLancePierces);
     shots.push(...fired.shots);
     nextFireTick = tick + config.period;
     emit('fire', { weapon, volleyId });
@@ -167,6 +167,14 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     }
     shots = shots.filter(shot => {
       const { paths, expired } = moveShot(shot);
+      if (shot.hitIds) {
+        for (const { enemy } of lanceContacts(shot, paths[0], enemies)) {
+          if (enemy.indestructible || tick < enemy.invulnerableUntil) return false;
+          hit(enemy, shot.weapon, shot.volleyId, shot.damage);
+          shot.hitIds.push(enemy.id);
+        }
+        return !expired;
+      }
       const enemy = shotContact(shot, paths, enemies);
       if (enemy) hit(enemy, shot.weapon, shot.volleyId, shot.damage);
       return !enemy && !expired;

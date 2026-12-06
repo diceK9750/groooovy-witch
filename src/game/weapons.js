@@ -11,7 +11,7 @@ function velocity(degrees, speed) {
   return { vx: x * speed / hz, vy: y * speed / hz };
 }
 
-export function fireWeapon(position, weapon, volleyId, nextId, config = combat.weapons[weapon]) {
+export function fireWeapon(position, weapon, volleyId, nextId, config = combat.weapons[weapon], rearLancePierces = false) {
   const origin = { x: position.x, y: position.y };
   if (config.beamWidth) {
     return { shots: [], beam: { ...origin, weapon, volleyId, width: config.beamWidth, endX: origin.x + config.range } };
@@ -20,6 +20,7 @@ export function fireWeapon(position, weapon, volleyId, nextId, config = combat.w
     ...origin, id: nextId(), weapon, volleyId, angle, damage: config.damage, radius: config.radius,
     band: config.band, remaining: config.range, reflect: Boolean(config.reflect),
     ...velocity(angle, config.speed), y: origin.y + (config.offsets?.[index] ?? 0),
+    ...(rearLancePierces && weapon === 'R3' && angle === 180 && { hitIds: [] }),
   }));
   if (config.assist) {
     shots.push({ ...origin, id: nextId(), weapon, volleyId, angle: 0,
@@ -87,6 +88,18 @@ export function shotContact(shot, paths, enemies) {
     if (selected) return selected;
   }
   return null;
+}
+
+// Rear lances travel along one straight segment. Order swept contacts before
+// applying damage so an earlier obstacle still shields later targets.
+export function lanceContacts(shot, segment, enemies) {
+  const contacts = [];
+  for (const enemy of enemies) {
+    if (enemy.hp <= 0 || shot.hitIds.includes(enemy.id)) continue;
+    const time = shotTime(shot, segment, enemy);
+    if (time !== Infinity) contacts.push({ enemy, time });
+  }
+  return contacts.sort((a, b) => a.time - b.time || a.enemy.id - b.enemy.id);
 }
 
 export function beamContact(beam, enemies) {
