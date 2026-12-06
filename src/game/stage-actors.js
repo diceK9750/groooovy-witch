@@ -131,6 +131,13 @@ export function updateEnemy(actor, context) {
       }
       if (age >= actor.fireAt) actor.y += vertical * stride;
       break;
+    case 'translate':
+      if (actor.type !== 'obstacle' || !Number.isFinite(actor.vx) || !Number.isFinite(actor.vy)) {
+        throw new RangeError('Invalid moving obstacle');
+      }
+      actor.x += actor.vx / hz;
+      actor.y += actor.vy / hz;
+      break;
     case 'fixed':
     case undefined: // O01
       break;
