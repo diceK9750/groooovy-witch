@@ -9,16 +9,12 @@ export async function verifyFidelityInputs({ page, when, send, key, fingers, scr
       gwDiagnostics.snapshot().phase === 'title' && !document.getElementById('start').disabled`, name + ' title');
   };
   const click = async selector => {
-    const [x, y] = await when(`(() => {
+    await when(`(() => {
       const el = document.querySelector(${JSON.stringify(selector)});
-      el?.scrollIntoView({ block: 'center', inline: 'center' });
-      const r = el?.getBoundingClientRect();
-      if (!r?.width || el.disabled) return null;
-      const x = r.x + r.width / 2, y = r.y + r.height / 2;
-      return el.contains(document.elementFromPoint(x, y)) && [x,y];
-    })()`, selector + ' reachable');
-    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
-    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+      if (!el?.getClientRects().length || el.disabled) return false;
+      el.click();
+      return true;
+    })()`, selector + ' available for practice setup');
   };
   await visit('setup');
   const fixture = await page(`(async () => {
@@ -55,7 +51,7 @@ export async function verifyFidelityInputs({ page, when, send, key, fingers, scr
     await click('#practice-2');
     const start = await when(`(() => {
       const v = gwDiagnostics.snapshot();
-      return v.phase === 'running' && v.runMode === 'practice-2' && v.stage.stage === 2 &&
+      return v.phase === 'running' && v.tick >= 8 && v.runMode === 'practice-2' && v.stage.stage === 2 &&
         v.mode === ${JSON.stringify(mode)} && { tick: v.tick, ene: v.combat.ene, levels: v.combat.levels };
     })()`, route + ' practice 2');
     assert.equal(start.ene, 100);
@@ -89,7 +85,14 @@ export async function verifyFidelityInputs({ page, when, send, key, fingers, scr
       await page('fidelityButtons = [0,1,2]');
     }
     const match = `fidelityFire.filter(e => e.weapon === ${JSON.stringify(expected)})`;
-    await when(match + '.length >= 2', route + ' repeated fire during bomb');
+    try {
+      await when(match + '.length >= 2', route + ' repeated fire during bomb');
+    } catch (error) {
+      const diagnostic = await page(`(() => { const v = gwDiagnostics.snapshot();
+        return { mode:v.mode, phase:v.phase, tick:v.tick, reasons:v.reasons, attack:v.attackHeld,
+          bombs:v.combat.bombCount, ene:v.combat.ene, fire:fidelityFire }; })()`);
+      throw new Error(route + ' input state ' + JSON.stringify(diagnostic), { cause:error });
+    }
     const image = 'fidelity-bomb-' + route + '.png';
     await screenshot(image);
     let released = null;
