@@ -15,7 +15,8 @@ assert.equal(git(old, 'status', '--short', '--untracked-files=no'), '');
 
 async function probe(root) {
   const mod = path => import(pathToFileURL(join(root, path)));
-  const { stageRules: rules, stageSchedule, enemies } = await mod('data/stages.js');
+  const { stageRules, r3dStageRules, stageSchedule, enemies } = await mod('data/stages.js');
+  const rules = r3dStageRules ?? stageRules;
   const { beginCombatTick, endCombatTick, createLedger, canEnterStageTwo } = await mod('src/game/combat-rules.js');
   const { createCombat } = await mod('src/game/combat.js');
   const { updateEnemy } = await mod('src/game/stage-actors.js');

@@ -1,0 +1,6332 @@
+{
+  "request": "CODEX-GW-07R3E",
+  "version": "step07-fidelity-r3e-1",
+  "normalSpeedSerial": true,
+  "node": "v26.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "logicalViewport": [
+    960,
+    540
+  ],
+  "hz": 60,
+  "oldInputs": [
+    {
+      "id": "new-aim",
+      "originalVersion": "step07-fidelity-r3d-1",
+      "inputFile": "new-aim.json.gz",
+      "fileSHA256": "682d474a1ffcd8d720e34779c59a23d3b321887e1ee77570b5fa659768725ef1",
+      "inputSHA256": "d249012c80a9e7aca4084ca21719d93ad114f74dee7248bb5715636906fb17c0",
+      "original": {
+        "samples": 1204,
+        "states": "9eff17c6d59857929e36d7af569e8a7f5769a14abc186e6c5e79c29f4d742f0d",
+        "decisions": "9abbae5b58186987f17e0ef29908c1ecada6cefca5c9835509b6a9c246808ac1",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ]
+        ],
+        "result": null,
+        "events": 213,
+        "last": "b5292e4c"
+      },
+      "source": {
+        "hash": "b5292e4c",
+        "tick": 1202,
+        "score": 2691,
+        "life": 4,
+        "hits": 0,
+        "reason": "end-of-input",
+        "enemyScore": 941,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 1000,
+          "noDamage": 0,
+          "rank": 0,
+          "quick": 750,
+          "eneMax": 0
+        },
+        "kills": 8,
+        "ene": 37,
+        "rate": 18020,
+        "events": 213,
+        "gate": null
+      },
+      "onCandidate": {
+        "hash": "e83e03f9",
+        "tick": 1202,
+        "score": 3955,
+        "life": 4,
+        "hits": 0,
+        "reason": "end-of-input",
+        "enemyScore": 2205,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 1000,
+          "noDamage": 0,
+          "rank": 0,
+          "quick": 750,
+          "eneMax": 0
+        },
+        "kills": 12,
+        "ene": 54,
+        "rate": 18020,
+        "events": 383,
+        "gate": null
+      }
+    },
+    {
+      "id": "new-held",
+      "originalVersion": "step07-fidelity-r3d-1",
+      "inputFile": "new-held.json.gz",
+      "fileSHA256": "606e5ea9f111708ed4bf0da2eee4f379886a4103ffcb4c704fcef1dad797e7ed",
+      "inputSHA256": "4700dbfecd186398cf5d99e3f9449b0d5e4a968bceb0c37057e3f930b24aa7a9",
+      "original": {
+        "samples": 21624,
+        "states": "ff56bf4065634d714570bef20ced420555e578ed481b19476bdd8b223264e7b2",
+        "decisions": "208402a79a3bf839c7fbd7423a79b317edf745e94cc9fa60abf6b6401b5ecafc",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ],
+          [
+            9000,
+            9000,
+            1,
+            "boss",
+            227825,
+            0
+          ],
+          [
+            10650,
+            10650,
+            1,
+            "transition",
+            337080,
+            0
+          ],
+          [
+            10830,
+            10650,
+            2,
+            "road",
+            337080,
+            0
+          ],
+          [
+            19830,
+            19650,
+            2,
+            "boss",
+            972360,
+            0
+          ],
+          [
+            21623,
+            21443,
+            2,
+            "result",
+            1132360,
+            1
+          ]
+        ],
+        "result": {
+          "tick": 21443,
+          "reason": "all-clear",
+          "score": 1132360,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "events": 5551,
+        "last": "df5872bd"
+      },
+      "source": {
+        "hash": "df5872bd",
+        "tick": 21443,
+        "score": 1132360,
+        "life": 3,
+        "hits": 1,
+        "reason": "all-clear",
+        "enemyScore": 833255,
+        "bossScore": 269255,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 750,
+          "eneMax": 3600
+        },
+        "kills": 101,
+        "ene": 0,
+        "rate": 96000,
+        "events": 5551,
+        "gate": {
+          "tick": 10650,
+          "score": 337080,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 211075,
+          "bossScore": 109255,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 6000,
+            "quick": 750,
+            "eneMax": 1000
+          },
+          "kills": 53,
+          "ene": 0,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 163883,
+          "maxRate": 163883,
+          "hash": "be67dbf6"
+        }
+      },
+      "onCandidate": {
+        "hash": "a141f013",
+        "tick": 4233,
+        "score": 14591,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "enemyScore": 10841,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 500,
+          "noDamage": 1500,
+          "rank": 1000,
+          "quick": 750,
+          "eneMax": 0
+        },
+        "kills": 26,
+        "ene": 161,
+        "rate": 21233,
+        "events": 981,
+        "gate": null
+      }
+    },
+    {
+      "id": "new-hold",
+      "originalVersion": "step07-fidelity-r3d-1",
+      "inputFile": "new-hold.json.gz",
+      "fileSHA256": "4c9d698652e724a13c5be24f3ac86eb1e429acc14addadfe2074ab5d1495d4d4",
+      "inputSHA256": "e959cfd5cb6d2d68fc511021cbbcc3acbe3e89791015f8e973df35dcfce0ff50",
+      "original": {
+        "samples": 21661,
+        "states": "7ac769cbcf2adea44827c1a8e2dbfef87a5eead7c0527daf9b02d2c6c9f23c85",
+        "decisions": "48134bba5b4c8a324be576ff3ca38024f628053589e7b2588081e06d825052bc",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ],
+          [
+            9000,
+            9000,
+            1,
+            "boss",
+            330267,
+            0
+          ],
+          [
+            10561,
+            10561,
+            1,
+            "transition",
+            458267,
+            0
+          ],
+          [
+            10741,
+            10561,
+            2,
+            "road",
+            458267,
+            0
+          ],
+          [
+            19741,
+            19561,
+            2,
+            "boss",
+            1105847,
+            0
+          ],
+          [
+            21660,
+            21480,
+            2,
+            "result",
+            1265847,
+            1
+          ]
+        ],
+        "result": {
+          "tick": 21480,
+          "reason": "all-clear",
+          "score": 1265847,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "events": 3635,
+        "last": "ed9d7bea"
+      },
+      "source": {
+        "hash": "ed9d7bea",
+        "tick": 21480,
+        "score": 1265847,
+        "life": 3,
+        "hits": 1,
+        "reason": "all-clear",
+        "enemyScore": 949747,
+        "bossScore": 288000,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 2600
+        },
+        "kills": 84,
+        "ene": 0,
+        "rate": 96000,
+        "events": 3635,
+        "gate": {
+          "tick": 10561,
+          "score": 458267,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 313267,
+          "bossScore": 128000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 39,
+          "ene": 0,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 192000,
+          "maxRate": 192000,
+          "hash": "93ac2a34"
+        }
+      },
+      "onCandidate": {
+        "hash": "fefa3c47",
+        "tick": 5670,
+        "score": 29151,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "enemyScore": 23951,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 500,
+          "noDamage": 2700,
+          "rank": 2000,
+          "quick": 0,
+          "eneMax": 0
+        },
+        "kills": 19,
+        "ene": 154,
+        "rate": 33110,
+        "events": 675,
+        "gate": null
+      }
+    },
+    {
+      "id": "old-aim",
+      "originalVersion": "step04-stages-3",
+      "inputFile": "old-aim.json.gz",
+      "fileSHA256": "655f04624d5c51704e1d3da65a5b0e7ac9aba3b120ffb8252738a404915d07dd",
+      "inputSHA256": "60bc47776fd3be4b393df4db07fd8b4c79dbf4f940586e4a61f9940226577c7f",
+      "original": {
+        "samples": 1204,
+        "states": "2f2600ac4d3ca49a87d1be61524342752153b9221306b789c3138c7855d85e5a",
+        "decisions": "f21ea455a0e785a5e93e3edd993476b2f3b63a7866170aa5bb5d03704b719cc5",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ]
+        ],
+        "result": null,
+        "events": 212,
+        "last": "120fc91d"
+      },
+      "source": {
+        "hash": "120fc91d",
+        "tick": 1202,
+        "score": 1624,
+        "life": 4,
+        "hits": 0,
+        "reason": "end-of-input",
+        "enemyScore": 624,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 1000,
+          "noDamage": 0,
+          "rank": 0,
+          "quick": 0,
+          "eneMax": 0
+        },
+        "kills": 4,
+        "ene": 22,
+        "rate": 18020,
+        "events": 212,
+        "gate": null
+      },
+      "onCandidate": {
+        "hash": "0aee893f",
+        "tick": 1202,
+        "score": 3955,
+        "life": 4,
+        "hits": 0,
+        "reason": "end-of-input",
+        "enemyScore": 2205,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 1000,
+          "noDamage": 0,
+          "rank": 0,
+          "quick": 750,
+          "eneMax": 0
+        },
+        "kills": 12,
+        "ene": 54,
+        "rate": 18020,
+        "events": 383,
+        "gate": null
+      }
+    },
+    {
+      "id": "old-held",
+      "originalVersion": "step04-stages-3",
+      "inputFile": "old-held.json.gz",
+      "fileSHA256": "ba3a978dcff0150ffddfb4291b0bcecee3ed5c31e3967e2454e3133538da9544",
+      "inputSHA256": "4bd6d377b9cdcb7061e230c5e9f5867459a780ed97e69dcd5a5fcf95841f6a8e",
+      "original": {
+        "samples": 22285,
+        "states": "a148a66adb1356087ac415605784a184e50ab401162420781b84745d8704f816",
+        "decisions": "baf83530b6b2e177812634571394cc6fe15ac8ab1193c34ea556ec9cada02270",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ],
+          [
+            9000,
+            9000,
+            1,
+            "boss",
+            231814,
+            0
+          ],
+          [
+            11042,
+            11042,
+            1,
+            "transition",
+            340980,
+            0
+          ],
+          [
+            11222,
+            11042,
+            2,
+            "road",
+            340980,
+            0
+          ],
+          [
+            20222,
+            20042,
+            2,
+            "boss",
+            966284,
+            0
+          ],
+          [
+            22284,
+            22104,
+            2,
+            "result",
+            1126284,
+            1
+          ]
+        ],
+        "result": {
+          "tick": 22104,
+          "reason": "all-clear",
+          "score": 1126284,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "events": 5553,
+        "last": "3f04c561"
+      },
+      "source": {
+        "hash": "3f04c561",
+        "tick": 22104,
+        "score": 1126284,
+        "life": 3,
+        "hits": 1,
+        "reason": "all-clear",
+        "enemyScore": 828418,
+        "bossScore": 269166,
+        "bonuses": {
+          "noMiss": 18500,
+          "noDamage": 0,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 3200
+        },
+        "kills": 106,
+        "ene": 0,
+        "rate": 96000,
+        "events": 5553,
+        "gate": {
+          "tick": 11042,
+          "score": 340980,
+          "life": 4,
+          "hits": 0,
+          "enemyScore": 215814,
+          "bossScore": 109166,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 6000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 55,
+          "ene": 0,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 163750,
+          "maxRate": 163750,
+          "hash": "f31a23d4"
+        }
+      },
+      "onCandidate": {
+        "hash": "88451532",
+        "tick": 9537,
+        "score": 145252,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "enemyScore": 133752,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 3500,
+          "noDamage": 3000,
+          "rank": 4000,
+          "quick": 0,
+          "eneMax": 1000
+        },
+        "kills": 43,
+        "ene": 0,
+        "rate": 29515,
+        "events": 2073,
+        "gate": null
+      }
+    },
+    {
+      "id": "old-hold",
+      "originalVersion": "step04-stages-3",
+      "inputFile": "old-hold.json.gz",
+      "fileSHA256": "319cf7507f3d71756a826fb25c856ba486800d51dfa2f2498fb675181e197de5",
+      "inputSHA256": "b884b9ed1929f09d0ae4e9725545a8040a43145a663bd99288662146e6f5546b",
+      "original": {
+        "samples": 21834,
+        "states": "f633c6b4241ee97216f6572f85bea2cf8d93e4ad01ea23ccaa8d860e2ad1f5dd",
+        "decisions": "a05753b69a459e03a445f022d7beb3acdc463daeee0e9bd19c464a440787992f",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ],
+          [
+            9000,
+            9000,
+            1,
+            "boss",
+            329794,
+            0
+          ],
+          [
+            10570,
+            10570,
+            1,
+            "transition",
+            393794,
+            1
+          ],
+          [
+            10750,
+            10570,
+            2,
+            "road",
+            393794,
+            1
+          ],
+          [
+            19750,
+            19570,
+            2,
+            "boss",
+            996821,
+            1
+          ],
+          [
+            21833,
+            21653,
+            2,
+            "result",
+            1156821,
+            2
+          ]
+        ],
+        "result": {
+          "tick": 21653,
+          "reason": "all-clear",
+          "score": 1156821,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "events": 3591,
+        "last": "a8ca3ae5"
+      },
+      "source": {
+        "hash": "a8ca3ae5",
+        "tick": 21653,
+        "score": 1156821,
+        "life": 2,
+        "hits": 2,
+        "reason": "all-clear",
+        "enemyScore": 907821,
+        "bossScore": 224000,
+        "bonuses": {
+          "noMiss": 9000,
+          "noDamage": 5400,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 3600
+        },
+        "kills": 91,
+        "ene": 0,
+        "rate": 96000,
+        "events": 3591,
+        "gate": {
+          "tick": 10570,
+          "score": 393794,
+          "life": 3,
+          "hits": 1,
+          "enemyScore": 312794,
+          "bossScore": 64000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "kills": 46,
+          "ene": 0,
+          "levels": [
+            3,
+            3,
+            3
+          ],
+          "rate": 96000,
+          "maxRate": 192000,
+          "hash": "491ad012"
+        }
+      },
+      "onCandidate": {
+        "hash": "86e81f41",
+        "tick": 6330,
+        "score": 30799,
+        "life": 0,
+        "hits": 4,
+        "reason": "game-over",
+        "enemyScore": 24299,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 500,
+          "noDamage": 3000,
+          "rank": 3000,
+          "quick": 0,
+          "eneMax": 0
+        },
+        "kills": 21,
+        "ene": 164,
+        "rate": 39338,
+        "events": 758,
+        "gate": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "edge-final",
+      "version": "step07-fidelity-r3e-1",
+      "inputFile": "play-edge-final.json.gz",
+      "inputSHA256": "66a66e7f8d23d67e1b7b2c85b851ccc069650b02dce8242dd7d31f6531023963",
+      "fileSHA256": "74f662cc8b0e5c05516ba63e746b4121f6c66f1fe148eb7b0a3e46cda5148fa6",
+      "spans": 2334,
+      "events": {
+        "file": "play-edge-final-events.json.gz",
+        "rawSHA256": "f097d820dfb99fc7b2545ecc145e1803506198075ce113f516baf46861a3ddf8",
+        "gzipSHA256": "bb3deb29860def7796260d91ce492ce489364c3c3ea7fcd0e757779ca299fe3a",
+        "passageProjection": {
+          "1": {
+            "name": "上下の対",
+            "ticks": 94,
+            "insideBand": 0,
+            "minimumMarginPx": 29.377343750000005,
+            "actualHits": 0,
+            "bombTicks": 0,
+            "firstTick": 2942,
+            "lastTick": 3035
+          },
+          "2": {
+            "name": "中央の連続壁",
+            "ticks": 342,
+            "insideBand": 0,
+            "minimumMarginPx": 52.076562499999994,
+            "actualHits": 0,
+            "bombTicks": 0,
+            "firstTick": 3658,
+            "lastTick": 3999
+          }
+        },
+        "eventCount": 5353,
+        "sampleCount": 369,
+        "peakPlayerSpeedPxPerSecond": 219.9609375,
+        "ratePickups": [
+          {
+            "tick": 3602,
+            "stage": 1,
+            "kind": "RATE",
+            "x": 841.958984375,
+            "y": 404.75,
+            "rateBefore": 42010,
+            "rateAfter": 63807
+          },
+          {
+            "tick": 6952,
+            "stage": 1,
+            "kind": "RATE",
+            "x": 863.71484375,
+            "y": 296.677734375,
+            "rateBefore": 97297,
+            "rateAfter": 119502
+          },
+          {
+            "tick": 8267,
+            "stage": 1,
+            "kind": "RATE",
+            "x": 863.322265625,
+            "y": 106.02734375,
+            "rateBefore": 132655,
+            "rateAfter": 154852
+          },
+          {
+            "tick": 12873,
+            "stage": 2,
+            "kind": "RATE",
+            "x": 904.400390625,
+            "y": 440.78515625,
+            "rateBefore": 176255,
+            "rateAfter": 192000
+          },
+          {
+            "tick": 16774,
+            "stage": 2,
+            "kind": "RATE",
+            "x": 898.431640625,
+            "y": 252.345703125,
+            "rateBefore": 192000,
+            "rateAfter": 192000
+          }
+        ]
+      },
+      "screens": [
+        {
+          "name": "assessment",
+          "file": "play-edge-final-assessment.png",
+          "sha256": "d08f2116c1f58eb612fbd7b5bd9a0af2a271bfb816da81c068d6d39600961c30",
+          "capture": {
+            "tick": 11466,
+            "transfer": 12,
+            "stage": {
+              "stage": 1,
+              "name": "天空の魔法庭園",
+              "phase": "transition",
+              "phaseTick": 2466,
+              "phaseStart": 9000,
+              "maxRate": 162182,
+              "visited": [
+                true,
+                false
+              ],
+              "cleared": [
+                true,
+                false
+              ],
+              "transfer": 12,
+              "transferTicks": 180,
+              "cursor": 117,
+              "seed": 1196896513,
+              "boss": {
+                "name": "骸翼の魔導騎士",
+                "hp": 0,
+                "maxHp": 780,
+                "phase": 3
+              },
+              "warnings": []
+            },
+            "hud": "LIFE 4\nRATE 27.03\nENE 17%\nSCORE 339,750\nF2 R3 V3\n第1面　天空の魔法庭園\n被弾 0\n第1面評価　銀の風読み"
+          }
+        },
+        {
+          "name": "passage-1",
+          "file": "play-edge-final-passage-1.png",
+          "sha256": "1877d8915867c367985b1b7a31f4263b3a85aab377241b6ca19624b69a15ac0f",
+          "capture": {
+            "tick": 3001,
+            "stageTick": 3001,
+            "position": {
+              "x": 516.126953125,
+              "y": 268.919921875
+            },
+            "settings": {
+              "stage": 1,
+              "from": 47,
+              "to": 53,
+              "capture": 50,
+              "x": 520,
+              "y": 280
+            }
+          }
+        },
+        {
+          "name": "passage-2",
+          "file": "play-edge-final-passage-2.png",
+          "sha256": "c6f20fbb4cad2edd7b841e6e81047d04ced3cdc50ec70aec8f2cfea19a904c94",
+          "capture": {
+            "tick": 15306,
+            "stageTick": 3840,
+            "position": {
+              "x": 520.03125,
+              "y": 435.4765625
+            },
+            "settings": {
+              "stage": 2,
+              "from": 58,
+              "to": 68,
+              "capture": 64,
+              "x": 520,
+              "y": 435
+            }
+          }
+        },
+        {
+          "name": "hud-boss-bomb",
+          "file": "play-edge-final-hud-boss-bomb.png",
+          "sha256": "9004b2cc32f1cb522269bb81bcf7f6e9c016cf492618ae96a6a5e7479d6ef0a0",
+          "capture": {
+            "flight-hud": {
+              "top": 0,
+              "bottom": 55.984375,
+              "left": 0,
+              "right": 960,
+              "text": "\n        LIFE 4RATE 27.03ENE 17%\n        SCORE 231,629F2 R3 V3第1面　BOSS 780/780　P1\n        被弾 0進出条件　20万点 ○／被弾2以下 ○ボム\n      "
+            },
+            "flight-hits": {
+              "top": 5.75,
+              "bottom": 19.578125,
+              "left": 632.921875,
+              "right": 670.734375,
+              "text": "被弾 0"
+            },
+            "flight-goal": {
+              "top": 20.578125,
+              "bottom": 34.40625,
+              "left": 632.921875,
+              "right": 850.1875,
+              "text": "進出条件　20万点 ○／被弾2以下 ○"
+            },
+            "flight-status": {
+              "top": 35.40625,
+              "bottom": 49.234375,
+              "left": 632.921875,
+              "right": 654.625,
+              "text": "ボム"
+            }
+          }
+        },
+        {
+          "name": "result",
+          "file": "play-edge-final-result.png",
+          "sha256": "9c6b5a7cdc9aace7975838c6cc03e78400f05ebc123b9dffafdb7360ae814f93",
+          "capture": null
+        }
+      ],
+      "trace": {
+        "samples": 22062,
+        "states": "edc74aecad10a2b59e7d9374ba07f47571f4f4c2deaa18f89c5ca74aca29583e",
+        "decisions": "1e1d6b8248eac97bd7bb8649a0084fed2faf9a0810249a0f5ebfd3fc1cf2804f",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ],
+          [
+            9000,
+            9000,
+            1,
+            "boss",
+            231629,
+            0
+          ],
+          [
+            11466,
+            11466,
+            1,
+            "transition",
+            339750,
+            0
+          ],
+          [
+            11648,
+            11466,
+            2,
+            "road",
+            339750,
+            0
+          ],
+          [
+            20648,
+            20466,
+            2,
+            "boss",
+            1169721,
+            0
+          ],
+          [
+            22061,
+            21879,
+            2,
+            "result",
+            1329721,
+            1
+          ]
+        ],
+        "result": {
+          "tick": 21879,
+          "reason": "all-clear",
+          "score": 1329721,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "events": 5353,
+        "last": "0c5341ee"
+      },
+      "recomputed": {
+        "hash": "0c5341ee",
+        "reason": "all-clear",
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "eventCount": 5353,
+        "final": {
+          "tick": 21879,
+          "score": 1329721,
+          "enemyScore": 1035350,
+          "bossScore": 268121,
+          "bonuses": {
+            "noMiss": 18500,
+            "noDamage": 0,
+            "rank": 7000,
+            "quick": 750,
+            "eneMax": 0
+          },
+          "hits": 1,
+          "kills": 116,
+          "ene": 72,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "rate": "16.00",
+          "maxRateUnits": 192000,
+          "life": 3,
+          "bombs": 15
+        },
+        "opening": {
+          "1-road": {
+            "tick": 600,
+            "score": 1818,
+            "enemyScore": 568,
+            "bossScore": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 750,
+              "eneMax": 0
+            },
+            "hits": 0,
+            "kills": 5,
+            "ene": 20,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "rate": "2.00",
+            "maxRateUnits": 12000,
+            "life": 4,
+            "bombs": 0
+          },
+          "2-road": {
+            "tick": 12066,
+            "score": 353337,
+            "enemyScore": 227466,
+            "bossScore": 108121,
+            "bonuses": {
+              "noMiss": 10000,
+              "noDamage": 0,
+              "rank": 7000,
+              "quick": 750,
+              "eneMax": 0
+            },
+            "hits": 0,
+            "kills": 52,
+            "ene": 218,
+            "levels": {
+              "F": 2,
+              "R": 3,
+              "V": 3
+            },
+            "rate": "28.03",
+            "maxRateUnits": 168182,
+            "life": 4,
+            "bombs": 5
+          }
+        },
+        "routes": {
+          "1-road": {
+            "ticks": 9000,
+            "attackTicks": {
+              "0": 1,
+              "1": 7854,
+              "2": 238,
+              "4": 907
+            },
+            "fire": {
+              "F1": 489,
+              "R1": 5,
+              "R2": 44,
+              "F2": 392,
+              "V3": 20,
+              "R3": 44
+            },
+            "damage": {
+              "F1": 374,
+              "R1": 24,
+              "R2": 286,
+              "F2": 615,
+              "V3": 54,
+              "bomb": 131,
+              "R3": 350
+            },
+            "pickups": {
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "F": 1,
+              "ENE": 1
+            },
+            "firstFire": 1,
+            "firstKill": 229,
+            "bombs": 4,
+            "attackTicksInBomb": 600,
+            "fireInBomb": {
+              "F2": 53,
+              "V3": 6
+            },
+            "rear3BossHitsInBomb": 0,
+            "rear3BossDamageInBomb": 0,
+            "sameBombRear3BossHits": 0,
+            "sameBombRear3BossDamage": 0,
+            "firstSameBombRear3BossHit": null,
+            "hitsBySource": {},
+            "bonusEvents": {
+              "quick": 750,
+              "noMiss": 9000,
+              "rank": 6000
+            },
+            "kills": 46,
+            "minimumBossRangeWithRear3InBomb": null,
+            "end": {
+              "tick": 9000,
+              "score": 231629,
+              "enemyScore": 215879,
+              "bossScore": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 6000,
+                "quick": 750,
+                "eneMax": 0
+              },
+              "hits": 0,
+              "kills": 46,
+              "ene": 152,
+              "levels": {
+                "F": 2,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "27.03",
+              "maxRateUnits": 162182,
+              "life": 4,
+              "bombs": 4
+            }
+          },
+          "1-boss": {
+            "ticks": 2466,
+            "attackTicks": {
+              "1": 2382,
+              "4": 84
+            },
+            "fire": {
+              "F2": 239,
+              "R3": 10
+            },
+            "damage": {
+              "R3": 72,
+              "bomb": 30,
+              "F2": 678
+            },
+            "pickups": {},
+            "firstFire": 9003,
+            "firstKill": 11466,
+            "bombs": 1,
+            "attackTicksInBomb": 150,
+            "fireInBomb": {
+              "F2": 7,
+              "R3": 10
+            },
+            "rear3BossHitsInBomb": 16,
+            "rear3BossDamageInBomb": 72,
+            "sameBombRear3BossHits": 16,
+            "sameBombRear3BossDamage": 72,
+            "firstSameBombRear3BossHit": {
+              "bombStart": 9018,
+              "firedAt": 9063,
+              "hitAt": 9063,
+              "volleyId": 5125,
+              "bossId": 5090,
+              "damage": 6
+            },
+            "hitsBySource": {},
+            "bonusEvents": {},
+            "kills": 1,
+            "minimumBossRangeWithRear3InBomb": 15,
+            "end": {
+              "tick": 11466,
+              "score": 339750,
+              "enemyScore": 215879,
+              "bossScore": 108121,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 6000,
+                "quick": 750,
+                "eneMax": 0
+              },
+              "hits": 0,
+              "kills": 46,
+              "ene": 52,
+              "levels": {
+                "F": 2,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "27.03",
+              "maxRateUnits": 162182,
+              "life": 4,
+              "bombs": 5
+            }
+          },
+          "2-road": {
+            "ticks": 9000,
+            "attackTicks": {
+              "0": 5,
+              "1": 7544,
+              "2": 295,
+              "4": 1156
+            },
+            "fire": {
+              "F2": 376,
+              "R3": 145,
+              "V3": 25,
+              "F3": 630
+            },
+            "damage": {
+              "F2": 679,
+              "R3": 935,
+              "bomb": 570,
+              "V3": 118,
+              "F3": 937
+            },
+            "pickups": {
+              "V": 2,
+              "ENE": 2,
+              "RATE": 2,
+              "F": 1,
+              "R": 1
+            },
+            "firstFire": 11467,
+            "firstKill": 11539,
+            "bombs": 9,
+            "attackTicksInBomb": 1312,
+            "fireInBomb": {
+              "F2": 41,
+              "V3": 8,
+              "R3": 18,
+              "F3": 109
+            },
+            "rear3BossHitsInBomb": 0,
+            "rear3BossDamageInBomb": 0,
+            "sameBombRear3BossHits": 0,
+            "sameBombRear3BossDamage": 0,
+            "firstSameBombRear3BossHit": null,
+            "hitsBySource": {},
+            "bonusEvents": {
+              "noMiss": 9500,
+              "rank": 1000
+            },
+            "kills": 70,
+            "minimumBossRangeWithRear3InBomb": null,
+            "end": {
+              "tick": 20466,
+              "score": 1169721,
+              "enemyScore": 1035350,
+              "bossScore": 108121,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 750,
+                "eneMax": 0
+              },
+              "hits": 0,
+              "kills": 116,
+              "ene": 172,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "32.00",
+              "maxRateUnits": 192000,
+              "life": 4,
+              "bombs": 14
+            }
+          },
+          "2-boss": {
+            "ticks": 1413,
+            "attackTicks": {
+              "1": 1306,
+              "4": 107
+            },
+            "fire": {
+              "F3": 219,
+              "R3": 13
+            },
+            "damage": {
+              "F3": 1326,
+              "bomb": 70,
+              "R3": 104
+            },
+            "pickups": {},
+            "firstFire": 20467,
+            "firstKill": 21879,
+            "bombs": 1,
+            "attackTicksInBomb": 187,
+            "fireInBomb": {
+              "F3": 14,
+              "R3": 13
+            },
+            "rear3BossHitsInBomb": 26,
+            "rear3BossDamageInBomb": 104,
+            "sameBombRear3BossHits": 26,
+            "sameBombRear3BossDamage": 104,
+            "firstSameBombRear3BossHit": {
+              "bombStart": 20541,
+              "firedAt": 20587,
+              "hitAt": 20587,
+              "volleyId": 12197,
+              "bossId": 12139,
+              "damage": 6
+            },
+            "hitsBySource": {
+              "contact": 1
+            },
+            "bonusEvents": {},
+            "kills": 1,
+            "minimumBossRangeWithRear3InBomb": 6,
+            "end": {
+              "tick": 21879,
+              "score": 1329721,
+              "enemyScore": 1035350,
+              "bossScore": 268121,
+              "bonuses": {
+                "noMiss": 18500,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 750,
+                "eneMax": 0
+              },
+              "hits": 1,
+              "kills": 116,
+              "ene": 72,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "16.00",
+              "maxRateUnits": 192000,
+              "life": 3,
+              "bombs": 15
+            }
+          }
+        }
+      },
+      "browser": {
+        "brand": "edge",
+        "version": "Edg/158.0.4370.61",
+        "started": "2026-12-06T02:12:21.125Z",
+        "ended": "2026-12-06T02:18:29.631Z",
+        "wallMs": 368506,
+        "polls": 7513,
+        "maxReadGap": 10,
+        "record": {
+          "stageTwo": true,
+          "rows": 1,
+          "score": 1329721
+        },
+        "clock": {
+          "droppedMs": 0,
+          "cappedFrames": 0,
+          "remainder": 0
+        },
+        "frameSample": {
+          "firstTick": 4800,
+          "lastTick": 5400,
+          "count": 600,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8,
+          "over25": 0
+        },
+        "media": {
+          "art": {
+            "state": "ready",
+            "bytes": 15517696,
+            "version": "step07-visual-1"
+          },
+          "particles": 29,
+          "peakParticles": 45,
+          "defeat": {
+            "id": "B02",
+            "phase": "result",
+            "x": 605.009138419492,
+            "y": 288.25471012979057,
+            "frame": 1
+          },
+          "audio": {
+            "cues": 2795,
+            "started": 2795,
+            "dropped": 0,
+            "duplicates": 0,
+            "peakVoices": 4,
+            "switches": 4,
+            "decodedPeak": 22048176,
+            "tracks": 0,
+            "voices": 2,
+            "buffers": 12,
+            "playing": false,
+            "context": "running",
+            "failed": false,
+            "buses": {
+              "music": 0.3499999940395355,
+              "effects": 0.5
+            },
+            "gains": {
+              "music": 0.35,
+              "effects": 0.5,
+              "muteMusic": false,
+              "muteEffects": false
+            },
+            "musicLoop": 0,
+            "trackSeconds": 0
+          },
+          "reduced": false,
+          "glow": true
+        },
+        "resumes": [],
+        "score": 1329721,
+        "tick": 21879,
+        "hash": "0c5341ee"
+      },
+      "sourceSHA256": {
+        "/index.html": "9ce09b1ef41ce1d144d37bf8d243061b6e9ff4a2ef0f6e29821461abb0bcbc94",
+        "/styles/engine.css": "938d7799b4ba007dd29cefbb183b74d359194b1c085fd3c034cd353bbeeecb5b",
+        "/styles/winter-ui.css": "8d3178cfb55b1081f0e36b97c90e26589075f329e237986ad39999e185466d55",
+        "/src/main.js": "ae1977ae2ab9db6befa3c76e79fd9439837ac3bfb340ae0a33882d0bcc25bd97",
+        "/data/engine.js": "a9625930fb75b83428b43182c07f96920fd87ce4a3b4aa30aaf9d38effffb951",
+        "/data/assets.js": "1adf8ebbea968cff8afa7dc84b63b242e9413fea598641e19872eaac4eea7e46",
+        "/data/combat-fixtures.js": "f17fc35fbd64c9da9e4f7b0cced1d14fc30afe2dc730a5f954c931c84b6abbc5",
+        "/data/asset-frames.js": "3f0ca3927584c50db7e4d12a674b81bb641a155ed86a96a15c921365e5b390fd",
+        "/data/ui.js": "3ee55b370c831cb0f42077a67da0c909a77d6789a6ab7c100487bd1f41a45dcb",
+        "/src/core/clock.js": "7bd2ee7ac40642732d3e881386f7714a9fe16094634f5485921857d171cadf68",
+        "/src/core/engine.js": "8c1a900e2e4e42a14e8b61478fdb15dc3591d7e2c11b06773c8a96e782592b70",
+        "/src/core/run-state.js": "dbc35561a025023e15c6adbe7c1eabba2b697f6b5bd6c660be848eaa9a8550c5",
+        "/src/game/stage-run.js": "49337a842590c2796a63699b11d91f3657444a01179c2fcc7f71bf30eda93404",
+        "/src/game/combat.js": "09e79f4de687c71ff8920a3622ac11461b32fecaf9ce6f435ab06da1e0767c14",
+        "/src/game/tutorial.js": "81b87ddb0559a9026f0df9b686a6efd801cc09624a71315bfa4d7440e2f113ef",
+        "/src/input/pc.js": "9ef84cfe2b1951d9b0911aec7d84e612f3214eadb3064b492cafc8628a755714",
+        "/src/input/touch.js": "4629c9e23e4b910f614d75b631b274fede0213fbd389b1abdeab2061798c3e87",
+        "/src/render/canvas.js": "8b672beea3a9f5d341c58fcc16783b65dde71ac7111026e0be55b0c526ed376a",
+        "/src/media/assets.js": "0eb80bf40839d839fb67f70e336dde5c8f856f7d93c2897bf3516ef8a07660cb",
+        "/src/media/audio.js": "bee7ebd8220af256fc519a110d4ab76484b2eb3d93ba5b8d624c9b11b132dce9",
+        "/src/render/layout.js": "dce5748dac535f0fd412ec7704e3147dd233d2519086a3d20ee82a0f4706c1ca",
+        "/src/storage/revision.js": "027b6790a5cc9989c481ff990ff35627310eca012010de06b41bacbd4b775996",
+        "/src/storage/saves.js": "bd3735307240c99f78a97084f4a57007bff8fd879b10ab6f0add2c7ec50816a7",
+        "/src/ui/result.js": "5e6774333b407eaff00af43aeb09c91955a1d7b7c9fdcb098eef19852abcfe8f",
+        "/src/ui/screens.js": "ecc07130796d39e2c23e440b242549dfc921601ec26cc2564867c716e58473d3",
+        "/src/ui/hud.js": "610cf8abd75cdc741ec7148e2e3a3142ad88638bd8baebba9c3f6568daedabcc",
+        "/src/core/collision.js": "676656f19aa3a503ecd4c5f239980423e657e41f3a07678eabba96257e8b311f",
+        "/src/core/determinism.js": "6e12988d6001ff065b76c7d48f3256da52b171f3178f8e55ae7e9d3ab48d0bad",
+        "/data/stages.js": "3e55f3866d9bad42940ae7d7cad29c3a19cd144b1320e6744701d901931c9caa",
+        "/src/game/player.js": "61d83f5839ea78a16ed0b2af2decec3686bbabcd7a4fdc50cc6efd64173da3e2",
+        "/src/game/stage-actors.js": "434eff8aeadffb6a337732d48f7cd616aea1e195dd1c92bfb782a7e32d02be18",
+        "/src/game/combat-rules.js": "74e18b775f7686dc1bc21fea0b768050928cd5f755211f3f6fa592f5cc128e54",
+        "/data/combat.js": "f8a03914d3c96dc1e99b9e8855956ff427c3d11248973b4ff26e6ab9b6ed09d6",
+        "/src/game/combat-collision.js": "a8335ef2fd373d2be4ba99c77f869b9bb2fec0e6cdab31abeb4c09fdaf0db6ba",
+        "/src/render/opening-depth.js": "4faca418bd4453bfb1dac9602e0543ca31627f3c146d44f3d08c20cee888b6f6",
+        "/src/game/weapons.js": "e39f7372126ac4a81d3c579ab00f92c9f9bcfddea186b8a842cc8c6dea854a65",
+        "/src/render/battle-art.js": "17abef215e160c23e7243ef1c85f051b69165caf4f0fb5dc8873fb23bad882b1"
+      },
+      "approach": [
+        {
+          "tick": 9016,
+          "stage": 1,
+          "range": 159
+        },
+        {
+          "tick": 20539,
+          "stage": 2,
+          "range": 153
+        }
+      ],
+      "corridor": [
+        {
+          "stage": 1,
+          "tick": 2820,
+          "local": 47,
+          "position": {
+            "x": 798.103515625,
+            "y": 195.275390625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2836,
+          "local": 47.266666666666666,
+          "position": {
+            "x": 739.447265625,
+            "y": 195.275390625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2851,
+          "local": 47.516666666666666,
+          "position": {
+            "x": 690.90234375,
+            "y": 210.826171875
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2866,
+          "local": 47.766666666666666,
+          "position": {
+            "x": 642.357421875,
+            "y": 226.376953125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2881,
+          "local": 48.016666666666666,
+          "position": {
+            "x": 597.03515625,
+            "y": 249.703125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2897,
+          "local": 48.28333333333333,
+          "position": {
+            "x": 545.8984375,
+            "y": 267.845703125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2912,
+          "local": 48.53333333333333,
+          "position": {
+            "x": 524.533203125,
+            "y": 278.212890625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2927,
+          "local": 48.78333333333333,
+          "position": {
+            "x": 524.533203125,
+            "y": 278.212890625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2942,
+          "local": 49.03333333333333,
+          "position": {
+            "x": 524.533203125,
+            "y": 274.546875
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2957,
+          "local": 49.28333333333333,
+          "position": {
+            "x": 511.57421875,
+            "y": 280.173828125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2974,
+          "local": 49.56666666666667,
+          "position": {
+            "x": 518.71875,
+            "y": 265.697265625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2989,
+          "local": 49.81666666666667,
+          "position": {
+            "x": 521.310546875,
+            "y": 270.4375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3010,
+          "local": 50.166666666666664,
+          "position": {
+            "x": 503.16796875,
+            "y": 255.9609375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3025,
+          "local": 50.416666666666664,
+          "position": {
+            "x": 503.16796875,
+            "y": 259.626953125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3040,
+          "local": 50.666666666666664,
+          "position": {
+            "x": 503.16796875,
+            "y": 259.626953125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3057,
+          "local": 50.95,
+          "position": {
+            "x": 503.16796875,
+            "y": 259.626953125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3072,
+          "local": 51.2,
+          "position": {
+            "x": 508.3515625,
+            "y": 264.810546875
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3087,
+          "local": 51.45,
+          "position": {
+            "x": 518.71875,
+            "y": 275.177734375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3102,
+          "local": 51.7,
+          "position": {
+            "x": 518.71875,
+            "y": 275.177734375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3119,
+          "local": 51.983333333333334,
+          "position": {
+            "x": 518.71875,
+            "y": 275.177734375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3134,
+          "local": 52.233333333333334,
+          "position": {
+            "x": 518.71875,
+            "y": 275.177734375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3150,
+          "local": 52.5,
+          "position": {
+            "x": 518.71875,
+            "y": 275.177734375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3165,
+          "local": 52.75,
+          "position": {
+            "x": 518.71875,
+            "y": 275.177734375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3180,
+          "local": 53,
+          "position": {
+            "x": 518.71875,
+            "y": 275.177734375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 14948,
+          "local": 58.03333333333333,
+          "position": {
+            "x": 41.9140625,
+            "y": 283.634765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 14963,
+          "local": 58.28333333333333,
+          "position": {
+            "x": 93.23828125,
+            "y": 279.96875
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 14978,
+          "local": 58.53333333333333,
+          "position": {
+            "x": 148.228515625,
+            "y": 279.96875
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 14994,
+          "local": 58.8,
+          "position": {
+            "x": 198.291015625,
+            "y": 300.703125
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15011,
+          "local": 59.083333333333336,
+          "position": {
+            "x": 252.01953125,
+            "y": 321.4375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15026,
+          "local": 59.333333333333336,
+          "position": {
+            "x": 297.341796875,
+            "y": 344.763671875
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15041,
+          "local": 59.583333333333336,
+          "position": {
+            "x": 345.88671875,
+            "y": 360.314453125
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15058,
+          "local": 59.86666666666667,
+          "position": {
+            "x": 399.615234375,
+            "y": 381.048828125
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15073,
+          "local": 60.11666666666667,
+          "position": {
+            "x": 444.9375,
+            "y": 404.375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15090,
+          "local": 60.4,
+          "position": {
+            "x": 498.666015625,
+            "y": 425.109375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15105,
+          "local": 60.65,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15120,
+          "local": 60.9,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15135,
+          "local": 61.15,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15150,
+          "local": 61.4,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15165,
+          "local": 61.65,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15180,
+          "local": 61.9,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15195,
+          "local": 62.15,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15210,
+          "local": 62.4,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15225,
+          "local": 62.65,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15240,
+          "local": 62.9,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15255,
+          "local": 63.15,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15270,
+          "local": 63.4,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15285,
+          "local": 63.65,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15300,
+          "local": 63.9,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15316,
+          "local": 64.16666666666667,
+          "position": {
+            "x": 520.03125,
+            "y": 435.4765625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15331,
+          "local": 64.41666666666667,
+          "position": {
+            "x": 520.03125,
+            "y": 442.80859375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15348,
+          "local": 64.7,
+          "position": {
+            "x": 525.21484375,
+            "y": 455.955078125
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15363,
+          "local": 64.95,
+          "position": {
+            "x": 535.58203125,
+            "y": 485.9140625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15378,
+          "local": 65.2,
+          "position": {
+            "x": 522.623046875,
+            "y": 480.287109375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15393,
+          "local": 65.45,
+          "position": {
+            "x": 514.84765625,
+            "y": 509.171875
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15408,
+          "local": 65.7,
+          "position": {
+            "x": 514.84765625,
+            "y": 520.169921875
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15423,
+          "local": 65.95,
+          "position": {
+            "x": 499.296875,
+            "y": 504.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15440,
+          "local": 66.23333333333333,
+          "position": {
+            "x": 483.74609375,
+            "y": 489.068359375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15457,
+          "local": 66.51666666666667,
+          "position": {
+            "x": 483.74609375,
+            "y": 489.068359375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15472,
+          "local": 66.76666666666667,
+          "position": {
+            "x": 478.5625,
+            "y": 505.880859375
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15489,
+          "local": 67.05,
+          "position": {
+            "x": 470.787109375,
+            "y": 509.103515625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15504,
+          "local": 67.3,
+          "position": {
+            "x": 478.119140625,
+            "y": 509.103515625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15519,
+          "local": 67.55,
+          "position": {
+            "x": 457.828125,
+            "y": 507.142578125
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15534,
+          "local": 67.8,
+          "position": {
+            "x": 439.685546875,
+            "y": 467.00390625
+          },
+          "target": {
+            "x": 520,
+            "y": 435
+          },
+          "hits": 0,
+          "bomb": false
+        }
+      ],
+      "assessmentPause": {
+        "first": {
+          "tick": 11466,
+          "transfer": 25,
+          "score": 339750,
+          "hash": "fc94c135",
+          "reasons": [
+            "manual"
+          ],
+          "grade": "第1面評価　銀の風読み"
+        },
+        "second": {
+          "tick": 11466,
+          "transfer": 25,
+          "score": 339750,
+          "hash": "fc94c135",
+          "reasons": [
+            "manual"
+          ],
+          "grade": "第1面評価　銀の風読み"
+        },
+        "wallWaitMs": 260
+      },
+      "checkpoints": [
+        {
+          "tick": 0,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.00",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 144,
+            "y": 270
+          },
+          "hash": "d4f347a5"
+        },
+        {
+          "tick": 600,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 600,
+          "score": 1818,
+          "life": 4,
+          "hits": 0,
+          "kills": 5,
+          "rate": "2.00",
+          "ene": 20,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 335.025390625,
+            "y": 273.5234375
+          },
+          "hash": "932a4abe"
+        },
+        {
+          "tick": 1200,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 1200,
+          "score": 2318,
+          "life": 4,
+          "hits": 0,
+          "kills": 5,
+          "rate": "3.00",
+          "ene": 20,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 421.71484375,
+            "y": 415.44140625
+          },
+          "hash": "8361c871"
+        },
+        {
+          "tick": 1800,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 1800,
+          "score": 4553,
+          "life": 4,
+          "hits": 0,
+          "kills": 8,
+          "rate": "4.00",
+          "ene": 38,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 842.232421875,
+            "y": 386.931640625
+          },
+          "hash": "8ad79736"
+        },
+        {
+          "tick": 2400,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 2400,
+          "score": 7240,
+          "life": 4,
+          "hits": 0,
+          "kills": 11,
+          "rate": "5.00",
+          "ene": 56,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 475.033203125,
+            "y": 177.1328125
+          },
+          "hash": "d7b66907"
+        },
+        {
+          "tick": 3001,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 3001,
+          "score": 8355,
+          "life": 4,
+          "hits": 0,
+          "kills": 13,
+          "rate": "6.00",
+          "ene": 69,
+          "levels": {
+            "F": 1,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 516.126953125,
+            "y": 268.919921875
+          },
+          "hash": "0e8734b5"
+        },
+        {
+          "tick": 3601,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 3601,
+          "score": 12881,
+          "life": 4,
+          "hits": 0,
+          "kills": 17,
+          "rate": "7.00",
+          "ene": 107,
+          "levels": {
+            "F": 1,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 838.29296875,
+            "y": 404.75
+          },
+          "hash": "9c317432"
+        },
+        {
+          "tick": 4200,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 4200,
+          "score": 23733,
+          "life": 4,
+          "hits": 0,
+          "kills": 22,
+          "rate": "11.63",
+          "ene": 149,
+          "levels": {
+            "F": 1,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 831.28515625,
+            "y": 312.126953125
+          },
+          "hash": "7b3dd6b8"
+        },
+        {
+          "tick": 4801,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 4801,
+          "score": 35835,
+          "life": 4,
+          "hits": 0,
+          "kills": 24,
+          "rate": "12.63",
+          "ene": 175,
+          "levels": {
+            "F": 2,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 534.115234375,
+            "y": 300.310546875
+          },
+          "hash": "7cc9a2e9"
+        },
+        {
+          "tick": 5401,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 5401,
+          "score": 52343,
+          "life": 4,
+          "hits": 0,
+          "kills": 27,
+          "rate": "13.63",
+          "ene": 213,
+          "levels": {
+            "F": 2,
+            "R": 2,
+            "V": 3
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 374.685546875,
+            "y": 342.529296875
+          },
+          "hash": "cdb8dc8a"
+        },
+        {
+          "tick": 6001,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 6001,
+          "score": 52983,
+          "life": 4,
+          "hits": 0,
+          "kills": 28,
+          "rate": "14.63",
+          "ene": 221,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 798.5625,
+            "y": 250.3671875
+          },
+          "hash": "a15e1d2b"
+        },
+        {
+          "tick": 6601,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 6601,
+          "score": 74607,
+          "life": 4,
+          "hits": 0,
+          "kills": 30,
+          "rate": "15.63",
+          "ene": 253,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hp": null,
+          "position": {
+            "x": 216.091796875,
+            "y": 174.693359375
+          },
+          "hash": "9cf6113b"
+        },
+        {
+          "tick": 7201,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 7201,
+          "score": 95330,
+          "life": 4,
+          "hits": 0,
+          "kills": 36,
+          "rate": "20.33",
+          "ene": 210,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hp": null,
+          "position": {
+            "x": 505.5703125,
+            "y": 296.439453125
+          },
+          "hash": "32d31c7a"
+        },
+        {
+          "tick": 7801,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 7801,
+          "score": 145436,
+          "life": 4,
+          "hits": 0,
+          "kills": 39,
+          "rate": "21.33",
+          "ene": 164,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 3,
+          "hp": null,
+          "position": {
+            "x": 326.53125,
+            "y": 276.455078125
+          },
+          "hash": "b420071b"
+        },
+        {
+          "tick": 8402,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 8402,
+          "score": 214198,
+          "life": 4,
+          "hits": 0,
+          "kills": 42,
+          "rate": "26.03",
+          "ene": 220,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 3,
+          "hp": null,
+          "position": {
+            "x": 717.17578125,
+            "y": 204.515625
+          },
+          "hash": "3793c79c"
+        },
+        {
+          "tick": 9002,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 2,
+          "score": 231629,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "27.03",
+          "ene": 152,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": 780,
+          "position": {
+            "x": 559.724609375,
+            "y": 276.8984375
+          },
+          "hash": "61c1cdac"
+        },
+        {
+          "tick": 9601,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 601,
+          "score": 231629,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "27.03",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": 568,
+          "position": {
+            "x": 523.55859375,
+            "y": 424.919921875
+          },
+          "hash": "7ad0f906"
+        },
+        {
+          "tick": 10202,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 1202,
+          "score": 231629,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "27.03",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": 343,
+          "position": {
+            "x": 198.783203125,
+            "y": 233.537109375
+          },
+          "hash": "d2ebbc65"
+        },
+        {
+          "tick": 10801,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 1801,
+          "score": 231629,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "27.03",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": 183,
+          "position": {
+            "x": 483.658203125,
+            "y": 307.0625
+          },
+          "hash": "1848bf7d"
+        },
+        {
+          "tick": 11401,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 2401,
+          "score": 231629,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "27.03",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": 23,
+          "position": {
+            "x": 549.33984375,
+            "y": 351.021484375
+          },
+          "hash": "8ff3237f"
+        },
+        {
+          "tick": 11466,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 2466,
+          "score": 339750,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "27.03",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": 0,
+          "position": {
+            "x": 528.60546875,
+            "y": 173.53515625
+          },
+          "hash": "28d26b75"
+        },
+        {
+          "tick": 11466,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 0,
+          "score": 339750,
+          "life": 4,
+          "hits": 0,
+          "kills": 46,
+          "rate": "27.03",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": null,
+          "position": {
+            "x": 144,
+            "y": 270
+          },
+          "hash": "2cc46020"
+        },
+        {
+          "tick": 12000,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 534,
+          "score": 351837,
+          "life": 4,
+          "hits": 0,
+          "kills": 52,
+          "rate": "27.92",
+          "ene": 218,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": null,
+          "position": {
+            "x": 803.900390625,
+            "y": 327.513671875
+          },
+          "hash": "90b3c823"
+        },
+        {
+          "tick": 12600,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 1134,
+          "score": 394528,
+          "life": 4,
+          "hits": 0,
+          "kills": 60,
+          "rate": "28.92",
+          "ene": 177,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 6,
+          "hp": null,
+          "position": {
+            "x": 312.875,
+            "y": 146.974609375
+          },
+          "hash": "7f30cb59"
+        },
+        {
+          "tick": 13201,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 1735,
+          "score": 409261,
+          "life": 4,
+          "hits": 0,
+          "kills": 65,
+          "rate": "32.00",
+          "ene": 209,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 6,
+          "hp": null,
+          "position": {
+            "x": 223.134765625,
+            "y": 195.775390625
+          },
+          "hash": "9681e792"
+        },
+        {
+          "tick": 13801,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 2335,
+          "score": 483361,
+          "life": 4,
+          "hits": 0,
+          "kills": 70,
+          "rate": "32.00",
+          "ene": 164,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 7,
+          "hp": null,
+          "position": {
+            "x": 464.8359375,
+            "y": 155.330078125
+          },
+          "hash": "14f8ea63"
+        },
+        {
+          "tick": 14402,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 2936,
+          "score": 564181,
+          "life": 4,
+          "hits": 0,
+          "kills": 75,
+          "rate": "32.00",
+          "ene": 161,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 8,
+          "hp": null,
+          "position": {
+            "x": 552.12109375,
+            "y": 157.546875
+          },
+          "hash": "1883bf1e"
+        },
+        {
+          "tick": 15002,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 3536,
+          "score": 585661,
+          "life": 4,
+          "hits": 0,
+          "kills": 78,
+          "rate": "32.00",
+          "ene": 185,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 8,
+          "hp": null,
+          "position": {
+            "x": 224.396484375,
+            "y": 308.478515625
+          },
+          "hash": "1a61f34a"
+        },
+        {
+          "tick": 15600,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 4134,
+          "score": 586481,
+          "life": 4,
+          "hits": 0,
+          "kills": 79,
+          "rate": "32.00",
+          "ene": 193,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 8,
+          "hp": null,
+          "position": {
+            "x": 439.685546875,
+            "y": 467.00390625
+          },
+          "hash": "ce4bd613"
+        },
+        {
+          "tick": 16200,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 4734,
+          "score": 676581,
+          "life": 4,
+          "hits": 0,
+          "kills": 81,
+          "rate": "32.00",
+          "ene": 141,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 9,
+          "hp": null,
+          "position": {
+            "x": 271.1171875,
+            "y": 459.859375
+          },
+          "hash": "372fd04f"
+        },
+        {
+          "tick": 16802,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 5336,
+          "score": 754201,
+          "life": 4,
+          "hits": 0,
+          "kills": 86,
+          "rate": "32.00",
+          "ene": 205,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 9,
+          "hp": null,
+          "position": {
+            "x": 825.673828125,
+            "y": 306.7734375
+          },
+          "hash": "8a0c6122"
+        },
+        {
+          "tick": 17402,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 5936,
+          "score": 771841,
+          "life": 4,
+          "hits": 0,
+          "kills": 91,
+          "rate": "32.00",
+          "ene": 231,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 9,
+          "hp": null,
+          "position": {
+            "x": 487.6328125,
+            "y": 142.5703125
+          },
+          "hash": "5b8226ee"
+        },
+        {
+          "tick": 18001,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 6535,
+          "score": 796661,
+          "life": 4,
+          "hits": 0,
+          "kills": 96,
+          "rate": "32.00",
+          "ene": 269,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 9,
+          "hp": null,
+          "position": {
+            "x": 611.783203125,
+            "y": 329.400390625
+          },
+          "hash": "fef5a065"
+        },
+        {
+          "tick": 18601,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 7135,
+          "score": 879401,
+          "life": 4,
+          "hits": 0,
+          "kills": 101,
+          "rate": "32.00",
+          "ene": 269,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 10,
+          "hp": null,
+          "position": {
+            "x": 545.640625,
+            "y": 248.236328125
+          },
+          "hash": "eb357171"
+        },
+        {
+          "tick": 19200,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 7734,
+          "score": 969501,
+          "life": 4,
+          "hits": 0,
+          "kills": 104,
+          "rate": "32.00",
+          "ene": 227,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 11,
+          "hp": null,
+          "position": {
+            "x": 370.984375,
+            "y": 145.912109375
+          },
+          "hash": "ac439bb7"
+        },
+        {
+          "tick": 19800,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 8334,
+          "score": 1105221,
+          "life": 4,
+          "hits": 0,
+          "kills": 108,
+          "rate": "32.00",
+          "ene": 200,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 13,
+          "hp": null,
+          "position": {
+            "x": 487.666015625,
+            "y": 325.546875
+          },
+          "hash": "6f1c2d8d"
+        },
+        {
+          "tick": 20400,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 8934,
+          "score": 1169721,
+          "life": 4,
+          "hits": 0,
+          "kills": 116,
+          "rate": "32.00",
+          "ene": 172,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 14,
+          "hp": null,
+          "position": {
+            "x": 246.271484375,
+            "y": 397.65625
+          },
+          "hash": "eccef391"
+        },
+        {
+          "tick": 20466,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 1169721,
+          "life": 4,
+          "hits": 0,
+          "kills": 116,
+          "rate": "32.00",
+          "ene": 172,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 14,
+          "hp": null,
+          "position": {
+            "x": 452.779296875,
+            "y": 312.126953125
+          },
+          "hash": "9c711a45"
+        },
+        {
+          "tick": 21000,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 534,
+          "score": 1169721,
+          "life": 3,
+          "hits": 1,
+          "kills": 116,
+          "rate": "16.00",
+          "ene": 72,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 15,
+          "hp": 969,
+          "position": {
+            "x": 510.736328125,
+            "y": 133.4296875
+          },
+          "hash": "9088fdaf"
+        },
+        {
+          "tick": 21602,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 1136,
+          "score": 1169721,
+          "life": 3,
+          "hits": 1,
+          "kills": 116,
+          "rate": "16.00",
+          "ene": 72,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 15,
+          "hp": 318,
+          "position": {
+            "x": 531.02734375,
+            "y": 258.5
+          },
+          "hash": "d0286edd"
+        },
+        {
+          "tick": 21879,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1413,
+          "score": 1329721,
+          "life": 3,
+          "hits": 1,
+          "kills": 116,
+          "rate": "16.00",
+          "ene": 72,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 15,
+          "hp": 0,
+          "position": {
+            "x": 376.287109375,
+            "y": 319.16796875
+          },
+          "hash": "0c5341ee"
+        }
+      ]
+    },
+    {
+      "id": "chrome-final",
+      "version": "step07-fidelity-r3e-1",
+      "inputFile": "play-chrome-final.json.gz",
+      "inputSHA256": "072ff50f1a606e34dff556f0aff852fb2225216f23c9c62d6bb07da9dfc71a6d",
+      "fileSHA256": "3a7345c2e99086b78ea13d060884cb448e312090ad64d4081a74e65a976b7ba5",
+      "spans": 2318,
+      "events": {
+        "file": "play-chrome-final-events.json.gz",
+        "rawSHA256": "70ec7bf1218b5b8e10383dd75ecec58751aea41036588a503553dbc3c3ffe969",
+        "gzipSHA256": "175cdb7a195eb8a37a9a53c98ba5de4d543ef29e7517bd07b3072f8387d9cd36",
+        "passageProjection": {
+          "1": {
+            "name": "上下の対",
+            "ticks": 89,
+            "insideBand": 0,
+            "minimumMarginPx": 45.05703125000001,
+            "actualHits": 0,
+            "bombTicks": 0,
+            "firstTick": 2943,
+            "lastTick": 3031
+          },
+          "2": {
+            "name": "中央の連続壁",
+            "ticks": 333,
+            "insideBand": 0,
+            "minimumMarginPx": 35.835546875000006,
+            "actualHits": 0,
+            "bombTicks": 89,
+            "firstTick": 3657,
+            "lastTick": 3989
+          }
+        },
+        "eventCount": 3874,
+        "sampleCount": 375,
+        "peakPlayerSpeedPxPerSecond": 219.9609375,
+        "ratePickups": [
+          {
+            "tick": 3553,
+            "stage": 1,
+            "kind": "RATE",
+            "x": 909.6015625,
+            "y": 393.318359375,
+            "rateBefore": 77309,
+            "rateAfter": 100374
+          },
+          {
+            "tick": 6928,
+            "stage": 1,
+            "kind": "RATE",
+            "x": 903.197265625,
+            "y": 305.5546875,
+            "rateBefore": 164131,
+            "rateAfter": 187089
+          },
+          {
+            "tick": 8267,
+            "stage": 1,
+            "kind": "RATE",
+            "x": 884.884765625,
+            "y": 109.626953125,
+            "rateBefore": 192000,
+            "rateAfter": 192000
+          },
+          {
+            "tick": 13071,
+            "stage": 2,
+            "kind": "RATE",
+            "x": 912.65234375,
+            "y": 453.744140625,
+            "rateBefore": 124409,
+            "rateAfter": 147544
+          },
+          {
+            "tick": 16972,
+            "stage": 2,
+            "kind": "RATE",
+            "x": 908.076171875,
+            "y": 254.125,
+            "rateBefore": 192000,
+            "rateAfter": 192000
+          }
+        ]
+      },
+      "screens": [
+        {
+          "name": "opening-depth",
+          "file": "play-chrome-final-opening-depth.png",
+          "sha256": "287800cbcc2e42d2cd274ac805a90e1cf57f45ad49ecbb32957ec78cd97afc76",
+          "capture": {
+            "beforeTick": 197,
+            "afterTick": 204,
+            "visibleActors": [],
+            "position": {
+              "x": 782.72265625,
+              "y": 148.185546875
+            }
+          }
+        },
+        {
+          "name": "opening-lower",
+          "file": "play-chrome-final-opening-lower.png",
+          "sha256": "8d7bf76e7d866736f0672387324da2f8ef4256bd355082278b51362ccbeeb18f",
+          "capture": {
+            "beforeTick": 377,
+            "afterTick": 383,
+            "visibleActors": [
+              {
+                "id": "1-1-3",
+                "x": 26.666666666665748,
+                "y": 144
+              },
+              {
+                "id": "1-1-4",
+                "x": 101.33333333333243,
+                "y": 144
+              },
+              {
+                "id": "1-1-5",
+                "x": 175.99999999999912,
+                "y": 144
+              },
+              {
+                "id": "1-lower-row-0",
+                "x": 750.9333333333325,
+                "y": 461
+              },
+              {
+                "id": "1-lower-row-1",
+                "x": 825.5999999999995,
+                "y": 461
+              },
+              {
+                "id": "1-lower-row-2",
+                "x": 900.2666666666664,
+                "y": 461
+              }
+            ],
+            "position": {
+              "x": 523.06640625,
+              "y": 127.95703125
+            }
+          }
+        },
+        {
+          "name": "opening-middle",
+          "file": "play-chrome-final-opening-middle.png",
+          "sha256": "ddb645ec20f9c8af2c3b3da95aece31b324087dd11149f7b0ff65b2a16356697",
+          "capture": {
+            "beforeTick": 509,
+            "afterTick": 515,
+            "visibleActors": [
+              {
+                "id": "1-lower-row-3",
+                "x": -10.666666666667588,
+                "y": 461
+              },
+              {
+                "id": "1-lower-row-4",
+                "x": 63.99999999999909,
+                "y": 461
+              },
+              {
+                "id": "1-lower-row-5",
+                "x": 138.66666666666578,
+                "y": 461
+              },
+              {
+                "id": "1-middle-row-0",
+                "x": 661.3333333333321,
+                "y": 204
+              },
+              {
+                "id": "1-middle-row-1",
+                "x": 735.9999999999991,
+                "y": 204
+              },
+              {
+                "id": "1-middle-row-2",
+                "x": 810.6666666666661,
+                "y": 204
+              },
+              {
+                "id": "1-middle-row-3",
+                "x": 885.333333333333,
+                "y": 204
+              },
+              {
+                "id": "1-middle-row-4",
+                "x": 960,
+                "y": 204
+              }
+            ],
+            "position": {
+              "x": 350.951171875,
+              "y": 400.828125
+            }
+          }
+        },
+        {
+          "name": "assessment",
+          "file": "play-chrome-final-assessment.png",
+          "sha256": "e0fd7f682af28edbb07fa034c1c8c463f9b62ff133c0defa9769d2f54028c4d2",
+          "capture": {
+            "tick": 11676,
+            "transfer": 10,
+            "stage": {
+              "stage": 1,
+              "name": "天空の魔法庭園",
+              "phase": "transition",
+              "phaseTick": 2676,
+              "phaseStart": 9000,
+              "maxRate": 192000,
+              "visited": [
+                true,
+                false
+              ],
+              "cleared": [
+                true,
+                false
+              ],
+              "transfer": 10,
+              "transferTicks": 180,
+              "cursor": 117,
+              "seed": 1196896513,
+              "boss": {
+                "name": "骸翼の魔導騎士",
+                "hp": 0,
+                "maxHp": 780,
+                "phase": 3
+              },
+              "warnings": []
+            },
+            "hud": "LIFE 3\nRATE 16.00\nENE 17%\nSCORE 391,707\nF2 R3 V3\n第1面　天空の魔法庭園\n被弾 1\n第2面進出　第1面評価　流星の航路士"
+          }
+        },
+        {
+          "name": "passage-1",
+          "file": "play-chrome-final-passage-1.png",
+          "sha256": "ad98de6032484d831d665244ad34c3a8a7373900325737651eeba2c5a2cf15fc",
+          "capture": {
+            "tick": 3000,
+            "stageTick": 3000,
+            "position": {
+              "x": 519.673828125,
+              "y": 266.45703125
+            },
+            "settings": {
+              "stage": 1,
+              "from": 47,
+              "to": 53,
+              "capture": 50,
+              "x": 520,
+              "y": 280
+            }
+          }
+        },
+        {
+          "name": "passage-2",
+          "file": "play-chrome-final-passage-2.png",
+          "sha256": "7259b8d4b9f372d6424a1208a81c8503ad5c2e69da200a24369cae16020da9b4",
+          "capture": {
+            "tick": 15518,
+            "stageTick": 3842,
+            "position": {
+              "x": 523.05859375,
+              "y": 145.064453125
+            },
+            "settings": {
+              "stage": 2,
+              "from": 58,
+              "to": 68,
+              "capture": 64,
+              "x": 520,
+              "y": 145
+            }
+          }
+        },
+        {
+          "name": "result",
+          "file": "play-chrome-final-result.png",
+          "sha256": "fdb7dadb818a026916fd9b2572dc8ea6115a58d0c90f01d62fee4cc34d11346a",
+          "capture": null
+        }
+      ],
+      "trace": {
+        "samples": 22431,
+        "states": "2b50c37735cf3e8ed60df9b739c9d6e69bacc6f9eccfdc1f54c3cb4c023317ef",
+        "decisions": "d838211b8169561095265ba64afc5ed70d1f4cc9ef0963fb72d4e858206319cd",
+        "boundaries": [
+          [
+            0,
+            0,
+            1,
+            "road",
+            0,
+            0
+          ],
+          [
+            9000,
+            9000,
+            1,
+            "boss",
+            327707,
+            0
+          ],
+          [
+            11676,
+            11676,
+            1,
+            "transition",
+            391707,
+            1
+          ],
+          [
+            11856,
+            11676,
+            2,
+            "road",
+            391707,
+            1
+          ],
+          [
+            20856,
+            20676,
+            2,
+            "boss",
+            1244095,
+            1
+          ],
+          [
+            22430,
+            22250,
+            2,
+            "result",
+            1404095,
+            2
+          ]
+        ],
+        "result": {
+          "tick": 22250,
+          "reason": "all-clear",
+          "score": 1404095,
+          "stage": 2,
+          "visited": [
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true
+          ],
+          "maxRate": 192000
+        },
+        "events": 3874,
+        "last": "c5c853b0"
+      },
+      "recomputed": {
+        "hash": "c5c853b0",
+        "reason": "all-clear",
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "eventCount": 3874,
+        "final": {
+          "tick": 22250,
+          "score": 1404095,
+          "enemyScore": 1158295,
+          "bossScore": 224000,
+          "bonuses": {
+            "noMiss": 9000,
+            "noDamage": 5400,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 400
+          },
+          "hits": 2,
+          "kills": 109,
+          "ene": 48,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "rate": "16.00",
+          "maxRateUnits": 192000,
+          "life": 2,
+          "bombs": 14
+        },
+        "opening": {
+          "1-road": {
+            "tick": 600,
+            "score": 500,
+            "enemyScore": 0,
+            "bossScore": 0,
+            "bonuses": {
+              "noMiss": 500,
+              "noDamage": 0,
+              "rank": 0,
+              "quick": 0,
+              "eneMax": 0
+            },
+            "hits": 0,
+            "kills": 0,
+            "ene": 0,
+            "levels": {
+              "F": 1,
+              "R": 1,
+              "V": 1
+            },
+            "rate": "3.30",
+            "maxRateUnits": 19800,
+            "life": 4,
+            "bombs": 0
+          },
+          "2-road": {
+            "tick": 12276,
+            "score": 392007,
+            "enemyScore": 311507,
+            "bossScore": 64000,
+            "bonuses": {
+              "noMiss": 9000,
+              "noDamage": 300,
+              "rank": 7000,
+              "quick": 0,
+              "eneMax": 200
+            },
+            "hits": 1,
+            "kills": 37,
+            "ene": 52,
+            "levels": {
+              "F": 2,
+              "R": 3,
+              "V": 3
+            },
+            "rate": "18.30",
+            "maxRateUnits": 192000,
+            "life": 3,
+            "bombs": 4
+          }
+        },
+        "routes": {
+          "1-road": {
+            "ticks": 9000,
+            "attackTicks": {
+              "0": 6162,
+              "1": 1661,
+              "2": 211,
+              "4": 966
+            },
+            "fire": {
+              "F1": 84,
+              "R1": 16,
+              "V1": 1,
+              "V2": 1,
+              "R2": 40,
+              "F2": 109,
+              "V3": 21,
+              "R3": 48
+            },
+            "damage": {
+              "R1": 26,
+              "F1": 208,
+              "R2": 280,
+              "F2": 478,
+              "V3": 66,
+              "R3": 350,
+              "bomb": 106
+            },
+            "pickups": {
+              "V": 2,
+              "R": 2,
+              "RATE": 3,
+              "F": 1,
+              "ENE": 1
+            },
+            "firstFire": 604,
+            "firstKill": 1802,
+            "bombs": 3,
+            "attackTicksInBomb": 0,
+            "fireInBomb": {},
+            "rear3BossHitsInBomb": 0,
+            "rear3BossDamageInBomb": 0,
+            "sameBombRear3BossHits": 0,
+            "sameBombRear3BossDamage": 0,
+            "firstSameBombRear3BossHit": null,
+            "hitsBySource": {},
+            "bonusEvents": {
+              "noMiss": 9000,
+              "rank": 7000,
+              "eneMax": 200
+            },
+            "kills": 37,
+            "minimumBossRangeWithRear3InBomb": null,
+            "end": {
+              "tick": 9000,
+              "score": 327707,
+              "enemyScore": 311507,
+              "bossScore": 0,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 200
+              },
+              "hits": 0,
+              "kills": 37,
+              "ene": 152,
+              "levels": {
+                "F": 2,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "32.00",
+              "maxRateUnits": 192000,
+              "life": 4,
+              "bombs": 3
+            }
+          },
+          "1-boss": {
+            "ticks": 2676,
+            "attackTicks": {
+              "0": 4,
+              "1": 2583,
+              "4": 89
+            },
+            "fire": {
+              "F2": 259,
+              "R3": 11
+            },
+            "damage": {
+              "R3": 80,
+              "bomb": 30,
+              "F2": 670
+            },
+            "pickups": {},
+            "firstFire": 9005,
+            "firstKill": 11676,
+            "bombs": 1,
+            "attackTicksInBomb": 150,
+            "fireInBomb": {
+              "F2": 6,
+              "R3": 11
+            },
+            "rear3BossHitsInBomb": 18,
+            "rear3BossDamageInBomb": 80,
+            "sameBombRear3BossHits": 18,
+            "sameBombRear3BossDamage": 80,
+            "firstSameBombRear3BossHit": {
+              "bombStart": 9020,
+              "firedAt": 9065,
+              "hitAt": 9065,
+              "volleyId": 2504,
+              "bossId": 2469,
+              "damage": 6
+            },
+            "hitsBySource": {
+              "contact": 1
+            },
+            "bonusEvents": {},
+            "kills": 1,
+            "minimumBossRangeWithRear3InBomb": 17,
+            "end": {
+              "tick": 11676,
+              "score": 391707,
+              "enemyScore": 311507,
+              "bossScore": 64000,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 0,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 200
+              },
+              "hits": 1,
+              "kills": 37,
+              "ene": 52,
+              "levels": {
+                "F": 2,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "16.00",
+              "maxRateUnits": 192000,
+              "life": 3,
+              "bombs": 4
+            }
+          },
+          "2-road": {
+            "ticks": 9000,
+            "attackTicks": {
+              "0": 5999,
+              "1": 1481,
+              "2": 278,
+              "4": 1242
+            },
+            "fire": {
+              "F2": 55,
+              "R3": 165,
+              "V3": 28,
+              "F3": 171
+            },
+            "damage": {
+              "F2": 192,
+              "R3": 1038,
+              "bomb": 1075,
+              "V3": 108,
+              "F3": 885
+            },
+            "pickups": {
+              "ENE": 2,
+              "RATE": 2,
+              "V": 1,
+              "F": 1,
+              "R": 1
+            },
+            "firstFire": 12279,
+            "firstKill": 12285,
+            "bombs": 9,
+            "attackTicksInBomb": 308,
+            "fireInBomb": {
+              "F2": 5,
+              "V3": 2,
+              "R3": 20,
+              "F3": 16
+            },
+            "rear3BossHitsInBomb": 0,
+            "rear3BossDamageInBomb": 0,
+            "sameBombRear3BossHits": 0,
+            "sameBombRear3BossDamage": 0,
+            "firstSameBombRear3BossHit": null,
+            "hitsBySource": {},
+            "bonusEvents": {
+              "noDamage": 5400,
+              "eneMax": 200
+            },
+            "kills": 72,
+            "minimumBossRangeWithRear3InBomb": null,
+            "end": {
+              "tick": 20676,
+              "score": 1244095,
+              "enemyScore": 1158295,
+              "bossScore": 64000,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 400
+              },
+              "hits": 1,
+              "kills": 109,
+              "ene": 148,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "32.00",
+              "maxRateUnits": 192000,
+              "life": 3,
+              "bombs": 13
+            }
+          },
+          "2-boss": {
+            "ticks": 1574,
+            "attackTicks": {
+              "0": 5,
+              "1": 1486,
+              "4": 83
+            },
+            "fire": {
+              "F3": 248,
+              "R3": 11
+            },
+            "damage": {
+              "F3": 1372,
+              "bomb": 40,
+              "R3": 88
+            },
+            "pickups": {},
+            "firstFire": 20680,
+            "firstKill": 22250,
+            "bombs": 1,
+            "attackTicksInBomb": 148,
+            "fireInBomb": {
+              "F3": 11,
+              "R3": 11
+            },
+            "rear3BossHitsInBomb": 22,
+            "rear3BossDamageInBomb": 88,
+            "sameBombRear3BossHits": 22,
+            "sameBombRear3BossDamage": 88,
+            "firstSameBombRear3BossHit": {
+              "bombStart": 20710,
+              "firedAt": 20770,
+              "hitAt": 20770,
+              "volleyId": 7173,
+              "bossId": 7132,
+              "damage": 6
+            },
+            "hitsBySource": {
+              "contact": 1
+            },
+            "bonusEvents": {},
+            "kills": 1,
+            "minimumBossRangeWithRear3InBomb": 21,
+            "end": {
+              "tick": 22250,
+              "score": 1404095,
+              "enemyScore": 1158295,
+              "bossScore": 224000,
+              "bonuses": {
+                "noMiss": 9000,
+                "noDamage": 5400,
+                "rank": 7000,
+                "quick": 0,
+                "eneMax": 400
+              },
+              "hits": 2,
+              "kills": 109,
+              "ene": 48,
+              "levels": {
+                "F": 3,
+                "R": 3,
+                "V": 3
+              },
+              "rate": "16.00",
+              "maxRateUnits": 192000,
+              "life": 2,
+              "bombs": 14
+            }
+          }
+        }
+      },
+      "browser": {
+        "brand": "chrome",
+        "version": "Chrome/158.0.8127.108",
+        "started": "2026-12-06T02:18:34.251Z",
+        "ended": "2026-12-06T02:24:48.338Z",
+        "wallMs": 374087,
+        "polls": 7464,
+        "maxReadGap": 10,
+        "record": {
+          "stageTwo": true,
+          "rows": 1,
+          "score": 1404095
+        },
+        "clock": {
+          "droppedMs": 0,
+          "cappedFrames": 0,
+          "remainder": 0
+        },
+        "frameSample": {
+          "firstTick": 4800,
+          "lastTick": 5400,
+          "count": 600,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.9,
+          "over25": 0
+        },
+        "media": {
+          "art": {
+            "state": "ready",
+            "bytes": 15517696,
+            "version": "step07-visual-1"
+          },
+          "particles": 29,
+          "peakParticles": 63,
+          "defeat": {
+            "id": "B02",
+            "phase": "result",
+            "x": 781.7172942406178,
+            "y": 147.34152255572693,
+            "frame": 1
+          },
+          "audio": {
+            "cues": 1393,
+            "started": 1393,
+            "dropped": 0,
+            "duplicates": 0,
+            "peakVoices": 4,
+            "switches": 4,
+            "decodedPeak": 22048176,
+            "tracks": 0,
+            "voices": 2,
+            "buffers": 12,
+            "playing": false,
+            "context": "running",
+            "failed": false,
+            "buses": {
+              "music": 0.3499999940395355,
+              "effects": 0.5
+            },
+            "gains": {
+              "music": 0.35,
+              "effects": 0.5,
+              "muteMusic": false,
+              "muteEffects": false
+            },
+            "musicLoop": 0,
+            "trackSeconds": 0
+          },
+          "reduced": false,
+          "glow": true
+        },
+        "resumes": [],
+        "score": 1404095,
+        "tick": 22250,
+        "hash": "c5c853b0"
+      },
+      "sourceSHA256": {
+        "/index.html": "9ce09b1ef41ce1d144d37bf8d243061b6e9ff4a2ef0f6e29821461abb0bcbc94",
+        "/styles/engine.css": "938d7799b4ba007dd29cefbb183b74d359194b1c085fd3c034cd353bbeeecb5b",
+        "/styles/winter-ui.css": "8d3178cfb55b1081f0e36b97c90e26589075f329e237986ad39999e185466d55",
+        "/src/main.js": "ae1977ae2ab9db6befa3c76e79fd9439837ac3bfb340ae0a33882d0bcc25bd97",
+        "/data/engine.js": "a9625930fb75b83428b43182c07f96920fd87ce4a3b4aa30aaf9d38effffb951",
+        "/data/combat-fixtures.js": "f17fc35fbd64c9da9e4f7b0cced1d14fc30afe2dc730a5f954c931c84b6abbc5",
+        "/data/asset-frames.js": "3f0ca3927584c50db7e4d12a674b81bb641a155ed86a96a15c921365e5b390fd",
+        "/data/assets.js": "1adf8ebbea968cff8afa7dc84b63b242e9413fea598641e19872eaac4eea7e46",
+        "/src/core/clock.js": "7bd2ee7ac40642732d3e881386f7714a9fe16094634f5485921857d171cadf68",
+        "/src/core/run-state.js": "dbc35561a025023e15c6adbe7c1eabba2b697f6b5bd6c660be848eaa9a8550c5",
+        "/data/ui.js": "3ee55b370c831cb0f42077a67da0c909a77d6789a6ab7c100487bd1f41a45dcb",
+        "/src/core/engine.js": "8c1a900e2e4e42a14e8b61478fdb15dc3591d7e2c11b06773c8a96e782592b70",
+        "/src/game/stage-run.js": "49337a842590c2796a63699b11d91f3657444a01179c2fcc7f71bf30eda93404",
+        "/src/game/combat.js": "09e79f4de687c71ff8920a3622ac11461b32fecaf9ce6f435ab06da1e0767c14",
+        "/src/game/tutorial.js": "81b87ddb0559a9026f0df9b686a6efd801cc09624a71315bfa4d7440e2f113ef",
+        "/src/input/touch.js": "4629c9e23e4b910f614d75b631b274fede0213fbd389b1abdeab2061798c3e87",
+        "/src/input/pc.js": "9ef84cfe2b1951d9b0911aec7d84e612f3214eadb3064b492cafc8628a755714",
+        "/src/media/assets.js": "0eb80bf40839d839fb67f70e336dde5c8f856f7d93c2897bf3516ef8a07660cb",
+        "/src/render/canvas.js": "8b672beea3a9f5d341c58fcc16783b65dde71ac7111026e0be55b0c526ed376a",
+        "/src/render/layout.js": "dce5748dac535f0fd412ec7704e3147dd233d2519086a3d20ee82a0f4706c1ca",
+        "/src/media/audio.js": "bee7ebd8220af256fc519a110d4ab76484b2eb3d93ba5b8d624c9b11b132dce9",
+        "/src/storage/saves.js": "bd3735307240c99f78a97084f4a57007bff8fd879b10ab6f0add2c7ec50816a7",
+        "/src/storage/revision.js": "027b6790a5cc9989c481ff990ff35627310eca012010de06b41bacbd4b775996",
+        "/src/ui/screens.js": "ecc07130796d39e2c23e440b242549dfc921601ec26cc2564867c716e58473d3",
+        "/src/ui/result.js": "5e6774333b407eaff00af43aeb09c91955a1d7b7c9fdcb098eef19852abcfe8f",
+        "/src/ui/hud.js": "43330d7fcddcabe0c6e03671c8ca2fe6fd2213a8b06b0f7f682e9a4c5550ee31",
+        "/data/stages.js": "3e55f3866d9bad42940ae7d7cad29c3a19cd144b1320e6744701d901931c9caa",
+        "/src/game/player.js": "61d83f5839ea78a16ed0b2af2decec3686bbabcd7a4fdc50cc6efd64173da3e2",
+        "/src/core/collision.js": "676656f19aa3a503ecd4c5f239980423e657e41f3a07678eabba96257e8b311f",
+        "/src/core/determinism.js": "6e12988d6001ff065b76c7d48f3256da52b171f3178f8e55ae7e9d3ab48d0bad",
+        "/src/game/combat-rules.js": "74e18b775f7686dc1bc21fea0b768050928cd5f755211f3f6fa592f5cc128e54",
+        "/src/game/stage-actors.js": "434eff8aeadffb6a337732d48f7cd616aea1e195dd1c92bfb782a7e32d02be18",
+        "/data/combat.js": "f8a03914d3c96dc1e99b9e8855956ff427c3d11248973b4ff26e6ab9b6ed09d6",
+        "/src/render/opening-depth.js": "4faca418bd4453bfb1dac9602e0543ca31627f3c146d44f3d08c20cee888b6f6",
+        "/src/game/combat-collision.js": "a8335ef2fd373d2be4ba99c77f869b9bb2fec0e6cdab31abeb4c09fdaf0db6ba",
+        "/src/game/weapons.js": "e39f7372126ac4a81d3c579ab00f92c9f9bcfddea186b8a842cc8c6dea854a65",
+        "/src/render/battle-art.js": "17abef215e160c23e7243ef1c85f051b69165caf4f0fb5dc8873fb23bad882b1"
+      },
+      "approach": [
+        {
+          "tick": 9019,
+          "stage": 1,
+          "range": 152
+        },
+        {
+          "tick": 20708,
+          "stage": 2,
+          "range": 156
+        }
+      ],
+      "corridor": [
+        {
+          "stage": 1,
+          "tick": 2820,
+          "local": 47,
+          "position": {
+            "x": 757.77734375,
+            "y": 237.947265625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2835,
+          "local": 47.25,
+          "position": {
+            "x": 706.453125,
+            "y": 241.61328125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2850,
+          "local": 47.5,
+          "position": {
+            "x": 651.462890625,
+            "y": 241.61328125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2865,
+          "local": 47.75,
+          "position": {
+            "x": 598.62109375,
+            "y": 246.796875
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2880,
+          "local": 48,
+          "position": {
+            "x": 553.298828125,
+            "y": 270.123046875
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2895,
+          "local": 48.25,
+          "position": {
+            "x": 520.935546875,
+            "y": 280.490234375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2910,
+          "local": 48.5,
+          "position": {
+            "x": 520.935546875,
+            "y": 280.490234375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2925,
+          "local": 48.75,
+          "position": {
+            "x": 520.935546875,
+            "y": 280.490234375
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2940,
+          "local": 49,
+          "position": {
+            "x": 520.935546875,
+            "y": 287.822265625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2955,
+          "local": 49.25,
+          "position": {
+            "x": 520.3046875,
+            "y": 276.82421875
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2971,
+          "local": 49.516666666666666,
+          "position": {
+            "x": 511.8984375,
+            "y": 274.232421875
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 2988,
+          "local": 49.8,
+          "position": {
+            "x": 519.673828125,
+            "y": 266.45703125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3009,
+          "local": 50.15,
+          "position": {
+            "x": 519.673828125,
+            "y": 266.45703125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3024,
+          "local": 50.4,
+          "position": {
+            "x": 519.673828125,
+            "y": 266.45703125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3039,
+          "local": 50.65,
+          "position": {
+            "x": 519.673828125,
+            "y": 266.45703125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3056,
+          "local": 50.93333333333333,
+          "position": {
+            "x": 519.673828125,
+            "y": 266.45703125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3072,
+          "local": 51.2,
+          "position": {
+            "x": 519.673828125,
+            "y": 273.7890625
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3087,
+          "local": 51.45,
+          "position": {
+            "x": 519.673828125,
+            "y": 277.455078125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3102,
+          "local": 51.7,
+          "position": {
+            "x": 519.673828125,
+            "y": 277.455078125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3117,
+          "local": 51.95,
+          "position": {
+            "x": 519.673828125,
+            "y": 277.455078125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3132,
+          "local": 52.2,
+          "position": {
+            "x": 519.673828125,
+            "y": 277.455078125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3147,
+          "local": 52.45,
+          "position": {
+            "x": 519.673828125,
+            "y": 277.455078125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3162,
+          "local": 52.7,
+          "position": {
+            "x": 519.673828125,
+            "y": 277.455078125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 1,
+          "tick": 3177,
+          "local": 52.95,
+          "position": {
+            "x": 519.673828125,
+            "y": 277.455078125
+          },
+          "target": {
+            "x": 520,
+            "y": 280
+          },
+          "hits": 0,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15158,
+          "local": 58.03333333333333,
+          "position": {
+            "x": 270.580078125,
+            "y": 448.8671875
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15173,
+          "local": 58.28333333333333,
+          "position": {
+            "x": 310.53125,
+            "y": 412.58203125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15188,
+          "local": 58.53333333333333,
+          "position": {
+            "x": 349.408203125,
+            "y": 373.705078125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15203,
+          "local": 58.78333333333333,
+          "position": {
+            "x": 388.28515625,
+            "y": 334.828125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15218,
+          "local": 59.03333333333333,
+          "position": {
+            "x": 427.162109375,
+            "y": 295.951171875
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15233,
+          "local": 59.28333333333333,
+          "position": {
+            "x": 466.0390625,
+            "y": 257.07421875
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15248,
+          "local": 59.53333333333333,
+          "position": {
+            "x": 489.365234375,
+            "y": 211.751953125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15263,
+          "local": 59.78333333333333,
+          "position": {
+            "x": 507.5078125,
+            "y": 164.28125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15278,
+          "local": 60.03333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15293,
+          "local": 60.28333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15308,
+          "local": 60.53333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15323,
+          "local": 60.78333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15338,
+          "local": 61.03333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15353,
+          "local": 61.28333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15368,
+          "local": 61.53333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15383,
+          "local": 61.78333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15398,
+          "local": 62.03333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15413,
+          "local": 62.28333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15428,
+          "local": 62.53333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15443,
+          "local": 62.78333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15458,
+          "local": 63.03333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15473,
+          "local": 63.28333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15488,
+          "local": 63.53333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15503,
+          "local": 63.78333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15518,
+          "local": 64.03333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 145.064453125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15534,
+          "local": 64.3,
+          "position": {
+            "x": 523.05859375,
+            "y": 126.734375
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15549,
+          "local": 64.55,
+          "position": {
+            "x": 523.05859375,
+            "y": 112.0703125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15566,
+          "local": 64.83333333333333,
+          "position": {
+            "x": 523.05859375,
+            "y": 112.0703125
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15581,
+          "local": 65.08333333333333,
+          "position": {
+            "x": 534.056640625,
+            "y": 119.40234375
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15596,
+          "local": 65.33333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15611,
+          "local": 65.58333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15626,
+          "local": 65.83333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15641,
+          "local": 66.08333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15656,
+          "local": 66.33333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15671,
+          "local": 66.58333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15686,
+          "local": 66.83333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15701,
+          "local": 67.08333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15716,
+          "local": 67.33333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": true
+        },
+        {
+          "stage": 2,
+          "tick": 15731,
+          "local": 67.58333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        },
+        {
+          "stage": 2,
+          "tick": 15746,
+          "local": 67.83333333333333,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "target": {
+            "x": 520,
+            "y": 145
+          },
+          "hits": 1,
+          "bomb": false
+        }
+      ],
+      "assessmentPause": null,
+      "checkpoints": [
+        {
+          "tick": 6,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 6,
+          "score": 0,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "1.02",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 144,
+            "y": 270
+          },
+          "hash": "3fa9cffb"
+        },
+        {
+          "tick": 602,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 602,
+          "score": 500,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "3.30",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 501.95703125,
+            "y": 254.494140625
+          },
+          "hash": "09ba23d6"
+        },
+        {
+          "tick": 1202,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 1202,
+          "score": 2000,
+          "life": 4,
+          "hits": 0,
+          "kills": 0,
+          "rate": "5.08",
+          "ene": 0,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 541.3125,
+            "y": 403.044921875
+          },
+          "hash": "56c524df"
+        },
+        {
+          "tick": 1802,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 1802,
+          "score": 2573,
+          "life": 4,
+          "hits": 0,
+          "kills": 1,
+          "rate": "7.33",
+          "ene": 8,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 1
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 778.017578125,
+            "y": 479.68359375
+          },
+          "hash": "394887de"
+        },
+        {
+          "tick": 2402,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 2402,
+          "score": 7711,
+          "life": 4,
+          "hits": 0,
+          "kills": 4,
+          "rate": "9.33",
+          "ene": 26,
+          "levels": {
+            "F": 1,
+            "R": 1,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 486.73046875,
+            "y": 186.87890625
+          },
+          "hash": "200d7176"
+        },
+        {
+          "tick": 3000,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 3000,
+          "score": 9386,
+          "life": 4,
+          "hits": 0,
+          "kills": 6,
+          "rate": "11.50",
+          "ene": 39,
+          "levels": {
+            "F": 1,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 519.673828125,
+            "y": 266.45703125
+          },
+          "hash": "c3e3bdaf"
+        },
+        {
+          "tick": 3600,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 3600,
+          "score": 19536,
+          "life": 4,
+          "hits": 0,
+          "kills": 10,
+          "rate": "16.90",
+          "ene": 77,
+          "levels": {
+            "F": 1,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 774.333984375,
+            "y": 429.603515625
+          },
+          "hash": "330ffe8f"
+        },
+        {
+          "tick": 4200,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 4200,
+          "score": 32139,
+          "life": 4,
+          "hits": 0,
+          "kills": 14,
+          "rate": "18.81",
+          "ene": 111,
+          "levels": {
+            "F": 1,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 825.044921875,
+            "y": 317.201171875
+          },
+          "hash": "c9650388"
+        },
+        {
+          "tick": 4800,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 4800,
+          "score": 50647,
+          "life": 4,
+          "hits": 0,
+          "kills": 16,
+          "rate": "20.73",
+          "ene": 137,
+          "levels": {
+            "F": 2,
+            "R": 2,
+            "V": 2
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 533.24609375,
+            "y": 297.865234375
+          },
+          "hash": "70d33def"
+        },
+        {
+          "tick": 5400,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 5400,
+          "score": 68582,
+          "life": 4,
+          "hits": 0,
+          "kills": 18,
+          "rate": "22.64",
+          "ene": 163,
+          "levels": {
+            "F": 2,
+            "R": 2,
+            "V": 3
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 514.037109375,
+            "y": 272.271484375
+          },
+          "hash": "77224f9e"
+        },
+        {
+          "tick": 6000,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 6000,
+          "score": 70316,
+          "life": 4,
+          "hits": 0,
+          "kills": 19,
+          "rate": "24.81",
+          "ene": 171,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 796.388671875,
+            "y": 242.875
+          },
+          "hash": "0aaaf9dc"
+        },
+        {
+          "tick": 6600,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 6600,
+          "score": 106844,
+          "life": 4,
+          "hits": 0,
+          "kills": 21,
+          "rate": "26.64",
+          "ene": 300,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 0,
+          "hp": null,
+          "position": {
+            "x": 226.05859375,
+            "y": 178.19921875
+          },
+          "hash": "80e6f74f"
+        },
+        {
+          "tick": 7200,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 7200,
+          "score": 139007,
+          "life": 4,
+          "hits": 0,
+          "kills": 27,
+          "rate": "32.00",
+          "ene": 210,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 1,
+          "hp": null,
+          "position": {
+            "x": 544.046875,
+            "y": 325.658203125
+          },
+          "hash": "ea680a03"
+        },
+        {
+          "tick": 7800,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 7800,
+          "score": 216307,
+          "life": 4,
+          "hits": 0,
+          "kills": 30,
+          "rate": "32.00",
+          "ene": 164,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hp": null,
+          "position": {
+            "x": 315.03125,
+            "y": 269.59375
+          },
+          "hash": "81ae5b52"
+        },
+        {
+          "tick": 8400,
+          "stage": 1,
+          "phase": "road",
+          "phaseTick": 8400,
+          "score": 261927,
+          "life": 4,
+          "hits": 0,
+          "kills": 32,
+          "rate": "32.00",
+          "ene": 196,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 2,
+          "hp": null,
+          "position": {
+            "x": 811.564453125,
+            "y": 109.626953125
+          },
+          "hash": "97fefeb3"
+        },
+        {
+          "tick": 9000,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 0,
+          "score": 327707,
+          "life": 4,
+          "hits": 0,
+          "kills": 37,
+          "rate": "32.00",
+          "ene": 152,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 3,
+          "hp": null,
+          "position": {
+            "x": 561.201171875,
+            "y": 278.33203125
+          },
+          "hash": "db6352b7"
+        },
+        {
+          "tick": 9601,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 601,
+          "score": 327707,
+          "life": 4,
+          "hits": 0,
+          "kills": 37,
+          "rate": "32.00",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": 585,
+          "position": {
+            "x": 528.2578125,
+            "y": 423.01171875
+          },
+          "hash": "a953e285"
+        },
+        {
+          "tick": 10200,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 1200,
+          "score": 327707,
+          "life": 4,
+          "hits": 0,
+          "kills": 37,
+          "rate": "32.00",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": 380,
+          "position": {
+            "x": 476.046875,
+            "y": 482.947265625
+          },
+          "hash": "78512879"
+        },
+        {
+          "tick": 10800,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 1800,
+          "score": 327707,
+          "life": 3,
+          "hits": 1,
+          "kills": 37,
+          "rate": "16.00",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": 205,
+          "position": {
+            "x": 521.505859375,
+            "y": 271.767578125
+          },
+          "hash": "23fa796c"
+        },
+        {
+          "tick": 11400,
+          "stage": 1,
+          "phase": "boss",
+          "phaseTick": 2400,
+          "score": 327707,
+          "life": 3,
+          "hits": 1,
+          "kills": 37,
+          "rate": "16.00",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": 75,
+          "position": {
+            "x": 505.955078125,
+            "y": 362.412109375
+          },
+          "hash": "3834606e"
+        },
+        {
+          "tick": 11676,
+          "stage": 1,
+          "phase": "transition",
+          "phaseTick": 2676,
+          "score": 391707,
+          "life": 3,
+          "hits": 1,
+          "kills": 37,
+          "rate": "16.00",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": 0,
+          "position": {
+            "x": 449.37890625,
+            "y": 173.365234375
+          },
+          "hash": "ea6b71c8"
+        },
+        {
+          "tick": 11677,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 1,
+          "score": 391707,
+          "life": 3,
+          "hits": 1,
+          "kills": 37,
+          "rate": "16.00",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": null,
+          "position": {
+            "x": 144,
+            "y": 270
+          },
+          "hash": "8b75c697"
+        },
+        {
+          "tick": 12001,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 325,
+          "score": 391707,
+          "life": 3,
+          "hits": 1,
+          "kills": 37,
+          "rate": "17.24",
+          "ene": 52,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": null,
+          "position": {
+            "x": 521.71875,
+            "y": 222.716796875
+          },
+          "hash": "cd92a54c"
+        },
+        {
+          "tick": 12600,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 924,
+          "score": 392190,
+          "life": 3,
+          "hits": 1,
+          "kills": 38,
+          "rate": "19.45",
+          "ene": 160,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 4,
+          "hp": null,
+          "position": {
+            "x": 497.48828125,
+            "y": 303.181640625
+          },
+          "hash": "86aa8af8"
+        },
+        {
+          "tick": 13200,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 1524,
+          "score": 421237,
+          "life": 3,
+          "hits": 1,
+          "kills": 47,
+          "rate": "25.08",
+          "ene": 128,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": null,
+          "position": {
+            "x": 588.576171875,
+            "y": 283.640625
+          },
+          "hash": "f8462304"
+        },
+        {
+          "tick": 13802,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 2126,
+          "score": 476233,
+          "life": 3,
+          "hits": 1,
+          "kills": 50,
+          "rate": "26.80",
+          "ene": 173,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": null,
+          "position": {
+            "x": 551.966796875,
+            "y": 356.654296875
+          },
+          "hash": "8f413266"
+        },
+        {
+          "tick": 14402,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 2726,
+          "score": 526409,
+          "life": 3,
+          "hits": 1,
+          "kills": 54,
+          "rate": "28.46",
+          "ene": 219,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 5,
+          "hp": null,
+          "position": {
+            "x": 853.91015625,
+            "y": 258.74609375
+          },
+          "hash": "2bc8706f"
+        },
+        {
+          "tick": 15002,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 3326,
+          "score": 564428,
+          "life": 3,
+          "hits": 1,
+          "kills": 60,
+          "rate": "30.41",
+          "ene": 199,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 6,
+          "hp": null,
+          "position": {
+            "x": 98.00390625,
+            "y": 223.72265625
+          },
+          "hash": "5108aa26"
+        },
+        {
+          "tick": 15602,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 3926,
+          "score": 592255,
+          "life": 3,
+          "hits": 1,
+          "kills": 66,
+          "rate": "32.00",
+          "ene": 143,
+          "levels": {
+            "F": 2,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 7,
+          "hp": null,
+          "position": {
+            "x": 518.505859375,
+            "y": 138.619140625
+          },
+          "hash": "16fe5481"
+        },
+        {
+          "tick": 16202,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 4526,
+          "score": 714155,
+          "life": 3,
+          "hits": 1,
+          "kills": 73,
+          "rate": "32.00",
+          "ene": 241,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 7,
+          "hp": null,
+          "position": {
+            "x": 433.7109375,
+            "y": 336.2265625
+          },
+          "hash": "636ce51d"
+        },
+        {
+          "tick": 16802,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 5126,
+          "score": 816855,
+          "life": 3,
+          "hits": 1,
+          "kills": 77,
+          "rate": "32.00",
+          "ene": 209,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 8,
+          "hp": null,
+          "position": {
+            "x": 481.232421875,
+            "y": 292.37109375
+          },
+          "hash": "448e15ce"
+        },
+        {
+          "tick": 17402,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 5726,
+          "score": 827075,
+          "life": 3,
+          "hits": 1,
+          "kills": 81,
+          "rate": "32.00",
+          "ene": 232,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 8,
+          "hp": null,
+          "position": {
+            "x": 559.037109375,
+            "y": 386.51171875
+          },
+          "hash": "95d1d153"
+        },
+        {
+          "tick": 18002,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 6326,
+          "score": 860315,
+          "life": 3,
+          "hits": 1,
+          "kills": 89,
+          "rate": "32.00",
+          "ene": 183,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 9,
+          "hp": null,
+          "position": {
+            "x": 672.376953125,
+            "y": 398.208984375
+          },
+          "hash": "8504c082"
+        },
+        {
+          "tick": 18602,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 6926,
+          "score": 871175,
+          "life": 3,
+          "hits": 1,
+          "kills": 92,
+          "rate": "32.00",
+          "ene": 237,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 9,
+          "hp": null,
+          "position": {
+            "x": 328.640625,
+            "y": 201.232421875
+          },
+          "hash": "d18e6f46"
+        },
+        {
+          "tick": 19202,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 7526,
+          "score": 1037875,
+          "life": 3,
+          "hits": 1,
+          "kills": 98,
+          "rate": "32.00",
+          "ene": 240,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 10,
+          "hp": null,
+          "position": {
+            "x": 286.455078125,
+            "y": 246.060546875
+          },
+          "hash": "56c1622c"
+        },
+        {
+          "tick": 19802,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 8126,
+          "score": 1204895,
+          "life": 3,
+          "hits": 1,
+          "kills": 103,
+          "rate": "32.00",
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 11,
+          "hp": null,
+          "position": {
+            "x": 559.888671875,
+            "y": 255.421875
+          },
+          "hash": "f529e482"
+        },
+        {
+          "tick": 20402,
+          "stage": 2,
+          "phase": "road",
+          "phaseTick": 8726,
+          "score": 1231295,
+          "life": 3,
+          "hits": 1,
+          "kills": 107,
+          "rate": "32.00",
+          "ene": 232,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 12,
+          "hp": null,
+          "position": {
+            "x": 617.998046875,
+            "y": 418.994140625
+          },
+          "hash": "cf0b4d94"
+        },
+        {
+          "tick": 20678,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 2,
+          "score": 1244095,
+          "life": 3,
+          "hits": 1,
+          "kills": 109,
+          "rate": "32.00",
+          "ene": 148,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 13,
+          "hp": 1500,
+          "position": {
+            "x": 558.38671875,
+            "y": 270
+          },
+          "hash": "600ee132"
+        },
+        {
+          "tick": 21002,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 326,
+          "score": 1244095,
+          "life": 2,
+          "hits": 2,
+          "kills": 109,
+          "rate": "16.00",
+          "ene": 48,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 14,
+          "hp": 1162,
+          "position": {
+            "x": 376.603515625,
+            "y": 317.5390625
+          },
+          "hash": "ad28967f"
+        },
+        {
+          "tick": 21602,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 926,
+          "score": 1244095,
+          "life": 2,
+          "hits": 2,
+          "kills": 109,
+          "rate": "16.00",
+          "ene": 48,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 14,
+          "hp": 539,
+          "position": {
+            "x": 382.98046875,
+            "y": 204.0625
+          },
+          "hash": "c310ab12"
+        },
+        {
+          "tick": 22202,
+          "stage": 2,
+          "phase": "boss",
+          "phaseTick": 1526,
+          "score": 1244095,
+          "life": 2,
+          "hits": 2,
+          "kills": 109,
+          "rate": "16.00",
+          "ene": 48,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 14,
+          "hp": 56,
+          "position": {
+            "x": 462.439453125,
+            "y": 148.73046875
+          },
+          "hash": "eeee8c6e"
+        },
+        {
+          "tick": 22250,
+          "stage": 2,
+          "phase": "result",
+          "phaseTick": 1574,
+          "score": 1404095,
+          "life": 2,
+          "hits": 2,
+          "kills": 109,
+          "rate": "16.00",
+          "ene": 48,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "bombs": 14,
+          "hp": 0,
+          "position": {
+            "x": 441.705078125,
+            "y": 112.4453125
+          },
+          "hash": "c5c853b0"
+        }
+      ]
+    }
+  ]
+}

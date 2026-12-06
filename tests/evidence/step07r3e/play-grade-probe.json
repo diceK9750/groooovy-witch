@@ -1,0 +1,20 @@
+{
+  "purpose": "First boss defeated with three hits in campaign; real title/result/record UI under controlled rAF, synthetic keyboard",
+  "driver": "createStrategy(plan, reaction), keyboardPlan, approach active nearest enemy after the specified road tick until three hits; no alteration of game state",
+  "reaction": 8,
+  "contactAfter": 3900,
+  "contactPlanTicks": 259,
+  "inputFile": "play-stage-one-clear.json.gz",
+  "fileSHA256": "596d824c6686a2281988986a1d29270d38869533bd18af1b2dce2884cb1037db",
+  "inputSHA256": "c587c55b15a6792e5ce0828a77482597458be4141db4142a7eff620c31cb5e93",
+  "balanceVersion": "step07-fidelity-r3e-1",
+  "expected": {
+    "reason": "stage-one-clear",
+    "score": 247465,
+    "hits": 3,
+    "life": 1,
+    "tick": 11596,
+    "hash": "8275f563"
+  },
+  "grade": "第1面評価　銀の風読み"
+}

@@ -163,3 +163,9 @@ D021の3つの改修単位を検証した。後方Lv3は直列HP100×2の両方�
 ## 最新状態：Step07R3D独立監査・限定統合／R3E実行依頼（v1.2.26、2026-12-06 JST）
 D022判断。R3D d3d28f33f88e0768fbf211273987dc9217ba45c7、20証拠取得、旧新117行整合、同期欄一致。Chat隔離V8で旧固定11、新固定11、本編4・序盤2の入力再生計28/28終端tick/score/hash/events一致、独立実コード20/20。Codex旧124/124・候補144/144、Chrome/Edge旧184989・新180126状態を記録。R3貫通、ボム中通常発射、先頭6体の横列/448px秒、HUD文字切れの限定改善をmainへ統合可と判定。旧記録/再生保全。Chat原作フレーム再計測・Windows全試験・全SHA256再計算未完。原作再現性PARTIAL、後続51波/両面150秒/移動障害/内部値未達、ユーザー検収保留。詳細 [R3D独立監査](STEP07R3D_CHAT_AUDIT.md)。
 次担当Codex [CODEX-GW-07R3E](requests/CODEX-GW-07R3E_REQUEST.txt) 専用feature/step-07r3e-stage-fidelity。両面全区間のイベント台帳と根拠に基づく時間/配置/障害再構築を最優先。一律圧縮禁止、重要不明は生成前停止・他の改善継続。1面評価9区分候補は総合称号・進出条件と分離。旧2戦闘版を保全し新balanceVersion、全回帰・AI実プレイ、GitHub証拠/RESULT登録、Chat独立監査までmain統合なし。Step08以降・外部公開/配布・追加課金・ホストCI起動禁止。
+
+## 最新状態：Step07R3E候補・Chat独立監査待ち（v1.2.26、2026-12-06 JST）
+
+D022の承認範囲で両面の独立5録画を再観測し、504標本・176イベント行と旧117行の差分を登録。戦闘版 `step07-fidelity-r3e-1`（397468d）で第1面の直進・蛇行編隊とF運搬、第2面のF/R/V運搬3体、第1ボスの独自9段階評価を実装した。最終HUD 1dcb3ce。観測fixtureの影までは92.35秒／85.25秒。本編は各150秒、移動壁の衝突と後半全区間の置換は未達。2録画の単独結晶5件は現行基礎点100を支持した。
+
+通常速度の本編はEdge 1,329,721点・1被弾、Chrome 1,404,095点・2被弾で両面クリア。最旧・R3Dを保持し、3版の固定入力を照合。総合PARTIAL。次はChatがPrivate専用feature `feature/step-07r3e-stage-fidelity` の[正式RESULT](results/CODEX-GW-07R3E_RESULT.txt)・[原作時系列](STEP07R3E_STAGE_TIMELINE.md)・[実走](STEP07R3E_PLAY.md)・[再検証](STEP07R3E_VERIFICATION.md)を独立監査する。ユーザー検収保留。

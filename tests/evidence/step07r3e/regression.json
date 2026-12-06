@@ -1,0 +1,5759 @@
+{
+ "request": "CODEX-GW-07R3E",
+ "startMain": "5782000f84a8ee70c3d510f51a245ef5980744f9",
+ "gameCommit": "397468d186b239abd69be99b913c87ef41319683",
+ "hudCommit": "1dcb3ce44d14167d0c145a565271777dc77ad264",
+ "platform": "win32 x64 v26.14.0",
+ "units": {
+  "old-unit": {
+   "tests": 124,
+   "pass": 124,
+   "fail": 0,
+   "skipped": 0,
+   "start": "2026-12-06T10:52:49.5916778+09:00",
+   "end": "2026-12-06T10:53:02.6569914+09:00"
+  },
+  "r3d-unit": {
+   "tests": 144,
+   "pass": 144,
+   "fail": 0,
+   "skipped": 0,
+   "start": "2026-12-06T10:52:49.6125773+09:00",
+   "end": "2026-12-06T10:53:02.5670570+09:00"
+  },
+  "cert-unit": {
+   "tests": 158,
+   "pass": 158,
+   "fail": 0,
+   "skipped": 0,
+   "start": "2026-12-06T11:26:51.1186555+09:00",
+   "end": "2026-12-06T11:27:02.9491475+09:00"
+  },
+  "cert-old-fixed": {
+   "tests": 20,
+   "pass": 20,
+   "fail": 0,
+   "skipped": 0,
+   "start": "2026-12-06T11:14:40.2830329+09:00",
+   "end": "2026-12-06T11:14:40.5686669+09:00"
+  },
+  "cert-r3d-fixed": {
+   "tests": 21,
+   "pass": 21,
+   "fail": 0,
+   "skipped": 0,
+   "start": "2026-12-06T11:14:40.1670232+09:00",
+   "end": "2026-12-06T11:14:40.4717685+09:00"
+  },
+  "cert-fixed": {
+   "tests": 22,
+   "pass": 22,
+   "fail": 0,
+   "skipped": 0,
+   "start": "2026-12-06T11:14:40.2150419+09:00",
+   "end": "2026-12-06T11:14:40.6037071+09:00"
+  }
+ },
+ "quality": {
+  "specRows": 117,
+  "assetFiles": 27,
+  "syntaxFiles": 72
+ },
+ "fixedLedgerCasesPerVersion": [
+  15,
+  15,
+  15
+ ],
+ "actualNodeCampaigns": {
+  "both-old11": [
+   {
+    "name": "idle",
+    "reaction": 0,
+    "tick": 3359,
+    "score": 4300,
+    "hits": 4,
+    "hash": "1ef34271",
+    "result": {
+     "tick": 3359,
+     "reason": "game-over",
+     "score": 4300,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 57106
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 6,
+     "shots": 0,
+     "items": 0
+    }
+   },
+   {
+    "name": "front",
+    "reaction": 0,
+    "tick": 3359,
+    "score": 4632,
+    "hits": 4,
+    "hash": "c0ee0fdd",
+    "result": {
+     "tick": 3359,
+     "reason": "game-over",
+     "score": 4632,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 28220
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 6,
+     "shots": 13,
+     "items": 0
+    }
+   },
+   {
+    "name": "react",
+    "reaction": 15,
+    "tick": 22804,
+    "score": 1345345,
+    "hits": 0,
+    "hash": "59006fd4",
+    "result": {
+     "tick": 22804,
+     "reason": "all-clear",
+     "score": 1345345,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 30,
+     "shots": 31,
+     "items": 1
+    }
+   },
+   {
+    "name": "held",
+    "reaction": 15,
+    "tick": 21746,
+    "score": 1316026,
+    "hits": 0,
+    "hash": "e8e5e4b9",
+    "result": {
+     "tick": 21746,
+     "reason": "all-clear",
+     "score": 1316026,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 29,
+     "shots": 29,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 6,
+    "tick": 21140,
+    "score": 1420920,
+    "hits": 0,
+    "hash": "de36c187",
+    "result": {
+     "tick": 21140,
+     "reason": "all-clear",
+     "score": 1420920,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 30,
+     "shots": 19,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 12,
+    "tick": 21224,
+    "score": 1434859,
+    "hits": 0,
+    "hash": "a4b34a5c",
+    "result": {
+     "tick": 21224,
+     "reason": "all-clear",
+     "score": 1434859,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 8,
+     "hostile": 28,
+     "shots": 19,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 15,
+    "tick": 22804,
+    "score": 1424389,
+    "hits": 0,
+    "hash": "f82b8c8e",
+    "result": {
+     "tick": 22804,
+     "reason": "all-clear",
+     "score": 1424389,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 30,
+     "shots": 31,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 21,
+    "tick": 22331,
+    "score": 1296253,
+    "hits": 1,
+    "hash": "2ba9e9de",
+    "result": {
+     "tick": 22331,
+     "reason": "all-clear",
+     "score": 1296253,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 28,
+     "shots": 19,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 35,
+    "tick": 10566,
+    "score": 154754,
+    "hits": 4,
+    "hash": "843981cd",
+    "result": {
+     "tick": 10566,
+     "reason": "game-over",
+     "score": 154754,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 129709
+    },
+    "peaks": {
+     "enemies": 6,
+     "hostile": 22,
+     "shots": 21,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 24,
+    "tick": 11479,
+    "score": 259597,
+    "hits": 3,
+    "hash": "36603fbe",
+    "result": {
+     "tick": 11479,
+     "reason": "stage-one-clear",
+     "score": 259597,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      true,
+      false
+     ],
+     "maxRate": 163837
+    },
+    "peaks": {
+     "enemies": 6,
+     "hostile": 28,
+     "shots": 16,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 30,
+    "tick": 22892,
+    "score": 1081982,
+    "hits": 3,
+    "hash": "878d98cb",
+    "result": {
+     "tick": 22892,
+     "reason": "all-clear",
+     "score": 1081982,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 31,
+     "shots": 25,
+     "items": 1
+    }
+   }
+  ],
+  "both-r3d11": [
+   {
+    "name": "idle",
+    "reaction": 0,
+    "tick": 3359,
+    "score": 4300,
+    "hits": 4,
+    "hash": "d9693aab",
+    "result": {
+     "tick": 3359,
+     "reason": "game-over",
+     "score": 4300,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 57106
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 6,
+     "shots": 0,
+     "items": 0
+    }
+   },
+   {
+    "name": "front",
+    "reaction": 0,
+    "tick": 3359,
+    "score": 4632,
+    "hits": 4,
+    "hash": "a192aeca",
+    "result": {
+     "tick": 3359,
+     "reason": "game-over",
+     "score": 4632,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 28220
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 6,
+     "shots": 13,
+     "items": 0
+    }
+   },
+   {
+    "name": "react",
+    "reaction": 15,
+    "tick": 22221,
+    "score": 1199944,
+    "hits": 1,
+    "hash": "3abde87d",
+    "result": {
+     "tick": 22221,
+     "reason": "all-clear",
+     "score": 1199944,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 31,
+     "shots": 29,
+     "items": 1
+    }
+   },
+   {
+    "name": "held",
+    "reaction": 15,
+    "tick": 21400,
+    "score": 1297909,
+    "hits": 0,
+    "hash": "2efb8cde",
+    "result": {
+     "tick": 21400,
+     "reason": "all-clear",
+     "score": 1297909,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 29,
+     "shots": 29,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 6,
+    "tick": 20540,
+    "score": 1410039,
+    "hits": 0,
+    "hash": "e5e59b51",
+    "result": {
+     "tick": 20540,
+     "reason": "all-clear",
+     "score": 1410039,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 28,
+     "shots": 24,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 12,
+    "tick": 22095,
+    "score": 1325508,
+    "hits": 1,
+    "hash": "2e2bc8bd",
+    "result": {
+     "tick": 22095,
+     "reason": "all-clear",
+     "score": 1325508,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 8,
+     "hostile": 31,
+     "shots": 30,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 15,
+    "tick": 21572,
+    "score": 1320341,
+    "hits": 1,
+    "hash": "fa36bbec",
+    "result": {
+     "tick": 21572,
+     "reason": "all-clear",
+     "score": 1320341,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 31,
+     "shots": 23,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 21,
+    "tick": 21800,
+    "score": 1341762,
+    "hits": 1,
+    "hash": "6f3a980c",
+    "result": {
+     "tick": 21800,
+     "reason": "all-clear",
+     "score": 1341762,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 31,
+     "shots": 26,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 35,
+    "tick": 10321,
+    "score": 154439,
+    "hits": 4,
+    "hash": "188a5b0d",
+    "result": {
+     "tick": 10321,
+     "reason": "game-over",
+     "score": 154439,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 130733
+    },
+    "peaks": {
+     "enemies": 7,
+     "hostile": 22,
+     "shots": 22,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 24,
+    "tick": 11467,
+    "score": 259391,
+    "hits": 3,
+    "hash": "1cda1d81",
+    "result": {
+     "tick": 11467,
+     "reason": "stage-one-clear",
+     "score": 259391,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      true,
+      false
+     ],
+     "maxRate": 164305
+    },
+    "peaks": {
+     "enemies": 6,
+     "hostile": 29,
+     "shots": 28,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 30,
+    "tick": 20707,
+    "score": 892615,
+    "hits": 4,
+    "hash": "253e1f86",
+    "result": {
+     "tick": 20707,
+     "reason": "game-over",
+     "score": 892615,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      false
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 9,
+     "hostile": 30,
+     "shots": 23,
+     "items": 1
+    }
+   }
+  ],
+  "cert-new11": [
+   {
+    "name": "idle",
+    "reaction": 0,
+    "tick": 3359,
+    "score": 4300,
+    "hits": 4,
+    "hash": "f23ae691",
+    "result": {
+     "tick": 3359,
+     "reason": "game-over",
+     "score": 4300,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 57106
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 6,
+     "shots": 0,
+     "items": 0
+    }
+   },
+   {
+    "name": "front",
+    "reaction": 0,
+    "tick": 3359,
+    "score": 4409,
+    "hits": 4,
+    "hash": "5f1319cd",
+    "result": {
+     "tick": 3359,
+     "reason": "game-over",
+     "score": 4409,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 28220
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 6,
+     "shots": 13,
+     "items": 0
+    }
+   },
+   {
+    "name": "react",
+    "reaction": 15,
+    "tick": 22221,
+    "score": 1180092,
+    "hits": 2,
+    "hash": "60ef1551",
+    "result": {
+     "tick": 22221,
+     "reason": "all-clear",
+     "score": 1180092,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 31,
+     "shots": 29,
+     "items": 1
+    }
+   },
+   {
+    "name": "held",
+    "reaction": 15,
+    "tick": 21877,
+    "score": 1169449,
+    "hits": 2,
+    "hash": "88719021",
+    "result": {
+     "tick": 21877,
+     "reason": "all-clear",
+     "score": 1169449,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 28,
+     "shots": 31,
+     "items": 2
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 6,
+    "tick": 21883,
+    "score": 1276092,
+    "hits": 1,
+    "hash": "dceb36d1",
+    "result": {
+     "tick": 21883,
+     "reason": "all-clear",
+     "score": 1276092,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 29,
+     "shots": 30,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 12,
+    "tick": 21272,
+    "score": 1505406,
+    "hits": 0,
+    "hash": "2ab787d2",
+    "result": {
+     "tick": 21272,
+     "reason": "all-clear",
+     "score": 1505406,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 14,
+     "hostile": 31,
+     "shots": 25,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 15,
+    "tick": 22221,
+    "score": 1299250,
+    "hits": 1,
+    "hash": "0a722ba0",
+    "result": {
+     "tick": 22221,
+     "reason": "all-clear",
+     "score": 1299250,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 31,
+     "shots": 29,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 21,
+    "tick": 22772,
+    "score": 1225933,
+    "hits": 2,
+    "hash": "c2b12b8f",
+    "result": {
+     "tick": 22772,
+     "reason": "all-clear",
+     "score": 1225933,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 31,
+     "shots": 32,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 35,
+    "tick": 10668,
+    "score": 164421,
+    "hits": 4,
+    "hash": "de86ad3e",
+    "result": {
+     "tick": 10668,
+     "reason": "game-over",
+     "score": 164421,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 145720
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 22,
+     "shots": 26,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 24,
+    "tick": 22686,
+    "score": 1241173,
+    "hits": 1,
+    "hash": "ddffa50a",
+    "result": {
+     "tick": 22686,
+     "reason": "all-clear",
+     "score": 1241173,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 30,
+     "shots": 32,
+     "items": 1
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 30,
+    "tick": 20707,
+    "score": 893422,
+    "hits": 4,
+    "hash": "51e9555d",
+    "result": {
+     "tick": 20707,
+     "reason": "game-over",
+     "score": 893422,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      false
+     ],
+     "maxRate": 192000
+    },
+    "peaks": {
+     "enemies": 15,
+     "hostile": 30,
+     "shots": 23,
+     "items": 1
+    }
+   }
+  ]
+ },
+ "timestampedCommands": {
+  "both-record": {
+   "start": "2026-12-06T11:12:30.0771504+09:00",
+   "end": "2026-12-06T11:13:05.7072861+09:00"
+  },
+  "both-old11": {
+   "start": "2026-12-06T11:12:30.1206819+09:00",
+   "end": "2026-12-06T11:12:44.9909357+09:00"
+  },
+  "both-r3d11": {
+   "start": "2026-12-06T11:12:30.1466124+09:00",
+   "end": "2026-12-06T11:12:44.4266137+09:00"
+  },
+  "cert-new11": {
+   "start": "2026-12-06T11:14:40.2373354+09:00",
+   "end": "2026-12-06T11:14:58.9609563+09:00"
+  },
+  "cert-quality": {
+   "start": "2026-12-06T11:14:40.1770982+09:00",
+   "end": "2026-12-06T11:14:43.9070524+09:00"
+  },
+  "both-d-input": {
+   "start": "2026-12-06T11:12:30.1178800+09:00",
+   "end": "2026-12-06T11:12:37.6695132+09:00"
+  },
+  "both-04-input": {
+   "start": "2026-12-06T11:12:30.0889984+09:00",
+   "end": "2026-12-06T11:12:36.4228656+09:00"
+  }
+ },
+ "legacyInputOnNew": {
+  "both-d-input": [
+   {
+    "name": "idle",
+    "reaction": 0,
+    "source": {
+     "score": 4300,
+     "hits": 4,
+     "tick": 3359,
+     "reason": "game-over",
+     "hash": "d9693aab"
+    },
+    "outcome": {
+     "tick": 3359,
+     "score": 4300,
+     "hits": 4,
+     "hash": "f23ae691",
+     "status": "game-over",
+     "events": 339,
+     "gate": null
+    }
+   },
+   {
+    "name": "front",
+    "reaction": 0,
+    "source": {
+     "score": 4632,
+     "hits": 4,
+     "tick": 3359,
+     "reason": "game-over",
+     "hash": "a192aeca"
+    },
+    "outcome": {
+     "tick": 3359,
+     "score": 4409,
+     "hits": 4,
+     "hash": "5f1319cd",
+     "status": "game-over",
+     "events": 764,
+     "gate": null
+    }
+   },
+   {
+    "name": "react",
+    "reaction": 15,
+    "source": {
+     "score": 1199944,
+     "hits": 1,
+     "tick": 22221,
+     "reason": "all-clear",
+     "hash": "3abde87d"
+    },
+    "outcome": {
+     "tick": 22221,
+     "score": 1109596,
+     "hits": 3,
+     "hash": "0e2cda4d",
+     "status": "all-clear",
+     "events": 3806,
+     "gate": {
+      "tick": 11717,
+      "score": 310600,
+      "life": 2,
+      "hits": 2,
+      "enemyScore": 233000,
+      "bossScore": 64000,
+      "bonuses": {
+       "noMiss": 500,
+       "noDamage": 5100,
+       "rank": 7000,
+       "quick": 0,
+       "eneMax": 1000
+      },
+      "kills": 37,
+      "ene": 200,
+      "levels": [
+       2,
+       3,
+       3
+      ],
+      "rate": 96000,
+      "maxRate": 192000,
+      "hash": "877051d5"
+     }
+    }
+   },
+   {
+    "name": "held",
+    "reaction": 15,
+    "source": {
+     "score": 1297909,
+     "hits": 0,
+     "tick": 21400,
+     "reason": "all-clear",
+     "hash": "2efb8cde"
+    },
+    "outcome": {
+     "tick": 7133,
+     "score": 52290,
+     "hits": 4,
+     "hash": "39f08e7a",
+     "status": "game-over",
+     "events": 1475,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 6,
+    "source": {
+     "score": 1410039,
+     "hits": 0,
+     "tick": 20540,
+     "reason": "all-clear",
+     "hash": "e5e59b51"
+    },
+    "outcome": {
+     "tick": 4468,
+     "score": 25094,
+     "hits": 4,
+     "hash": "f86f5cc9",
+     "status": "game-over",
+     "events": 585,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 12,
+    "source": {
+     "score": 1325508,
+     "hits": 1,
+     "tick": 22095,
+     "reason": "all-clear",
+     "hash": "2e2bc8bd"
+    },
+    "outcome": {
+     "tick": 22095,
+     "score": 1223203,
+     "hits": 3,
+     "hash": "0f3a26d2",
+     "status": "all-clear",
+     "events": 3789,
+     "gate": {
+      "tick": 11582,
+      "score": 319846,
+      "life": 2,
+      "hits": 2,
+      "enemyScore": 242246,
+      "bossScore": 64000,
+      "bonuses": {
+       "noMiss": 500,
+       "noDamage": 5100,
+       "rank": 7000,
+       "quick": 0,
+       "eneMax": 1000
+      },
+      "kills": 37,
+      "ene": 200,
+      "levels": [
+       2,
+       3,
+       3
+      ],
+      "rate": 96000,
+      "maxRate": 192000,
+      "hash": "e06f06b6"
+     }
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 15,
+    "source": {
+     "score": 1320341,
+     "hits": 1,
+     "tick": 21572,
+     "reason": "all-clear",
+     "hash": "fa36bbec"
+    },
+    "outcome": {
+     "tick": 4243,
+     "score": 17520,
+     "hits": 4,
+     "hash": "877054b1",
+     "status": "game-over",
+     "events": 570,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 21,
+    "source": {
+     "score": 1341762,
+     "hits": 1,
+     "tick": 21800,
+     "reason": "all-clear",
+     "hash": "6f3a980c"
+    },
+    "outcome": {
+     "tick": 2514,
+     "score": 3299,
+     "hits": 4,
+     "hash": "190a7df6",
+     "status": "game-over",
+     "events": 370,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 35,
+    "source": {
+     "score": 154439,
+     "hits": 4,
+     "tick": 10321,
+     "reason": "game-over",
+     "hash": "188a5b0d"
+    },
+    "outcome": {
+     "tick": 4058,
+     "score": 14762,
+     "hits": 4,
+     "hash": "49e6fd5a",
+     "status": "game-over",
+     "events": 560,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 24,
+    "source": {
+     "score": 259391,
+     "hits": 3,
+     "tick": 11467,
+     "reason": "stage-one-clear",
+     "hash": "1cda1d81"
+    },
+    "outcome": {
+     "tick": 4265,
+     "score": 23775,
+     "hits": 4,
+     "hash": "2083dac7",
+     "status": "game-over",
+     "events": 589,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 30,
+    "source": {
+     "score": 892615,
+     "hits": 4,
+     "tick": 20707,
+     "reason": "game-over",
+     "hash": "253e1f86"
+    },
+    "outcome": {
+     "tick": 3809,
+     "score": 15292,
+     "hits": 4,
+     "hash": "412e9c53",
+     "status": "game-over",
+     "events": 540,
+     "gate": null
+    }
+   }
+  ],
+  "both-04-input": [
+   {
+    "name": "idle",
+    "reaction": 0,
+    "source": {
+     "score": 4300,
+     "hits": 4,
+     "tick": 3359,
+     "reason": "game-over",
+     "hash": "1ef34271"
+    },
+    "outcome": {
+     "tick": 3359,
+     "score": 4300,
+     "hits": 4,
+     "hash": "f23ae691",
+     "status": "game-over",
+     "events": 339,
+     "gate": null
+    }
+   },
+   {
+    "name": "front",
+    "reaction": 0,
+    "source": {
+     "score": 4632,
+     "hits": 4,
+     "tick": 3359,
+     "reason": "game-over",
+     "hash": "c0ee0fdd"
+    },
+    "outcome": {
+     "tick": 3359,
+     "score": 4409,
+     "hits": 4,
+     "hash": "5f1319cd",
+     "status": "game-over",
+     "events": 764,
+     "gate": null
+    }
+   },
+   {
+    "name": "react",
+    "reaction": 15,
+    "source": {
+     "score": 1345345,
+     "hits": 0,
+     "tick": 22804,
+     "reason": "all-clear",
+     "hash": "59006fd4"
+    },
+    "outcome": {
+     "tick": 10574,
+     "score": 293128,
+     "hits": 4,
+     "hash": "77b9bda6",
+     "status": "game-over",
+     "events": 1529,
+     "gate": null
+    }
+   },
+   {
+    "name": "held",
+    "reaction": 15,
+    "source": {
+     "score": 1316026,
+     "hits": 0,
+     "tick": 21746,
+     "reason": "all-clear",
+     "hash": "e8e5e4b9"
+    },
+    "outcome": {
+     "tick": 2533,
+     "score": 2208,
+     "hits": 4,
+     "hash": "e0073eb4",
+     "status": "game-over",
+     "events": 631,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 6,
+    "source": {
+     "score": 1420920,
+     "hits": 0,
+     "tick": 21140,
+     "reason": "all-clear",
+     "hash": "de36c187"
+    },
+    "outcome": {
+     "tick": 4468,
+     "score": 24310,
+     "hits": 4,
+     "hash": "158a1f20",
+     "status": "game-over",
+     "events": 600,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 12,
+    "source": {
+     "score": 1434859,
+     "hits": 0,
+     "tick": 21224,
+     "reason": "all-clear",
+     "hash": "a4b34a5c"
+    },
+    "outcome": {
+     "tick": 10465,
+     "score": 190091,
+     "hits": 4,
+     "hash": "02139858",
+     "status": "game-over",
+     "events": 1478,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 15,
+    "source": {
+     "score": 1424389,
+     "hits": 0,
+     "tick": 22804,
+     "reason": "all-clear",
+     "hash": "f82b8c8e"
+    },
+    "outcome": {
+     "tick": 10772,
+     "score": 304463,
+     "hits": 4,
+     "hash": "59f4decb",
+     "status": "game-over",
+     "events": 1551,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 21,
+    "source": {
+     "score": 1296253,
+     "hits": 1,
+     "tick": 22331,
+     "reason": "all-clear",
+     "hash": "2ba9e9de"
+    },
+    "outcome": {
+     "tick": 4257,
+     "score": 15842,
+     "hits": 4,
+     "hash": "1c8ccc40",
+     "status": "game-over",
+     "events": 613,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 35,
+    "source": {
+     "score": 154754,
+     "hits": 4,
+     "tick": 10566,
+     "reason": "game-over",
+     "hash": "843981cd"
+    },
+    "outcome": {
+     "tick": 4058,
+     "score": 14816,
+     "hits": 4,
+     "hash": "4aaf6df6",
+     "status": "game-over",
+     "events": 574,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 24,
+    "source": {
+     "score": 259597,
+     "hits": 3,
+     "tick": 11479,
+     "reason": "stage-one-clear",
+     "hash": "36603fbe"
+    },
+    "outcome": {
+     "tick": 4477,
+     "score": 24498,
+     "hits": 4,
+     "hash": "5bb2ed08",
+     "status": "game-over",
+     "events": 592,
+     "gate": null
+    }
+   },
+   {
+    "name": "plan",
+    "reaction": 30,
+    "source": {
+     "score": 1081982,
+     "hits": 3,
+     "tick": 22892,
+     "reason": "all-clear",
+     "hash": "878d98cb"
+    },
+    "outcome": {
+     "tick": 9901,
+     "score": 131268,
+     "hits": 4,
+     "hash": "256131e0",
+     "status": "game-over",
+     "events": 1325,
+     "gate": null
+    }
+   }
+  ]
+ },
+ "browserRuns": [
+  {
+   "name": "chrome-r3d",
+   "options": {
+    "GW_STAGE_REPLAY": "r3d"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:54:07.471484+09:00",
+   "end": "2026-12-06T10:54:35.625923+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 180126,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "d9693aab",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "a192aeca",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "3abde87d",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "2efb8cde",
+     "21583"
+    ],
+    [
+     "plan",
+     "6",
+     "e5e59b51",
+     "20723"
+    ],
+    [
+     "plan",
+     "12",
+     "2e2bc8bd",
+     "22278"
+    ],
+    [
+     "plan",
+     "15",
+     "fa36bbec",
+     "21755"
+    ],
+    [
+     "plan",
+     "21",
+     "6f3a980c",
+     "21983"
+    ],
+    [
+     "plan",
+     "35",
+     "188a5b0d",
+     "10322"
+    ],
+    [
+     "plan",
+     "24",
+     "1cda1d81",
+     "11468"
+    ],
+    [
+     "plan",
+     "30",
+     "253e1f86",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "edge-r3d",
+   "options": {
+    "GW_STAGE_REPLAY": "r3d"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:54:35.640942+09:00",
+   "end": "2026-12-06T10:55:04.264997+09:00",
+   "browser": "Edg/158.0.4370.61",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 180126,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "d9693aab",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "a192aeca",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "3abde87d",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "2efb8cde",
+     "21583"
+    ],
+    [
+     "plan",
+     "6",
+     "e5e59b51",
+     "20723"
+    ],
+    [
+     "plan",
+     "12",
+     "2e2bc8bd",
+     "22278"
+    ],
+    [
+     "plan",
+     "15",
+     "fa36bbec",
+     "21755"
+    ],
+    [
+     "plan",
+     "21",
+     "6f3a980c",
+     "21983"
+    ],
+    [
+     "plan",
+     "35",
+     "188a5b0d",
+     "10322"
+    ],
+    [
+     "plan",
+     "24",
+     "1cda1d81",
+     "11468"
+    ],
+    [
+     "plan",
+     "30",
+     "253e1f86",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-current",
+   "options": {
+    "GW_STAGE_REPLAY": "current"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:55:04.264997+09:00",
+   "end": "2026-12-06T10:55:34.537634+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 184989,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "1ef34271",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "c0ee0fdd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "59006fd4",
+     "22987"
+    ],
+    [
+     "held",
+     "15",
+     "e8e5e4b9",
+     "21929"
+    ],
+    [
+     "plan",
+     "6",
+     "de36c187",
+     "21323"
+    ],
+    [
+     "plan",
+     "12",
+     "a4b34a5c",
+     "21407"
+    ],
+    [
+     "plan",
+     "15",
+     "f82b8c8e",
+     "22987"
+    ],
+    [
+     "plan",
+     "21",
+     "2ba9e9de",
+     "22514"
+    ],
+    [
+     "plan",
+     "35",
+     "843981cd",
+     "10567"
+    ],
+    [
+     "plan",
+     "24",
+     "36603fbe",
+     "11480"
+    ],
+    [
+     "plan",
+     "30",
+     "878d98cb",
+     "23075"
+    ]
+   ]
+  },
+  {
+   "name": "edge-current",
+   "options": {
+    "GW_STAGE_REPLAY": "current"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:55:34.537634+09:00",
+   "end": "2026-12-06T10:56:08.209300+09:00",
+   "browser": "Edg/158.0.4370.61",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 184989,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "1ef34271",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "c0ee0fdd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "59006fd4",
+     "22987"
+    ],
+    [
+     "held",
+     "15",
+     "e8e5e4b9",
+     "21929"
+    ],
+    [
+     "plan",
+     "6",
+     "de36c187",
+     "21323"
+    ],
+    [
+     "plan",
+     "12",
+     "a4b34a5c",
+     "21407"
+    ],
+    [
+     "plan",
+     "15",
+     "f82b8c8e",
+     "22987"
+    ],
+    [
+     "plan",
+     "21",
+     "2ba9e9de",
+     "22514"
+    ],
+    [
+     "plan",
+     "35",
+     "843981cd",
+     "10567"
+    ],
+    [
+     "plan",
+     "24",
+     "36603fbe",
+     "11480"
+    ],
+    [
+     "plan",
+     "30",
+     "878d98cb",
+     "23075"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-candidate",
+   "options": {
+    "GW_STAGE_REPLAY": "candidate"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:58:07.280599+09:00",
+   "end": "2026-12-06T10:58:40.241269+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 180126,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "395872e2",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "d857a760",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "8a9d5297",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "269497be",
+     "21583"
+    ],
+    [
+     "plan",
+     "6",
+     "0d0be999",
+     "20723"
+    ],
+    [
+     "plan",
+     "12",
+     "9114ce16",
+     "22278"
+    ],
+    [
+     "plan",
+     "15",
+     "a1962bd6",
+     "21755"
+    ],
+    [
+     "plan",
+     "21",
+     "45c96cb1",
+     "21983"
+    ],
+    [
+     "plan",
+     "35",
+     "6f444ede",
+     "10322"
+    ],
+    [
+     "plan",
+     "24",
+     "c485ed96",
+     "11468"
+    ],
+    [
+     "plan",
+     "30",
+     "24496fff",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "edge-candidate",
+   "options": {
+    "GW_STAGE_REPLAY": "candidate"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:58:40.251497+09:00",
+   "end": "2026-12-06T10:59:10.213550+09:00",
+   "browser": "Edg/158.0.4370.61",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 180126,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "395872e2",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "d857a760",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "8a9d5297",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "269497be",
+     "21583"
+    ],
+    [
+     "plan",
+     "6",
+     "0d0be999",
+     "20723"
+    ],
+    [
+     "plan",
+     "12",
+     "9114ce16",
+     "22278"
+    ],
+    [
+     "plan",
+     "15",
+     "a1962bd6",
+     "21755"
+    ],
+    [
+     "plan",
+     "21",
+     "45c96cb1",
+     "21983"
+    ],
+    [
+     "plan",
+     "35",
+     "6f444ede",
+     "10322"
+    ],
+    [
+     "plan",
+     "24",
+     "c485ed96",
+     "11468"
+    ],
+    [
+     "plan",
+     "30",
+     "24496fff",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-core",
+   "options": {},
+   "rc": 0,
+   "start": "2026-12-06T10:59:10.213550+09:00",
+   "end": "2026-12-06T10:59:30.063083+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+    "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+    "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+    "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+    "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+    "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+    "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+    "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+    "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+    "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+    "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+    "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+    "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+    "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-inputs",
+   "options": {
+    "GW_FIDELITY_INPUT": "1"
+   },
+   "rc": 1,
+   "start": "2026-12-06T10:59:30.064086+09:00",
+   "end": "2026-12-06T10:59:37.023050+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [],
+   "failure": [
+    [
+     "Timed out: keyboard practice 2\r",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "chrome-hud",
+   "options": {
+    "GW_FIDELITY_HUD": "after"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:59:37.023577+09:00",
+   "end": "2026-12-06T10:59:39.162493+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "First boss bomb HUD text bounds and Pause clearance at three viewport sizes (after)",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-ui",
+   "options": {
+    "GW_STEP06": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T10:59:39.162493+09:00",
+   "end": "2026-12-06T11:00:09.123706+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+    "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+    "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+    "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+    "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-assets",
+   "options": {
+    "GW_ASSET_VERIFY": "1"
+   },
+   "rc": 1,
+   "start": "2026-12-06T11:00:09.123706+09:00",
+   "end": "2026-12-06T11:00:16.651157+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+    "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom"
+   ],
+   "failure": [
+    [
+     "",
+     "3477 !== 3445"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-profile",
+   "options": {
+    "GW_STEP07_PROFILE": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:00:16.651157+09:00",
+   "end": "2026-12-06T11:00:30.046956+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Matched formal 1280×720 road frame and heap samples across retries",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-storage",
+   "options": {
+    "GW_STEP06_FIXED": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:00:30.047956+09:00",
+   "end": "2026-12-06T11:00:35.329837+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota",
+    "npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-candidate",
+   "options": {
+    "GW_STAGE_REPLAY": "candidate"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:07:36.889815+09:00",
+   "end": "2026-12-06T11:08:17.302219+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 194516,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "f23ae691",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "5f1319cd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "76c13bba",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "48f7f4c7",
+     "22084"
+    ],
+    [
+     "plan",
+     "6",
+     "3bf7d7d3",
+     "22066"
+    ],
+    [
+     "plan",
+     "12",
+     "bda53457",
+     "21455"
+    ],
+    [
+     "plan",
+     "15",
+     "aaa83695",
+     "22404"
+    ],
+    [
+     "plan",
+     "21",
+     "11ca8661",
+     "22955"
+    ],
+    [
+     "plan",
+     "35",
+     "de86ad3e",
+     "10669"
+    ],
+    [
+     "plan",
+     "24",
+     "e0394506",
+     "22869"
+    ],
+    [
+     "plan",
+     "30",
+     "e028495a",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "edge-final-candidate",
+   "options": {
+    "GW_STAGE_REPLAY": "candidate"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:08:17.302219+09:00",
+   "end": "2026-12-06T11:08:53.985191+09:00",
+   "browser": "Edg/158.0.4370.61",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 194516,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "f23ae691",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "5f1319cd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "76c13bba",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "48f7f4c7",
+     "22084"
+    ],
+    [
+     "plan",
+     "6",
+     "3bf7d7d3",
+     "22066"
+    ],
+    [
+     "plan",
+     "12",
+     "bda53457",
+     "21455"
+    ],
+    [
+     "plan",
+     "15",
+     "aaa83695",
+     "22404"
+    ],
+    [
+     "plan",
+     "21",
+     "11ca8661",
+     "22955"
+    ],
+    [
+     "plan",
+     "35",
+     "de86ad3e",
+     "10669"
+    ],
+    [
+     "plan",
+     "24",
+     "e0394506",
+     "22869"
+    ],
+    [
+     "plan",
+     "30",
+     "e028495a",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-final-inputs",
+   "options": {
+    "GW_FIDELITY_INPUT": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:08:53.986694+09:00",
+   "end": "2026-12-06T11:08:58.281117+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Practice 2 bomb and held F3 via keyboard input",
+    "Practice 2 bomb and held R3 via touch input",
+    "Practice 2 bomb and held V3 via pad input",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-assets",
+   "options": {
+    "GW_ASSET_VERIFY": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:08:58.281117+09:00",
+   "end": "2026-12-06T11:09:18.184176+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+    "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+    "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-hud",
+   "options": {
+    "GW_FIDELITY_HUD": "after"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:09:18.185176+09:00",
+   "end": "2026-12-06T11:09:20.813530+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "First boss bomb HUD text bounds and Pause clearance at three viewport sizes (after)",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-core",
+   "options": {},
+   "rc": 0,
+   "start": "2026-12-06T11:09:20.814530+09:00",
+   "end": "2026-12-06T11:09:42.623527+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+    "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+    "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+    "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+    "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+    "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+    "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+    "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+    "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+    "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+    "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+    "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+    "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+    "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-ui",
+   "options": {
+    "GW_STEP06": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:09:42.624527+09:00",
+   "end": "2026-12-06T11:10:12.725028+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+    "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+    "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+    "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+    "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-profile",
+   "options": {
+    "GW_STEP07_PROFILE": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:10:12.726029+09:00",
+   "end": "2026-12-06T11:10:26.060454+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Matched formal 1280×720 road frame and heap samples across retries",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-storage",
+   "options": {
+    "GW_STEP06_FIXED": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:10:26.060454+09:00",
+   "end": "2026-12-06T11:10:31.069572+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota",
+    "npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-both-candidate",
+   "options": {
+    "GW_STAGE_REPLAY": "candidate"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:13:07.391284+09:00",
+   "end": "2026-12-06T11:13:49.070307+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 194492,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "f23ae691",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "5f1319cd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "60ef1551",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "88719021",
+     "22060"
+    ],
+    [
+     "plan",
+     "6",
+     "dceb36d1",
+     "22066"
+    ],
+    [
+     "plan",
+     "12",
+     "2ab787d2",
+     "21455"
+    ],
+    [
+     "plan",
+     "15",
+     "0a722ba0",
+     "22404"
+    ],
+    [
+     "plan",
+     "21",
+     "c2b12b8f",
+     "22955"
+    ],
+    [
+     "plan",
+     "35",
+     "de86ad3e",
+     "10669"
+    ],
+    [
+     "plan",
+     "24",
+     "ddffa50a",
+     "22869"
+    ],
+    [
+     "plan",
+     "30",
+     "51e9555d",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "edge-both-candidate",
+   "options": {
+    "GW_STAGE_REPLAY": "candidate"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:13:49.071307+09:00",
+   "end": "2026-12-06T11:14:33.022813+09:00",
+   "browser": "Edg/158.0.4370.61",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 194492,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "f23ae691",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "5f1319cd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "60ef1551",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "88719021",
+     "22060"
+    ],
+    [
+     "plan",
+     "6",
+     "dceb36d1",
+     "22066"
+    ],
+    [
+     "plan",
+     "12",
+     "2ab787d2",
+     "21455"
+    ],
+    [
+     "plan",
+     "15",
+     "0a722ba0",
+     "22404"
+    ],
+    [
+     "plan",
+     "21",
+     "c2b12b8f",
+     "22955"
+    ],
+    [
+     "plan",
+     "35",
+     "de86ad3e",
+     "10669"
+    ],
+    [
+     "plan",
+     "24",
+     "ddffa50a",
+     "22869"
+    ],
+    [
+     "plan",
+     "30",
+     "51e9555d",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-both-r3d",
+   "options": {
+    "GW_STAGE_REPLAY": "r3d"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:14:33.023324+09:00",
+   "end": "2026-12-06T11:15:06.240787+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 180126,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "d9693aab",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "a192aeca",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "3abde87d",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "2efb8cde",
+     "21583"
+    ],
+    [
+     "plan",
+     "6",
+     "e5e59b51",
+     "20723"
+    ],
+    [
+     "plan",
+     "12",
+     "2e2bc8bd",
+     "22278"
+    ],
+    [
+     "plan",
+     "15",
+     "fa36bbec",
+     "21755"
+    ],
+    [
+     "plan",
+     "21",
+     "6f3a980c",
+     "21983"
+    ],
+    [
+     "plan",
+     "35",
+     "188a5b0d",
+     "10322"
+    ],
+    [
+     "plan",
+     "24",
+     "1cda1d81",
+     "11468"
+    ],
+    [
+     "plan",
+     "30",
+     "253e1f86",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "edge-both-r3d",
+   "options": {
+    "GW_STAGE_REPLAY": "r3d"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:15:06.241489+09:00",
+   "end": "2026-12-06T11:15:36.504964+09:00",
+   "browser": "Edg/158.0.4370.61",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 180126,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "d9693aab",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "a192aeca",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "3abde87d",
+     "22404"
+    ],
+    [
+     "held",
+     "15",
+     "2efb8cde",
+     "21583"
+    ],
+    [
+     "plan",
+     "6",
+     "e5e59b51",
+     "20723"
+    ],
+    [
+     "plan",
+     "12",
+     "2e2bc8bd",
+     "22278"
+    ],
+    [
+     "plan",
+     "15",
+     "fa36bbec",
+     "21755"
+    ],
+    [
+     "plan",
+     "21",
+     "6f3a980c",
+     "21983"
+    ],
+    [
+     "plan",
+     "35",
+     "188a5b0d",
+     "10322"
+    ],
+    [
+     "plan",
+     "24",
+     "1cda1d81",
+     "11468"
+    ],
+    [
+     "plan",
+     "30",
+     "253e1f86",
+     "20890"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-both-current",
+   "options": {
+    "GW_STAGE_REPLAY": "current"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:15:36.504964+09:00",
+   "end": "2026-12-06T11:16:07.995520+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 184989,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "1ef34271",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "c0ee0fdd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "59006fd4",
+     "22987"
+    ],
+    [
+     "held",
+     "15",
+     "e8e5e4b9",
+     "21929"
+    ],
+    [
+     "plan",
+     "6",
+     "de36c187",
+     "21323"
+    ],
+    [
+     "plan",
+     "12",
+     "a4b34a5c",
+     "21407"
+    ],
+    [
+     "plan",
+     "15",
+     "f82b8c8e",
+     "22987"
+    ],
+    [
+     "plan",
+     "21",
+     "2ba9e9de",
+     "22514"
+    ],
+    [
+     "plan",
+     "35",
+     "843981cd",
+     "10567"
+    ],
+    [
+     "plan",
+     "24",
+     "36603fbe",
+     "11480"
+    ],
+    [
+     "plan",
+     "30",
+     "878d98cb",
+     "23075"
+    ]
+   ]
+  },
+  {
+   "name": "edge-both-current",
+   "options": {
+    "GW_STAGE_REPLAY": "current"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:16:07.995520+09:00",
+   "end": "2026-12-06T11:16:43.995655+09:00",
+   "browser": "Edg/158.0.4370.61",
+   "checks": [
+    "Actual browser modules match Node on fixed inputs",
+    "No console/page errors or external page network requests"
+   ],
+   "matches": 11,
+   "count": 11,
+   "states": 184989,
+   "cases": [
+    [
+     "idle",
+     "0",
+     "1ef34271",
+     "3360"
+    ],
+    [
+     "front",
+     "0",
+     "c0ee0fdd",
+     "3360"
+    ],
+    [
+     "react",
+     "15",
+     "59006fd4",
+     "22987"
+    ],
+    [
+     "held",
+     "15",
+     "e8e5e4b9",
+     "21929"
+    ],
+    [
+     "plan",
+     "6",
+     "de36c187",
+     "21323"
+    ],
+    [
+     "plan",
+     "12",
+     "a4b34a5c",
+     "21407"
+    ],
+    [
+     "plan",
+     "15",
+     "f82b8c8e",
+     "22987"
+    ],
+    [
+     "plan",
+     "21",
+     "2ba9e9de",
+     "22514"
+    ],
+    [
+     "plan",
+     "35",
+     "843981cd",
+     "10567"
+    ],
+    [
+     "plan",
+     "24",
+     "36603fbe",
+     "11480"
+    ],
+    [
+     "plan",
+     "30",
+     "878d98cb",
+     "23075"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-both-observation",
+   "options": {
+    "GW_OBSERVATION_HTML": "stage-observation.html"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:16:43.996312+09:00",
+   "end": "2026-12-06T11:16:46.987578+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Both isolated observation clocks, moving silhouettes and visible passages render at the sampled times",
+    "No console/page errors or external page network requests"
+   ],
+   "observed-walls": {
+    "opening": [
+     {
+      "tick": 214,
+      "depth": 3,
+      "bodies": 0,
+      "version": "step07-fidelity-r3e-1"
+     },
+     {
+      "tick": 797,
+      "depth": 0,
+      "bodies": 13,
+      "version": "step07-fidelity-r3e-1"
+     }
+    ],
+    "walls": [
+     {
+      "stage": 1,
+      "window": "上下の対",
+      "max": 92.35,
+      "wallPixels": 118119,
+      "events": 39,
+      "sample": "観測 50.00秒　手前で上下の暗い壁が拡大。間に蜂形列・自機・輪。",
+      "clock": "49.50 / 92.35 秒"
+     },
+     {
+      "stage": 2,
+      "window": "中央の連続壁",
+      "max": 85.25,
+      "wallPixels": 178200,
+      "events": 137,
+      "sample": "観測 170.00秒　中段の幅広い壁が移動、自機はその上　前縁=.10, y=.33–.71",
+      "clock": "63.00 / 85.25 秒"
+     }
+    ]
+   }
+  },
+  {
+   "name": "chrome-both-inputs",
+   "options": {
+    "GW_FIDELITY_INPUT": "1"
+   },
+   "rc": 1,
+   "start": "2026-12-06T11:16:46.987578+09:00",
+   "end": "2026-12-06T11:16:53.872615+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [],
+   "failure": [
+    [
+     "Timed out: keyboard practice 2\r",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "chrome-both-assets",
+   "options": {
+    "GW_ASSET_VERIFY": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:16:53.872615+09:00",
+   "end": "2026-12-06T11:17:13.386850+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+    "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+    "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+    "No console/page errors or external page network requests"
+   ],
+   "audio": {
+    "output": {
+     "m001": {
+      "frames": 1539491,
+      "rate": 44100,
+      "channels": 2,
+      "peak": 0.628899872303009,
+      "wrap": 0.004407666623592377
+     },
+     "m002": {
+      "frames": 2419200,
+      "rate": 44100,
+      "channels": 2,
+      "peak": 0.6270345449447632,
+      "wrap": 0.006120995618402958
+     },
+     "m003": {
+      "frames": 2171077,
+      "rate": 44100,
+      "channels": 2,
+      "peak": 0.634369969367981,
+      "wrap": 0.001537039875984192
+     },
+     "m004": {
+      "frames": 1587600,
+      "rate": 44100,
+      "channels": 2,
+      "peak": 0.6241026520729065,
+      "wrap": 0.003364674746990204
+     },
+     "se001": {
+      "frames": 5733,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.54998779296875,
+      "wrap": 0
+     },
+     "se002": {
+      "frames": 7497,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.5500046014785767,
+      "wrap": 0
+     },
+     "se003": {
+      "frames": 7938,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.54998779296875,
+      "wrap": 0
+     },
+     "se004": {
+      "frames": 38808,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.5500046014785767,
+      "wrap": 0
+     },
+     "se005": {
+      "frames": 12348,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.54998779296875,
+      "wrap": 0
+     },
+     "se006": {
+      "frames": 13230,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.54998779296875,
+      "wrap": 0
+     },
+     "se007": {
+      "frames": 21168,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.5500046014785767,
+      "wrap": 0
+     },
+     "se008": {
+      "frames": 20286,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.54998779296875,
+      "wrap": 0
+     },
+     "se009": {
+      "frames": 12348,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.54998779296875,
+      "wrap": 0
+     },
+     "se010": {
+      "frames": 14994,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.5500046014785767,
+      "wrap": 0
+     },
+     "se011": {
+      "frames": 30870,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.54998779296875,
+      "wrap": 0
+     },
+     "se012": {
+      "frames": 40572,
+      "rate": 44100,
+      "channels": 1,
+      "peak": 0.5500046014785767,
+      "wrap": 0
+     }
+    },
+    "mixPeak": 0.3458845913410187,
+    "mixPeakDbfs": -9.221375694932432
+   },
+   "renderer": {
+    "old": {
+     "frames": {
+      "n": 180,
+      "median": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000109,
+      "over20": 1,
+      "over50": 1
+     },
+     "draw": {
+      "n": 180,
+      "median": 0.20000000298023224,
+      "p95": 0.30000000447034836,
+      "p99": 0.6000000014901161,
+      "over20": 0,
+      "over50": 0
+     }
+    },
+    "full": {
+     "frames": {
+      "n": 180,
+      "median": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000109,
+      "over20": 1,
+      "over50": 0
+     },
+     "draw": {
+      "n": 180,
+      "median": 0.20000000298023224,
+      "p95": 0.30000000447034836,
+      "p99": 0.3999999985098839,
+      "over20": 0,
+      "over50": 0
+     }
+    },
+    "reduced": {
+     "frames": {
+      "n": 180,
+      "median": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000109,
+      "over20": 0,
+      "over50": 0
+     },
+     "draw": {
+      "n": 180,
+      "median": 0.20000000298023224,
+      "p95": 0.30000000447034836,
+      "p99": 0.3999999985098839,
+      "over20": 0,
+      "over50": 0
+     }
+    }
+   },
+   "gallery": {
+    "hash": "dceb36d1",
+    "result": {
+     "tick": 21883,
+     "reason": "all-clear",
+     "score": 1276092,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "sampledFrames": 367,
+    "eventCount": 3784,
+    "art": {
+     "state": "ready",
+     "bytes": 15517696,
+     "version": "step07-visual-1"
+    },
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "scenes": {
+     "road1": [
+      3615,
+      16
+     ],
+     "boss1": [
+      11375,
+      29
+     ],
+     "bomb": [
+      20473,
+      0
+     ],
+     "road2": [
+      15672,
+      18
+     ],
+     "boss2": [
+      21878,
+      28
+     ]
+    }
+   }
+  },
+  {
+   "name": "chrome-both-hud",
+   "options": {
+    "GW_FIDELITY_HUD": "after"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:17:13.390154+09:00",
+   "end": "2026-12-06T11:17:15.787990+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "First boss bomb HUD text bounds and Pause clearance at three viewport sizes (after)",
+    "No console/page errors or external page network requests"
+   ],
+   "fidelity-hud-after": {
+    "browser": "Chrome/158.0.8127.108",
+    "side": "after",
+    "scope": "actual production DOM, CSS, drawHud and responsive sizing; synthetic first boss bomb state",
+    "screens": [
+     {
+      "width": 960,
+      "height": 540,
+      "bounds": {
+       "left": 0,
+       "top": 0,
+       "right": 960,
+       "bottom": 55.984375
+      },
+      "pause": {
+       "left": 878,
+       "top": 8,
+       "right": 952,
+       "bottom": 52
+      },
+      "meter": {
+       "left": 189.921875,
+       "top": 19.96875,
+       "right": 270.546875,
+       "bottom": 35.015625
+      },
+      "rowGap": "1px",
+      "parts": [
+       {
+        "id": "flight-life",
+        "text": "LIFE 4",
+        "element": {
+         "left": 9.59375,
+         "top": 20.578125,
+         "right": 45.234375,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 9.59375,
+          "top": 17.578125,
+          "right": 45.234375,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-rate",
+        "text": "RATE 27.29",
+        "element": {
+         "left": 53.96875,
+         "top": 20.578125,
+         "right": 119.625,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 53.96875,
+          "top": 17.578125,
+          "right": 119.625,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-ene",
+        "text": "ENE 66%",
+        "element": {
+         "left": 128.359375,
+         "top": 20.578125,
+         "right": 181.1875,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 128.359375,
+          "top": 17.578125,
+          "right": 181.1875,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-score",
+        "text": "SCORE 231,814",
+        "element": {
+         "left": 291.375,
+         "top": 20.578125,
+         "right": 380.40625,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 291.375,
+          "top": 17.578125,
+          "right": 380.40625,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-levels",
+        "text": "F3 R3 V3",
+        "element": {
+         "left": 389.140625,
+         "top": 20.578125,
+         "right": 441.203125,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 389.140625,
+          "top": 17.578125,
+          "right": 441.203125,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-stage",
+        "text": "第1面　BOSS 780/780　P1",
+        "element": {
+         "left": 449.9375,
+         "top": 20.578125,
+         "right": 610.234375,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 449.9375,
+          "top": 17.578125,
+          "right": 610.234375,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-hits",
+        "text": "被弾 0",
+        "element": {
+         "left": 631.0625,
+         "top": 5.75,
+         "right": 668.875,
+         "bottom": 19.578125
+        },
+        "textRuns": [
+         {
+          "left": 631.0625,
+          "top": 2.75,
+          "right": 668.875,
+          "bottom": 20.75
+         }
+        ]
+       },
+       {
+        "id": "flight-goal",
+        "text": "進出条件　20万点 ○／被弾2以下 ○",
+        "element": {
+         "left": 631.0625,
+         "top": 20.578125,
+         "right": 848.328125,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 631.0625,
+          "top": 17.578125,
+          "right": 848.328125,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-status",
+        "text": "ボム",
+        "element": {
+         "left": 631.0625,
+         "top": 35.40625,
+         "right": 652.765625,
+         "bottom": 49.234375
+        },
+        "textRuns": [
+         {
+          "left": 631.0625,
+          "top": 32.40625,
+          "right": 652.765625,
+          "bottom": 50.40625
+         }
+        ]
+       }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-960.png"
+     },
+     {
+      "width": 1280,
+      "height": 720,
+      "bounds": {
+       "left": 0,
+       "top": 0,
+       "right": 1280,
+       "bottom": 74.65625
+      },
+      "pause": {
+       "left": 1198,
+       "top": 8,
+       "right": 1272,
+       "bottom": 52
+      },
+      "meter": {
+       "left": 252.421875,
+       "top": 26.796875,
+       "right": 359.9375,
+       "bottom": 46.859375
+      },
+      "rowGap": "1px",
+      "parts": [
+       {
+        "id": "flight-life",
+        "text": "LIFE 4",
+        "element": {
+         "left": 12,
+         "top": 27.59375,
+         "right": 59.515625,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 12,
+          "top": 24.59375,
+          "right": 59.515625,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-rate",
+        "text": "RATE 27.29",
+        "element": {
+         "left": 71.15625,
+         "top": 27.59375,
+         "right": 158.703125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 71.15625,
+          "top": 24.59375,
+          "right": 158.703125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-ene",
+        "text": "ENE 66%",
+        "element": {
+         "left": 170.34375,
+         "top": 27.59375,
+         "right": 240.78125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 170.34375,
+          "top": 24.59375,
+          "right": 240.78125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-score",
+        "text": "SCORE 231,814",
+        "element": {
+         "left": 387.703125,
+         "top": 27.59375,
+         "right": 506.40625,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 387.703125,
+          "top": 24.59375,
+          "right": 506.40625,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-levels",
+        "text": "F3 R3 V3",
+        "element": {
+         "left": 518.046875,
+         "top": 27.59375,
+         "right": 587.453125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 518.046875,
+          "top": 24.59375,
+          "right": 587.453125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-stage",
+        "text": "第1面　BOSS 780/780　P1",
+        "element": {
+         "left": 599.09375,
+         "top": 27.59375,
+         "right": 812.8125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 599.09375,
+          "top": 24.59375,
+          "right": 812.8125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-hits",
+        "text": "被弾 0",
+        "element": {
+         "left": 840.578125,
+         "top": 17.875,
+         "right": 891,
+         "bottom": 36.328125
+        },
+        "textRuns": [
+         {
+          "left": 840.578125,
+          "top": 14.875,
+          "right": 891,
+          "bottom": 37.875
+         }
+        ]
+       },
+       {
+        "id": "flight-goal",
+        "text": "進出条件　20万点 ○／被弾2以下 ○",
+        "element": {
+         "left": 902.640625,
+         "top": 17.875,
+         "right": 1192.328125,
+         "bottom": 36.328125
+        },
+        "textRuns": [
+         {
+          "left": 902.640625,
+          "top": 14.875,
+          "right": 1192.328125,
+          "bottom": 37.875
+         }
+        ]
+       },
+       {
+        "id": "flight-status",
+        "text": "ボム",
+        "element": {
+         "left": 840.578125,
+         "top": 37.328125,
+         "right": 869.515625,
+         "bottom": 55.78125
+        },
+        "textRuns": [
+         {
+          "left": 840.578125,
+          "top": 34.328125,
+          "right": 869.515625,
+          "bottom": 57.328125
+         }
+        ]
+       }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-1280.png"
+     },
+     {
+      "width": 844,
+      "height": 390,
+      "bounds": {
+       "left": 75.328125,
+       "top": 0,
+       "right": 768.65625,
+       "bottom": 40.4375
+      },
+      "pause": {
+       "left": 762,
+       "top": 8,
+       "right": 836,
+       "bottom": 52
+      },
+      "meter": {
+       "left": 209.234375,
+       "top": 3.859375,
+       "right": 265.390625,
+       "bottom": 14.328125
+      },
+      "rowGap": "6.084px",
+      "parts": [
+       {
+        "id": "flight-life",
+        "text": "LIFE 4",
+        "element": {
+         "left": 83.765625,
+         "top": 4.28125,
+         "right": 108.5625,
+         "bottom": 13.90625
+        },
+        "textRuns": [
+         {
+          "left": 83.765625,
+          "top": 2.28125,
+          "right": 108.5625,
+          "bottom": 14.28125
+         }
+        ]
+       },
+       {
+        "id": "flight-rate",
+        "text": "RATE 27.29",
+        "element": {
+         "left": 114.640625,
+         "top": 4.28125,
+         "right": 160.328125,
+         "bottom": 13.90625
+        },
+        "textRuns": [
+         {
+          "left": 114.640625,
+          "top": 2.28125,
+          "right": 160.328125,
+          "bottom": 14.28125
+         }
+        ]
+       },
+       {
+        "id": "flight-ene",
+        "text": "ENE 66%",
+        "element": {
+         "left": 166.40625,
+         "top": 4.28125,
+         "right": 203.15625,
+         "bottom": 13.90625
+        },
+        "textRuns": [
+         {
+          "left": 166.40625,
+          "top": 2.28125,
+          "right": 203.15625,
+          "bottom": 14.28125
+         }
+        ]
+       },
+       {
+        "id": "flight-score",
+        "text": "SCORE 231,814",
+        "element": {
+         "left": 83.765625,
+         "top": 15.328125,
+         "right": 145.703125,
+         "bottom": 24.953125
+        },
+        "textRuns": [
+         {
+          "left": 83.765625,
+          "top": 13.328125,
+          "right": 145.703125,
+          "bottom": 25.328125
+         }
+        ]
+       },
+       {
+        "id": "flight-levels",
+        "text": "F3 R3 V3",
+        "element": {
+         "left": 151.78125,
+         "top": 15.328125,
+         "right": 188,
+         "bottom": 24.953125
+        },
+        "textRuns": [
+         {
+          "left": 151.78125,
+          "top": 13.328125,
+          "right": 188,
+          "bottom": 25.328125
+         }
+        ]
+       },
+       {
+        "id": "flight-stage",
+        "text": "第1面　BOSS 780/780　P1",
+        "element": {
+         "left": 194.078125,
+         "top": 15.328125,
+         "right": 305.59375,
+         "bottom": 24.953125
+        },
+        "textRuns": [
+         {
+          "left": 194.078125,
+          "top": 13.328125,
+          "right": 305.59375,
+          "bottom": 25.328125
+         }
+        ]
+       },
+       {
+        "id": "flight-hits",
+        "text": "被弾 0",
+        "element": {
+         "left": 83.765625,
+         "top": 25.953125,
+         "right": 110.078125,
+         "bottom": 35.578125
+        },
+        "textRuns": [
+         {
+          "left": 83.765625,
+          "top": 23.953125,
+          "right": 110.078125,
+          "bottom": 35.953125
+         }
+        ]
+       },
+       {
+        "id": "flight-goal",
+        "text": "進出条件　20万点 ○／被弾2以下 ○",
+        "element": {
+         "left": 116.15625,
+         "top": 25.953125,
+         "right": 267.3125,
+         "bottom": 35.578125
+        },
+        "textRuns": [
+         {
+          "left": 116.15625,
+          "top": 23.953125,
+          "right": 267.3125,
+          "bottom": 35.953125
+         }
+        ]
+       },
+       {
+        "id": "flight-status",
+        "text": "ボム",
+        "element": {
+         "left": 273.390625,
+         "top": 25.953125,
+         "right": 288.5,
+         "bottom": 35.578125
+        },
+        "textRuns": [
+         {
+          "left": 273.390625,
+          "top": 23.953125,
+          "right": 288.5,
+          "bottom": 35.953125
+         }
+        ]
+       }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-844.png"
+     }
+    ]
+   }
+  },
+  {
+   "name": "chrome-both-core",
+   "options": {},
+   "rc": 0,
+   "start": "2026-12-06T11:17:15.797374+09:00",
+   "end": "2026-12-06T11:17:35.922328+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection",
+    "Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume",
+    "Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume",
+    "Browser integration with mocked Gamepad API including same-index reconnect and neutral release",
+    "Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack",
+    "Explicit selection among other pads, same-id peer isolation and keyboard continuation",
+    "Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard",
+    "Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position",
+    "Step 03 touch combat uses the F3 beam and an independent bomb tap",
+    "Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry",
+    "Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled",
+    "Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume",
+    "Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset",
+    "Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-both-ui",
+   "options": {
+    "GW_STEP06": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:17:35.922328+09:00",
+   "end": "2026-12-06T11:18:06.068472+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus",
+    "Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count",
+    "Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records",
+    "Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset",
+    "Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview",
+    "No console/page errors or external page network requests"
+   ],
+   "step06-ui": {
+    "browser": "Chrome/158.0.8127.108",
+    "headful": false,
+    "beforeRecovery": {
+     "visible": true,
+     "startDisabled": true
+    },
+    "savedSettings": {
+     "schemaVersion": 1,
+     "mode": "pc",
+     "size": 100,
+     "opacity": 65,
+     "music": 67,
+     "effects": 50,
+     "muteMusic": false,
+     "muteEffects": false,
+     "reduced": false,
+     "noGlow": false
+    },
+    "recordsFixture": {
+     "schemaVersion": 1,
+     "nextSequence": 13,
+     "boards": {
+      "step07-fidelity-r3e-1": {
+       "stageTwo": true,
+       "rows": [
+        {
+         "runId": "browser-test-11",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 6,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 122000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-10",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 5,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 120000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-9",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 4,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 118000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-8",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 3,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 116000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-7",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 2,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 114000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-6",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 1,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 112000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-5",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 12,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 110000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-4",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 11,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 108000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-3",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 10,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 106000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        },
+        {
+         "runId": "browser-test-2",
+         "mode": "campaign",
+         "balanceVersion": "step07-fidelity-r3e-1",
+         "uiVersion": "step07-ui-1",
+         "assetVersion": "step07-visual-1",
+         "sequence": 9,
+         "reason": "game-over",
+         "stage": 1,
+         "tick": 650,
+         "score": 104000,
+         "hits": 4,
+         "kills": 10,
+         "bombs": 0,
+         "maxRate": 6010,
+         "visited": [
+          true,
+          false
+         ],
+         "cleared": [
+          false,
+          false
+         ],
+         "evaluation": "星晶の使い手"
+        }
+       ]
+      }
+     },
+     "revision": "97aeb61c-ccfb-4ab9-933b-da5592fc6d4d"
+    },
+    "tutorialR1": {
+     "neutralBoth": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+      "passed": [],
+      "complete": false
+     },
+     "padPriority": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　戦場をタッチして移動",
+      "passed": [
+       "pad"
+      ],
+      "complete": false
+     },
+     "cancellationHeldPosition": true,
+     "touchToPc": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+      "passed": [],
+      "complete": false
+     },
+     "touchIgnoredInPc": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+      "passed": [],
+      "complete": false
+     },
+     "pcToTouch": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+      "passed": [],
+      "complete": false
+     },
+     "pcIgnoredInTouch": {
+      "index": 0,
+      "hint": "左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。　左パッドで移動",
+      "passed": [],
+      "complete": false
+     },
+     "settingsReset": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　移動",
+      "passed": [],
+      "complete": false
+     },
+     "pcCompleted": {
+      "index": 0,
+      "hint": "方向キー・WASD、または標準パッドで移動。　達成",
+      "passed": [
+       "pc"
+      ],
+      "complete": true
+     },
+     "campaignStorageUntouched": true
+    },
+    "ending": {
+     "tick": 3359,
+     "reason": "game-over",
+     "score": 4300,
+     "stage": 1,
+     "visited": [
+      true,
+      false
+     ],
+     "cleared": [
+      false,
+      false
+     ],
+     "maxRate": 57106
+    },
+    "exported": "GROOOOVY WITCH!!!\n本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録更新済み\nstep07-fidelity-r3e-1 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+    "downloaded": 81297,
+    "resultCommit": {
+     "unconfirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep07-fidelity-r3e-1 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+     "confirmed": "本編　ゲームオーバー\nSCORE 4,300　星の見習い\n被弾 4　最大RATE 9.51　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録更新済み\nstep07-fidelity-r3e-1 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+     "nextSequence": 14
+    }
+   }
+  },
+  {
+   "name": "chrome-both-profile",
+   "options": {
+    "GW_STEP07_PROFILE": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:18:06.068472+09:00",
+   "end": "2026-12-06T11:18:19.392442+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Matched formal 1280×720 road frame and heap samples across retries",
+    "No console/page errors or external page network requests"
+   ],
+   "formal-profile": {
+    "browser": "Chrome/158.0.8127.108",
+    "environment": "1280x720 DPR1 headless, idle input, opening road, same renderer and material, programmatic start",
+    "startTick": 121,
+    "endTick": 303,
+    "hiddenHudMutations": 0,
+    "callback": {
+     "n": 180,
+     "median": 0.29999999701976776,
+     "p95": 0.5,
+     "p99": 0.7000000029802322,
+     "over50": 0,
+     "stalls": 0
+    },
+    "frameIntervals": {
+     "n": 179,
+     "median": 16.699999999999818,
+     "p95": 16.800000000000182,
+     "p99": 16.800000000000182,
+     "over50": 0,
+     "stalls": 0
+    },
+    "heapAfterForcedGc": [
+     {
+      "usedSize": 1646624,
+      "totalSize": 2621440,
+      "media": 0
+     },
+     {
+      "usedSize": 1645188,
+      "totalSize": 2359296,
+      "media": 0
+     },
+     {
+      "usedSize": 1736472,
+      "totalSize": 2359296,
+      "media": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "chrome-both-inputs-retry",
+   "options": {
+    "GW_FIDELITY_INPUT": "1"
+   },
+   "rc": 1,
+   "start": "2026-12-06T11:18:21.644706+09:00",
+   "end": "2026-12-06T11:18:24.310764+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Practice 2 bomb and held F3 via keyboard input"
+   ],
+   "failure": [
+    [
+     "",
+     "24 !== 0"
+    ]
+   ]
+  },
+  {
+   "name": "chrome-both-storage",
+   "options": {
+    "GW_STEP06_FIXED": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:18:19.392442+09:00",
+   "end": "2026-12-06T11:18:24.538718+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota",
+    "npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice",
+    "Both historical score boards survive new scores, reopen and reset in browser storage",
+    "No console/page errors or external page network requests"
+   ],
+   "fixed-origin": {
+    "browser": "Chrome/158.0.8127.108",
+    "fixedOrigin": "http://127.0.0.1:8765",
+    "initial": {
+     "mode": "pc",
+     "music": 35,
+     "oldRecords": null
+    },
+    "restored": {
+     "music": 61,
+     "reduced": true,
+     "records": {
+      "schemaVersion": 1,
+      "nextSequence": 2,
+      "boards": {
+       "step07-fidelity-r3e-1": {
+        "stageTwo": true,
+        "rows": [
+         {
+          "runId": "fixed-origin-test",
+          "mode": "campaign",
+          "balanceVersion": "step07-fidelity-r3e-1",
+          "uiVersion": "step07-ui-1",
+          "assetVersion": "step07-visual-1",
+          "sequence": 1,
+          "reason": "all-clear",
+          "stage": 2,
+          "tick": 22222,
+          "score": 511205,
+          "hits": 1,
+          "kills": 90,
+          "bombs": 2,
+          "maxRate": 192000,
+          "visited": [
+           true,
+           true
+          ],
+          "cleared": [
+           true,
+           true
+          ],
+          "evaluation": "銀河の魔女"
+         }
+        ]
+       }
+      },
+      "revision": "0fee4b21-7875-4efd-bdc8-c46c2a32ed04"
+     }
+    },
+    "recovery": [
+     {
+      "stopAt": "before-prepare",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "committed",
+      "localStorageChangedAtStop": false,
+      "restoredRecords": {
+       "schemaVersion": 1,
+       "nextSequence": 2,
+       "boards": {
+        "step07-fidelity-r3e-1": {
+         "stageTwo": true,
+         "rows": [
+          {
+           "runId": "fixed-origin-test",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 1,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 511205,
+           "hits": 1,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          }
+         ]
+        }
+       },
+       "revision": "0fee4b21-7875-4efd-bdc8-c46c2a32ed04"
+      }
+     },
+     {
+      "stopAt": "after-prepare",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "prepared",
+      "localStorageChangedAtStop": false,
+      "restoredRecords": {
+       "schemaVersion": 1,
+       "nextSequence": 3,
+       "boards": {
+        "step07-fidelity-r3e-1": {
+         "stageTwo": true,
+         "rows": [
+          {
+           "runId": "recovery-1",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 2,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 600100,
+           "hits": 0,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          },
+          {
+           "runId": "fixed-origin-test",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 1,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 511205,
+           "hits": 1,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          }
+         ]
+        }
+       },
+       "revision": "72868b56-46ed-4af5-b915-93e37b3d7f44"
+      }
+     },
+     {
+      "stopAt": "before-commit",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "prepared",
+      "localStorageChangedAtStop": true,
+      "restoredRecords": {
+       "schemaVersion": 1,
+       "nextSequence": 4,
+       "boards": {
+        "step07-fidelity-r3e-1": {
+         "stageTwo": true,
+         "rows": [
+          {
+           "runId": "recovery-2",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 3,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 600200,
+           "hits": 0,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          },
+          {
+           "runId": "recovery-1",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 2,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 600100,
+           "hits": 0,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          },
+          {
+           "runId": "fixed-origin-test",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 1,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 511205,
+           "hits": 1,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          }
+         ]
+        }
+       },
+       "revision": "728e308b-6c52-4377-8ce6-a70b6a769efc"
+      }
+     },
+     {
+      "stopAt": "after-commit",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "committed",
+      "localStorageChangedAtStop": true,
+      "restoredRecords": {
+       "schemaVersion": 1,
+       "nextSequence": 5,
+       "boards": {
+        "step07-fidelity-r3e-1": {
+         "stageTwo": true,
+         "rows": [
+          {
+           "runId": "recovery-3",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 4,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 600300,
+           "hits": 0,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          },
+          {
+           "runId": "recovery-2",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 3,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 600200,
+           "hits": 0,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          },
+          {
+           "runId": "recovery-1",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 2,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 600100,
+           "hits": 0,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          },
+          {
+           "runId": "fixed-origin-test",
+           "mode": "campaign",
+           "balanceVersion": "step07-fidelity-r3e-1",
+           "uiVersion": "step07-ui-1",
+           "assetVersion": "step07-visual-1",
+           "sequence": 1,
+           "reason": "all-clear",
+           "stage": 2,
+           "tick": 22222,
+           "score": 511205,
+           "hits": 1,
+           "kills": 90,
+           "bombs": 2,
+           "maxRate": 192000,
+           "visited": [
+            true,
+            true
+           ],
+           "cleared": [
+            true,
+            true
+           ],
+           "evaluation": "銀河の魔女"
+          }
+         ]
+        }
+       },
+       "revision": "1936e93e-9094-4b04-8661-6bec43173029"
+      }
+     }
+    ],
+    "busyExit": 1,
+    "settingsOriginalPreserved": true,
+    "alternateOriginIsolated": true,
+    "archives": {
+     "version": "step07-fidelity-r3e-1",
+     "initial": {
+      "stageTwo": false,
+      "rows": []
+     },
+     "wrote": true,
+     "read": [
+      "step07-fidelity-r3e-1"
+     ],
+     "oldRows": [
+      [
+       [
+        "archived-1",
+        12345
+       ]
+      ],
+      [
+       [
+        "archived-2",
+        12345
+       ]
+      ]
+     ],
+     "reset": true,
+     "currentAfter": {
+      "stageTwo": false,
+      "rows": []
+     },
+     "olderIntact": true
+    }
+   }
+  },
+  {
+   "name": "chrome-both-grade-hud",
+   "options": {
+    "GW_FIDELITY_HUD": "after"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:18:24.310764+09:00",
+   "end": "2026-12-06T11:18:26.577084+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "First boss bomb HUD text bounds and Pause clearance at three viewport sizes (after)",
+    "No console/page errors or external page network requests"
+   ],
+   "fidelity-hud-after": {
+    "browser": "Chrome/158.0.8127.108",
+    "side": "after",
+    "scope": "actual production DOM, CSS, drawHud and responsive sizing; synthetic first boss bomb state",
+    "screens": [
+     {
+      "width": 960,
+      "height": 540,
+      "bounds": {
+       "left": 0,
+       "top": 0,
+       "right": 960,
+       "bottom": 55.984375
+      },
+      "pause": {
+       "left": 878,
+       "top": 8,
+       "right": 952,
+       "bottom": 52
+      },
+      "meter": {
+       "left": 189.921875,
+       "top": 19.96875,
+       "right": 270.546875,
+       "bottom": 35.015625
+      },
+      "rowGap": "1px",
+      "parts": [
+       {
+        "id": "flight-life",
+        "text": "LIFE 4",
+        "element": {
+         "left": 9.59375,
+         "top": 20.578125,
+         "right": 45.234375,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 9.59375,
+          "top": 17.578125,
+          "right": 45.234375,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-rate",
+        "text": "RATE 27.29",
+        "element": {
+         "left": 53.96875,
+         "top": 20.578125,
+         "right": 119.625,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 53.96875,
+          "top": 17.578125,
+          "right": 119.625,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-ene",
+        "text": "ENE 66%",
+        "element": {
+         "left": 128.359375,
+         "top": 20.578125,
+         "right": 181.1875,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 128.359375,
+          "top": 17.578125,
+          "right": 181.1875,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-score",
+        "text": "SCORE 231,814",
+        "element": {
+         "left": 291.375,
+         "top": 20.578125,
+         "right": 380.40625,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 291.375,
+          "top": 17.578125,
+          "right": 380.40625,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-levels",
+        "text": "F3 R3 V3",
+        "element": {
+         "left": 389.140625,
+         "top": 20.578125,
+         "right": 441.203125,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 389.140625,
+          "top": 17.578125,
+          "right": 441.203125,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-stage",
+        "text": "第1面　BOSS 780/780　P1",
+        "element": {
+         "left": 449.9375,
+         "top": 20.578125,
+         "right": 610.234375,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 449.9375,
+          "top": 17.578125,
+          "right": 610.234375,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-hits",
+        "text": "被弾 0",
+        "element": {
+         "left": 631.0625,
+         "top": 5.75,
+         "right": 668.875,
+         "bottom": 19.578125
+        },
+        "textRuns": [
+         {
+          "left": 631.0625,
+          "top": 2.75,
+          "right": 668.875,
+          "bottom": 20.75
+         }
+        ]
+       },
+       {
+        "id": "flight-goal",
+        "text": "進出条件　20万点 ○／被弾2以下 ○",
+        "element": {
+         "left": 631.0625,
+         "top": 20.578125,
+         "right": 848.328125,
+         "bottom": 34.40625
+        },
+        "textRuns": [
+         {
+          "left": 631.0625,
+          "top": 17.578125,
+          "right": 848.328125,
+          "bottom": 35.578125
+         }
+        ]
+       },
+       {
+        "id": "flight-status",
+        "text": "ボム",
+        "element": {
+         "left": 631.0625,
+         "top": 35.40625,
+         "right": 652.765625,
+         "bottom": 49.234375
+        },
+        "textRuns": [
+         {
+          "left": 631.0625,
+          "top": 32.40625,
+          "right": 652.765625,
+          "bottom": 50.40625
+         }
+        ]
+       }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-960.png",
+      "transfer": {
+       "text": "第2面進出　第1面評価　彗星の航路士",
+       "visible": true
+      }
+     },
+     {
+      "width": 1280,
+      "height": 720,
+      "bounds": {
+       "left": 0,
+       "top": 0,
+       "right": 1280,
+       "bottom": 74.65625
+      },
+      "pause": {
+       "left": 1198,
+       "top": 8,
+       "right": 1272,
+       "bottom": 52
+      },
+      "meter": {
+       "left": 252.421875,
+       "top": 26.796875,
+       "right": 359.9375,
+       "bottom": 46.859375
+      },
+      "rowGap": "1px",
+      "parts": [
+       {
+        "id": "flight-life",
+        "text": "LIFE 4",
+        "element": {
+         "left": 12,
+         "top": 27.59375,
+         "right": 59.515625,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 12,
+          "top": 24.59375,
+          "right": 59.515625,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-rate",
+        "text": "RATE 27.29",
+        "element": {
+         "left": 71.15625,
+         "top": 27.59375,
+         "right": 158.703125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 71.15625,
+          "top": 24.59375,
+          "right": 158.703125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-ene",
+        "text": "ENE 66%",
+        "element": {
+         "left": 170.34375,
+         "top": 27.59375,
+         "right": 240.78125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 170.34375,
+          "top": 24.59375,
+          "right": 240.78125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-score",
+        "text": "SCORE 231,814",
+        "element": {
+         "left": 387.703125,
+         "top": 27.59375,
+         "right": 506.40625,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 387.703125,
+          "top": 24.59375,
+          "right": 506.40625,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-levels",
+        "text": "F3 R3 V3",
+        "element": {
+         "left": 518.046875,
+         "top": 27.59375,
+         "right": 587.453125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 518.046875,
+          "top": 24.59375,
+          "right": 587.453125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-stage",
+        "text": "第1面　BOSS 780/780　P1",
+        "element": {
+         "left": 599.09375,
+         "top": 27.59375,
+         "right": 812.8125,
+         "bottom": 46.046875
+        },
+        "textRuns": [
+         {
+          "left": 599.09375,
+          "top": 24.59375,
+          "right": 812.8125,
+          "bottom": 47.59375
+         }
+        ]
+       },
+       {
+        "id": "flight-hits",
+        "text": "被弾 0",
+        "element": {
+         "left": 840.578125,
+         "top": 17.875,
+         "right": 891,
+         "bottom": 36.328125
+        },
+        "textRuns": [
+         {
+          "left": 840.578125,
+          "top": 14.875,
+          "right": 891,
+          "bottom": 37.875
+         }
+        ]
+       },
+       {
+        "id": "flight-goal",
+        "text": "進出条件　20万点 ○／被弾2以下 ○",
+        "element": {
+         "left": 902.640625,
+         "top": 17.875,
+         "right": 1192.328125,
+         "bottom": 36.328125
+        },
+        "textRuns": [
+         {
+          "left": 902.640625,
+          "top": 14.875,
+          "right": 1192.328125,
+          "bottom": 37.875
+         }
+        ]
+       },
+       {
+        "id": "flight-status",
+        "text": "ボム",
+        "element": {
+         "left": 840.578125,
+         "top": 37.328125,
+         "right": 869.515625,
+         "bottom": 55.78125
+        },
+        "textRuns": [
+         {
+          "left": 840.578125,
+          "top": 34.328125,
+          "right": 869.515625,
+          "bottom": 57.328125
+         }
+        ]
+       }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-1280.png",
+      "transfer": {
+       "text": "第2面進出　第1面評価　彗星の航路士",
+       "visible": true
+      }
+     },
+     {
+      "width": 844,
+      "height": 390,
+      "bounds": {
+       "left": 81.15625,
+       "top": 0,
+       "right": 747.8125,
+       "bottom": 38.875
+      },
+      "pause": {
+       "left": 747,
+       "top": 8,
+       "right": 821,
+       "bottom": 52
+      },
+      "meter": {
+       "left": 215.0625,
+       "top": 3.078125,
+       "right": 271.21875,
+       "bottom": 13.546875
+      },
+      "rowGap": "6.084px",
+      "parts": [
+       {
+        "id": "flight-life",
+        "text": "LIFE 4",
+        "element": {
+         "left": 89.59375,
+         "top": 3.5,
+         "right": 114.390625,
+         "bottom": 13.125
+        },
+        "textRuns": [
+         {
+          "left": 89.59375,
+          "top": 1.5,
+          "right": 114.390625,
+          "bottom": 13.5
+         }
+        ]
+       },
+       {
+        "id": "flight-rate",
+        "text": "RATE 27.29",
+        "element": {
+         "left": 120.46875,
+         "top": 3.5,
+         "right": 166.15625,
+         "bottom": 13.125
+        },
+        "textRuns": [
+         {
+          "left": 120.46875,
+          "top": 1.5,
+          "right": 166.15625,
+          "bottom": 13.5
+         }
+        ]
+       },
+       {
+        "id": "flight-ene",
+        "text": "ENE 66%",
+        "element": {
+         "left": 172.234375,
+         "top": 3.5,
+         "right": 208.984375,
+         "bottom": 13.125
+        },
+        "textRuns": [
+         {
+          "left": 172.234375,
+          "top": 1.5,
+          "right": 208.984375,
+          "bottom": 13.5
+         }
+        ]
+       },
+       {
+        "id": "flight-score",
+        "text": "SCORE 231,814",
+        "element": {
+         "left": 89.59375,
+         "top": 14.546875,
+         "right": 151.53125,
+         "bottom": 24.171875
+        },
+        "textRuns": [
+         {
+          "left": 89.59375,
+          "top": 12.546875,
+          "right": 151.53125,
+          "bottom": 24.546875
+         }
+        ]
+       },
+       {
+        "id": "flight-levels",
+        "text": "F3 R3 V3",
+        "element": {
+         "left": 157.609375,
+         "top": 14.546875,
+         "right": 193.828125,
+         "bottom": 24.171875
+        },
+        "textRuns": [
+         {
+          "left": 157.609375,
+          "top": 12.546875,
+          "right": 193.828125,
+          "bottom": 24.546875
+         }
+        ]
+       },
+       {
+        "id": "flight-stage",
+        "text": "第1面　BOSS 780/780　P1",
+        "element": {
+         "left": 199.90625,
+         "top": 14.546875,
+         "right": 311.421875,
+         "bottom": 24.171875
+        },
+        "textRuns": [
+         {
+          "left": 199.90625,
+          "top": 12.546875,
+          "right": 311.421875,
+          "bottom": 24.546875
+         }
+        ]
+       },
+       {
+        "id": "flight-hits",
+        "text": "被弾 0",
+        "element": {
+         "left": 89.59375,
+         "top": 25.171875,
+         "right": 115.90625,
+         "bottom": 34.796875
+        },
+        "textRuns": [
+         {
+          "left": 89.59375,
+          "top": 23.171875,
+          "right": 115.90625,
+          "bottom": 35.171875
+         }
+        ]
+       },
+       {
+        "id": "flight-goal",
+        "text": "進出条件　20万点 ○／被弾2以下 ○",
+        "element": {
+         "left": 121.984375,
+         "top": 25.171875,
+         "right": 273.140625,
+         "bottom": 34.796875
+        },
+        "textRuns": [
+         {
+          "left": 121.984375,
+          "top": 23.171875,
+          "right": 273.140625,
+          "bottom": 35.171875
+         }
+        ]
+       },
+       {
+        "id": "flight-status",
+        "text": "ボム",
+        "element": {
+         "left": 279.21875,
+         "top": 25.171875,
+         "right": 294.328125,
+         "bottom": 34.796875
+        },
+        "textRuns": [
+         {
+          "left": 279.21875,
+          "top": 23.171875,
+          "right": 294.328125,
+          "bottom": 35.171875
+         }
+        ]
+       }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-844.png",
+      "transfer": {
+       "text": "第2面進出　第1面評価　彗星の航路士",
+       "visible": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "chrome-both-inputs-validated",
+   "options": {
+    "GW_FIDELITY_INPUT": "1"
+   },
+   "rc": 1,
+   "start": "2026-12-06T11:18:59.255030+09:00",
+   "end": "2026-12-06T11:19:06.151669+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [],
+   "failure": [
+    [
+     "keyboard practice launch {\"phase\":\"paused\",\"mode\":\"pc\",\"reasons\":[\"stall\"],\"tick\":0,\"runMode\":\"practice-2\",\"stage\":2,\"focused\":true,\"menu\":\"primary\",\"startDisabled\":false}\r",
+     ""
+    ],
+    [
+     "Timed out: keyboard practice 2\r",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "chrome-both-inputs-final",
+   "options": {
+    "GW_FIDELITY_INPUT": "1"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:19:22.825803+09:00",
+   "end": "2026-12-06T11:19:26.995934+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Practice 2 bomb and held F3 via keyboard input",
+    "Practice 2 bomb and held R3 via touch input",
+    "Practice 2 bomb and held V3 via pad input",
+    "No console/page errors or external page network requests"
+   ],
+   "fidelity-input": {
+    "browser": "Chrome/158.0.8127.108",
+    "checks": {
+     "fixture": "synthetic unlock only, no score rows",
+     "balanceVersion": "step07-fidelity-r3e-1",
+     "stageTwo": true,
+     "rows": 0,
+     "checks": [
+      {
+       "route": "keyboard",
+       "start": {
+        "tick": 10,
+        "ene": 100,
+        "levels": {
+         "F": 3,
+         "R": 3,
+         "V": 3
+        }
+       },
+       "resumedStartupStall": false,
+       "tick": 24,
+       "fire": [
+        {
+         "tick": 11,
+         "weapon": "F3",
+         "bombStart": 11,
+         "bombUntil": 161
+        },
+        {
+         "tick": 17,
+         "weapon": "F3",
+         "bombStart": 11,
+         "bombUntil": 161
+        },
+        {
+         "tick": 23,
+         "weapon": "F3",
+         "bombStart": 11,
+         "bombUntil": 161
+        }
+       ],
+       "ene": 0,
+       "bombs": 1,
+       "kills": 0,
+       "items": [],
+       "hits": 0,
+       "mode": "pc",
+       "runMode": "practice-2",
+       "balanceVersion": "step07-fidelity-r3e-1",
+       "released": null,
+       "screenshot": "fidelity-bomb-keyboard.png"
+      },
+      {
+       "route": "touch",
+       "start": {
+        "tick": 8,
+        "ene": 100,
+        "levels": {
+         "F": 3,
+         "R": 3,
+         "V": 3
+        }
+       },
+       "resumedStartupStall": false,
+       "tick": 44,
+       "fire": [
+        {
+         "tick": 10,
+         "weapon": "R3",
+         "bombStart": 10,
+         "bombUntil": 160
+        },
+        {
+         "tick": 18,
+         "weapon": "R3",
+         "bombStart": 10,
+         "bombUntil": 160
+        },
+        {
+         "tick": 41,
+         "weapon": "R3",
+         "bombStart": 10,
+         "bombUntil": 160
+        }
+       ],
+       "ene": 24,
+       "bombs": 1,
+       "kills": 3,
+       "items": [
+        "F",
+        "R",
+        "V"
+       ],
+       "hits": 0,
+       "mode": "touch",
+       "runMode": "practice-2",
+       "balanceVersion": "step07-fidelity-r3e-1",
+       "released": {
+        "tick": 27,
+        "nextFire": 26,
+        "repressedAfter": 39
+       },
+       "screenshot": "fidelity-bomb-touch.png"
+      },
+      {
+       "route": "pad",
+       "start": {
+        "tick": 10,
+        "ene": 100,
+        "levels": {
+         "F": 3,
+         "R": 3,
+         "V": 3
+        }
+       },
+       "resumedStartupStall": false,
+       "tick": 30,
+       "fire": [
+        {
+         "tick": 12,
+         "weapon": "V3",
+         "bombStart": 12,
+         "bombUntil": 162
+        },
+        {
+         "tick": 24,
+         "weapon": "V3",
+         "bombStart": 12,
+         "bombUntil": 162
+        }
+       ],
+       "ene": 0,
+       "bombs": 1,
+       "kills": 0,
+       "items": [],
+       "hits": 0,
+       "mode": "pc",
+       "runMode": "practice-2",
+       "balanceVersion": "step07-fidelity-r3e-1",
+       "released": null,
+       "screenshot": "fidelity-bomb-pad.png"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "chrome-both-observation-full",
+   "options": {
+    "GW_OBSERVATION_HTML": "stage-observation.html"
+   },
+   "rc": 1,
+   "start": "2026-12-06T11:20:45.177587+09:00",
+   "end": "2026-12-06T11:20:45.642585+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [],
+   "failure": [
+    [
+     "ReferenceError: gwDiagnostics is not defined\r",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "chrome-both-observation-retry",
+   "options": {
+    "GW_OBSERVATION_HTML": "stage-observation.html"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:21:03.990000+09:00",
+   "end": "2026-12-06T11:21:07.033916+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Both isolated observation clocks, moving silhouettes and visible passages render at the sampled times",
+    "No console/page errors or external page network requests"
+   ],
+   "observed-walls": {
+    "opening": [
+     {
+      "tick": 214,
+      "depth": 3,
+      "bodies": 0,
+      "version": "step07-fidelity-r3e-1"
+     },
+     {
+      "tick": 797,
+      "depth": 0,
+      "bodies": 13,
+      "version": "step07-fidelity-r3e-1"
+     }
+    ],
+    "walls": [
+     {
+      "stage": 1,
+      "window": "上下の対",
+      "max": 92.35,
+      "wallPixels": 118119,
+      "events": 39,
+      "sample": "観測 50.00秒　手前で上下の暗い壁が拡大。間に蜂形列・自機・輪。",
+      "clock": "49.50 / 92.35 秒"
+     },
+     {
+      "stage": 2,
+      "window": "中央の連続壁",
+      "max": 85.25,
+      "wallPixels": 178200,
+      "events": 137,
+      "sample": "観測 170.00秒　中段の幅広い壁が移動、自機はその上　前縁=.10, y=.33–.71",
+      "clock": "63.00 / 85.25 秒"
+     }
+    ]
+   }
+  },
+  {
+   "name": "chrome-both-view-delivery",
+   "options": {
+    "GW_OBSERVATION_HTML": "stage-observation.html"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:21:49.575113+09:00",
+   "end": "2026-12-06T11:21:52.599366+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Both isolated observation clocks, moving silhouettes and visible passages render at the sampled times",
+    "No console/page errors or external page network requests"
+   ],
+   "observed-walls": {
+    "opening": [
+     {
+      "tick": 214,
+      "depth": 3,
+      "bodies": 0,
+      "version": "step07-fidelity-r3e-1"
+     },
+     {
+      "tick": 797,
+      "depth": 0,
+      "bodies": 13,
+      "version": "step07-fidelity-r3e-1"
+     }
+    ],
+    "walls": [
+     {
+      "stage": 1,
+      "window": "上下の対",
+      "max": 92.35,
+      "wallPixels": 118119,
+      "events": 39,
+      "sample": "観測 50.00秒　手前で上下の暗い壁が拡大。間に蜂形列・自機・輪。",
+      "clock": "49.50 / 92.35 秒"
+     },
+     {
+      "stage": 2,
+      "window": "中央の連続壁",
+      "max": 85.25,
+      "wallPixels": 178200,
+      "events": 137,
+      "sample": "観測 170.00秒　中段の幅広い壁が移動、自機はその上　前縁=.10, y=.33–.71",
+      "clock": "63.00 / 85.25 秒"
+     }
+    ]
+   }
+  },
+  {
+   "name": "chrome-both-view-delivery",
+   "options": {
+    "GW_OBSERVATION_HTML": "stage-observation.html"
+   },
+   "rc": 0,
+   "start": "2026-12-06T11:22:03.329492+09:00",
+   "end": "2026-12-06T11:22:06.399341+09:00",
+   "browser": "Chrome/158.0.8127.108",
+   "checks": [
+    "Both isolated observation clocks, moving silhouettes and visible passages render at the sampled times",
+    "No console/page errors or external page network requests"
+   ],
+   "observed-walls": {
+    "opening": [
+     {
+      "tick": 214,
+      "depth": 3,
+      "bodies": 0,
+      "version": "step07-fidelity-r3e-1"
+     },
+     {
+      "tick": 797,
+      "depth": 0,
+      "bodies": 13,
+      "version": "step07-fidelity-r3e-1"
+     }
+    ],
+    "walls": [
+     {
+      "stage": 1,
+      "window": "上下の対",
+      "max": 92.35,
+      "wallPixels": 118119,
+      "events": 39,
+      "sample": "観測 50.00秒　手前で上下の暗い壁が拡大。間に蜂形列・自機・輪。",
+      "clock": "49.50 / 92.35 秒"
+     },
+     {
+      "stage": 2,
+      "window": "中央の連続壁",
+      "max": 85.25,
+      "wallPixels": 178200,
+      "events": 137,
+      "sample": "観測 170.00秒　中段の幅広い壁が移動、自機はその上　前縁=.10, y=.33–.71",
+      "clock": "63.00 / 85.25 秒"
+     }
+    ]
+   }
+  }
+ ],
+ "inputFiles": "fixed-input-digests.json",
+ "testDevelopment": {
+  "redAssessment": "export absent in R3D, two added functional checks now pass",
+  "redLower": "expected six, baseline zero",
+  "redStageTwo": "expected three initial E03, first-stage-only candidate zero",
+  "capacityBound": "The previous 600-tick bound counted 43 enemies. Monotone left tracks must pass x=-32 at a bounded time even without shooting. New conservative bound accounts for that termination; actor limits unchanged."
+ },
+ "normalSpeedReplay": {
+  "inputs": 8,
+  "statesPerRuntime": 134305,
+  "environments": [
+   "Node",
+   "Chrome",
+   "Edge"
+  ],
+  "details": "play-runtime.json",
+  "nodeExecution": {
+   "start": "2026-12-06T11:26:51.1274936+09:00",
+   "end": "2026-12-06T11:27:18.2246648+09:00"
+  }
+ },
+ "actualKeyboardReachability": "observed-reachability.json"
+}

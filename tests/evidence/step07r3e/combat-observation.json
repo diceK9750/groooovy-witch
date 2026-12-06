@@ -1,0 +1,359 @@
+{
+  "request": "CODEX-GW-07R3E",
+  "checked": "2026-12-06 JST",
+  "question": "Displayed base reward for pink crystal-shaped targets: A01 1000 vs A02/A05 100.",
+  "sources": {
+    "N01": "https://www.nicovideo.jp/watch/sm488267",
+    "N02": "https://www.nicovideo.jp/watch/sm44400166",
+    "N03": "https://www.nicovideo.jp/watch/sm1633047",
+    "A01": "https://www.mj-phantasian.net/top/ps/groovy.html",
+    "A02": "https://w.atwiki.jp/talesofdic/pages/11909.html",
+    "A05": "https://w.atwiki.jp/talesofdic/pages/7090.html"
+  },
+  "acquisition": "New public player seeks. First 0.1s survey N01 144.3..148.6, N02 317.1..321.3, N03 135.0..139.8. Then individual presentations around the disappearing geometric silhouettes in N02/N03. Inspect full field and SCORE (not HIGH), RATE and LIFE. The stored numeric rows include identical presentations requested twice, and only unique presentations bracket each event. No source footage or player inputs included.",
+  "axes": "Nico game rectangle incl HUD: N02 [90,60,466,330], N03 [37,26,583,437] in 640x480 CSS. Center/color boundary error ~.02W/H. N02 1/60s quantized presentation with duplicates, N03 ~29.97fps; source capture frame rate may differ.",
+  "sample_columns": [
+    "requested_video_s",
+    "actual_presented_video_s",
+    "SCORE",
+    "displayed_RATE"
+  ],
+  "samples": {
+    "N02": [
+      [
+        317.5,
+        317.5,
+        623252,
+        18.19
+      ],
+      [
+        317.533,
+        317.516666,
+        623252,
+        18.19
+      ],
+      [
+        317.566,
+        317.55,
+        623252,
+        18.19
+      ],
+      [
+        317.6,
+        317.6,
+        625072,
+        18.2
+      ],
+      [
+        318.1,
+        318.1,
+        625072,
+        18.24
+      ],
+      [
+        318.133,
+        318.116666,
+        625072,
+        18.24
+      ],
+      [
+        318.167,
+        318.166666,
+        626896,
+        18.24
+      ],
+      [
+        318.2,
+        318.2,
+        626896,
+        18.24
+      ],
+      [
+        320.15,
+        320.15,
+        634231,
+        18.39
+      ],
+      [
+        320.167,
+        320.166666,
+        634231,
+        18.39
+      ],
+      [
+        320.183,
+        320.166666,
+        634231,
+        18.39
+      ],
+      [
+        320.2,
+        320.2,
+        634231,
+        18.39
+      ],
+      [
+        320.217,
+        320.216666,
+        634231,
+        18.39
+      ],
+      [
+        320.233,
+        320.216666,
+        634231,
+        18.39
+      ],
+      [
+        320.25,
+        320.25,
+        636071,
+        18.4
+      ],
+      [
+        320.267,
+        320.266666,
+        636071,
+        18.4
+      ],
+      [
+        320.283,
+        320.266666,
+        636071,
+        18.4
+      ],
+      [
+        320.3,
+        320.3,
+        636071,
+        18.4
+      ],
+      [
+        320.317,
+        320.316666,
+        636071,
+        18.4
+      ],
+      [
+        320.333,
+        320.316666,
+        636071,
+        18.4
+      ],
+      [
+        320.35,
+        320.35,
+        636071,
+        18.4
+      ],
+      [
+        320.367,
+        320.366666,
+        636071,
+        18.41
+      ],
+      [
+        320.383,
+        320.366666,
+        636071,
+        18.41
+      ],
+      [
+        320.4,
+        320.4,
+        637912,
+        18.41
+      ],
+      [
+        320.417,
+        320.416666,
+        637912,
+        18.41
+      ]
+    ],
+    "N03": [
+      [
+        139.2,
+        139.172366,
+        891543,
+        24.85
+      ],
+      [
+        139.23,
+        139.205733,
+        891543,
+        24.85
+      ],
+      [
+        139.2467,
+        139.2391,
+        891543,
+        24.85
+      ],
+      [
+        139.2633,
+        139.2391,
+        891543,
+        24.85
+      ],
+      [
+        139.28,
+        139.272466,
+        891543,
+        24.86
+      ],
+      [
+        139.2967,
+        139.272466,
+        891543,
+        24.86
+      ],
+      [
+        139.3133,
+        139.305833,
+        894029,
+        24.86
+      ],
+      [
+        139.33,
+        139.305833,
+        894029,
+        24.86
+      ],
+      [
+        139.3467,
+        139.3392,
+        894029,
+        24.86
+      ],
+      [
+        139.3633,
+        139.3392,
+        894029,
+        24.86
+      ],
+      [
+        139.38,
+        139.372566,
+        894029,
+        24.87
+      ],
+      [
+        139.3967,
+        139.372566,
+        894029,
+        24.87
+      ],
+      [
+        139.4133,
+        139.405933,
+        894029,
+        24.87
+      ],
+      [
+        139.43,
+        139.405933,
+        894029,
+        24.87
+      ]
+    ]
+  },
+  "episodes": [
+    {
+      "source": "N02",
+      "bracket_presented_video_s": [
+        317.55,
+        317.6
+      ],
+      "score_before_after": [
+        623252,
+        625072
+      ],
+      "displayed_rate_at_score_increase": 18.2,
+      "increment": 1820,
+      "increment_divided_by_displayed_rate": 100.0,
+      "expected_if_1000_at_shown_rate": 18200,
+      "previous_visible": "Two magenta tapered polygonal shapes in horizontal file; beam crossing and then circular flash at the left member.",
+      "next_visible": "One foreground pink shape; pink shards at former left position. SCORE stays 625072 to at least 318.116666.",
+      "competing_events_and_quality": "No new bonus legend visible at disappearance. The ENERGY MAX/1050 caption becomes visible later; both future timing and unknown queue prevent a universal additive formula."
+    },
+    {
+      "source": "N02",
+      "bracket_presented_video_s": [
+        318.116666,
+        318.166666
+      ],
+      "score_before_after": [
+        625072,
+        626896
+      ],
+      "displayed_rate_at_score_increase": 18.24,
+      "increment": 1824,
+      "increment_divided_by_displayed_rate": 100.0,
+      "expected_if_1000_at_shown_rate": 18240,
+      "previous_visible": "Two aligned pink foreground forms, distant vertical trio including purple forms, ENERGY MAX caption already visible.",
+      "next_visible": "First of two bright foreground silhouettes shatters; other right member persists.",
+      "competing_events_and_quality": "1050 legend already present both sides; no 1050 increment at this step. Weaker than the clean later pair."
+    },
+    {
+      "source": "N02",
+      "bracket_presented_video_s": [
+        320.216666,
+        320.25
+      ],
+      "score_before_after": [
+        634231,
+        636071
+      ],
+      "displayed_rate_at_score_increase": 18.4,
+      "increment": 1840,
+      "increment_divided_by_displayed_rate": 100.0,
+      "expected_if_1000_at_shown_rate": 18400,
+      "previous_visible": "Two foreground pink tapered shapes on one beam; left black player-shot sphere and a separate red/white winged shape at far right.",
+      "next_visible": "Left member explodes; next samples show only the right one. The independent far-right wing is still visible.",
+      "competing_events_and_quality": "No bonus legend, pickup icon, additional disappearing actor, LIFE change or scene cut identified in the interval. SCORE stays 636071 through 320.366666."
+    },
+    {
+      "source": "N02",
+      "bracket_presented_video_s": [
+        320.366666,
+        320.4
+      ],
+      "score_before_after": [
+        636071,
+        637912
+      ],
+      "displayed_rate_at_score_increase": 18.41,
+      "increment": 1841,
+      "increment_divided_by_displayed_rate": 100.0,
+      "expected_if_1000_at_shown_rate": 18410,
+      "previous_visible": "Right member is the only remaining pink silhouette; front beam and far-right wing continue.",
+      "next_visible": "Right member flashes and disintegrates; 320.7s shows no remaining crystal. Separate far-right wing/swords are present.",
+      "competing_events_and_quality": "No bonus legend or additional disappearance identified. Next unrelated large score step is later (320.7→320.9), not included."
+    },
+    {
+      "source": "N03",
+      "bracket_presented_video_s": [
+        139.272466,
+        139.305833
+      ],
+      "score_before_after": [
+        891543,
+        894029
+      ],
+      "displayed_rate_at_score_increase": 24.86,
+      "increment": 2486,
+      "increment_divided_by_displayed_rate": 100.0,
+      "expected_if_1000_at_shown_rate": 24860,
+      "previous_visible": "One remaining bright central pink crystal at x≈.5 overlays the dark player sphere. A yellow orb/wing and a vertical pointed shape remain separately on the right.",
+      "next_visible": "Pink shards at the crystal and then no central crystal; the right wing/yellow orb persist. Numeric score stable after the step through 139.405933.",
+      "competing_events_and_quality": "Previously visible ENERGY MAX / 1050 text persists across both sides. Green ring/black sphere hit the crystal, so the break is not an isolated input or an independent collision-width trial. Different recording, attack and rate. No new score legend at the step."
+    }
+  ],
+  "extra_checks": {
+    "N01": "At 146.7 five pink shapes were on a horizontal line, plus separate upper and lower members. Around 146.9 multiple silhouettes disappear into the same large flash; score also moves and other wing/effects are present. This group is not counted as an independent single-target measurement.",
+    "N03_confound": "At 137.4..138.2 a horizontal group is destroyed with overlapping bonus text, unlike the selected single remaining shape at 139.27..139.31.",
+    "N02_coordinates": "320.15 near the top shoulder of the forms, magenta components at y=.435H and x=.536–.614 and .663–.740W. At 320.30 the main surviving component spans .618–.710W. At 320.40 no component in either earlier x band at this y. Visual identification used the full frame, not the color mask alone."
+  },
+  "conclusion": "Five single-target score steps in two independent recordings match 100×the displayed RATE exactly to the integer in this sample. The steps are 1/10 of a 1000-point prediction; no compensating negative score is visible. This strongly supports base 100 for these crystal-shaped targets. It does not determine internal RATE rounding rules, collision size, HP or one universal route for all crystals. N02 final adjacent pair is the cleanest test: two separately timed breaks and no concurrent visible bonus. Current independent E14 base=100 is consistent; motion direction and generic spawn remain separate questions. No gameplay modification from this check."
+}

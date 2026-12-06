@@ -1,0 +1,477 @@
+{
+  "request": "CODEX-GW-07R3E",
+  "date": "2026-12-06 JST",
+  "frame": "640x480 CSS presentation, origin upper left, x grows right and y down; games = x0,y0,W,H including HUD. stage1 = video seconds, apparent left/right px; front/rear = video seconds, one unclipped edge x px of stage2 central wall; section1/2 = video seconds and [x/W,upper outline y/H,lower outline y/H]; t1=HUD/background; t2=first far silhouettes. Section1 lists inner edges only.",
+  "sources": {
+    "N01": {
+      "url": "https://www.nicovideo.jp/watch/sm488267",
+      "game_xywh": [
+        32,
+        20,
+        586,
+        438
+      ]
+    },
+    "N02": {
+      "url": "https://www.nicovideo.jp/watch/sm44400166",
+      "game_xywh": [
+        90,
+        60,
+        466,
+        330
+      ]
+    },
+    "N03": {
+      "url": "https://www.nicovideo.jp/watch/sm1633047",
+      "game_xywh": [
+        37,
+        26,
+        583,
+        437
+      ]
+    }
+  },
+  "measurements": {
+    "N01": {
+      "stage1": [
+        [
+          53,
+          209,
+          422
+        ],
+        [
+          53.5,
+          139,
+          356
+        ],
+        [
+          54,
+          80,
+          281
+        ]
+      ],
+      "front": [
+        [
+          175,
+          576
+        ],
+        [
+          175.5,
+          506
+        ],
+        [
+          176,
+          444
+        ],
+        [
+          176.5,
+          376
+        ],
+        [
+          177,
+          308
+        ],
+        [
+          177.5,
+          239
+        ],
+        [
+          178,
+          180
+        ]
+      ],
+      "rear": [
+        [
+          180.5,
+          575
+        ],
+        [
+          181,
+          507
+        ],
+        [
+          181.5,
+          421
+        ]
+      ],
+      "section1": [
+        53.5,
+        [
+          [
+            0.32,
+            0.4,
+            0.64
+          ],
+          [
+            0.39,
+            0.43,
+            0.63
+          ],
+          [
+            0.46,
+            0.41,
+            0.62
+          ]
+        ]
+      ],
+      "section2": [
+        179.5,
+        [
+          [
+            0.3,
+            0.32,
+            0.719
+          ],
+          [
+            0.45,
+            0.322,
+            0.717
+          ],
+          [
+            0.65,
+            0.336,
+            0.701
+          ]
+        ]
+      ],
+      "t1": [
+        2.9,
+        2.95
+      ],
+      "t2": [
+        116,
+        116.25
+      ],
+      "fit": {
+        "pair_center_velocity_Ws": -0.2304,
+        "pair_median_width_W": 0.3635,
+        "pair_width_range_W": [
+          0.343,
+          0.3703
+        ],
+        "pair_left_edge_crosses_right_video_s_model": 49.9691,
+        "pair_left_edge_after_t0_s": [
+          47.0191,
+          47.0691
+        ],
+        "central_left_velocity_Ws": -0.2265,
+        "central_right_velocity_Ws": -0.2628,
+        "central_comparison_video_s": 179.25,
+        "central_width_W": 1.2967,
+        "central_left_edge_crosses_right_video_s_model": 174.6733,
+        "central_left_edge_after_t0_s": [
+          58.4233,
+          58.6733
+        ]
+      }
+    },
+    "N02": {
+      "stage1": [
+        [
+          233.75,
+          372,
+          535
+        ],
+        [
+          234,
+          345,
+          503
+        ],
+        [
+          234.25,
+          319,
+          479
+        ],
+        [
+          235,
+          228,
+          397
+        ]
+      ],
+      "front": [
+        [
+          349,
+          402
+        ],
+        [
+          349.5,
+          346
+        ],
+        [
+          350,
+          284
+        ],
+        [
+          350.5,
+          229
+        ],
+        [
+          351,
+          173
+        ],
+        [
+          351.5,
+          118
+        ]
+      ],
+      "rear": [
+        [
+          354,
+          462
+        ],
+        [
+          354.5,
+          403
+        ],
+        [
+          355,
+          348
+        ],
+        [
+          355.5,
+          288
+        ],
+        [
+          356,
+          233
+        ]
+      ],
+      "section1": [
+        233.75,
+        [
+          [
+            0.68,
+            0.42,
+            0.64
+          ],
+          [
+            0.73,
+            0.42,
+            0.63
+          ],
+          [
+            0.81,
+            0.43,
+            0.63
+          ]
+        ]
+      ],
+      "section2": [
+        353,
+        [
+          [
+            0.3,
+            0.336,
+            0.718
+          ],
+          [
+            0.45,
+            0.333,
+            0.718
+          ],
+          [
+            0.65,
+            0.348,
+            0.709
+          ]
+        ]
+      ],
+      "t1": [
+        184.7,
+        184.8
+      ],
+      "t2": [
+        289.125,
+        289.25
+      ],
+      "fit": {
+        "pair_center_velocity_Ws": -0.2413,
+        "pair_median_width_W": 0.3466,
+        "pair_width_range_W": [
+          0.3391,
+          0.3627
+        ],
+        "pair_left_edge_crosses_right_video_s_model": 232.1198,
+        "pair_left_edge_after_t0_s": [
+          47.3198,
+          47.4198
+        ],
+        "central_left_velocity_Ws": -0.2445,
+        "central_right_velocity_Ws": -0.2459,
+        "central_comparison_video_s": 352.75,
+        "central_width_W": 1.3537,
+        "central_left_edge_crosses_right_video_s_model": 347.6405,
+        "central_left_edge_after_t0_s": [
+          58.3905,
+          58.5155
+        ]
+      }
+    },
+    "N03": {
+      "stage1": [
+        [
+          49.95,
+          409,
+          583
+        ],
+        [
+          50.2,
+          360,
+          572
+        ],
+        [
+          50.45,
+          347,
+          519
+        ],
+        [
+          50.7,
+          291,
+          515
+        ],
+        [
+          51.5,
+          200,
+          382
+        ],
+        [
+          52,
+          124,
+          322
+        ],
+        [
+          52.5,
+          56,
+          253
+        ]
+      ],
+      "front": [
+        [
+          168,
+          360
+        ],
+        [
+          168.5,
+          292
+        ],
+        [
+          169,
+          233
+        ],
+        [
+          169.5,
+          164
+        ],
+        [
+          170,
+          96
+        ]
+      ],
+      "rear": [
+        [
+          172,
+          573
+        ],
+        [
+          172.5,
+          500
+        ],
+        [
+          173,
+          431
+        ],
+        [
+          173.5,
+          363
+        ],
+        [
+          174,
+          295
+        ],
+        [
+          174.5,
+          226
+        ],
+        [
+          175,
+          150
+        ]
+      ],
+      "section1": [
+        52,
+        [
+          [
+            0.18,
+            0.4,
+            0.65
+          ],
+          [
+            0.32,
+            0.39,
+            0.63
+          ],
+          [
+            0.42,
+            0.39,
+            0.64
+          ]
+        ]
+      ],
+      "section2": [
+        172,
+        [
+          [
+            0.3,
+            0.33,
+            0.703
+          ],
+          [
+            0.45,
+            0.339,
+            0.703
+          ],
+          [
+            0.65,
+            0.33,
+            0.712
+          ]
+        ]
+      ],
+      "t1": [
+        1.1,
+        1.2
+      ],
+      "t2": [
+        107,
+        107.25
+      ],
+      "fit": {
+        "pair_center_velocity_Ws": -0.2313,
+        "pair_median_width_W": 0.3379,
+        "pair_width_range_W": [
+          0.295,
+          0.3842
+        ],
+        "pair_left_edge_crosses_right_video_s_model": 48.3275,
+        "pair_left_edge_after_t0_s": [
+          47.1275,
+          47.2275
+        ],
+        "central_left_velocity_Ws": -0.225,
+        "central_right_velocity_Ws": -0.2393,
+        "central_comparison_video_s": 171.0,
+        "central_width_W": 1.2774,
+        "central_left_edge_crosses_right_video_s_model": 166.0198,
+        "central_left_edge_after_t0_s": [
+          58.7698,
+          59.0198
+        ]
+      }
+    }
+  },
+  "extraction": "Foreground compared across the full frame and adjacent samples. Stage2 x read at y=.652–.679H, using maximum RGB <110, channel range <50 and >65% of rows in band; group gaps <=8 CSS px; only intended wall edges retained. Stage1 equivalent y~.23/.30/.83H; rings, clipping and unrelated components excluded. Stage2 vertical edges are local largest color gradient near the visually identified boundary in three 5px-wide columns. Stage1 inner edges read against horizontal scale and neighboring sections because the distant dark terrain and small foreground enemies confuse intensity-only segmentation.",
+  "model": "Per recording least squares x vs time for stage1 center and separately each central wall edge. Stage1 right-boundary crossing computed from median projected width then center fit. Central wall length uses two edge lines extrapolated to the same midpoint time; never add clipped extents from a single image. No constant spin or exact orbit is inferred.",
+  "uncertainty": "Typical edge x ±4–8 CSS px, plus projected rotation/occlusion. Secant/fit ±0.02W/s (N01 final rear edge partial: ±0.04W/s). Stage1 y ±.025H, stage2 y ±.015H, individual shape heights may vary across a rotating section. Relative seconds carry t0 bracket and additional model-dependent crossing uncertainty about .2–.4 s.",
+  "collision": "Visible overlap is not a collision test. Pair reaches under top HUD and lower LIFE; outer edges are clipped. N01 passed below central band; N02/N03 above. N02 338.2–338.5 HP decrease happens among projectiles/wall/wing/effect; unspecific. Bright shots outside central band (N03 172) and overlaid sparks/rings give no isolated shot-through verdict. A01 reports an indestructible obstacle. Separate current product static damage and shot rules from these observations.",
+  "treatment": "Measured near-plane visual playback only; no pixel wall art, collider, HP, destruction, inferred safe boundary or shot block supplied."
+}

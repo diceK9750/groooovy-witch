@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { stageRules, stageSchedule } from '../data/stages.js';
+import { legacyStageRules, r3dStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { updateEnemy } from '../src/game/stage-actors.js';
 
-const legacyRules = { ...stageRules, observedOpeningFormation: false };
 const opening = rules => stageSchedule(0, rules).filter(actor => actor.wave === 1);
 
 test('first six foreground bees cross at the observed height, spacing and screen speed', () => {
@@ -24,10 +23,10 @@ test('first six foreground bees cross at the observed height, spacing and screen
 });
 
 test('the opening override preserves every other scheduled actor and the legacy row', () => {
-  assert.deepEqual(opening(legacyRules).map(b => [b.due, b.y, b.speed]), [
+  assert.deepEqual(opening(legacyStageRules).map(b => [b.due, b.y, b.speed]), [
     [180, 246, 135], [207, 346, 135], [234, 446, 135], [261, 146, 135], [288, 246, 135], [315, 346, 135],
   ]);
   const afterOpening = rules => stageSchedule(0, rules).filter(actor => actor.wave !== 1);
-  assert.deepEqual(afterOpening(stageRules), afterOpening(legacyRules));
-  assert.deepEqual(stageSchedule(1), stageSchedule(1, legacyRules));
+  assert.deepEqual(afterOpening(r3dStageRules), afterOpening(legacyStageRules));
+  assert.deepEqual(stageSchedule(1, r3dStageRules), stageSchedule(1, legacyStageRules));
 });

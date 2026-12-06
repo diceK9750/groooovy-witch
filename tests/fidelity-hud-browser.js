@@ -56,6 +56,27 @@ export async function verifyFidelityHud({ send, page, pixels, when, screenshot, 
       } else assert.deepEqual(row.clipped, [], 'text clipped at ' + width + ' x ' + height);
       row.screenshot = 'fidelity-hud-' + side + '-' + width + '.png';
       await screenshot(row.screenshot);
+      if (!before) {
+        row.transfer = await page(`(async () => {
+          const { drawHud } = await import('/src/ui/hud.js');
+          const { createStageRun } = await import('/src/game/stage-run.js');
+          const state = createStageRun().snapshot();
+          Object.assign(state.stage, { phase:'transition', cleared:[true,false], transfer:30 });
+          state.combat.score = 435576;
+          drawHud(state, 'campaign', false);
+          const goal = document.getElementById('flight-goal');
+          const range = document.createRange();
+          range.selectNodeContents(goal);
+          const bounds = document.getElementById('flight-hud').getBoundingClientRect();
+          const pause = document.getElementById('pause').getBoundingClientRect();
+          const visible = [...range.getClientRects()].every(r => r.left >= bounds.left && r.top >= bounds.top &&
+            r.right <= bounds.right && r.bottom <= bounds.bottom &&
+            !(r.left < pause.right && r.right > pause.left && r.top < pause.bottom && r.bottom > pause.top));
+          return { text:goal.textContent, visible };
+        })()`);
+        assert.deepEqual(row.transfer, { text:'第2面進出　第1面評価　彗星の航路士', visible:true });
+        if (width === 844) await screenshot('grade-hud-mobile.png');
+      }
       screens.push(row);
     }
   } finally {

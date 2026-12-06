@@ -70,6 +70,11 @@ function firstDigestMismatch(left, right) {
 }
 
 export async function compareBrowserReplays(page, mode) {
+  if (mode === 'live-r3e') {
+    const { checkPlays } = await import('./step07r3e-play-replay.mjs');
+    await checkPlays(page);
+    return;
+  }
   let matches = 0;
   let sampled = 0;
   const runs = readReplays(mode);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { bosses, enemies, spawnTick, stageRules, stageSchedule, stages } from '../data/stages.js';
+import { bosses, enemies, legacyStageRules, spawnTick, stageRules, stageSchedule, stages } from '../data/stages.js';
 
 const document = readFileSync(new URL('../docs/STEP01_STAGE.md', import.meta.url), 'utf8').replaceAll('\r', '');
 const contracts = [
@@ -67,7 +67,7 @@ function validateWaves(index, doc = document) {
 test('all 165 enemy cells and route/shot contracts match the approved design', () => validateEnemies());
 test('all 312 wave cells match and independent source projections cover 178 unique actors', () => {
   for (const index of [0, 1]) {
-    const schedule = stageSchedule(index, { ...stageRules, observedOpeningFormation: false });
+    const schedule = stageSchedule(index, legacyStageRules);
     const rows = validateWaves(index);
     const actual = new Map(schedule.map(actor => [actor.scheduledId, actor]));
     assert.equal(schedule.length, [73, 108][index]);
@@ -133,10 +133,19 @@ test('conservative overlapping actors, shot quotas and item windows stay below t
     return maximum;
   };
   const shotQuotas = { E04: 1, E05: 3, E08: 11, E09: 8, E10: 1, E12: 1 };
+  function occupancy(actor) {
+    if (actor.direction === 'fixed') return 390;
+    // These routes move left on every simulation tick, even with no shooting.
+    // The center must cross x=-32; allow another tick at the exact boundary.
+    if (['straight','sine','carrier'].includes(actor.route)) {
+      return Math.min(600, Math.ceil((actor.x + 32) * 60 / actor.speed) + 1);
+    }
+    return 600;
+  }
   const bounds = [0, 1].map(stage => {
     const schedule = stageSchedule(stage);
     return {
-      enemies: peak(schedule.map(actor => [actor.due, actor.due + (actor.direction === 'fixed' ? 390 : 600), 1])),
+      enemies: peak(schedule.map(actor => [actor.due, actor.due + occupancy(actor), 1])),
       hostile: peak(schedule.filter(actor => shotQuotas[actor.kind])
         .map(actor => [actor.due, actor.due + 1200, shotQuotas[actor.kind]])),
       items: peak(schedule.filter(actor => actor.drop).map(actor => [actor.due, actor.due + 1080, 1])),

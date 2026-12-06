@@ -35,6 +35,7 @@ export async function verifyFidelityInputs({ page, when, send, key, fingers, scr
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: touch,
       screenOrientation: { type: 'landscapePrimary', angle: 90 } });
     await visit(route);
+    await when("gwDiagnostics.media().art.state === 'ready'", route + ' title art decoded');
     await click('#open-settings');
     const mode = touch ? 'touch' : 'pc';
     await page(`document.querySelector('#mode').value = ${JSON.stringify(mode)};
@@ -49,11 +50,32 @@ export async function verifyFidelityInputs({ page, when, send, key, fingers, scr
     }
     await click('#open-practice');
     await click('#practice-2');
-    const start = await when(`(() => {
+    const started = `(() => {
       const v = gwDiagnostics.snapshot();
       return v.phase === 'running' && v.tick >= 8 && v.runMode === 'practice-2' && v.stage.stage === 2 &&
         v.mode === ${JSON.stringify(mode)} && { tick: v.tick, ene: v.combat.ene, levels: v.combat.levels };
-    })()`, route + ' practice 2');
+    })()`;
+    let start;
+    let resumedStartupStall = false;
+    try {
+      const launch = await when(`(${started}) || (() => {
+        const v = gwDiagnostics.snapshot();
+        return v.phase === 'paused' && v.tick < 8 && v.reasons.length === 1 && v.reasons[0] === 'stall' &&
+          !document.getElementById('resume').disabled && { startupStall:true };
+      })()`, route + ' practice 2');
+      if (launch.startupStall) {
+        await click('#resume');
+        resumedStartupStall = true;
+        start = await when(started, route + ' resumed after startup stall');
+      } else start = launch;
+    } catch (error) {
+      const state = await page(`(() => {
+        const { phase, mode, reasons, tick, runMode, stage } = gwDiagnostics.snapshot();
+        return { phase, mode, reasons, tick, runMode, stage:stage?.stage, focused:document.hasFocus(),
+          menu:document.getElementById('menu').dataset.screen, startDisabled:document.getElementById('start').disabled };
+      })()`);
+      throw new Error(route + ' practice launch ' + JSON.stringify(state), { cause:error });
+    }
     assert.equal(start.ene, 100);
     assert.deepEqual(start.levels, { F: 3, R: 3, V: 3 });
     // Some render frames contain multiple ticks. 'latest' preserves a fire on a
@@ -117,13 +139,18 @@ export async function verifyFidelityInputs({ page, when, send, key, fingers, scr
     } else await page('fidelityButtons = []');
     const result = await page(`(() => { const v = gwDiagnostics.snapshot();
       return { tick: v.tick, fire: fidelityFire, ene: v.combat.ene, bombs: v.combat.bombCount,
-        hits: v.combat.hits, mode: v.mode, runMode: v.runMode, balanceVersion: v.balanceVersion };
+        kills: v.combat.kills, items:v.items.map(item => item.kind), hits: v.combat.hits,
+        mode: v.mode, runMode: v.runMode, balanceVersion: v.balanceVersion };
     })()`);
-    assert.equal(result.ene, 0);
+    // The three opening carriers each grant eight ENE. At this point their
+    // drops are still visible/uncaught (the probe only operates attack keys).
+    assert.ok(result.tick < 180 && result.kills <= 3);
+    assert.equal(result.items.length, result.kills);
+    assert.equal(result.ene, result.kills * 8);
     assert.equal(result.bombs, 1);
     assert.equal(result.balanceVersion, fixture.balanceVersion);
     assert.ok(result.fire.every(e => e.weapon === expected && e.tick >= e.bombStart && e.tick < e.bombUntil));
-    checks.push({ route, start, ...result, released, screenshot: image });
+    checks.push({ route, start, resumedStartupStall, ...result, released, screenshot: image });
     pass('Practice 2 bomb and held ' + expected + ' via ' + route + ' input');
   }
   return { fixture: 'synthetic unlock only, no score rows', ...fixture, checks };

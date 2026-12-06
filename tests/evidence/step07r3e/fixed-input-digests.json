@@ -1,0 +1,386 @@
+[
+  {
+    "file": "step04r1-replays.json.gz",
+    "gzipSHA256": "d0370fd4bf88914ccf6c15730290b30794512f6a1635a630ccf123cf60b58afe",
+    "decodedSHA256": "0c6b57c6a87e7c295ede6ac41e27d676ea5f5f7ab2b0cf0efd35baa4666ee610",
+    "inputs": [
+      {
+        "index": 0,
+        "name": "idle",
+        "reaction": 0,
+        "version": "step04-stages-3",
+        "inputBytes": 144,
+        "inputSHA256": "58740e86da2b6dbb969c8816a5359ee0ef06caaf9821b9571e189228600a5517",
+        "terminalHash": "1ef34271",
+        "tick": 3359,
+        "score": 4300
+      },
+      {
+        "index": 1,
+        "name": "front",
+        "reaction": 0,
+        "version": "step04-stages-3",
+        "inputBytes": 144,
+        "inputSHA256": "1bf5eda80927e1fda2e396a254e6e3f548b7f6acc782a9d8d57173d63a2fc01b",
+        "terminalHash": "c0ee0fdd",
+        "tick": 3359,
+        "score": 4632
+      },
+      {
+        "index": 2,
+        "name": "react",
+        "reaction": 15,
+        "version": "step04-stages-3",
+        "inputBytes": 43133,
+        "inputSHA256": "66b18fdea996d75a06508d1509b5004e8ee9da732da4b876e7fcd809fb120880",
+        "terminalHash": "59006fd4",
+        "tick": 22804,
+        "score": 1345345
+      },
+      {
+        "index": 3,
+        "name": "held",
+        "reaction": 15,
+        "version": "step04-stages-3",
+        "inputBytes": 32766,
+        "inputSHA256": "1c8e74e5637340646f0d91e65a016c095d6341f1d1df7d4be0dff853344a2459",
+        "terminalHash": "e8e5e4b9",
+        "tick": 21746,
+        "score": 1316026
+      },
+      {
+        "index": 4,
+        "name": "plan",
+        "reaction": 6,
+        "version": "step04-stages-3",
+        "inputBytes": 75672,
+        "inputSHA256": "be5f6b901ca142501412a1a71fdc69515bd211dd1be1f3db7c1bcbb31414a5b4",
+        "terminalHash": "de36c187",
+        "tick": 21140,
+        "score": 1420920
+      },
+      {
+        "index": 5,
+        "name": "plan",
+        "reaction": 12,
+        "version": "step04-stages-3",
+        "inputBytes": 41122,
+        "inputSHA256": "af693af1e21bcade3ee0dbb8dcd5d04b83a5920f8f1ac95ca67d8a5a1b537a26",
+        "terminalHash": "a4b34a5c",
+        "tick": 21224,
+        "score": 1434859
+      },
+      {
+        "index": 6,
+        "name": "plan",
+        "reaction": 15,
+        "version": "step04-stages-3",
+        "inputBytes": 37643,
+        "inputSHA256": "c2c14ea87874b6811292346c7abca1caecec91f84c6043ead04a97989e2480fa",
+        "terminalHash": "f82b8c8e",
+        "tick": 22804,
+        "score": 1424389
+      },
+      {
+        "index": 7,
+        "name": "plan",
+        "reaction": 21,
+        "version": "step04-stages-3",
+        "inputBytes": 27681,
+        "inputSHA256": "aa30638ac31680333920d58638e2e0fab651643af9a56d1ce73c48aca1c584b4",
+        "terminalHash": "2ba9e9de",
+        "tick": 22331,
+        "score": 1296253
+      },
+      {
+        "index": 8,
+        "name": "plan",
+        "reaction": 35,
+        "version": "step04-stages-3",
+        "inputBytes": 8050,
+        "inputSHA256": "d93663c426a41bf53a7e7a5433b403d649c938c9c83e14d36b53e91fe2fb09c4",
+        "terminalHash": "843981cd",
+        "tick": 10566,
+        "score": 154754
+      },
+      {
+        "index": 9,
+        "name": "plan",
+        "reaction": 24,
+        "version": "step04-stages-3",
+        "inputBytes": 12326,
+        "inputSHA256": "c7dce8209dd086f95af3d1afdf4bab740d6ca2d15f48f63f2291a4eb1dd2305e",
+        "terminalHash": "36603fbe",
+        "tick": 11479,
+        "score": 259597
+      },
+      {
+        "index": 10,
+        "name": "plan",
+        "reaction": 30,
+        "version": "step04-stages-3",
+        "inputBytes": 20298,
+        "inputSHA256": "9278e6bd68d693e1014e255200cd794d3344f4a7b29c29c9f6124dc5b39a950d",
+        "terminalHash": "878d98cb",
+        "tick": 22892,
+        "score": 1081982
+      }
+    ]
+  },
+  {
+    "file": "step07r3d/candidate-replays.json.gz",
+    "gzipSHA256": "1f6f6670d90e798d3309686199969795738e5b45a4eac7c4b29bb2ca2cddff0f",
+    "decodedSHA256": "02a73afbb7acf94b992b1dc2d6596b8f306086597d79d489a3d394241d171b09",
+    "inputs": [
+      {
+        "index": 0,
+        "name": "idle",
+        "reaction": 0,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 150,
+        "inputSHA256": "66d6cdff8e2cd5155e02a82e7140b3db9f49215c3f86e0e71ec8be46a81abc59",
+        "terminalHash": "d9693aab",
+        "tick": 3359,
+        "score": 4300
+      },
+      {
+        "index": 1,
+        "name": "front",
+        "reaction": 0,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 150,
+        "inputSHA256": "6f996a4db99145005a0d7880766876e9f9e9f49f49b1fb4bfa8b11583eac8e1b",
+        "terminalHash": "a192aeca",
+        "tick": 3359,
+        "score": 4632
+      },
+      {
+        "index": 2,
+        "name": "react",
+        "reaction": 15,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 41782,
+        "inputSHA256": "753db99c7e31c8f92be30a15bf682c6ceef4d79391aec590a6cbd665fa34a3ae",
+        "terminalHash": "3abde87d",
+        "tick": 22221,
+        "score": 1199944
+      },
+      {
+        "index": 3,
+        "name": "held",
+        "reaction": 15,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 32569,
+        "inputSHA256": "833933f825f56535454c3d19b0544e2bb1824c83ed6edf75e86fe2f9a28654a4",
+        "terminalHash": "2efb8cde",
+        "tick": 21400,
+        "score": 1297909
+      },
+      {
+        "index": 4,
+        "name": "plan",
+        "reaction": 6,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 73259,
+        "inputSHA256": "ec035c7601e3d7b519f2acb6e4aa42ce965b69870c97612b55fc173b25ad3dcd",
+        "terminalHash": "e5e59b51",
+        "tick": 20540,
+        "score": 1410039
+      },
+      {
+        "index": 5,
+        "name": "plan",
+        "reaction": 12,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 45925,
+        "inputSHA256": "94afd1dd9494b2761fc689b94849c7b5917086c32a884f19834a7ad0725fb02b",
+        "terminalHash": "2e2bc8bd",
+        "tick": 22095,
+        "score": 1325508
+      },
+      {
+        "index": 6,
+        "name": "plan",
+        "reaction": 15,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 34401,
+        "inputSHA256": "0d96e20621ec3642462a2ac507437b579ffcf562d7b0b831a2a09c6e3955e1b7",
+        "terminalHash": "fa36bbec",
+        "tick": 21572,
+        "score": 1320341
+      },
+      {
+        "index": 7,
+        "name": "plan",
+        "reaction": 21,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 27074,
+        "inputSHA256": "a6a5873423e393e725dd2507acfda8d758f1d364d002c4eb3197e2e632245987",
+        "terminalHash": "6f3a980c",
+        "tick": 21800,
+        "score": 1341762
+      },
+      {
+        "index": 8,
+        "name": "plan",
+        "reaction": 35,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 7707,
+        "inputSHA256": "906cd427fb1211b10a35ce8dd874b62f399e925290f10960accc156dcab3a0be",
+        "terminalHash": "188a5b0d",
+        "tick": 10321,
+        "score": 154439
+      },
+      {
+        "index": 9,
+        "name": "plan",
+        "reaction": 24,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 12117,
+        "inputSHA256": "aa373d0410d6e0c255730659ce4b719d16c21eacda8ecee0bd4ff2c354c7eea6",
+        "terminalHash": "1cda1d81",
+        "tick": 11467,
+        "score": 259391
+      },
+      {
+        "index": 10,
+        "name": "plan",
+        "reaction": 30,
+        "version": "step07-fidelity-r3d-1",
+        "inputBytes": 17595,
+        "inputSHA256": "07ed5f265100c1b79772b998ac34773b48eed82181f7feca1b98e8dafb19894d",
+        "terminalHash": "253e1f86",
+        "tick": 20707,
+        "score": 892615
+      }
+    ]
+  },
+  {
+    "file": "step07r3e/candidate-replays.json.gz",
+    "gzipSHA256": "6486dcb66f3bd024e0b89d1f940a6eef401ade51b61ecf8c81765dc6552d92e3",
+    "decodedSHA256": "22e6604a4b60326e93610f4da96f529d4c39a2d4fbeec5787f1021378e2323cc",
+    "inputs": [
+      {
+        "index": 0,
+        "name": "idle",
+        "reaction": 0,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 150,
+        "inputSHA256": "a130ee8209a02956ff75aac2ca5fb212781fcec8ac34c05e1dc3cea048183f9d",
+        "terminalHash": "f23ae691",
+        "tick": 3359,
+        "score": 4300
+      },
+      {
+        "index": 1,
+        "name": "front",
+        "reaction": 0,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 150,
+        "inputSHA256": "acf4c6905254d727d701fc1dead708ca4f114ebfd01e245fb7e3bf7626b0ea18",
+        "terminalHash": "5f1319cd",
+        "tick": 3359,
+        "score": 4409
+      },
+      {
+        "index": 2,
+        "name": "react",
+        "reaction": 15,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 42778,
+        "inputSHA256": "0e079bb1459b545466acf87f8cf58c965fe6d93f021b804ac372d6cfbebfc6df",
+        "terminalHash": "60ef1551",
+        "tick": 22221,
+        "score": 1180092
+      },
+      {
+        "index": 3,
+        "name": "held",
+        "reaction": 15,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 34655,
+        "inputSHA256": "465c4010471dc8de45d8d5df524f493fe550474e87a9492cb030c26f3178ae28",
+        "terminalHash": "88719021",
+        "tick": 21877,
+        "score": 1169449
+      },
+      {
+        "index": 4,
+        "name": "plan",
+        "reaction": 6,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 83052,
+        "inputSHA256": "58f833985f24fb0ea119ad52a8a3dfdc813d37694f08713dcb77ee3c8f640205",
+        "terminalHash": "dceb36d1",
+        "tick": 21883,
+        "score": 1276092
+      },
+      {
+        "index": 5,
+        "name": "plan",
+        "reaction": 12,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 42185,
+        "inputSHA256": "5bc544fd0a54d043fbe8c12d5fdbe7f119435b8677f88551e5450ef57e9f77bf",
+        "terminalHash": "2ab787d2",
+        "tick": 21272,
+        "score": 1505406
+      },
+      {
+        "index": 6,
+        "name": "plan",
+        "reaction": 15,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 37441,
+        "inputSHA256": "9ed6360b94713b4e1b372392e9064955f5c2314651ab79c2fa91d529e5013739",
+        "terminalHash": "0a722ba0",
+        "tick": 22221,
+        "score": 1299250
+      },
+      {
+        "index": 7,
+        "name": "plan",
+        "reaction": 21,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 29522,
+        "inputSHA256": "4e1a83d5516368bcf04a5b62b28550e79e62122a8eb845b831adf7a83dc05af8",
+        "terminalHash": "c2b12b8f",
+        "tick": 22772,
+        "score": 1225933
+      },
+      {
+        "index": 8,
+        "name": "plan",
+        "reaction": 35,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 8393,
+        "inputSHA256": "4fabd7bc92428033e56df6232d9cdbd6b8dc751d3d0afb0fb1f2269819bbfb67",
+        "terminalHash": "de86ad3e",
+        "tick": 10668,
+        "score": 164421
+      },
+      {
+        "index": 9,
+        "name": "plan",
+        "reaction": 24,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 26185,
+        "inputSHA256": "3c344e96b5830bd90f0a05e4dd6a45b66d35ade77b638b15c7a4015dd472391f",
+        "terminalHash": "ddffa50a",
+        "tick": 22686,
+        "score": 1241173
+      },
+      {
+        "index": 10,
+        "name": "plan",
+        "reaction": 30,
+        "version": "step07-fidelity-r3e-1",
+        "inputBytes": 18058,
+        "inputSHA256": "41ae8ba1044db592a72012cf19bc4f1373f977ff7e99a8bb827fe15ca281be39",
+        "terminalHash": "51e9555d",
+        "tick": 20707,
+        "score": 893422
+      }
+    ]
+  }
+]

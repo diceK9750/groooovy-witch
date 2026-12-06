@@ -162,7 +162,7 @@ try {
       !(visualOrigin && packet.params.request.url.startsWith(visualOrigin + '/')) &&
       !(verifyCompat && packet.params.request.url.startsWith(insecureOrigin + '/')) &&
       !(process.env.GW_STEP06_FIXED === '1' && packet.params.request.url.startsWith(fixedOrigin + '/')) &&
-      !(process.env.GW_PRACTICE_LONG === '1' && packet.params.request.url === 'about:blank') &&
+      !((process.env.GW_PRACTICE_LONG === '1' || process.env.GW_OBSERVATION_HTML) && packet.params.request.url === 'about:blank') &&
       !packet.params.request.url.startsWith('data:') &&
       !packet.params.request.url.startsWith('blob:' + origin + '/')) failedRequests.push(packet.params.request.url);
   });
@@ -174,12 +174,19 @@ try {
   await send('Page.bringToFront');
   console.log(metadata.Browser + ' / ' + metadata['User-Agent']);
   const replayMode = process.env.GW_STAGE_REPLAY;
+  const observation = process.env.GW_OBSERVATION_HTML;
   const verifyAssets = process.env.GW_ASSET_VERIFY === '1';
   const verifyDefeat = process.env.GW_ASSET_R1 === '1' || Boolean(beforeR1);
   const verifyFormal = process.env.GW_STEP06 === '1' || Boolean(beforeUi);
   const verifyFixed = process.env.GW_STEP06_FIXED === '1';
   const verifyFidelity = process.env.GW_FIDELITY_INPUT === '1';
   const hudSide = process.env.GW_FIDELITY_HUD;
+  if (observation) {
+    const { verifyObservationViewer } = await import('./observation-browser.js');
+    const views = await verifyObservationViewer({ page, send, when, screenshot, html: observation, origin, pixels });
+    await writeFile(join(evidence,'observed-walls.json'), JSON.stringify(views, null, 2) + '\n');
+    pass('Both isolated observation clocks, moving silhouettes and visible passages render at the sampled times');
+  }
   if (hudSide) {
     assert.ok(['before', 'after'].includes(hudSide));
     assert.equal(Boolean(beforeRoot), hudSide === 'before', 'Use GW_STEP07_BEFORE only for the old CSS run');
@@ -208,7 +215,12 @@ try {
   }
   if (verifyFixed) {
     const checks = await verifyFixedOrigin({ page, until, send, alternateOrigin:origin, pass, screenshot });
-    await writeFile(join(evidence,'fixed-origin.json'), JSON.stringify({ browser:metadata.Browser, ...checks },null,2) + '\n');
+    await send('Page.navigate', { url: origin + '/' });
+    await when('location.origin === ' + JSON.stringify(origin) + ' && typeof gwDiagnostics !== "undefined"', 'empty alternate score origin');
+    const { verifyArchivedBoards } = await import('./archived-boards-browser.js');
+    const archives = await verifyArchivedBoards(page);
+    pass('Both historical score boards survive new scores, reopen and reset in browser storage');
+    await writeFile(join(evidence,'fixed-origin.json'), JSON.stringify({ browser:metadata.Browser, ...checks, archives },null,2) + '\n');
   }
   if (verifyFormal) {
     await send('Page.navigate', { url:origin + '/' });
@@ -239,10 +251,17 @@ try {
       node: [process.versions.v8, 96 + 36 * Math.sin(2 * Math.PI * 48 / 72)],
       chromium: [jsVersion, await page(trigProbe)],
     }));
-    await compareBrowserReplays(page, replayMode);
-    pass('Actual browser modules match Node on fixed inputs');
+    if (replayMode === 'grade-r3e') {
+      const { checkGradeUI } = await import('./step07r3e-play-replay.mjs');
+      const details = await checkGradeUI({ send, page, when, screenshot, origin });
+      await writeFile(join(evidence, 'stage-one-clear-assessment.json'), JSON.stringify(details, null, 2) + '\n');
+      pass('First boss defeat and nonqualifying assessment on the campaign result screen');
+    } else {
+      await compareBrowserReplays(page, replayMode);
+      pass('Actual browser modules match Node on fixed inputs');
+    }
   }
-  if (!hudSide && !verifyFidelity && !visualOrigin && !verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!observation && !hudSide && !verifyFidelity && !visualOrigin && !verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {

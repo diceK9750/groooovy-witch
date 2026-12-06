@@ -9,7 +9,8 @@ import { createStrategy } from './stage-strategies.js';
 const evidence = new URL('./evidence/', import.meta.url);
 const previousArchive = new URL('step04-replays.json.gz', evidence);
 const archive = new URL('step04r1-replays.json.gz', evidence);
-const candidateArchive = new URL('step07r3d/candidate-replays.json.gz', evidence);
+const r3dArchive = new URL('step07r3d/candidate-replays.json.gz', evidence);
+const candidateArchive = new URL('step07r3e/candidate-replays.json.gz', evidence);
 const limits = { enemies: 32, hostile: 256, shots: 128, items: 64 };
 const phases = ['road', 'boss'];
 const add = (set, key, count = 1) => { set[key] = (set[key] ?? 0) + count; };
@@ -169,7 +170,7 @@ export function replayRun(recorded, options = {}) {
 }
 
 export function readReplays(mode = 'current') {
-  const archives = { old: previousArchive, current: archive, candidate: candidateArchive };
+  const archives = { old: previousArchive, current: archive, r3d: r3dArchive, candidate: candidateArchive };
   assert.ok(Object.hasOwn(archives, mode), 'unknown replay archive');
   return JSON.parse(gunzipSync(readFileSync(archives[mode])));
 }
@@ -200,17 +201,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ['plan', 21], ['plan', 35], ['plan', 24], ['plan', 30]];
   const compare = process.argv.includes('--compare-old');
   const applyLegacy = process.argv.includes('--apply-legacy');
+  const applyR3d = process.argv.includes('--apply-r3d');
   const candidate = process.argv.includes('--candidate');
-  if ([compare, applyLegacy, candidate].filter(Boolean).length > 1) throw new Error('Select one replay comparison.');
+  const r3d = process.argv.includes('--r3d');
+  if ([compare, applyLegacy, applyR3d, candidate, r3d].filter(Boolean).length > 1) throw new Error('Select one replay comparison.');
   if (record && !candidate) throw new Error('Use --candidate --record to capture the new battle version.');
   const runs = record ? checks.map(([name, reaction]) => recordStrategy(name, reaction))
-    : readReplays(compare ? 'old' : candidate ? 'candidate' : 'current');
+    : readReplays(compare ? 'old' : candidate ? 'candidate' : (r3d || applyR3d) ? 'r3d' : 'current');
   for (const run of runs) {
-    if (compare || applyLegacy) {
+    if (compare || applyLegacy || applyR3d) {
       const old = run.outcome;
       console.log(JSON.stringify({ name: run.name, reaction: run.reaction,
         old: { score: old.score, hits: old.hits, tick: old.tick, reason: old.result.reason, hash: old.hash },
-        current: compareCombatInputs(run, applyLegacy ? stageRules.balanceVersion : legacyStageRules.balanceVersion) }));
+        current: compareCombatInputs(run, compare ? legacyStageRules.balanceVersion : stageRules.balanceVersion) }));
       continue;
     }
     assert.deepEqual(replayRun(run), run.outcome);

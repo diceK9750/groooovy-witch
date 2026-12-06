@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { stageSchedule } from '../data/stages.js';
+import { r3dStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { beginCombatTick, canEnterStageTwo, createLedger, endCombatTick } from '../src/game/combat-rules.js';
 
 // Fixed Step 01 arithmetic fixture. The battle runtime does not load this table.
@@ -143,7 +143,8 @@ function simulate(strategy, hits, half, ratio, schedule = enemies) {
   let ordinary = 0;
   for (const enemy of schedule) {
     if (enemy.kind !== 3) ordinary++;
-    const skip = strategy === 'none' || (strategy === 'plan' && [1, 2, 4].includes(enemy.wave)) ||
+    const early = typeof enemy.wave === 'string' || [1, 2, 4].includes(enemy.wave);
+    const skip = strategy === 'none' || (strategy === 'plan' && early) ||
       (half && enemy.kind !== 3 && ordinary % 2 === 0);
     if (skip) at(enemy.born + 300).escapes.push(enemy);
     else {
@@ -154,7 +155,7 @@ function simulate(strategy, hits, half, ratio, schedule = enemies) {
     }
   }
   if (strategy === 'all') held.fill(1, 1);
-  if (strategy !== 'none') at(bossTick).kills.push({ id: 74, born: 9001, boss: true, base: 4000, ene: 0 });
+  if (strategy !== 'none') at(bossTick).kills.push({ id: schedule.length + 1, born: 9001, boss: true, base: 4000, ene: 0 });
   for (const second of hits === 3 ? [67, 105, 123] : hits === 2 ? [67, 123] : []) {
     at(second * 60).hit = { id: second, kind: 'normal' };
   }
@@ -208,12 +209,21 @@ test('corrected case 13 matches exact RATE units, attack ticks and bonus subtota
   assert.equal(result[5].reduce((sum, points) => sum + points, 0), 13250);
 });
 
-test('candidate opening uses the active schedule for all fifteen fixed ledger scenarios', () => {
-  const schedule = stageSchedule(0).map((actor, index) => ({
+function balanceSchedule(rules) {
+  return stageSchedule(0, rules).map((actor, index) => ({
     id: index + 1, wave: actor.wave, kind: Number(actor.kind.slice(1)), born: actor.due,
     base: actor.base, ene: actor.ene, drop: actor.drop,
   }));
-  const observed = cases.map(([strategy, hits, half, ratio]) => simulate(strategy, hits, half, ratio, schedule).result);
+}
+
+export function fixedLedgers(rules) {
+  const schedule = balanceSchedule(rules);
+  return cases.map(([strategy, hits, half, ratio]) =>
+    simulate(strategy, hits, half, ratio, schedule).result);
+}
+
+test('R3D opening preserves the previous fifteen fixed ledger scenarios', () => {
+  const observed = fixedLedgers(r3dStageRules);
   for (const [i, result] of observed.entries()) {
     const expected = cases[i].slice(4);
     // Half of the opening formation escapes at different times. Only the
@@ -223,5 +233,27 @@ test('candidate opening uses the active schedule for all fifteen fixed ledger sc
       expected[6] += 4;
     }
     assert.deepEqual(result, expected, 'case ' + (i + 1));
+  }
+});
+
+test('R3E fifteen fixed ledgers match a separate projection of the observed rows plus the design schedule', () => {
+  const first = designEnemies.slice(0, 6);
+  const projection = [
+    ...first.map((a, i) => ({ ...a, born: 222 + 10 * i })),
+    ...first.map((a, i) => ({ ...a, wave: 'lower-row', born: 349 + 10 * i })),
+    ...Array.from({ length: 8 }, (_, i) => ({ ...first[0], wave: 'middle-row', born: 469 + 10 * i })),
+    ...Array.from({ length: 8 }, (_, i) => ({ ...first[0], wave: 'high-row', born: 566 + 10 * i })),
+    ...Array.from({ length: 8 }, (_, i) => ({ ...first[0], wave: 'low-row', born: 645 + 10 * i })),
+    { ...designEnemies[12], born: 680 },
+    ...designEnemies.slice(6,12).map((a, i) => ({ ...a, born: 742 + 10 * i })),
+    ...designEnemies.slice(6,12).map((a, i) => ({ ...a, wave: 'upper-sine', born: 838 + 10 * i })),
+    ...Array.from({ length: 8 }, (_, i) => ({ ...first[0], wave: 'return-low', born: 1094 + 16 * i })),
+    ...designEnemies.slice(13),
+  ].sort((a,b) => a.born-b.born).map((a, i) => ({ ...a, id: i + 1 }));
+  assert.deepEqual(balanceSchedule(stageRules).map(a => ({ ...a, drop: a.drop ?? undefined })), projection);
+  const observed = fixedLedgers(stageRules);
+  for (const [i, [strategy, hits, half, ratio]] of cases.entries()) {
+    const fixed = simulate(strategy, hits, half, ratio, projection);
+    assert.deepEqual(observed[i], fixed.result);
   }
 });

@@ -1,0 +1,82 @@
+{
+ "stage1": {
+  "samples": 272,
+  "events": 39,
+  "perSource": {
+   "N01": {
+    "sampleRows": 51,
+    "firstVideo": 2.0,
+    "lastVideo": 98.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "N02": {
+    "sampleRows": 52,
+    "firstVideo": 184.0,
+    "lastVideo": 280.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "N03": {
+    "sampleRows": 62,
+    "firstVideo": 1.1,
+    "lastVideo": 106.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "V02": {
+    "sampleRows": 55,
+    "firstVideo": 1.0,
+    "lastVideo": 104.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "V05": {
+    "sampleRows": 52,
+    "firstVideo": 4.4,
+    "lastVideo": 98.0,
+    "maxObservedRoadGapSeconds": 2.0
+   }
+  }
+ },
+ "stage2": {
+  "samples": 232,
+  "events": 137,
+  "perSource": {
+   "N01": {
+    "sampleRows": 45,
+    "firstVideo": 114.0,
+    "lastVideo": 202.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "N02": {
+    "sampleRows": 46,
+    "firstVideo": 286.0,
+    "lastVideo": 378.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "N03": {
+    "sampleRows": 46,
+    "firstVideo": 104.0,
+    "lastVideo": 194.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "V02": {
+    "sampleRows": 48,
+    "firstVideo": 101.0,
+    "lastVideo": 195.0,
+    "maxObservedRoadGapSeconds": 2.0
+   },
+   "V05": {
+    "sampleRows": 47,
+    "firstVideo": 105.0,
+    "lastVideo": 197.0,
+    "maxObservedRoadGapSeconds": 2.0
+   }
+  }
+ },
+ "ledger": {
+  "rows": 117,
+  "allPriorCellsEqual": true,
+  "newColumns": [
+   "R3Eの差分・判定",
+   "R3E根拠・試験"
+  ]
+ }
+}

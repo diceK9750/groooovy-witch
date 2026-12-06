@@ -1,0 +1,144 @@
+{
+  "request": "CODEX-GW-07R3E",
+  "runtimeCommit": "397468d186b239abd69be99b913c87ef41319683",
+  "os": "Windows-10-10.0.26300-SP0",
+  "brandRuns": {
+    "live-r3e/chrome": {
+      "mode": "live-r3e",
+      "browser": "chrome",
+      "started": "2026-12-06T11:24:56.1804677+09:00",
+      "ended": "2026-12-06T11:25:39.3200718+09:00",
+      "checks": [
+        "PASS new-aim step07-fidelity-r3d-1 1204 b5292e4c 1202 2691",
+        "PASS new-held step07-fidelity-r3d-1 21624 df5872bd 21443 1132360",
+        "PASS new-hold step07-fidelity-r3d-1 21661 ed9d7bea 21480 1265847",
+        "PASS old-aim step04-stages-3 1204 120fc91d 1202 1624",
+        "PASS old-held step04-stages-3 22285 3f04c561 22104 1126284",
+        "PASS old-hold step04-stages-3 21834 a8ca3ae5 21653 1156821",
+        "PASS edge-final step07-fidelity-r3e-1 22062 0c5341ee 21879 1329721",
+        "PASS chrome-final step07-fidelity-r3e-1 22431 c5c853b0 22250 1404095",
+        "PASS Actual browser modules match Node on fixed inputs",
+        "PASS No console/page errors or external page network requests"
+      ],
+      "browserVersion": "Chrome/158.0.8127.108",
+      "consoleSHA256": "6fd73825cbf93f4a0df32f0864c060a4114207d3f72eb98198a737294eacb49c"
+    },
+    "live-r3e/edge": {
+      "mode": "live-r3e",
+      "browser": "edge",
+      "started": "2026-12-06T11:25:39.3367770+09:00",
+      "ended": "2026-12-06T11:26:17.9226447+09:00",
+      "checks": [
+        "PASS new-aim step07-fidelity-r3d-1 1204 b5292e4c 1202 2691",
+        "PASS new-held step07-fidelity-r3d-1 21624 df5872bd 21443 1132360",
+        "PASS new-hold step07-fidelity-r3d-1 21661 ed9d7bea 21480 1265847",
+        "PASS old-aim step04-stages-3 1204 120fc91d 1202 1624",
+        "PASS old-held step04-stages-3 22285 3f04c561 22104 1126284",
+        "PASS old-hold step04-stages-3 21834 a8ca3ae5 21653 1156821",
+        "PASS edge-final step07-fidelity-r3e-1 22062 0c5341ee 21879 1329721",
+        "PASS chrome-final step07-fidelity-r3e-1 22431 c5c853b0 22250 1404095",
+        "PASS Actual browser modules match Node on fixed inputs",
+        "PASS No console/page errors or external page network requests"
+      ],
+      "browserVersion": "Edg/158.0.4370.61",
+      "consoleSHA256": "866cb1ed901a80a9651eb17c2b3b9214d7e019157d171ca3f94e4767c4c7191e"
+    },
+    "grade-r3e/chrome": {
+      "mode": "grade-r3e",
+      "browser": "chrome",
+      "started": "2026-12-06T11:13:15.1618261+09:00",
+      "ended": "2026-12-06T11:13:55.1940455+09:00",
+      "checks": [
+        "PASS First boss defeat and nonqualifying assessment on the campaign result screen",
+        "PASS No console/page errors or external page network requests"
+      ],
+      "browserVersion": "Chrome/158.0.8127.108",
+      "consoleSHA256": "4367257339f2bd0235cf5685c92661fdf75bad3aafda1d329079656aeb522355",
+      "result": {
+        "tick": 11596,
+        "hash": "8275f563",
+        "reason": "stage-one-clear",
+        "score": 247465,
+        "hits": 3,
+        "life": 1,
+        "visible": true,
+        "text": "本編　第1面クリア・第2面未進出\nSCORE 247,465　天空の魔導士\n被弾 3　最大RATE 24.28　撃破 38　ボム 1\n到達 第1面　クリア 第1面　第1面評価　銀の風読み\n第2面への進出条件未達　被弾3回以上\nTOP10 第1位／記録更新済み\nstep07-fidelity-r3e-1 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+        "cleared": [
+          true,
+          false
+        ],
+        "visited": [
+          true,
+          false
+        ]
+      },
+      "screen": {
+        "file": "play-stage-one-clear.png",
+        "sha256": "e50eb5f86b65ef741e77aa192a4c7a5f19d99361ff9a7e47e5475a2ac7bbab12"
+      }
+    },
+    "grade-r3e/edge": {
+      "mode": "grade-r3e",
+      "browser": "edge",
+      "started": "2026-12-06T11:13:55.2171143+09:00",
+      "ended": "2026-12-06T11:14:34.0170068+09:00",
+      "checks": [
+        "PASS First boss defeat and nonqualifying assessment on the campaign result screen",
+        "PASS No console/page errors or external page network requests"
+      ],
+      "browserVersion": "Edg/158.0.4370.61",
+      "consoleSHA256": "7161e87a910f04013dc92e04ee54e728a44b68a4610204050ef726afef6ec114",
+      "result": {
+        "tick": 11596,
+        "hash": "8275f563",
+        "reason": "stage-one-clear",
+        "score": 247465,
+        "hits": 3,
+        "life": 1,
+        "visible": true,
+        "text": "本編　第1面クリア・第2面未進出\nSCORE 247,465　天空の魔導士\n被弾 3　最大RATE 24.28　撃破 38　ボム 1\n到達 第1面　クリア 第1面　第1面評価　銀の風読み\n第2面への進出条件未達　被弾3回以上\nTOP10 第1位／記録更新済み\nstep07-fidelity-r3e-1 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+        "cleared": [
+          true,
+          false
+        ],
+        "visited": [
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "sourceDifferencesBetweenFirstTwoFinalRuns": {
+    "/src/ui/hud.js": [
+      "610cf8abd75cdc741ec7148e2e3a3142ad88638bd8baebba9c3f6568daedabcc",
+      "43330d7fcddcabe0c6e03671c8ca2fe6fd2213a8b06b0f7f682e9a4c5550ee31"
+    ]
+  },
+  "archivedCheckouts": {
+    "beforeR3D": "f1b37350bc5a6eb529fe50a385dc714788b56d50",
+    "R3D": "d3d28f33f88e0768fbf211273987dc9217ba45c7",
+    "exactOldRuns": 6,
+    "openingPairs": 12
+  },
+  "syntheticInputOnly": true,
+  "nodeReplay": {
+    "started": "2026-12-06T11:24:55.1053166+09:00",
+    "ended": "2026-12-06T11:25:27.4400067+09:00",
+    "checks": [
+      "PASS new-aim step07-fidelity-r3d-1 1204 b5292e4c 1202 2691",
+      "PASS new-held step07-fidelity-r3d-1 21624 df5872bd 21443 1132360",
+      "PASS new-hold step07-fidelity-r3d-1 21661 ed9d7bea 21480 1265847",
+      "PASS old-aim step04-stages-3 1204 120fc91d 1202 1624",
+      "PASS old-held step04-stages-3 22285 3f04c561 22104 1126284",
+      "PASS old-hold step04-stages-3 21834 a8ca3ae5 21653 1156821",
+      "PASS edge-final step07-fidelity-r3e-1 22062 0c5341ee 21879 1329721",
+      "PASS chrome-final step07-fidelity-r3e-1 22431 c5c853b0 22250 1404095"
+    ],
+    "logSHA256": "e627febc1cb581067a766674fa95307fcf09bd52b9307c13c3049953426e0062"
+  },
+  "actionSamplesPerRuntime": 134305,
+  "productionUI": {
+    "edge-final": "397468d",
+    "chrome-final": "1dcb3ce"
+  }
+}

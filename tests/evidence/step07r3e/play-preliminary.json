@@ -1,0 +1,377 @@
+{
+  "purpose": "Superseded lower-row-only development build, normal-speed Chrome full input; tactics revised after loss",
+  "base": "d3d28f33f88e0768fbf211273987dc9217ba45c7",
+  "patch": "play-preliminary-stage.diff",
+  "patchSHA256": "a1ec4611d25bf1c10851af85da0b63ddfd7a68751011677a587c9dc4db99338f",
+  "inputFile": "play-preliminary-input.json.gz",
+  "inputSHA256": "5c657846b2d54a051e0e1fd2e4f0464eaefbfd49fb15d4ae1a770cb97dfa9614",
+  "fileSHA256": "54da02ca8dbdffd94830a708432574b4125361341e0b58f2d662dff98b00c8d7",
+  "sources": {
+    "/index.html": "9ce09b1ef41ce1d144d37bf8d243061b6e9ff4a2ef0f6e29821461abb0bcbc94",
+    "/styles/engine.css": "938d7799b4ba007dd29cefbb183b74d359194b1c085fd3c034cd353bbeeecb5b",
+    "/styles/winter-ui.css": "8d3178cfb55b1081f0e36b97c90e26589075f329e237986ad39999e185466d55",
+    "/src/main.js": "ae1977ae2ab9db6befa3c76e79fd9439837ac3bfb340ae0a33882d0bcc25bd97",
+    "/data/engine.js": "a9625930fb75b83428b43182c07f96920fd87ce4a3b4aa30aaf9d38effffb951",
+    "/data/combat-fixtures.js": "f17fc35fbd64c9da9e4f7b0cced1d14fc30afe2dc730a5f954c931c84b6abbc5",
+    "/data/asset-frames.js": "3f0ca3927584c50db7e4d12a674b81bb641a155ed86a96a15c921365e5b390fd",
+    "/data/ui.js": "3ee55b370c831cb0f42077a67da0c909a77d6789a6ab7c100487bd1f41a45dcb",
+    "/data/assets.js": "1adf8ebbea968cff8afa7dc84b63b242e9413fea598641e19872eaac4eea7e46",
+    "/src/core/clock.js": "7bd2ee7ac40642732d3e881386f7714a9fe16094634f5485921857d171cadf68",
+    "/src/core/engine.js": "8c1a900e2e4e42a14e8b61478fdb15dc3591d7e2c11b06773c8a96e782592b70",
+    "/src/core/run-state.js": "dbc35561a025023e15c6adbe7c1eabba2b697f6b5bd6c660be848eaa9a8550c5",
+    "/src/game/combat.js": "09e79f4de687c71ff8920a3622ac11461b32fecaf9ce6f435ab06da1e0767c14",
+    "/src/game/tutorial.js": "81b87ddb0559a9026f0df9b686a6efd801cc09624a71315bfa4d7440e2f113ef",
+    "/src/game/stage-run.js": "49337a842590c2796a63699b11d91f3657444a01179c2fcc7f71bf30eda93404",
+    "/src/input/pc.js": "9ef84cfe2b1951d9b0911aec7d84e612f3214eadb3064b492cafc8628a755714",
+    "/src/input/touch.js": "4629c9e23e4b910f614d75b631b274fede0213fbd389b1abdeab2061798c3e87",
+    "/src/render/canvas.js": "75d546e6080555873c729bd14f5bc0670f742bf30628f0fda07ab9c7a3a51444",
+    "/src/media/assets.js": "0eb80bf40839d839fb67f70e336dde5c8f856f7d93c2897bf3516ef8a07660cb",
+    "/src/media/audio.js": "bee7ebd8220af256fc519a110d4ab76484b2eb3d93ba5b8d624c9b11b132dce9",
+    "/src/render/layout.js": "dce5748dac535f0fd412ec7704e3147dd233d2519086a3d20ee82a0f4706c1ca",
+    "/src/storage/saves.js": "bd3735307240c99f78a97084f4a57007bff8fd879b10ab6f0add2c7ec50816a7",
+    "/src/storage/revision.js": "027b6790a5cc9989c481ff990ff35627310eca012010de06b41bacbd4b775996",
+    "/src/ui/hud.js": "610cf8abd75cdc741ec7148e2e3a3142ad88638bd8baebba9c3f6568daedabcc",
+    "/src/ui/result.js": "5e6774333b407eaff00af43aeb09c91955a1d7b7c9fdcb098eef19852abcfe8f",
+    "/src/ui/screens.js": "ecc07130796d39e2c23e440b242549dfc921601ec26cc2564867c716e58473d3",
+    "/data/stages.js": "409e582be253a7558a1a9e7d3a34cb42e6a81f69456630e9c4cb9487bb733414",
+    "/src/game/player.js": "61d83f5839ea78a16ed0b2af2decec3686bbabcd7a4fdc50cc6efd64173da3e2",
+    "/src/core/determinism.js": "6e12988d6001ff065b76c7d48f3256da52b171f3178f8e55ae7e9d3ab48d0bad",
+    "/src/core/collision.js": "676656f19aa3a503ecd4c5f239980423e657e41f3a07678eabba96257e8b311f",
+    "/data/combat.js": "f8a03914d3c96dc1e99b9e8855956ff427c3d11248973b4ff26e6ab9b6ed09d6",
+    "/src/game/combat-collision.js": "a8335ef2fd373d2be4ba99c77f869b9bb2fec0e6cdab31abeb4c09fdaf0db6ba",
+    "/src/game/combat-rules.js": "74e18b775f7686dc1bc21fea0b768050928cd5f755211f3f6fa592f5cc128e54",
+    "/src/game/weapons.js": "e39f7372126ac4a81d3c579ab00f92c9f9bcfddea186b8a842cc8c6dea854a65",
+    "/src/game/stage-actors.js": "40e738139eddf8af42911ca5e965279766b47dc68c8e2cbc865aeafb288d4f1a",
+    "/src/render/battle-art.js": "667642b8343c54580d03e28cb972d24c4873298f40951087b5e48d35c12afb25"
+  },
+  "browser": {
+    "started": "2026-12-06T01:56:05.156Z",
+    "ended": "2026-12-06T02:00:02.433Z",
+    "version": "Chrome/158.0.8127.108",
+    "wallMs": 237277,
+    "tick": 14026,
+    "score": 419430,
+    "hash": "30f8a8bf",
+    "frameSample": {
+      "firstTick": 4800,
+      "lastTick": 5400,
+      "count": 600,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.9,
+      "over25": 0
+    }
+  },
+  "outcome": {
+    "hash": "30f8a8bf",
+    "reason": "game-over",
+    "visited": [
+      true,
+      true
+    ],
+    "cleared": [
+      true,
+      false
+    ],
+    "eventCount": 2040,
+    "final": {
+      "tick": 14026,
+      "score": 419430,
+      "enemyScore": 355714,
+      "bossScore": 45616,
+      "bonuses": {
+        "noMiss": 8000,
+        "noDamage": 2100,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 1000
+      },
+      "hits": 4,
+      "kills": 54,
+      "ene": 300,
+      "levels": {
+        "F": 3,
+        "R": 3,
+        "V": 3
+      },
+      "rate": "9.08",
+      "maxRateUnits": 192000,
+      "life": 0,
+      "bombs": 3
+    },
+    "opening": {
+      "1-road": {
+        "tick": 600,
+        "score": 500,
+        "enemyScore": 0,
+        "bossScore": 0,
+        "bonuses": {
+          "noMiss": 500,
+          "noDamage": 0,
+          "rank": 0,
+          "quick": 0,
+          "eneMax": 0
+        },
+        "hits": 0,
+        "kills": 0,
+        "ene": 0,
+        "levels": {
+          "F": 1,
+          "R": 1,
+          "V": 1
+        },
+        "rate": "3.30",
+        "maxRateUnits": 19800,
+        "life": 4,
+        "bombs": 0
+      },
+      "2-road": {
+        "tick": 11107,
+        "score": 335017,
+        "enemyScore": 272801,
+        "bossScore": 45616,
+        "bonuses": {
+          "noMiss": 8000,
+          "noDamage": 600,
+          "rank": 7000,
+          "quick": 0,
+          "eneMax": 1000
+        },
+        "hits": 2,
+        "kills": 38,
+        "ene": 0,
+        "levels": {
+          "F": 3,
+          "R": 3,
+          "V": 3
+        },
+        "rate": "13.70",
+        "maxRateUnits": 192000,
+        "life": 2,
+        "bombs": 3
+      }
+    },
+    "routes": {
+      "1-road": {
+        "ticks": 9000,
+        "attackTicks": {
+          "0": 6419,
+          "1": 1544,
+          "2": 156,
+          "4": 881
+        },
+        "fire": {
+          "F1": 15,
+          "R1": 6,
+          "V1": 1,
+          "F2": 75,
+          "V2": 1,
+          "R2": 40,
+          "F3": 133,
+          "V3": 15,
+          "R3": 53
+        },
+        "damage": {
+          "V1": 5,
+          "F1": 26,
+          "F2": 229,
+          "R1": 24,
+          "R2": 268,
+          "F3": 514,
+          "V3": 48,
+          "R3": 360
+        },
+        "pickups": {
+          "F": 2,
+          "V": 2,
+          "R": 2,
+          "RATE": 3,
+          "ENE": 1
+        },
+        "firstFire": 603,
+        "firstKill": 766,
+        "bombs": 0,
+        "attackTicksInBomb": 0,
+        "fireInBomb": {},
+        "rear3BossHitsInBomb": 0,
+        "rear3BossDamageInBomb": 0,
+        "sameBombRear3BossHits": 0,
+        "sameBombRear3BossDamage": 0,
+        "firstSameBombRear3BossHit": null,
+        "hitsBySource": {
+          "fire": 1
+        },
+        "bonusEvents": {
+          "noMiss": 8000,
+          "rank": 7000,
+          "eneMax": 1000,
+          "noDamage": 300
+        },
+        "kills": 38,
+        "minimumBossRangeWithRear3InBomb": null,
+        "end": {
+          "tick": 9000,
+          "score": 289101,
+          "enemyScore": 272801,
+          "bossScore": 0,
+          "bonuses": {
+            "noMiss": 8000,
+            "noDamage": 300,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "hits": 1,
+          "kills": 38,
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "rate": "22.80",
+          "maxRateUnits": 192000,
+          "life": 3,
+          "bombs": 0
+        }
+      },
+      "1-boss": {
+        "ticks": 1507,
+        "attackTicks": {
+          "0": 2,
+          "1": 1181,
+          "4": 324
+        },
+        "fire": {
+          "F3": 197,
+          "R3": 41
+        },
+        "damage": {
+          "bomb": 180,
+          "R3": 218,
+          "F3": 382
+        },
+        "pickups": {},
+        "firstFire": 9003,
+        "firstKill": 10507,
+        "bombs": 3,
+        "attackTicksInBomb": 450,
+        "fireInBomb": {
+          "F3": 22,
+          "R3": 41
+        },
+        "rear3BossHitsInBomb": 49,
+        "rear3BossDamageInBomb": 218,
+        "sameBombRear3BossHits": 49,
+        "sameBombRear3BossDamage": 218,
+        "firstSameBombRear3BossHit": {
+          "bombStart": 9043,
+          "firedAt": 9125,
+          "hitAt": 9125,
+          "volleyId": 2202,
+          "bossId": 2151,
+          "damage": 6
+        },
+        "hitsBySource": {
+          "contact": 1
+        },
+        "bonusEvents": {},
+        "kills": 1,
+        "minimumBossRangeWithRear3InBomb": 16,
+        "end": {
+          "tick": 10507,
+          "score": 334717,
+          "enemyScore": 272801,
+          "bossScore": 45616,
+          "bonuses": {
+            "noMiss": 8000,
+            "noDamage": 300,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "hits": 2,
+          "kills": 38,
+          "ene": 0,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "rate": "11.40",
+          "maxRateUnits": 192000,
+          "life": 2,
+          "bombs": 3
+        }
+      },
+      "2-road": {
+        "ticks": 3519,
+        "attackTicks": {
+          "0": 2377,
+          "1": 533,
+          "2": 108,
+          "4": 501
+        },
+        "fire": {
+          "F3": 96,
+          "R3": 69,
+          "V3": 11
+        },
+        "damage": {
+          "F3": 346,
+          "R3": 412,
+          "V3": 30
+        },
+        "pickups": {
+          "ENE": 1,
+          "RATE": 1,
+          "V": 1
+        },
+        "firstFire": 11111,
+        "firstKill": 11117,
+        "bombs": 0,
+        "attackTicksInBomb": 0,
+        "fireInBomb": {},
+        "rear3BossHitsInBomb": 0,
+        "rear3BossDamageInBomb": 0,
+        "sameBombRear3BossHits": 0,
+        "sameBombRear3BossDamage": 0,
+        "firstSameBombRear3BossHit": null,
+        "hitsBySource": {
+          "contact": 2
+        },
+        "bonusEvents": {
+          "noDamage": 1800
+        },
+        "kills": 16,
+        "minimumBossRangeWithRear3InBomb": null,
+        "end": {
+          "tick": 14026,
+          "score": 419430,
+          "enemyScore": 355714,
+          "bossScore": 45616,
+          "bonuses": {
+            "noMiss": 8000,
+            "noDamage": 2100,
+            "rank": 7000,
+            "quick": 0,
+            "eneMax": 1000
+          },
+          "hits": 4,
+          "kills": 54,
+          "ene": 300,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          },
+          "rate": "9.08",
+          "maxRateUnits": 192000,
+          "life": 0,
+          "bombs": 3
+        }
+      }
+    }
+  }
+}
