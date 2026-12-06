@@ -118,6 +118,7 @@ export const r3dStageRules = {
 export const stageRules = {
   ...r3dStageRules,
   balanceVersion: 'step07-fidelity-r3e-1',
+  openingCarriers: { firstTick: 36, speed: 448, lanes: [[97,'F'], [254,'R'], [410,'V']] },
   observedRows: [
     { wave: 'lower-row', template: 1, count: 6, firstTick: 349, spacingTicks: 10, y: 461, speed: 448 },
     { wave: 'middle-row', template: 1, count: 8, firstTick: 469, spacingTicks: 10, y: 204, speed: 448 },
@@ -176,6 +177,14 @@ export function stageSchedule(index, rules = stageRules) {
     actors = actors.filter(actor => !replaced.has(actor.wave)).concat(observed);
   }
   if (index === 1) {
+    if (rules.openingCarriers) {
+      const template = actors.find(actor => actor.kind === 'E03');
+      const { firstTick, speed, lanes } = rules.openingCarriers;
+      for (const [index, [y, drop]] of lanes.entries()) {
+        actors.push({ ...template, wave: 'opening-carriers', scheduledId: '2-opening-carrier-' + index,
+          index, due: firstTick, speed, y, drop });
+      }
+    }
     rules.obstacle.placements.forEach(([seconds, y], index) => {
       const { kind, name, width, height, x } = rules.obstacle;
       actors.push({ scheduledId: '2-O01-' + index, kind, name, direction: 'fixed', x, y, width, height,
