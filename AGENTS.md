@@ -32,5 +32,5 @@ Step 01の詳細設計は docs/STEP01_{COMBAT,STAGE,BALANCE,TECH,ASSET_DESIGN,AC
 ## 最新の実行ゲート（v1.2.26／D022）
 過去の工程記載に優先する。現在はCODEX-GW-07R3E、docs/requests/CODEX-GW-07R3E_REQUEST.txt のみ実行。R3D限定技術統合後も原作再現性PARTIAL、人間検収保留。全区間観測イベント台帳と根拠あるステージ再構築が最優先。重大な未確定事項は該当の生成前に停止・Chat報告、確定改善は継続。専用feature/step-07r3e-stage-fidelity。旧戦闘版step04-stages-3とstep07-fidelity-r3d-1の保存/再生・旧検収ref・A〜C/R3D featureを保全。新戦闘版分離、全回帰・AI実プレイ、証拠登録後停止。Chat独立監査前main統合なし。Step08以降・公開/配布/追加課金/ホストCI禁止。Windows作業領域J:\AI\Temp配下、原作素材・人のプレイ情報転載なし。
 
-## 最新実行ゲート（v1.2.28／D024）
-過去の実行指示より優先。現在はCODEX-GW-07R3F、docs/requests/CODEX-GW-07R3F_REQUEST.txt のみ実行。観測拘束付き暫定再構築はユーザー承認済み。両面の道中時間・全編隊・移動壁を本編で実装し、AI実プレイ・改善・全回帰・Private証拠登録を行う。承認内の未確定値は根拠付き暫定値として管理し、重要な承認範囲外のみ生成前確認。旧3版・旧証拠・検収ref・独自素材・操作・進出条件保全。専用feature/step-07r3f-full-stage-reconstruction。新balanceVersion、Chat独立監査前main統合なし。人の検収保留。Step08以降・公開/配布・追加課金・ホストCI禁止。Windows隔離作業領域J:\AI\Temp配下。
+## 最新実行ゲート（v1.2.29／D025）
+旧R3F実行指示に優先。CODEX-GW-07R3FはCodex対応不可のため本編未達、PARTIAL。原作固有ステージの同一再制作依頼は再発行しない。docs/STEP07R3F_CHAT_AUDIT.mdを参照。汎用基盤候補feature/step-07r3f-generic-infrastructure (b3d3fbb6dad9a3acdb1b91676bb54d5bc4db21b1) は独立9試験・42再生一致、Windows/ブラウザ全回帰前につきmainへ統合しない。現在はdocs/STEP07R3G_PROPOSAL.mdの独立した新規ステージ設計の承認待ち。承認前に新規ステージを生成・実装しない。旧3戦闘版、旧素材、操作/記録/進出条件、旧固定ref、全証拠を保全。ユーザー検収保留。Step08以降・外部公開/配布・追加課金・ホストCI禁止。
