@@ -117,7 +117,8 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
   }
 
   function newShot(family) {
-    if (!family || tick < nextFireTick || tick < state.freezeUntil || tick < state.bombUntil) return null;
+    if (!family || tick < nextFireTick || tick < state.freezeUntil) return null;
+    if (!rules.fireDuringBomb && tick < state.bombUntil) return null;
     const weapon = family + state.levels[family];
     const config = rules.weapons[weapon];
     const count = (config.angles?.length ?? 0) + Number(Boolean(config.assist));
