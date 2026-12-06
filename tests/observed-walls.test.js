@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { r3dStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { r3dStageRules, r3eStageRules, stageRules, stageSchedule } from '../data/stages.js';
 
 const { stages } = JSON.parse(readFileSync(new URL('./evidence/step07r3e/observed-layout.json', import.meta.url)));
 
@@ -37,6 +37,12 @@ test('moving wall contours match the measured leading and trailing edges and vis
   close(central.bands[0][1], .712, .015);
   for (const index of [0, 1]) {
     const obstacles = rules => stageSchedule(index, rules).filter(a => a.type === 'obstacle');
-    assert.deepEqual(obstacles(stageRules), obstacles(r3dStageRules));
+    assert.deepEqual(obstacles(r3eStageRules), obstacles(r3dStageRules));
   }
+  const s1Walls = stageSchedule(0, stageRules).filter(a => a.type === 'obstacle');
+  const s2Walls = stageSchedule(1, stageRules).filter(a => a.type === 'obstacle');
+  assert.ok(s1Walls.some(w => w.scheduledId === '1-S1-23-top' && w.due === 2826 && w.width === 336));
+  assert.ok(s1Walls.some(w => w.scheduledId === '1-S1-23-bot' && w.due === 2826 && w.width === 336));
+  assert.ok(s2Walls.some(w => w.scheduledId === '2-S2-18-wall' && w.due === 3540 && w.width === 1248));
+  assert.equal(s2Walls.filter(w => w.direction === 'fixed').length, 0);
 });

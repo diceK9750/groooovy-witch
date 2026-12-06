@@ -14,10 +14,12 @@ function aimPlan(view, preplanned) {
   const pickup = view.items.toSorted((a, b) => distance(position, a) - distance(position, b))[0];
   if (pickup) {
     const eta = distance(position, pickup) / 3.67;
-    return { goal: point(pickup.x - eta * 50 / 60, pickup.y), attack: 0 };
+    const goalX = pickup.kind === 'RATE' ? Math.min(820, pickup.x - eta * 50 / 60 + 18) : pickup.x - eta * 50 / 60;
+    return { goal: point(goalX, pickup.y), attack: 0 };
   }
   const candidates = view.enemies.filter(actor => !actor.indestructible && actor.hp > 0).map(actor => ({ ...actor, dt: 0 }));
-  const future = preplanned ? schedules[stage.stage - 1].filter(actor => actor.due > stage.phaseTick && actor.due - stage.phaseTick <= 105) : [];
+  const future = preplanned ? schedules[stage.stage - 1]
+    .filter(actor => actor.type !== 'obstacle' && actor.due > stage.phaseTick && actor.due - stage.phaseTick <= 105) : [];
   for (const actor of future) {
     candidates.push({ ...actor, dt: actor.due - stage.phaseTick });
   }
@@ -51,14 +53,19 @@ function aimPlan(view, preplanned) {
   return plan;
 }
 
-function avoidDanger(view, goal) {
+function avoidDanger(view, goal, wallLane = 'upper') {
   const { position, tick } = view;
   const objects = [...view.hostile, ...view.enemies].filter(actor => actor.kind === 'laser' ||
-    distance(position, actor) < 240 || (actor.signal?.kind === 'charge' && actor.signal.until - tick < 46));
+    actor.type === 'obstacle' || distance(position, actor) < 240 ||
+    (actor.signal?.kind === 'charge' && actor.signal.until - tick < 46));
   if (!objects.length || tick + 17 < Math.max(view.combat.hurtUntil, view.combat.bombUntil)) return { goal, risk: 0 };
   let best = { goal, risk: Infinity };
   let bestCost = Infinity;
-  const choices = [goal, position];
+  const laneYs = wallLane === 'lower' ? [455, 284, 125] : [125, 284, 455];
+  const choices = [goal, position,
+    ...laneYs.map(y => point(position.x, y)),
+    ...laneYs.map(y => point(Math.max(84, position.x - 90), y)),
+  ];
   for (let i = 0; i < 12; i++) {
     const angle = i * Math.PI / 6;
     choices.push(point(position.x + 100 * Math.cos(angle), position.y + 100 * Math.sin(angle)));
@@ -70,11 +77,18 @@ function avoidDanger(view, goal) {
         ? Math.max(0, 36 - Math.abs(actor.y - y)) : 0;
     }
     if (tick + horizon < actor.dangerFrom || tick + horizon >= actor.endTick) return 0;
-    let px = actor.x + (actor.x - actor.from.x) * horizon;
-    let py = actor.y + (actor.y - actor.from.y) * horizon;
+    const stepX = actor.from && actor.x !== actor.from.x ? actor.x - actor.from.x : (actor.vx ?? 0) / 60;
+    const stepY = actor.from && actor.y !== actor.from.y ? actor.y - actor.from.y : (actor.vy ?? 0) / 60;
+    let px = actor.x + stepX * horizon;
+    let py = actor.y + stepY * horizon;
     if (['E02', 'E13'].includes(actor.kind)) {
-      const [amplitude, period] = actor.kind === 'E02' ? [36, 72] : [100, 120];
-      py = Math.max(56, Math.min(540, actor.originY + amplitude * Math.sin((tick + horizon - actor.born) * Math.PI * 2 / period)));
+      if (actor.sine) {
+        const { center, amplitude, period, phase } = actor.sine;
+        py = Math.max(56, Math.min(540, center + amplitude * Math.sin((tick + horizon - actor.born) * Math.PI * 2 / period + phase)));
+      } else {
+        const [amplitude, period] = actor.kind === 'E02' ? [36, 72] : [100, 120];
+        py = Math.max(56, Math.min(540, actor.originY + amplitude * Math.sin((tick + horizon - actor.born) * Math.PI * 2 / period)));
+      }
     }
     if (actor.kind === 'E15' && actor.fireAt === undefined && tick + horizon - actor.born >= 42 && Math.abs(actor.x - x) < 36) {
       py = actor.y + (actor.direction === 'T' ? 1 : -1) * actor.speed / 60 * horizon;
@@ -85,24 +99,29 @@ function avoidDanger(view, goal) {
       py = actor.signal.y + p * (actor.signal.endY - actor.signal.y);
     }
     if (actor.width) {
-      return Math.max(0, 26 - Math.hypot(Math.max(0, Math.abs(px - x) - actor.width / 2),
+      const pad = actor.boss ? 42 : actor.type === 'obstacle' ? 32 : 26;
+      return Math.max(0, pad - Math.hypot(Math.max(0, Math.abs(px - x) - actor.width / 2),
         Math.max(0, Math.abs(py - y) - actor.height / 2)));
     }
     return Math.max(0, actor.radius + 24 - Math.hypot(px - x, py - y));
   };
+  const horizons = objects.some(a => a.type === 'obstacle')
+    ? [4, 8, 12, 18, 24, 32, 42, 54, 66]
+    : [4, 8, 12, 18, 24, 32, 40];
   for (const choice of choices) {
     let risk = 0;
     let x = position.x;
     let y = position.y;
     const span = distance(position, choice);
-    for (const horizon of [4, 8, 12, 18, 24, 32, 40]) {
+    for (const horizon of horizons) {
       const fraction = Math.min(1, horizon * 3.66 / (span || 1));
       x = position.x + (choice.x - position.x) * fraction;
       y = position.y + (choice.y - position.y) * fraction;
       if (tick + horizon < Math.max(view.combat.hurtUntil, view.combat.bombUntil)) continue;
       for (const actor of objects) risk += routeRisk(actor, x, y, horizon);
     }
-    const cost = risk * 14 + distance({ x, y }, goal) + (choice === goal ? 0 : 3);
+    const laneBias = wallLane === 'lower' ? Math.abs(choice.y - 455) * 0.04 : Math.abs(choice.y - 125) * 0.02;
+    const cost = risk * 14 + distance({ x, y }, goal) + (choice === goal ? 0 : 3) + (objects.some(a => a.type === 'obstacle') ? laneBias : 0);
     if (cost < bestCost) {
       best = { goal: choice, risk };
       bestCost = cost;
@@ -116,18 +135,29 @@ export function createStrategy(kind, reaction = 6) {
   let last = -Infinity;
   let bombAt = -Infinity;
   let phase;
+  const tacticB = kind === 'tactic-b';
   return view => {
     if (kind === 'idle') return {};
     if (kind === 'front') return { attack: 1 };
     if (view.tick - last >= reaction || phase !== view.stage.phase) {
-      const candidate = aimPlan(view, kind !== 'react');
-      const safe = avoidDanger(view, candidate.goal);
+      let candidate = aimPlan(view, kind !== 'react');
+      if (tacticB) {
+        // Tactic B: use lower Stage 2 central wall lane, aggressive V/F point-blanking during bomb invulnerability,
+        // and Stage 2 boss bomb cycling at ENE >= 200.
+        if (view.tick + 40 < view.combat.bombUntil && view.enemies.some(e => e.boss)) {
+          const boss = view.enemies.find(e => e.boss);
+          candidate = { goal: point(Math.max(115, boss.x - 150), boss.y), attack: 1 };
+        }
+      }
+      const wallLane = tacticB && view.stage.stage === 2 ? 'lower' : 'upper';
+      const safe = avoidDanger(view, candidate.goal, wallLane);
       last = view.tick;
       phase = view.stage.phase;
       plan = { target: safe.goal, attack: candidate.attack || (kind === 'held' ? 1 : 0) };
+      const bossBombEne = tacticB && view.stage.stage === 2 ? 200 : 300;
       if (view.combat.ene >= 100 && view.tick >= view.combat.bombUntil && view.tick - bombAt > 150 &&
         (safe.risk > 20 || (view.combat.freezeUntil > view.tick + 20) ||
-          (view.stage.phase === 'boss' && view.combat.ene === 300 && !view.hostile.some(s => s.kind === 'laser')))) {
+          (view.stage.phase === 'boss' && view.combat.ene >= bossBombEne && !view.hostile.some(s => s.kind === 'laser')))) {
         bombAt = view.tick;
         return { ...plan, bomb: true };
       }
@@ -141,11 +171,8 @@ export function keyboardPlan(view, plan) {
   if (plan.target) {
     const dx = plan.target.x - view.position.x;
     const dy = plan.target.y - view.position.y;
-    if (Math.hypot(dx, dy) > 12) {
-      const heading = Math.round(Math.atan2(dy, dx) * 4 / Math.PI) * Math.PI / 4;
-      if (Math.abs(Math.cos(heading)) > .5) keys.add(dx > 0 ? 'KeyD' : 'KeyA');
-      if (Math.abs(Math.sin(heading)) > .5) keys.add(dy > 0 ? 'KeyS' : 'KeyW');
-    }
+    if (Math.abs(dx) > 8) keys.add(dx > 0 ? 'KeyD' : 'KeyA');
+    if (Math.abs(dy) > 8) keys.add(dy > 0 ? 'KeyS' : 'KeyW');
   }
   if (plan.attack) keys.add({ 1: 'KeyL', 2: 'KeyK', 4: 'KeyJ' }[plan.attack]);
   if (plan.bomb) keys.add('Space');

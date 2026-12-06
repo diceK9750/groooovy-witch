@@ -248,9 +248,29 @@ export function createBattleArt(ctx, bank) {
         if (!artFrames[enemy.kind].states[state] || !state.startsWith(base)) state = base;
       }
       ctx.globalAlpha = protectedBody ? .72 : 1;
-      const size = enemy.width ? undefined : [Math.round(enemy.radius * 2.8), Math.round(enemy.radius * 2.8)];
-      const angle = enemy.direction === 'B' && enemy.kind === 'E15' ? Math.PI : 0;
-      sprite(enemy.kind, state, age, enemy.x, enemy.y, size, angle, enemy.direction === 'L');
+      if (enemy.type === 'obstacle' && (enemy.width !== 48 || enemy.height !== 48)) {
+        const left = Math.round(enemy.x - enemy.width / 2);
+        const top = Math.round(enemy.y - enemy.height / 2);
+        const w = Math.round(enemy.width);
+        const h = Math.round(enemy.height);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(left, top, w, h);
+        ctx.clip();
+        for (let ty = top + 24; ty < top + h + 24; ty += 48) {
+          for (let tx = left + 24; tx < left + w + 24; tx += 48) {
+            sprite(enemy.kind, state, age, tx, ty);
+          }
+        }
+        ctx.strokeStyle = '#d1c5deaa';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(left + 1, top + 1, Math.max(0, w - 2), Math.max(0, h - 2));
+        ctx.restore();
+      } else {
+        const size = enemy.width ? undefined : [Math.round(enemy.radius * 2.8), Math.round(enemy.radius * 2.8)];
+        const angle = enemy.direction === 'B' && enemy.kind === 'E15' ? Math.PI : 0;
+        sprite(enemy.kind, state, age, enemy.x, enemy.y, size, angle, enemy.direction === 'L');
+      }
       ctx.globalAlpha = 1;
       if (enemy.boss || protectedBody || invulnerable) {
         actorBoundary(enemy, invulnerable ? '#b3def7dd' : protectedBody ? '#e7d3aaad' : '#ffd3baad');

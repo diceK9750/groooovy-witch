@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { bosses, enemies, legacyStageRules, spawnTick, stageRules, stageSchedule, stages } from '../data/stages.js';
+import { bosses, enemies, legacyStageRules, r3eStageRules, roadTicksFor, spawnTick, stageRules, stageSchedule, stages } from '../data/stages.js';
 
 const document = readFileSync(new URL('../docs/STEP01_STAGE.md', import.meta.url), 'utf8').replaceAll('\r', '');
 const contracts = [
@@ -97,7 +97,7 @@ test('all 312 wave cells match and independent source projections cover 178 uniq
     assert.equal(count, [73, 105][index]);
     assert.equal(points, [17540, 34730][index]);
   }
-  assert.deepEqual(stageSchedule(0).filter(actor => actor.wave === 22).map(actor => actor.due), [7560, 7602, 7644, 7686]);
+  assert.deepEqual(stageSchedule(0, r3eStageRules).filter(actor => actor.wave === 22).map(actor => actor.due), [7560, 7602, 7644, 7686]);
   assert.equal(spawnTick('82', '0.35', 7), 5067);
   assert.throws(() => spawnTick('3.001', '0', 0), /decimal/);
 });
@@ -113,14 +113,15 @@ test('source audit rejects wrong numeric, text, and drop cells and malformed row
 test('boss, obstacle, shot and global timing data have independent absolute baselines', () => {
   assert.deepEqual(bosses.map(b => [b.kind, b.hp, b.base, b.width, b.height, b.x, b.y]),
     [['B01', 780, 4000, 64, 64, 780, 290], ['B02', 1500, 10000, 96, 76, 760, 290]]);
-  assert.deepEqual(stageSchedule(1).filter(a => a.type === 'obstacle').map(a => [a.scheduledId, a.due, a.width, a.height, a.x, a.y]),
+  assert.deepEqual(stageSchedule(1, r3eStageRules).filter(a => a.type === 'obstacle').map(a => [a.scheduledId, a.due, a.width, a.height, a.x, a.y]),
     [['2-O01-0', 2400, 48, 48, 760, 180], ['2-O01-1', 5400, 48, 48, 760, 400], ['2-O01-2', 8100, 48, 48, 760, 280]]);
   assert.deepEqual(Object.values(stageRules.enemyShots).slice(0, 5), [
     { radius: 4, speed: 140 }, { radius: 9, speed: 110 }, { radius: 16, speed: 150 },
     { radius: 7, speed: 135 }, { width: 18 },
   ]);
   assert.deepEqual(stages.map(s => s.seed), [0x47573101, 0x47573102]);
-  assert.deepEqual([stageRules.roadTicks, stageRules.bossTicks, stageRules.entryTicks, stageRules.transferTicks], [9000, 5400, 60, 180]);
+  assert.deepEqual([r3eStageRules.roadTicks, stageRules.bossTicks, stageRules.entryTicks, stageRules.transferTicks], [9000, 5400, 60, 180]);
+  assert.deepEqual([roadTicksFor(stageRules, 0), roadTicksFor(stageRules, 1)], [5541, 5115]);
 });
 
 test('conservative overlapping actors, shot quotas and item windows stay below the production caps', () => {
@@ -134,6 +135,7 @@ test('conservative overlapping actors, shot quotas and item windows stay below t
   };
   const shotQuotas = { E04: 1, E05: 3, E08: 11, E09: 8, E10: 1, E12: 1 };
   function occupancy(actor) {
+    if (actor.type === 'obstacle') return actor.route === 'translate' ? Math.ceil((actor.x + actor.width / 2 + 32) * 60 / Math.abs(actor.vx)) + 2 : 390;
     if (actor.direction === 'fixed') return 390;
     // These routes move left on every simulation tick, even with no shooting.
     // The center must cross x=-32; allow another tick at the exact boundary.
@@ -142,17 +144,19 @@ test('conservative overlapping actors, shot quotas and item windows stay below t
     }
     return 600;
   }
-  const bounds = [0, 1].map(stage => {
-    const schedule = stageSchedule(stage);
-    return {
-      enemies: peak(schedule.map(actor => [actor.due, actor.due + occupancy(actor), 1])),
-      hostile: peak(schedule.filter(actor => shotQuotas[actor.kind])
-        .map(actor => [actor.due, actor.due + 1200, shotQuotas[actor.kind]])),
-      items: peak(schedule.filter(actor => actor.drop).map(actor => [actor.due, actor.due + 1080, 1])),
-    };
-  });
-  for (const bound of bounds) {
-    for (const [group, high] of Object.entries(bound)) assert.ok(high < stageRules.caps[group], group + ': ' + high);
+  for (const rules of [r3eStageRules, stageRules]) {
+    const bounds = [0, 1].map(stage => {
+      const schedule = stageSchedule(stage, rules);
+      return {
+        enemies: peak(schedule.map(actor => [actor.due, actor.due + occupancy(actor), 1])),
+        hostile: peak(schedule.filter(actor => shotQuotas[actor.kind])
+          .map(actor => [actor.due, actor.due + 1200, shotQuotas[actor.kind]])),
+        items: peak(schedule.filter(actor => actor.drop).map(actor => [actor.due, actor.due + 1080, 1])),
+      };
+    });
+    for (const bound of bounds) {
+      for (const [group, high] of Object.entries(bound)) assert.ok(high < rules.caps[group], rules.balanceVersion + ' ' + group + ': ' + high);
+    }
   }
   assert.ok(9 * 10 + 6 < stageRules.caps.hostile); // At most nine normal volleys plus two three-shot specials per 600 ticks.
   const weapons = Object.values(stageRules.weapons).filter(w => w.speed);

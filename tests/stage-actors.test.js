@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bosses, stageRules, stageSchedule } from '../data/stages.js';
+import { bosses, r3eStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { engine } from '../data/engine.js';
 import { combat } from '../data/combat.js';
 import { ellipseLaserContact, shotTime } from '../src/game/combat-collision.js';
@@ -10,7 +10,7 @@ import { updateBoss, updateEnemy } from '../src/game/stage-actors.js';
 import { beamContact } from '../src/game/weapons.js';
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, actual + ' vs ' + expected);
-const actors = stageSchedule(1).concat(stageSchedule(0));
+const actors = stageSchedule(1, r3eStageRules).concat(stageSchedule(0, r3eStageRules));
 function exercise(kind, options = {}) {
   const spec = actors.find(actor => actor.kind === kind);
   const actor = { ...spec, born: 0, formationEntry: 80, originY: spec.y, ...options.actor };

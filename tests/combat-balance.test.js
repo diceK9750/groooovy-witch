@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { r3dStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { r3dStageRules, r3eStageRules, roadTicksFor, stageRules, stageSchedule } from '../data/stages.js';
 import { beginCombatTick, canEnterStageTwo, createLedger, endCombatTick } from '../src/game/combat-rules.js';
 
 // Fixed Step 01 arithmetic fixture. The battle runtime does not load this table.
@@ -132,10 +132,11 @@ test('all 73 generated identities and spawn ticks match the rounded canonical sc
   assert.deepEqual(enemies.filter(enemy => enemy.wave === 22).map(enemy => enemy.born), [7560, 7602, 7644, 7686]);
 });
 
-function simulate(strategy, hits, half, ratio, schedule = enemies) {
+function simulate(strategy, hits, half, ratio, schedule = enemies, roadLength = road) {
   const s = createLedger();
   const events = new Map();
-  const held = new Uint8Array(road + 1);
+  const endTick = roadLength + 1800;
+  const held = new Uint8Array(roadLength + 1);
   const at = tick => {
     if (!events.has(tick)) events.set(tick, { kills: [], escapes: [], pickups: [] });
     return events.get(tick);
@@ -143,7 +144,8 @@ function simulate(strategy, hits, half, ratio, schedule = enemies) {
   let ordinary = 0;
   for (const enemy of schedule) {
     if (enemy.kind !== 3) ordinary++;
-    const early = typeof enemy.wave === 'string' || [1, 2, 4].includes(enemy.wave);
+    const early = ['lower-row', 'middle-row', 'high-row', 'low-row', 'upper-sine', 'return-low'].includes(enemy.wave) ||
+      [1, 2, 4].includes(enemy.wave);
     const skip = strategy === 'none' || (strategy === 'plan' && early) ||
       (half && enemy.kind !== 3 && ordinary % 2 === 0);
     if (skip) at(enemy.born + 300).escapes.push(enemy);
@@ -151,18 +153,19 @@ function simulate(strategy, hits, half, ratio, schedule = enemies) {
       const killed = enemy.born + (after[enemy.kind] ?? 48);
       at(killed).kills.push(enemy);
       if (enemy.drop) at(killed + 30).pickups.push({ id: enemy.id, kind: enemy.drop, born: killed });
-      if (strategy === 'plan') held.fill(1, enemy.born, killed + 1);
+      if (strategy === 'plan') held.fill(1, enemy.born, Math.min(roadLength + 1, killed + 1));
     }
   }
   if (strategy === 'all') held.fill(1, 1);
-  if (strategy !== 'none') at(bossTick).kills.push({ id: schedule.length + 1, born: 9001, boss: true, base: 4000, ene: 0 });
-  for (const second of hits === 3 ? [67, 105, 123] : hits === 2 ? [67, 123] : []) {
+  if (strategy !== 'none') at(endTick).kills.push({ id: schedule.length + 1, born: roadLength + 1, boss: true, base: 4000, ene: 0 });
+  const hitSeconds = roadLength < 6000 ? [48, 65, 78] : [67, 105, 123];
+  for (const second of hits === 3 ? hitSeconds : hits === 2 ? [hitSeconds[0], hitSeconds.at(-1)] : []) {
     at(second * 60).hit = { id: second, kind: 'normal' };
   }
   const emit = () => {};
-  for (let tick = 1; tick <= bossTick; tick++) {
-    const phase = tick <= road ? 'road' : 'boss';
-    if (tick === road + 1) s.quickChain = 0;
+  for (let tick = 1; tick <= endTick; tick++) {
+    const phase = tick <= roadLength ? 'road' : 'boss';
+    if (tick === roadLength + 1) s.quickChain = 0;
     beginCombatTick(s, { tick, phase, attack: Boolean(held[tick]), emit });
     endCombatTick(s, { tick, phase, x: 960 * ratio, emit, ...events.get(tick) });
   }
@@ -210,16 +213,19 @@ test('corrected case 13 matches exact RATE units, attack ticks and bonus subtota
 });
 
 function balanceSchedule(rules) {
-  return stageSchedule(0, rules).map((actor, index) => ({
-    id: index + 1, wave: actor.wave, kind: Number(actor.kind.slice(1)), born: actor.due,
-    base: actor.base, ene: actor.ene, drop: actor.drop,
-  }));
+  return stageSchedule(0, rules)
+    .filter(actor => actor.type !== 'obstacle')
+    .map((actor, index) => ({
+      id: index + 1, wave: actor.wave, kind: Number(actor.kind.slice(1)), born: actor.due,
+      base: actor.base, ene: actor.ene, drop: actor.drop,
+    }));
 }
 
 export function fixedLedgers(rules) {
   const schedule = balanceSchedule(rules);
+  const roadLength = roadTicksFor(rules, 0);
   return cases.map(([strategy, hits, half, ratio]) =>
-    simulate(strategy, hits, half, ratio, schedule).result);
+    simulate(strategy, hits, half, ratio, schedule, roadLength).result);
 }
 
 test('R3D opening preserves the previous fifteen fixed ledger scenarios', () => {
@@ -250,10 +256,22 @@ test('R3E fifteen fixed ledgers match a separate projection of the observed rows
     ...Array.from({ length: 8 }, (_, i) => ({ ...first[0], wave: 'return-low', born: 1094 + 16 * i })),
     ...designEnemies.slice(13),
   ].sort((a,b) => a.born-b.born).map((a, i) => ({ ...a, id: i + 1 }));
-  assert.deepEqual(balanceSchedule(stageRules).map(a => ({ ...a, drop: a.drop ?? undefined })), projection);
-  const observed = fixedLedgers(stageRules);
+  assert.deepEqual(balanceSchedule(r3eStageRules).map(a => ({ ...a, drop: a.drop ?? undefined })), projection);
+  const observed = fixedLedgers(r3eStageRules);
   for (const [i, [strategy, hits, half, ratio]] of cases.entries()) {
     const fixed = simulate(strategy, hits, half, ratio, projection);
     assert.deepEqual(observed[i], fixed.result);
   }
+});
+
+test('R3F fifteen fixed ledgers execute deterministically on the 5541-tick Stage 1 schedule', () => {
+  const ledgers = fixedLedgers(stageRules);
+  assert.equal(ledgers.length, 15);
+  assert.deepEqual(ledgers, fixedLedgers(stageRules));
+  assert.equal(ledgers[0][7], false);
+  assert.equal(ledgers[1][7], true);
+  assert.equal(ledgers[2][7], true);
+  assert.equal(ledgers[8][7], false);
+  assert.equal(ledgers[11][7], true);
+  assert.equal(ledgers[14][7], true);
 });

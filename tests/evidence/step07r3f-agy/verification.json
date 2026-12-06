@@ -1,0 +1,592 @@
+{
+  "requestId": "AGY-GW-07R3F",
+  "syncVersion": "v1.2.31",
+  "projectId": "GROOOOVY-WITCH-20261204",
+  "branch": "feature/step-07r3f-agy",
+  "baseInfrastructureCommit": "b3d3fbb6dad9a3acdb1b91676bb54d5bc4db21b1",
+  "codexReferenceCommit": "c16acb777219308fccaa909803cb775f318a9e7d",
+  "mainReferenceCommit": "77b42cca3692cde15418aecf9530ced9b03d0d25",
+  "balanceVersionsPreserved": [
+    "step04-stages-3",
+    "step07-fidelity-r3d-1",
+    "step07-fidelity-r3e-1",
+    "step07-fidelity-r3f-1"
+  ],
+  "roadTicksR3F": [
+    5541,
+    5115
+  ],
+  "eventCatalogEntries": 79,
+  "environment": {
+    "os": "Windows 11",
+    "agyCliVersion": "1.5.25",
+    "nodeVersion": "v26.14.0",
+    "npmVersion": "11.21.3",
+    "gitVersion": "2.56.1.windows.1",
+    "chromeVersion": "Chrome/158.0.8127.108",
+    "edgeVersion": "Edg/158.0.4370.61",
+    "isolatedTempRoot": "J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856",
+    "governanceChecks": {
+      "noExtraBilling": true,
+      "noNewHostInstallsOrOsChanges": true,
+      "noGrokBotOrAiRelay": true,
+      "noHostedCiTriggers": true,
+      "noPublicExposureOrMergeToMain": true
+    }
+  },
+  "baseline": {
+    "baseCommit": "b3d3fbb6dad9a3acdb1b91676bb54d5bc4db21b1",
+    "agyVersion": "1.5.25",
+    "nodeVersion": "v26.14.0",
+    "nodeTests": 167,
+    "quality": {
+      "specRows": 117,
+      "assetFiles": 27,
+      "syntaxFiles": 73
+    },
+    "browserReplays": {
+      "chrome": {
+        "current": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-muo0DN",
+          "passedLines": 2
+        },
+        "candidate": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-b7vY1c",
+          "passedLines": 2
+        },
+        "live-r3e": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-dbL8ww",
+          "passedLines": 10
+        },
+        "r3d": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-PfZU9a",
+          "passedLines": 2
+        }
+      },
+      "edge": {
+        "current": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-lcace5",
+          "passedLines": 2
+        },
+        "candidate": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-i2AUUc",
+          "passedLines": 2
+        },
+        "live-r3e": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-TU4DcK",
+          "passedLines": 10
+        },
+        "r3d": {
+          "summaryLine": "2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-6psEH0",
+          "passedLines": 2
+        }
+      }
+    }
+  },
+  "nodeVerification": {
+    "npmTest": {
+      "tests": 175,
+      "pass": 175,
+      "fail": 0,
+      "skipped": 0
+    },
+    "checkQuality": {
+      "specRows": 117,
+      "assetFiles": 27,
+      "syntaxFiles": 75
+    },
+    "stageReplayChecks": [
+      "default",
+      "--r3d",
+      "--candidate",
+      "--r3f"
+    ],
+    "archived9thPlayGradeProbeParity": {
+      "expected": {
+        "reason": "stage-one-clear",
+        "score": 247465,
+        "hits": 3,
+        "life": 1,
+        "tick": 11596,
+        "hash": "8275f563"
+      },
+      "node": {
+        "tick": 11596,
+        "score": 247465,
+        "hits": 3,
+        "life": 1,
+        "maxRate": 145692,
+        "kills": 38,
+        "bombs": 1,
+        "eventCount": 1704,
+        "hash": "8275f563",
+        "result": {
+          "tick": 11596,
+          "reason": "stage-one-clear",
+          "score": 247465,
+          "stage": 1,
+          "visited": [
+            true,
+            false
+          ],
+          "cleared": [
+            true,
+            false
+          ],
+          "maxRate": 145692
+        },
+        "stage1Clear": null,
+        "stage2CentralWall": {
+          "samples": 0,
+          "playerMinY": null,
+          "playerMaxY": null,
+          "wallRect": null,
+          "lane": "mixed"
+        }
+      },
+      "chrome": {
+        "tick": 11596,
+        "score": 247465,
+        "hits": 3,
+        "life": 1,
+        "maxRate": 145692,
+        "kills": 38,
+        "bombs": 1,
+        "eventCount": 1704,
+        "hash": "8275f563",
+        "result": {
+          "tick": 11596,
+          "reason": "stage-one-clear",
+          "score": 247465,
+          "stage": 1,
+          "visited": [
+            true,
+            false
+          ],
+          "cleared": [
+            true,
+            false
+          ],
+          "maxRate": 145692
+        }
+      },
+      "edge": {
+        "tick": 11596,
+        "score": 247465,
+        "hits": 3,
+        "life": 1,
+        "maxRate": 145692,
+        "kills": 38,
+        "bombs": 1,
+        "eventCount": 1704,
+        "hash": "8275f563",
+        "result": {
+          "tick": 11596,
+          "reason": "stage-one-clear",
+          "score": 247465,
+          "stage": 1,
+          "visited": [
+            true,
+            false
+          ],
+          "cleared": [
+            true,
+            false
+          ],
+          "maxRate": 145692
+        }
+      },
+      "parity": true
+    }
+  },
+  "browserMatrix24": {
+    "totalRuns": 24,
+    "passed": 24,
+    "failed": 0,
+    "runs": [
+      {
+        "browser": "chrome",
+        "mode": "replay-current",
+        "exitCode": 0,
+        "elapsedMs": 28377,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-UDwyvD"
+      },
+      {
+        "browser": "chrome",
+        "mode": "replay-r3d",
+        "exitCode": 0,
+        "elapsedMs": 29255,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-Ufwhx1"
+      },
+      {
+        "browser": "chrome",
+        "mode": "replay-candidate",
+        "exitCode": 0,
+        "elapsedMs": 33412,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-iuB571"
+      },
+      {
+        "browser": "chrome",
+        "mode": "replay-r3f",
+        "exitCode": 0,
+        "elapsedMs": 21411,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-vVWZUs"
+      },
+      {
+        "browser": "chrome",
+        "mode": "replay-live-r3e",
+        "exitCode": 0,
+        "elapsedMs": 38539,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-YBksuB"
+      },
+      {
+        "browser": "chrome",
+        "mode": "default",
+        "exitCode": 0,
+        "elapsedMs": 19433,
+        "summary": "PASS No console/page errors or external page network requests | 15 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-1IqNfA"
+      },
+      {
+        "browser": "chrome",
+        "mode": "fidelity-input",
+        "exitCode": 0,
+        "elapsedMs": 4192,
+        "summary": "PASS No console/page errors or external page network requests | 4 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-hKVpyM"
+      },
+      {
+        "browser": "chrome",
+        "mode": "fidelity-hud",
+        "exitCode": 0,
+        "elapsedMs": 2309,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-ggw0a8"
+      },
+      {
+        "browser": "chrome",
+        "mode": "step06",
+        "exitCode": 0,
+        "elapsedMs": 23665,
+        "summary": "PASS No console/page errors or external page network requests | 6 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-CbadtH"
+      },
+      {
+        "browser": "chrome",
+        "mode": "step06-fixed",
+        "exitCode": 0,
+        "elapsedMs": 5050,
+        "summary": "PASS No console/page errors or external page network requests | 4 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-fvCRNm"
+      },
+      {
+        "browser": "chrome",
+        "mode": "asset-verify",
+        "exitCode": 0,
+        "elapsedMs": 18107,
+        "summary": "PASS No console/page errors or external page network requests | 4 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-zwTbok"
+      },
+      {
+        "browser": "chrome",
+        "mode": "step07-profile",
+        "exitCode": 0,
+        "elapsedMs": 13368,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-42rTS9"
+      },
+      {
+        "browser": "edge",
+        "mode": "replay-current",
+        "exitCode": 0,
+        "elapsedMs": 30380,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-Z7CkAx"
+      },
+      {
+        "browser": "edge",
+        "mode": "replay-r3d",
+        "exitCode": 0,
+        "elapsedMs": 28657,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-naOlj6"
+      },
+      {
+        "browser": "edge",
+        "mode": "replay-candidate",
+        "exitCode": 0,
+        "elapsedMs": 35169,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-IVLa2D"
+      },
+      {
+        "browser": "edge",
+        "mode": "replay-r3f",
+        "exitCode": 0,
+        "elapsedMs": 23723,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-IenSTL"
+      },
+      {
+        "browser": "edge",
+        "mode": "replay-live-r3e",
+        "exitCode": 0,
+        "elapsedMs": 39723,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-eqD5x1"
+      },
+      {
+        "browser": "edge",
+        "mode": "default",
+        "exitCode": 0,
+        "elapsedMs": 19893,
+        "summary": "PASS No console/page errors or external page network requests | 15 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-icHFG9"
+      },
+      {
+        "browser": "edge",
+        "mode": "fidelity-input",
+        "exitCode": 0,
+        "elapsedMs": 4532,
+        "summary": "PASS No console/page errors or external page network requests | 4 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-2LLZ1F"
+      },
+      {
+        "browser": "edge",
+        "mode": "fidelity-hud",
+        "exitCode": 0,
+        "elapsedMs": 2479,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-aZQYBm"
+      },
+      {
+        "browser": "edge",
+        "mode": "step06",
+        "exitCode": 0,
+        "elapsedMs": 23917,
+        "summary": "PASS No console/page errors or external page network requests | 6 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-lwiCoH"
+      },
+      {
+        "browser": "edge",
+        "mode": "step06-fixed",
+        "exitCode": 0,
+        "elapsedMs": 5584,
+        "summary": "PASS No console/page errors or external page network requests | 4 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-xJa2H5"
+      },
+      {
+        "browser": "edge",
+        "mode": "asset-verify",
+        "exitCode": 0,
+        "elapsedMs": 18959,
+        "summary": "PASS No console/page errors or external page network requests | 4 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-5PuaRa"
+      },
+      {
+        "browser": "edge",
+        "mode": "step07-profile",
+        "exitCode": 0,
+        "elapsedMs": 13518,
+        "summary": "PASS No console/page errors or external page network requests | 2 browser groups passed; screenshots: J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F_20261206_212856\\Tests\\gw-step04-evidence-lmcWa2"
+      }
+    ]
+  },
+  "liveNormalSpeedPlays": {
+    "chromeTacticA": {
+      "strategy": "plan",
+      "reactionTicks": 8,
+      "elapsedMs": 246432,
+      "resumed": 0,
+      "stage1Clear": {
+        "tick": 7966,
+        "score": 271960,
+        "hits": 1,
+        "maxRate": 183810,
+        "life": 3
+      },
+      "final": {
+        "tick": 14597,
+        "reason": "all-clear",
+        "score": 919956,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "hits": 1,
+      "hash": "b10599e5",
+      "eventCount": 3166,
+      "stage2CentralWall": {
+        "samples": 411,
+        "playerMinY": 107.69,
+        "playerMaxY": 284.75,
+        "wallRect": {
+          "y": 282,
+          "width": 1248,
+          "height": 202,
+          "top": 181,
+          "bottom": 383
+        },
+        "lane": "mixed"
+      },
+      "crossRuntimeParityNodeChromeEdge": true,
+      "practice2": {
+        "stage": 2,
+        "end": {
+          "result": {
+            "tick": 6722,
+            "reason": "practice-clear",
+            "score": 560965,
+            "stage": 2,
+            "visited": [
+              false,
+              true
+            ],
+            "cleared": [
+              false,
+              true
+            ],
+            "maxRate": 192000
+          },
+          "hits": 0,
+          "hash": "3c2d47bf",
+          "elapsed": 112176,
+          "safetyResumes": 0
+        },
+        "recordsUnchanged": true
+      }
+    },
+    "edgeTacticB": {
+      "strategy": "tactic-b",
+      "reactionTicks": 8,
+      "elapsedMs": 228310,
+      "resumed": 0,
+      "stage1Clear": {
+        "tick": 6985,
+        "score": 259271,
+        "hits": 1,
+        "maxRate": 192000,
+        "life": 3
+      },
+      "final": {
+        "tick": 13493,
+        "reason": "all-clear",
+        "score": 795867,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "hits": 1,
+      "hash": "c937b1d9",
+      "eventCount": 3063,
+      "stage2CentralWall": {
+        "samples": 411,
+        "playerMinY": 105.98,
+        "playerMaxY": 312.04,
+        "wallRect": {
+          "y": 282,
+          "width": 1248,
+          "height": 202,
+          "top": 181,
+          "bottom": 383
+        },
+        "lane": "mixed"
+      },
+      "crossRuntimeParityNodeChromeEdge": true
+    }
+  },
+  "stage1Nonqualifying3HitVerification": {
+    "contactAfter": 5550,
+    "nodeSeedExpected": {
+      "tick": 6714,
+      "reason": "stage-one-clear",
+      "score": 202085,
+      "stage": 1,
+      "visited": [
+        true,
+        false
+      ],
+      "cleared": [
+        true,
+        false
+      ],
+      "maxRate": 164061,
+      "hits": 3,
+      "life": 1,
+      "hash": "fef0b64f"
+    },
+    "browserDetails": {
+      "tick": 6714,
+      "hash": "38ca80bf",
+      "reason": "stage-one-clear",
+      "score": 202085,
+      "hits": 3,
+      "life": 1,
+      "visible": true,
+      "text": "本編　第1面クリア・第2面未進出\nSCORE 202,085　天空の魔導士\n被弾 3　最大RATE 27.34　撃破 33　ボム 1\n到達 第1面　クリア 第1面　第1面評価　銀の風読み\n第2面への進出条件未達　被弾3回以上\nTOP10 第1位／記録更新済み\nstep07-fidelity-r3f-1 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+      "cleared": [
+        true,
+        false
+      ],
+      "visited": [
+        true,
+        false
+      ]
+    },
+    "nodeReplayParity": {
+      "tick": 6714,
+      "score": 202085,
+      "hits": 3,
+      "hash": "38ca80bf",
+      "reason": "stage-one-clear"
+    }
+  },
+  "evidenceFiles": {
+    "candidate-replays.json.gz": {
+      "bytes": 47060,
+      "sha256": "5827ae353b69c80e795c39596428aa1354e97db6aa2f5801605db832d5db0802"
+    },
+    "fixed-ledgers-4versions.json": {
+      "bytes": 11047,
+      "sha256": "46e74da99f5b52f6161aa92806c368f98b88becfced90ed67b84260a76c60382"
+    },
+    "live-chrome-all-clear.png": {
+      "bytes": 88366,
+      "sha256": "816cb55791311ca8e827ae3e6c8b80dbc45ec1f5531dc1f6d33abb4283669fb1"
+    },
+    "live-chrome-tactic-a.json.gz": {
+      "bytes": 2674,
+      "sha256": "f4c51c9622bc9135dd6b124796547db359544d2e3ce3a46184d6c1e2d698d60e"
+    },
+    "live-edge-all-clear.png": {
+      "bytes": 89340,
+      "sha256": "b889ed114c66860599798eeadf6110ba6469aed8880f1d540ea1bc951264ec13"
+    },
+    "live-edge-tactic-b.json.gz": {
+      "bytes": 2534,
+      "sha256": "e2714822c0cb553483ef97195a67287201d0b1a4c397bacf5c5bf72f5f746d0b"
+    },
+    "source-delta-117-r3f.csv": {
+      "bytes": 84577,
+      "sha256": "125990a85bb9c01239a2b609ef57dca5bdd06ab390894f40f4b2b34458b86218"
+    },
+    "stage-events-ledger.csv": {
+      "bytes": 13595,
+      "sha256": "c143f7769705a0aa904dfad2897b8166eaa9dabbf716c4c3d2aff191a057794f"
+    },
+    "stage1-moving-wall.png": {
+      "bytes": 48306,
+      "sha256": "1000955021e4182c8c2016636138b3d342aff8677d0769d9feec717dcfdd36e5"
+    },
+    "stage1-nonqualifying-result.png": {
+      "bytes": 106415,
+      "sha256": "07445ab417a7cfc560deb75342bfb331e7a3327d3330c992f33979e1bade477f"
+    },
+    "stage2-central-wall.png": {
+      "bytes": 37712,
+      "sha256": "1b55aa3dfbe8f7004ff4e796fdf347352239110e999045e3c5316eb51ae10d92"
+    }
+  },
+  "unconfirmedAndReservedItems": [
+    "原作実機の内部計算式（自機ヒットボックス詳細形状、RATE内部減算追従、余剰アイテムENE変換量、10万点以上の武器Lv低下条件）",
+    "原作各編隊の内部出現タイマー・個別HP・ダメージ定数・ボス攻撃スクリプト細部（観測動画から同定できない数値は暫定値として分離管理）",
+    "物理スマートフォン（iOS/Android）および物理ゲームパッド実機での操作・長時間描画負荷",
+    "主観的なBGM/SE音質・難易度手触り・人の最終受入検収（Chat独立監査およびユーザー実機確認待ち）"
+  ]
+}

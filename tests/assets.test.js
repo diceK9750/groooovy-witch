@@ -9,7 +9,7 @@ import { artFrames } from '../data/asset-frames.js';
 import { artFiles, servedAssets, soundFiles, musicFiles } from '../data/assets.js';
 import { createArtBank } from '../src/media/assets.js';
 import { createGameAudio, musicFor } from '../src/media/audio.js';
-import { createStageRun } from '../src/game/stage-run.js';
+import { createStageReplay } from '../src/game/stage-run.js';
 import { startServer } from '../scripts/serve.js';
 import { actions, readReplays } from './stage-replay.js';
 
@@ -254,7 +254,7 @@ test('normal and muted media consume the same complete production replay without
     game.volume({ muteMusic: muted, muteEffects: muted });
     game.unlock();
     await settle();
-    const run = createStageRun();
+    const run = createStageReplay(sample.replay.balanceVersion);
     let view = run.snapshot();
     for (const command of actions(sample.replay)) {
       if (command.type === 'pause' || command.type === 'resume') {

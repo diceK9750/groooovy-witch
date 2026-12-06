@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stageRules, legacyStageRules, r3dStageRules, roadTicksFor, stageSchedule } from '../data/stages.js';
+import { stageRules, legacyStageRules, r3dStageRules, r3eStageRules, roadTicksFor, stageSchedule } from '../data/stages.js';
 import { createStageDirector } from '../src/game/stage-run.js';
 import { createCombat } from '../src/game/combat.js';
 import { updateEnemy } from '../src/game/stage-actors.js';
@@ -24,12 +24,16 @@ function directorBoundary(rules, practice, expected) {
 }
 
 test('default clocks and legacy snapshots remain unchanged', () => {
-  for (const rules of [legacyStageRules, r3dStageRules, stageRules]) {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules]) {
     assert.equal(roadTicksFor(rules, 0), 9000);
     assert.equal(roadTicksFor(rules, 1), 9000);
     assert.equal(Object.hasOwn(createStageDirector(rules, 0).snapshot(), 'roadTicks'), false);
     assert.equal(Object.hasOwn(createStageDirector(rules, 2).snapshot(), 'roadTicks'), false);
   }
+  assert.equal(roadTicksFor(stageRules, 0), 5541);
+  assert.equal(roadTicksFor(stageRules, 1), 5115);
+  assert.equal(createStageDirector(stageRules, 0).snapshot().roadTicks, 5541);
+  assert.equal(createStageDirector(stageRules, 2).snapshot().roadTicks, 5115);
 });
 test('optional stage clocks drive independent road boundaries without changing schedules', () => {
   assert.equal(roadTicksFor(custom, 0), 9300);

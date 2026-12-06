@@ -1,4 +1,4 @@
-import { bosses, legacyStageRules, r3dStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
+import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
 import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
@@ -65,8 +65,8 @@ export function createStageDirector(rules, practice = 0) {
       }
       const last = spec.kind === 'E07' ? schedule.findLast(actor => actor.wave === spec.wave) : null;
       const actor = spawn({ ...spec, type: spec.type ?? 'enemy', originY: spec.y,
-        dangerFrom: fixed ? tick : tick + rules.warning.edge,
-        invulnerable: spec.kind === 'E11' ? 72 : 0, lifetime: fixed ? rules.lifetime.fixed : rules.lifetime.enemy,
+        dangerFrom: spec.dangerFromOffset !== undefined ? tick + spec.dangerFromOffset : (fixed ? tick : tick + rules.warning.edge),
+        invulnerable: spec.kind === 'E11' ? 72 : 0, lifetime: spec.lifetime ?? (fixed ? rules.lifetime.fixed : rules.lifetime.enemy),
         formationEntry: last && last.due - spec.due + Math.ceil((960 - rules.motion.squadStop) * 60 / spec.speed) });
       if (actor) emit('stage-spawn', { scheduledId: spec.scheduledId, objectId: actor.id, kind: spec.kind,
         due: entry.due, x: spec.x, y: spec.y, direction: spec.direction, drop: spec.drop });
@@ -148,6 +148,7 @@ export const createStageRun = () => createStageSimulation();
 export function createStageReplay(version) {
   if (version === legacyStageRules.balanceVersion) return createStageSimulation(legacyStageRules);
   if (version === r3dStageRules.balanceVersion) return createStageSimulation(r3dStageRules);
+  if (version === r3eStageRules.balanceVersion) return createStageSimulation(r3eStageRules);
   if (version === stageRules.balanceVersion) return createStageRun();
   throw new RangeError('Unsupported campaign replay version: ' + version);
 }

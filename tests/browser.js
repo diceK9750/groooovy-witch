@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
+import { gzipSync } from 'node:zlib';
 import { startServer } from '../scripts/serve.js';
 import { stageSchedule } from '../data/stages.js';
 import { createStrategy, keyboardPlan } from './stage-strategies.js';
@@ -722,7 +723,8 @@ try {
     await when('gwDiagnostics.media().art.state === "ready"', 'decoded production art');
     const button = await page('(() => {const r=document.querySelector("#start").getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];})()');
     await mouse(...button);
-    const strategy = createStrategy('plan', Number(process.env.GW_LIVE_REACTION ?? 8));
+    await when('gwDiagnostics.snapshot().phase === "running"', 'live campaign started');
+    const strategy = createStrategy(process.env.GW_LIVE_STRATEGY ?? 'plan', Number(process.env.GW_LIVE_REACTION ?? 8));
     const held = new Set();
     const peaks = { enemies: 0, hostile: 0, shots: 0, items: 0 };
     const mediaPeaks = { voices: 0, particles: 0, audioBytes: 0 };
@@ -730,6 +732,9 @@ try {
     const heardTracks = new Set();
     const startWall = Date.now();
     let resumed = 0;
+    const wallShotDir = process.env.GW_LIVE_WALL_SHOTS_DIR;
+    let capturedWall1 = false;
+    let capturedWall2 = false;
     for (;;) {
       const view = await page('({...gwDiagnostics.snapshot(),media:gwDiagnostics.media()})');
       if (view.phase === 'result') break;
@@ -749,6 +754,16 @@ try {
         console.log('Live stage ' + id + ' tick ' + view.tick + ' points ' + view.combat.score + ' hits ' + view.combat.hits);
         await screenshot('live-' + id + '.png');
       }
+      if (wallShotDir && !capturedWall1 && view.stage.stage === 1 && view.stage.phase === 'road' && view.stage.phaseTick >= 2920) {
+        capturedWall1 = true;
+        const { data } = await send('Page.captureScreenshot', { format: 'png' });
+        await writeFile(join(wallShotDir, 'stage1-moving-wall.png'), Buffer.from(data, 'base64'));
+      }
+      if (wallShotDir && !capturedWall2 && view.stage.stage === 2 && view.stage.phase === 'road' && view.stage.phaseTick >= 3720) {
+        capturedWall2 = true;
+        const { data } = await send('Page.captureScreenshot', { format: 'png' });
+        await writeFile(join(wallShotDir, 'stage2-central-wall.png'), Buffer.from(data, 'base64'));
+      }
       for (const kind of Object.keys(peaks)) peaks[kind] = Math.max(peaks[kind], view[kind].length);
       mediaPeaks.voices = Math.max(mediaPeaks.voices, view.media.audio.peakVoices);
       mediaPeaks.particles = Math.max(mediaPeaks.particles, view.media.peakParticles);
@@ -763,6 +778,14 @@ try {
     }
     const liveEnd = await snap();
     await screenshot('live-result.png');
+    if (process.env.GW_LIVE_RESULT_PNG) {
+      await copyFile(join(evidence, 'live-result.png'), process.env.GW_LIVE_RESULT_PNG);
+    }
+    if (process.env.GW_LIVE_REPLAY_OUT) {
+      const liveReplay = await page('gwDiagnostics.replay()');
+      const compactReplay = { ...liveReplay, inputs: liveReplay.inputs.map(({ count, input }) => [count, ...input]) };
+      await writeFile(process.env.GW_LIVE_REPLAY_OUT, gzipSync(JSON.stringify(compactReplay), { level: 9 }));
+    }
     for (const code of held) await key('keyUp', code, code.replace('Key', '').toLowerCase());
     const performance = await page(`(() => {
       const sorted = frameTimes.splice(0).sort((a, b) => a - b);

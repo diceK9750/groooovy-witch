@@ -57,14 +57,16 @@ export function updateEnemy(actor, context) {
       }
       break;
     }
-    case 'dive':
-      if (actor.stop === undefined && actor.y < motion.owlStop) actor.y = Math.min(actor.y + stride, motion.owlStop);
+    case 'dive': {
+      const stopY = actor.stopY ?? motion.owlStop;
+      if (actor.stop === undefined && actor.y < stopY) actor.y = Math.min(actor.y + stride, stopY);
       else {
         actor.stop ??= age;
         if (age === actor.stop + 36) fire(actor, 'normal', aim(actor, position), context);
         if (age >= actor.stop + 36) actor.x -= stride;
       }
       break;
+    }
     case 'brake':
       if (actor.stop === undefined && actor.x > motion.hawkStop) actor.x = Math.max(actor.x - stride, motion.hawkStop);
       else {
