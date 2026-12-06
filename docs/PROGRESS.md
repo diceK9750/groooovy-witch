@@ -159,3 +159,7 @@ D021判断。次担当Codex [正式依頼 CODEX-GW-07R3D](requests/CODEX-GW-07R3
 ## Step07R3-D/E 実装・再検証結果（v1.2.25、2026-12-06 JST）
 
 D021の3つの改修単位を検証した。後方Lv3は直列HP100×2の両方に8ダメージを与え、ボム中の通常射撃は共有CDに従う。第1面最初の6体を独立録画に基づく横1列に配置した。ボム課題と960×540のHUD文字切れも修正した。戦闘版 `step07-fidelity-r3d-1` は以前のスコアと分離。固定入力はChrome/Edgeそれぞれ旧184,989状態、新180,126状態がNodeと一致し、通常速度本編は新旧4走中4走で両面クリア。短走2本も入力付きで記録した。道中全体、移動壁の接触、武器・得点の原作内部条件は保留。総合PARTIAL、次担当はChatGPT ChatのF独立監査。Privateの専用ブランチで停止し、人の検収は保留。[検証](STEP07R3D_VERIFICATION.md)・[原作観測と117項目](STEP07R3D_SOURCE_MATRIX.md)・[AI実プレイ](STEP07R3D_PLAY.md)・[正式RESULT](results/CODEX-GW-07R3D_RESULT.txt)
+
+## 最新状態：Step07R3D独立監査・限定統合／R3E実行依頼（v1.2.26、2026-12-06 JST）
+D022判断。R3D d3d28f33f88e0768fbf211273987dc9217ba45c7、20証拠取得、旧新117行整合、同期欄一致。Chat隔離V8で旧固定11、新固定11、本編4・序盤2の入力再生計28/28終端tick/score/hash/events一致、独立実コード20/20。Codex旧124/124・候補144/144、Chrome/Edge旧184989・新180126状態を記録。R3貫通、ボム中通常発射、先頭6体の横列/448px秒、HUD文字切れの限定改善をmainへ統合可と判定。旧記録/再生保全。Chat原作フレーム再計測・Windows全試験・全SHA256再計算未完。原作再現性PARTIAL、後続51波/両面150秒/移動障害/内部値未達、ユーザー検収保留。詳細 [R3D独立監査](STEP07R3D_CHAT_AUDIT.md)。
+次担当Codex [CODEX-GW-07R3E](requests/CODEX-GW-07R3E_REQUEST.txt) 専用feature/step-07r3e-stage-fidelity。両面全区間のイベント台帳と根拠に基づく時間/配置/障害再構築を最優先。一律圧縮禁止、重要不明は生成前停止・他の改善継続。1面評価9区分候補は総合称号・進出条件と分離。旧2戦闘版を保全し新balanceVersion、全回帰・AI実プレイ、GitHub証拠/RESULT登録、Chat独立監査までmain統合なし。Step08以降・外部公開/配布・追加課金・ホストCI起動禁止。
