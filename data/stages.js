@@ -107,12 +107,29 @@ export const legacyStageRules = {
     squidCharge: 240, standOff: 190, laserAnchor: 128, chargeX: 100 },
 };
 
-export const stageRules = {
+export const r3dStageRules = {
   ...legacyStageRules,
   balanceVersion: 'step07-fidelity-r3d-1',
   rearLancePierces: true,
   fireDuringBomb: true,
   observedOpeningFormation: true,
+};
+
+export const stageRules = {
+  ...r3dStageRules,
+  balanceVersion: 'step07-fidelity-r3e-1',
+  observedRows: [
+    { wave: 'lower-row', template: 1, count: 6, firstTick: 349, spacingTicks: 10, y: 461, speed: 448 },
+    { wave: 'middle-row', template: 1, count: 8, firstTick: 469, spacingTicks: 10, y: 204, speed: 448 },
+    { wave: 'high-row', template: 1, count: 8, firstTick: 566, spacingTicks: 10, y: 64, speed: 448 },
+    { wave: 'low-row', template: 1, count: 8, firstTick: 645, spacingTicks: 10, y: 433, speed: 448 },
+    { wave: 3, template: 3, count: 1, firstTick: 680, spacingTicks: 0, y: 103, speed: 448 },
+    { wave: 2, template: 2, count: 6, firstTick: 742, spacingTicks: 10, y: 381, speed: 448,
+      sine: { center: 421, amplitude: 41, period: 64, phase: -1.38 } },
+    { wave: 'upper-sine', template: 2, count: 6, firstTick: 838, spacingTicks: 10, y: 101, speed: 448,
+      sine: { center: 141, amplitude: 41, period: 64, phase: -1.38 } },
+    { wave: 'return-low', template: 1, count: 8, firstTick: 1094, spacingTicks: 16, y: 461, speed: 448 },
+  ],
 };
 
 const hundredths = value => {
@@ -124,7 +141,7 @@ export const spawnTick = (start, interval, index) => Math.floor(((hundredths(sta
 
 export function stageSchedule(index, rules = stageRules) {
   const stage = stages[index];
-  const actors = stage.waves.flatMap(wave => {
+  let actors = stage.waves.flatMap(wave => {
     const config = enemies[wave.kind];
     if (!config?.stages.includes(String(index + 1)) || Boolean(wave.drop) !== (wave.kind === 'E03')) {
       throw new Error('Invalid stage wave: ' + wave.number);
@@ -146,6 +163,18 @@ export function stageSchedule(index, rules = stageRules) {
         ...(opening && { y: 144, due: 222 + j * 10, speed: 448 }) };
     });
   });
+  if (index === 0 && rules.observedRows) {
+    const observed = rules.observedRows.flatMap(row => {
+      const template = actors.find(a => a.wave === row.template);
+      return Array.from({ length: row.count }, (_, index) => ({
+        ...template, wave: row.wave, index, scheduledId: '1-' + row.wave + '-' + index,
+        due: row.firstTick + index * row.spacingTicks, y: row.y, speed: row.speed,
+        ...(row.sine && { sine: row.sine }),
+      }));
+    });
+    const replaced = new Set(rules.observedRows.map(row => row.wave));
+    actors = actors.filter(actor => !replaced.has(actor.wave)).concat(observed);
+  }
   if (index === 1) {
     rules.obstacle.placements.forEach(([seconds, y], index) => {
       const { kind, name, width, height, x } = rules.obstacle;

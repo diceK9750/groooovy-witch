@@ -1,4 +1,4 @@
-import { bosses, legacyStageRules, stageRules, stageSchedule, stages } from '../../data/stages.js';
+import { bosses, legacyStageRules, r3dStageRules, stageRules, stageSchedule, stages } from '../../data/stages.js';
 import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
@@ -145,6 +145,7 @@ export const createStageRun = () => createStageSimulation();
 
 export function createStageReplay(version) {
   if (version === legacyStageRules.balanceVersion) return createStageSimulation(legacyStageRules);
+  if (version === r3dStageRules.balanceVersion) return createStageSimulation(r3dStageRules);
   if (version === stageRules.balanceVersion) return createStageRun();
   throw new RangeError('Unsupported campaign replay version: ' + version);
 }

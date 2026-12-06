@@ -1,5 +1,6 @@
 import { engine } from '../../data/engine.js';
 import { createBattleArt } from './battle-art.js';
+import { drawOpeningDepth } from './opening-depth.js';
 
 export function createRenderer(canvas, artBank) {
   const ctx = canvas.getContext('2d');
@@ -197,6 +198,7 @@ export function createRenderer(canvas, artBank) {
         ctx.beginPath();
         ctx.rect(0, hudHeight, width, height - hudHeight);
         ctx.clip();
+        drawOpeningDepth(snapshot, (x, y, scale) => circle(x, y, 10 * scale, '#a27b87'));
         stageWarnings(snapshot);
       }
       if (combat) battleShapes(snapshot);

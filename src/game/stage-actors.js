@@ -47,9 +47,14 @@ export function updateEnemy(actor, context) {
       break;
     case 'sine':
     case 'arc': {
-      const [amplitude, period] = actor.route === 'sine' ? [36, 72] : [100, 120];
       actor.x -= stride;
-      actor.y = clamp(actor.originY + amplitude * Math.sin(turn * age / period), hudHeight, height);
+      if (actor.sine) {
+        const { center, amplitude, period, phase } = actor.sine;
+        actor.y = clamp(center + amplitude * Math.sin(turn * age / period + phase), hudHeight, height);
+      } else {
+        const [amplitude, period] = actor.route === 'sine' ? [36, 72] : [100, 120];
+        actor.y = clamp(actor.originY + amplitude * Math.sin(turn * age / period), hudHeight, height);
+      }
       break;
     }
     case 'dive':

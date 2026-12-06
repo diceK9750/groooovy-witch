@@ -1,4 +1,4 @@
-import { endingNames, modeNames } from '../../data/ui.js';
+import { endingNames, modeNames, stageOneAssessment } from '../../data/ui.js';
 
 export const formatRate = units => (Math.floor(units / 60) / 100).toFixed(2);
 const marks = flags => flags.map((value, index) => value ? '第' + (index + 1) + '面' : '').filter(Boolean).join('・') || 'なし';
@@ -11,6 +11,8 @@ export function resultLines(result, status) {
     '到達 ' + marks(result.visited) + '　クリア ' + marks(result.cleared),
   ];
   if (result.mode === 'campaign' && result.reason === 'stage-one-clear') {
+    const grade = stageOneAssessment(result.balanceVersion, result.mode, result.stage, result.cleared[0], result.score);
+    if (grade) lines[3] += '　' + grade;
     const reasons = [result.score < 200000 && '20万点未満', result.hits > 2 && '被弾3回以上'].filter(Boolean);
     if (reasons.length) lines.push('第2面への進出条件未達　' + reasons.join('・'));
   }

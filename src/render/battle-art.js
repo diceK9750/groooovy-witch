@@ -1,6 +1,7 @@
 import { engine } from '../../data/engine.js';
 import { artFrames } from '../../data/asset-frames.js';
 import { attackFamily } from '../../data/combat.js';
+import { drawOpeningDepth } from './opening-depth.js';
 
 const { width, height, hudHeight } = engine.world;
 const layerRates = [.12, .30, .60, 1].map(rate => rate * 36 / engine.time.hz);
@@ -301,6 +302,10 @@ export function createBattleArt(ctx, bank) {
       ctx.clip();
       ctx.lineWidth = 1;
       background(view, reduced);
+      drawOpeningDepth(view, (x, y, scale) => {
+        const size = Math.round(28 * scale);
+        sprite('E01', 'flight', view.tick, x, y, [size, size]);
+      });
       drawEffects(view, reduced, glow);
       projectiles(view);
       actors(view);

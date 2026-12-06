@@ -1,5 +1,5 @@
 import { stageRules } from '../../data/stages.js';
-import { modeNames } from '../../data/ui.js';
+import { modeNames, stageOneAssessment } from '../../data/ui.js';
 
 export const setText = (id, value) => {
   const element = document.getElementById(id);
@@ -22,7 +22,7 @@ export function drawHud(snapshot, mode, fallback) {
   setText('flight-stage', label);
   setText('flight-hits', '被弾 ' + stats.hits);
   setText('flight-goal', mode === 'campaign' && stage.stage === 1
-    ? (stage.phase === 'transition' ? '第2面進出' :
+    ? (stage.phase === 'transition' ? stageOneAssessment(snapshot.balanceVersion, mode, stage.stage, stage.cleared[0], stats.score) || '第2面進出' :
       '進出条件　20万点 ' + (stats.score >= 200000 ? '○' : '未達') + '／被弾2以下 ' + (stats.hits <= 2 ? '○' : '未達'))
     : mode === 'campaign' ? '' : modeNames[mode]);
   const timers = [['ボム',stats.bombUntil], ['無敵',stats.hurtUntil], ['凍結',stats.freezeUntil]]

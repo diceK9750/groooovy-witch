@@ -1,3 +1,5 @@
+import { stageRules } from './stages.js';
+
 export const uiVersion = 'step07-ui-1';
 
 export const modeNames = {
@@ -18,6 +20,18 @@ const ranks = [
 ];
 
 export const evaluation = score => ranks.find(([minimum]) => score >= minimum)?.[1];
+
+// PS first-stage score bands (A01). These names belong to this game.
+const firstStageRanks = [
+  [500000, '天頂の星詠み'], [450000, '九曜の星詠み'], [435576, '彗星の航路士'],
+  [350000, '流星の航路士'], [200000, '銀の風読み'], [150000, '青の風読み'],
+  [100000, '空庭の観測士'], [50000, '若葉の観測士'], [0, '風待ちの見習い'],
+];
+
+export function stageOneAssessment(version, mode, stage, cleared, score) {
+  if (version !== stageRules.balanceVersion || mode !== 'campaign' || stage !== 1 || !cleared) return '';
+  return '第1面評価　' + firstStageRanks.find(([minimum]) => score >= minimum)[1];
+}
 
 export const lessons = [
   { title: '移動', pc: '方向キー・WASD、または標準パッドで移動。',
