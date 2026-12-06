@@ -56,3 +56,6 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 
 ## 最新進捗（v1.2.26）
 R3Dの限定改善（後方槍貫通・ボム中通常射撃・第1面初陣・HUD）を独立監査。原作再現性はPARTIAL、ユーザー検収保留。次は [CODEX-GW-07R3E](docs/requests/CODEX-GW-07R3E_REQUEST.txt) で両面の原作イベント台帳・道中時間・移動障害を再構築。Step08以降、外部公開・配布・追加課金は禁止。[最新独立監査](docs/STEP07R3D_CHAT_AUDIT.md)。
+
+## 最新進捗（v1.2.27）
+R3Eの両面序盤・遠景演出・第1面評価の限定改善は独立監査済み。戦闘版 step07-fidelity-r3e-1、原作再現性PARTIAL。道中全長・後半編隊・移動壁の物理は未達。次の観測拘束付き暫定再構築は [重要判断の提案](docs/STEP07R3F_PROPOSAL.md) をユーザー承認後に実行。人の検収は保留。[最新独立監査](docs/STEP07R3E_CHAT_AUDIT.md)。Step08、外部公開、追加課金は禁止。
