@@ -21,8 +21,10 @@ export function drawHud(snapshot, mode, fallback) {
       : stage.phase === 'road' ? Math.max(0, Math.ceil((stageRules.roadTicks - stage.phaseTick) / 60)) + '秒' : stage.name);
   setText('flight-stage', label);
   setText('flight-hits', '被弾 ' + stats.hits);
+  const transferGrade = stage.phase === 'transition' &&
+    stageOneAssessment(snapshot.balanceVersion, mode, stage.stage, stage.cleared[0], stats.score);
   setText('flight-goal', mode === 'campaign' && stage.stage === 1
-    ? (stage.phase === 'transition' ? stageOneAssessment(snapshot.balanceVersion, mode, stage.stage, stage.cleared[0], stats.score) || '第2面進出' :
+    ? (stage.phase === 'transition' ? ['第2面進出', transferGrade].filter(Boolean).join('　') :
       '進出条件　20万点 ' + (stats.score >= 200000 ? '○' : '未達') + '／被弾2以下 ' + (stats.hits <= 2 ? '○' : '未達'))
     : mode === 'campaign' ? '' : modeNames[mode]);
   const timers = [['ボム',stats.bombUntil], ['無敵',stats.hurtUntil], ['凍結',stats.freezeUntil]]
