@@ -34,3 +34,6 @@ Step 01の詳細設計は docs/STEP01_{COMBAT,STAGE,BALANCE,TECH,ASSET_DESIGN,AC
 
 ## 最新実行ゲート（v1.2.30／D026）
 CODEX-GW-07R3Fの停止結果を保全し、担当はAntigravity CLIへ変更。現行実行依頼はdocs/requests/AGY-GW-07R3F_REQUEST.txtのみ。D024の目的維持、D025の独自ステージ案は未承認。過去の停止理由を隠さず、利用条件に適合する範囲の実装と検証を進める。制約回避なし。汎用基盤候補b3d3fbb6を専用featureで検証、旧版/証拠保全、main統合はChat独立監査後。既存agy・契約内で実行、追加インストール・課金・権限変更なし。Step08以降・外部公開/配布・ホストCI禁止。ユーザー検収保留。
+
+## 最新実行経路（v1.2.31／D027）
+上記v1.2.30のGrok Bot/AI Relay経由の記述に優先する。現在の唯一の実行依頼は docs/requests/AGY-GW-07R3F_REQUEST.txt v1.2.31。Antigravity CLIを直接起動し、結果はPrivate GitHubとWindows Downloadsへ登録。旧依頼を再実行しない。終了・停止画面には「[ゲーム制作]STG2」https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589 を明示。D024/D026と禁止事項は不変。
