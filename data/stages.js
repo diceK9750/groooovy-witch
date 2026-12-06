@@ -140,6 +140,18 @@ const hundredths = value => {
 };
 export const spawnTick = (start, interval, index) => Math.floor(((hundredths(start) + index * hundredths(interval)) * 60 + 50) / 100);
 
+// Optional per-stage clock for independently designed future stages.
+export function roadTicksFor(rules, index) {
+  if (rules.roadTicksByStage === undefined) return rules.roadTicks;
+  const limits = rules.roadTicksByStage;
+  if (!Array.isArray(limits) || limits.length !== stages.length ||
+      limits.some(n => !Number.isSafeInteger(n) || n <= 0) ||
+      !Number.isInteger(index) || index < 0 || index >= limits.length) {
+    throw new RangeError('Invalid per-stage road clock');
+  }
+  return limits[index];
+}
+
 export function stageSchedule(index, rules = stageRules) {
   const stage = stages[index];
   let actors = stage.waves.flatMap(wave => {
@@ -193,7 +205,7 @@ export function stageSchedule(index, rules = stageRules) {
   }
   const ids = new Set();
   for (const actor of actors) {
-    if (ids.has(actor.scheduledId) || actor.due <= actor.warningTicks || actor.due > rules.roadTicks) {
+    if (ids.has(actor.scheduledId) || actor.due <= actor.warningTicks || actor.due > roadTicksFor(rules, index)) {
       throw new Error('Invalid scheduled actor: ' + actor.scheduledId);
     }
     ids.add(actor.scheduledId);
