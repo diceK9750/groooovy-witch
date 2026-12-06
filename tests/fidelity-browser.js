@@ -11,6 +11,7 @@ export async function verifyFidelityInputs({ page, when, send, key, fingers, scr
   const click = async selector => {
     const [x, y] = await when(`(() => {
       const el = document.querySelector(${JSON.stringify(selector)});
+      el?.scrollIntoView({ block: 'center', inline: 'center' });
       const r = el?.getBoundingClientRect();
       if (!r?.width || el.disabled) return null;
       const x = r.x + r.width / 2, y = r.y + r.height / 2;
