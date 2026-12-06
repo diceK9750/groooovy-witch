@@ -1,0 +1,38 @@
+【起動・連携の診断（正式RESULTとは別）】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F
+同期版：v1.2.31
+診断日時JST：20261206_210227
+診断ID：9baadf03
+診断ツール版：AUTO-SYNC-02
+実行内容：既存状態の読み取りのみ（新規agy起動なし・ゲーム変更なし）
+実Downloads確認：OK
+既存作業領域数：0
+起動直前フラグ数（実起動の証明ではない）：0
+ローカル正式RESULT候補数（内容未監査）：0
+agy実行ファイル検出（起動なし）：FOUND
+agy/antigravity同名プロセス数（案件の特定不可）：0
+旧ランチャー排他状態：NOT_FOUND_OR_UNCONFIRMED
+一致する起動診断ファイル数（控え重複含む）：1
+最新起動診断更新JST：2026-12-06 20:27:13
+旧ランチャー記録状態：BLOCKED
+旧ランチャー起動フラグ（プロセス生成前に設定）：False
+記録済みCLI終了コード：UNCONFIRMED
+記録済みCLI版：1.5.23
+停止理由分類：AGY_HELP_FLAG_UNCONFIRMED
+未確認の引数：--prompt-interactive
+前回診断の取得：NOT_FOUND_OR_UNREADABLE
+実行状態判定：終了診断記録あり。停止理由を確認
+GitHub CLI検出：FOUND
+GitHubメタデータ取得終了コード：0
+GitHub Private確認：OK
+main HEAD：77b42cca3692cde15418aecf9530ced9b03d0d25
+main基準一致：YES
+実装ブランチHEAD（未確認は不存在と断定しない）：UNCONFIRMED
+診断ブランチHEAD：77b42cca3692cde15418aecf9530ced9b03d0d25
+ホストCIを起動しない条件の確認：OK
+CI安全性の根拠：UNCONFIRMED
+共有範囲：分類済み状態のみ。生ログ・環境変数値・認証情報・PCパス・コードは送信しない
+正式RESULTとの区別：本報告は起動診断でありゲーム実装・回帰の合格証拠ではない
+結果確認先：[ゲーム制作]STG2
+チャットURL：https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589
