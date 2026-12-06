@@ -53,3 +53,6 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 - [TECH](docs/STEP01_TECH.md)
 - [ASSET_DESIGN](docs/STEP01_ASSET_DESIGN.md)
 - [ACCEPTANCE](docs/STEP01_ACCEPTANCE.md)
+
+## 最新進捗（v1.2.26）
+R3Dの限定改善（後方槍貫通・ボム中通常射撃・第1面初陣・HUD）を独立監査。原作再現性はPARTIAL、ユーザー検収保留。次は [CODEX-GW-07R3E](docs/requests/CODEX-GW-07R3E_REQUEST.txt) で両面の原作イベント台帳・道中時間・移動障害を再構築。Step08以降、外部公開・配布・追加課金は禁止。[最新独立監査](docs/STEP07R3D_CHAT_AUDIT.md)。
