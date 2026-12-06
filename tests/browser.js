@@ -179,6 +179,15 @@ try {
   const verifyFormal = process.env.GW_STEP06 === '1' || Boolean(beforeUi);
   const verifyFixed = process.env.GW_STEP06_FIXED === '1';
   const verifyFidelity = process.env.GW_FIDELITY_INPUT === '1';
+  const hudSide = process.env.GW_FIDELITY_HUD;
+  if (hudSide) {
+    assert.ok(['before', 'after'].includes(hudSide));
+    assert.equal(Boolean(beforeRoot), hudSide === 'before', 'Use GW_STEP07_BEFORE only for the old CSS run');
+    const { verifyFidelityHud } = await import('./fidelity-hud-browser.js');
+    const result = await verifyFidelityHud({ send, page, pixels, when, screenshot, origin, before: hudSide === 'before' });
+    await writeFile(join(evidence, 'fidelity-hud-' + hudSide + '.json'), JSON.stringify({ browser: metadata.Browser, ...result }, null, 2) + '\n');
+    pass('First boss bomb HUD text bounds and Pause clearance at three viewport sizes (' + hudSide + ')');
+  }
   if (verifyFidelity) {
     const { verifyFidelityInputs } = await import('./fidelity-browser.js');
     const checks = await verifyFidelityInputs({ page, when, send, key, fingers, screenshot, origin, pass });
@@ -233,7 +242,7 @@ try {
     await compareBrowserReplays(page, replayMode);
     pass('Actual browser modules match Node on fixed inputs');
   }
-  if (!verifyFidelity && !visualOrigin && !verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
+  if (!hudSide && !verifyFidelity && !visualOrigin && !verifyFixed && !verifyFormal && !verifyDefeat && !verifyAssets && !verifyCompat && !verifyProfile && !replayMode && process.env.GW_STAGE_LONG !== '1') {
   await send('Page.navigate', { url: origin + '/?fixture=engine' });
   await when('typeof gwDiagnostics !== "undefined"', 'HTTP boot');
   if (headful) {

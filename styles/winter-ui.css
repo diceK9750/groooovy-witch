@@ -134,7 +134,7 @@
 #flight-status { color: #ffdaa6; }
 @media (min-width: 850px) {
   #flight-hud { grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 1.55em; font-size: clamp(12px, 1.4vw, 18px); }
-  #flight-hud div { flex-wrap: wrap; align-content: center; }
+  #flight-hud div { flex-wrap: wrap; align-content: center; row-gap: 1px; }
 }
 @media (max-width: 650px), (orientation: portrait) {
   #menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel { min-height: 0; }
