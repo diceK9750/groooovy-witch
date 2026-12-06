@@ -1,0 +1,58 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R3E
+同期版：v1.2.26
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：07R3-E2/F2　両面の観測・再構築・検証
+Chat：D019・D021・D022の承認内。R3D独立監査と限定統合を確認済み
+Codex：両面504標本・176イベント行、両面序盤の戦闘・独立評価・観測fixture・旧新全回帰を実施
+状態：PARTIAL　限定候補を提出。全道中の本編置換と移動壁の物理判定は保留
+成果版：SPEC v1.2／戦闘 step07-fidelity-r3e-1／素材 step07-visual-1／UI step07-ui-1
+検証：旧124・R3D 144・候補158件合格。固定33入力をNode・Chrome・Edgeで再生、通常速度の本編と実UIを確認
+最先行AI：ChatGPT Chat（独立監査）
+次担当：ChatGPT Chat（候補・記録を取得しFで採否を判断）
+同期判定：v1.2.26、最新main・固定ref照合、冒頭末尾一致
+
+【RESULT】PARTIAL
+Private diceK9750/groooovy-witch、専用ブランチ feature/step-07r3e-stage-fidelity。作業は CODEX-GW-07R3E の承認範囲。
+開始チェックアウト d3d28f33f88e0768fbf211273987dc9217ba45c7、開始main 5782000f84a8ee70c3d510f51a245ef5980744f9。
+最初の片面改修 342278f13b79494a239e28c5cb3fab06e643d921、両面戦闘 397468d186b239abd69be99b913c87ef41319683、HUD 1dcb3ce44d14167d0c145a565271777dc77ad264。
+検証・証拠登録終了HEAD a0b86e3c87d56e1cf82da5619673e8fb71c28fe1。このRESULT本体を含む最終配送HEADは、当該ブランチで本ファイルを加えた次のコミット。正確なSHAはGitHubのファイル履歴と完了回答で照合できる。
+
+【原作との差と実装】
+独立5録画を両面で照合。N02/V01は同一。各道中の標本間隔最大2秒、特徴の変わる場面は提示フレーム単位で追跡。第1面272標本・39イベント行、第2面232標本・137イベント行。旧117行の全7列が一致し、R3E列を追加した。
+第1面は上段の遠景、直進6/8体の高さと間隔、蛇行上下各6体、初回F運搬を本編化。18秒台の下段8体は16tick間隔。古い波の重複を避け、23秒以降の暫定部分を保持した。第2面冒頭は単独撃破・一斉撃破・見送りの3録画を照合し、上F・中R・下Vの運搬3体を0.60秒に手前へ配置した。E01高段は通常V1で撃破可能。実回収も確認した。
+N03の基準時計では92.35秒・85.25秒でボス影。上下壁と中央壁の速度、通路、前後端を観測再生に実装。現行本編各150秒との差は57.65／64.75秒。時間・編隊・強化機会が揃わない後半の一律圧縮は採用せず、壁の実衝突・遮弾も保留。N02/N03で単独結晶5件の加点とRATEが基礎100に一致した。全結晶の軌道には一般化していない。
+A01の8境界・9区分を、本編の第1ボス撃破時に独自の第1面評価として表示。旧総合称号・進出20万点かつ2被弾以下・練習・保存・経過tickを保全。面間移行と3被弾未進出の実画面を確認した。
+
+【検証】
+実行環境 Windows x64、Node v26.14.0、Chrome 158.0.8127.108、Edge 158.0.4370.61。旧124/124・R3D 144/144・候補158/158。固定得点15条件×3版、11入力×3版の各gzipとSHA-256を照合。各ブラウザで最旧184,989、R3D 180,126、候補194,492状態に差異なし。旧入力の新規則への転用は別表。
+旧通常4本・短走2本と、今回の通常速度2走をNode・Chrome・Edgeで再生し、各環境134,305状態で一致した。SPEC 117行、素材27件、JavaScript 72件の品質チェック合格。模擬タッチ／パッド、描画・音量・保存の独立確認、中間版の失敗と再試行は検証／プレイ報告に収録。
+・edge-final　21,879tick、1,329,721点、被弾1、all-clear、hash 0c5341ee。
+・chrome-final　22,250tick、1,404,095点、被弾2、all-clear、hash c5c853b0。
+本編の通過位置は観測壁への座標投影として集計。実際の被弾・得点と壁への接触判定を混同していない。物理パッド・iOS/Android実機、原作実機の内部値、主観的難度や聴感は未検証。
+
+【成果・次判断】
+https://github.com/diceK9750/groooovy-witch/blob/a0b86e3c87d56e1cf82da5619673e8fb71c28fe1/docs/STEP07R3E_STAGE_TIMELINE.md
+https://github.com/diceK9750/groooovy-witch/blob/a0b86e3c87d56e1cf82da5619673e8fb71c28fe1/docs/STEP07R3E_VERIFICATION.md
+https://github.com/diceK9750/groooovy-witch/blob/a0b86e3c87d56e1cf82da5619673e8fb71c28fe1/docs/STEP07R3E_PLAY.md
+https://github.com/diceK9750/groooovy-witch/blob/a0b86e3c87d56e1cf82da5619673e8fb71c28fe1/tests/evidence/step07r3e/regression.json
+https://github.com/diceK9750/groooovy-witch/blob/feature/step-07r3e-stage-fidelity/docs/results/CODEX-GW-07R3E_RESULT.txt
+証拠版のPrivate push後、GitHub API tree/blobで変更96件の全バイトとSHA-256を照合済み。最終配送はRESULTを含めて再度読戻し、下記Downloads控えとの同一性を完了回答で確定する。既存main／旧専用ref・旧証拠・素材・SPEC・配信設定を保全。PR・main統合・公開・招待・Release・タグ・追加課金・ホストCI起動なし。
+正式Downloads控え J:\Download\CODEX-GW-07R3E_RESULT_20261206_113037.txt
+次担当Chatは「最新結果を取得・監査する」からPrivate正本を取得。限定改修と旧版再生を独立検証し、未同定区間のイベント接続と壁の接触前後を次に調査する案を推奨。V3吸引・10万点弱体化・弾数とRATE・ボス条件等の未測定値は生成前に個別判断。ユーザー検収は独立監査後。Step08に進まず停止。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R3E
+同期版：v1.2.26
+送信元→送信先：Codex→ChatGPT Chat
+対象Step：07R3-E2/F2　両面の観測・再構築・検証
+Chat：D019・D021・D022の承認内。R3D独立監査と限定統合を確認済み
+Codex：両面504標本・176イベント行、両面序盤の戦闘・独立評価・観測fixture・旧新全回帰を実施
+状態：PARTIAL　限定候補を提出。全道中の本編置換と移動壁の物理判定は保留
+成果版：SPEC v1.2／戦闘 step07-fidelity-r3e-1／素材 step07-visual-1／UI step07-ui-1
+検証：旧124・R3D 144・候補158件合格。固定33入力をNode・Chrome・Edgeで再生、通常速度の本編と実UIを確認
+最先行AI：ChatGPT Chat（独立監査）
+次担当：ChatGPT Chat（候補・記録を取得しFで採否を判断）
+同期判定：v1.2.26、最新main・固定ref照合、冒頭末尾一致
