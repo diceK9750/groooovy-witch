@@ -9,8 +9,8 @@
    "skipped": 0
   },
   "candidate": {
-   "tests": 143,
-   "pass": 143,
+   "tests": 144,
+   "pass": 144,
    "fail": 0,
    "skipped": 0
   }
@@ -18,7 +18,7 @@
  "quality": {
   "specRows": 117,
   "assetFiles": 27,
-  "syntaxFiles": 63
+  "syntaxFiles": 64
  },
  "fixedLedger": {
   "legacyCases": 15,
@@ -1343,15 +1343,260 @@
      ]
     }
    }
+  },
+  {
+   "name": "chrome-hud-before",
+   "browser": "chrome",
+   "env": {
+    "GW_FIDELITY_HUD": "before",
+    "GW_STEP07_BEFORE": "J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\CODEX-GW-07R3D_20261206_090112\\Work\\baseline"
+   },
+   "base": "groooovy-witch",
+   "startUtc": "2026-12-06T00:26:41.532797+00:00",
+   "endUtc": "2026-12-06T00:26:43.615403+00:00",
+   "rc": 0,
+   "version": "Chrome/158.0.8127.108",
+   "checks": [
+    "First boss bomb HUD text bounds and Pause clearance at three viewport sizes (before)",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-hud-after",
+   "browser": "chrome",
+   "env": {
+    "GW_FIDELITY_HUD": "after"
+   },
+   "base": "groooovy-witch",
+   "startUtc": "2026-12-06T00:26:43.615403+00:00",
+   "endUtc": "2026-12-06T00:26:45.728609+00:00",
+   "rc": 0,
+   "version": "Chrome/158.0.8127.108",
+   "checks": [
+    "First boss bomb HUD text bounds and Pause clearance at three viewport sizes (after)",
+    "No console/page errors or external page network requests"
+   ]
+  },
+  {
+   "name": "chrome-final-profile",
+   "browser": "chrome",
+   "env": {
+    "GW_STEP07_PROFILE": "1"
+   },
+   "base": "groooovy-witch",
+   "startUtc": "2026-12-06T00:34:19.721152+00:00",
+   "endUtc": "2026-12-06T00:34:33.051501+00:00",
+   "rc": 0,
+   "version": "Chrome/158.0.8127.108",
+   "checks": [
+    "Matched formal 1280×720 road frame and heap samples across retries",
+    "No console/page errors or external page network requests"
+   ],
+   "measurement": {
+    "browser": "Chrome/158.0.8127.108",
+    "environment": "1280x720 DPR1 headless, idle input, opening road, same renderer and material, programmatic start",
+    "startTick": 120,
+    "endTick": 300,
+    "hiddenHudMutations": 0,
+    "callback": {
+     "n": 180,
+     "median": 0.29999999701976776,
+     "p95": 0.4000000059604645,
+     "p99": 0.5999999940395355,
+     "over50": 0,
+     "stalls": 0
+    },
+    "frameIntervals": {
+     "n": 179,
+     "median": 16.699999999999818,
+     "p95": 16.800000000000182,
+     "p99": 17.199999999999818,
+     "over50": 0,
+     "stalls": 0
+    },
+    "heapAfterForcedGc": [
+     {
+      "usedSize": 1585404,
+      "totalSize": 2359296,
+      "media": 0
+     },
+     {
+      "usedSize": 1597120,
+      "totalSize": 2359296,
+      "media": 0
+     },
+     {
+      "usedSize": 1688084,
+      "totalSize": 2359296,
+      "media": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "chrome-final-assets",
+   "browser": "chrome",
+   "env": {
+    "GW_ASSET_VERIFY": "1"
+   },
+   "base": "groooovy-witch",
+   "startUtc": "2026-12-06T00:34:33.051501+00:00",
+   "endUtc": "2026-12-06T00:34:50.504587+00:00",
+   "rc": 0,
+   "version": "Chrome/158.0.8127.108",
+   "checks": [
+    "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+    "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+    "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+    "No console/page errors or external page network requests"
+   ],
+   "performance": {
+    "old": {
+     "frames": {
+      "n": 180,
+      "median": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "p99": 16.80000000000109,
+      "over20": 1,
+      "over50": 0
+     },
+     "draw": {
+      "n": 180,
+      "median": 0.10000000149011612,
+      "p95": 0.29999999701976776,
+      "p99": 0.5999999940395355,
+      "over20": 0,
+      "over50": 0
+     }
+    },
+    "full": {
+     "frames": {
+      "n": 180,
+      "median": 16.69999999999891,
+      "p95": 16.80000000000109,
+      "p99": 16.80000000000109,
+      "over20": 0,
+      "over50": 0
+     },
+     "draw": {
+      "n": 180,
+      "median": 0.19999999552965164,
+      "p95": 0.29999999701976776,
+      "p99": 0.30000000447034836,
+      "over20": 0,
+      "over50": 0
+     }
+    },
+    "reduced": {
+     "frames": {
+      "n": 180,
+      "median": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000109,
+      "over20": 0,
+      "over50": 0
+     },
+     "draw": {
+      "n": 180,
+      "median": 0.19999999552965164,
+      "p95": 0.29999999701976776,
+      "p99": 0.30000000447034836,
+      "over20": 0,
+      "over50": 0
+     }
+    }
+   },
+   "gallery": {
+    "hash": "e5e59b51",
+    "result": {
+     "tick": 20540,
+     "reason": "all-clear",
+     "score": 1410039,
+     "stage": 2,
+     "visited": [
+      true,
+      true
+     ],
+     "cleared": [
+      true,
+      true
+     ],
+     "maxRate": 192000
+    },
+    "sampledFrames": 345,
+    "eventCount": 3425,
+    "art": {
+     "state": "ready",
+     "bytes": 15517696,
+     "version": "step07-visual-1"
+    },
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "scenes": {
+     "road1": [
+      3615,
+      16
+     ],
+     "boss1": [
+      9944,
+      25
+     ],
+     "bomb": [
+      19130,
+      0
+     ],
+     "road2": [
+      14329,
+      18
+     ],
+     "boss2": [
+      20535,
+      28
+     ]
+    }
+   }
   }
  ],
  "campaignRevision": "50516525ee5512887f61d94bf2a1f7b62d89d01a",
  "gameRevision": "e6598845fc1dde9c881b65f476b5a52d7fffe87c",
- "verificationSourceRevision": "8c5bcda5a3af6640a8607e06ed881b54401121a6",
+ "verificationSourceRevision": "990bccd0af48bded0b1907e2d8d293fa9274202a",
+ "hudAndTestsRevision": "990bccd0af48bded0b1907e2d8d293fa9274202a",
  "candidateReplayComparedTwice": true,
  "tutorialRegression": {
   "before": "Bomb lesson accepted bomb and suppressed F1 on the same tick before e659884",
   "after": "Both events on first tick; lesson replay identifies current battle version",
   "probe": "tests/step06.test.js (the bomb lesson accepts...)"
+ },
+ "baselineTestSha256": {
+  "tests/assets.test.js": "63b970d55548a00c034ddf58ed80f3806c609849b0116b1eb4974315b383ada2",
+  "tests/browser.js": "1c992a2f7cbce0d67f9c94cd6baf4f2d602d653a7d18ae672cc3f7c721913e99",
+  "tests/combat-balance.test.js": "afd5edbf1f4ae229c9d0e6171ea1f03087a12d1e5b5230abede9a64894084318",
+  "tests/combat.test.js": "9a31b8c9a1211fdd3ae5eea9cf3abc0938438df31acc053a899616bad8b886d6",
+  "tests/engine.test.js": "2a252c176825b2d5bde0a07578c155c7df56004b6d98b055f36012d3e3170111",
+  "tests/input.test.js": "57a09220223e25ae1730cf8ca4ada440c493216ef1df97bc10e1fcfed543b9fb",
+  "tests/stage-actors.test.js": "50320b188b5d2cb7da8d05a3ce65cb478b2bfefb8c84a64e7e797b0742463419",
+  "tests/stage-cross-runtime.js": "8940cff3727e9c34b1b28fadf78ccd9d6c2c810e6bb02804c0b689cd11ca75a1",
+  "tests/stage-data.test.js": "685da422496a9a758e706e235f3c5d47c54ca03d3f5f9bac348d60eb5cb1a086",
+  "tests/stage-replay.js": "1b2a7c8b962404ce348d6c3eda065af0c22e60baf8aaf0fbb01d5c0cb4b8c678",
+  "tests/stage-run.test.js": "f690c66c055d9d9620d2149f0ac4d3bb668e9c7ec58f379699d7792ff5930ca4",
+  "tests/step06.test.js": "fe683cd8fbf42f9db70f93b262730ff62a9605a8ee3dba135aa6e3412d33258b",
+  "tests/step07.test.js": "2cf2c97f274ffc2397f52c7b0c4273941503643d17dc2938ece7e13a649e9d17"
+ },
+ "candidateTestSha256": {
+  "tests/assets.test.js": "6c3952362e731a06a7cae268d591d4c63a8ecf4817168ec430db61a70d826326",
+  "tests/browser.js": "b242fb1beabdd86d19fa13ef41806ee0bcaba47e01d50eefc9dcbf87b19efb91",
+  "tests/combat-balance.test.js": "7761f09549c8d5f3b356b3f69a66b367a7967619e4b7c82a14a71783ba56eeab",
+  "tests/combat.test.js": "9a31b8c9a1211fdd3ae5eea9cf3abc0938438df31acc053a899616bad8b886d6",
+  "tests/engine.test.js": "2a252c176825b2d5bde0a07578c155c7df56004b6d98b055f36012d3e3170111",
+  "tests/fidelity-bomb.test.js": "c54047e177a3c2ae2e5a0d4633423be28523f52746cf7558d8ebc55f2c519654",
+  "tests/fidelity-lance.test.js": "3d7b372874d2af36c8c149d22bcdcb8390e6b87600820c942700bad947d725ae",
+  "tests/input.test.js": "57a09220223e25ae1730cf8ca4ada440c493216ef1df97bc10e1fcfed543b9fb",
+  "tests/opening-formation.test.js": "c6e65629267002c2b1297b6eadc128ca1d8313386fa77eb68e76454ea58b3f10",
+  "tests/stage-actors.test.js": "50320b188b5d2cb7da8d05a3ce65cb478b2bfefb8c84a64e7e797b0742463419",
+  "tests/stage-cross-runtime.js": "588235824a069cea460770e5563048288706d6c7daf049e309010033fab9e129",
+  "tests/stage-data.test.js": "0278f427474f48d1b5ab4b0c70c7a59b6f35c5803601b3a22958613e94993de0",
+  "tests/stage-replay.js": "96e3fe2d555d391e4394d2a54b1c1c658c84f6080878d7670ff3d2c0d551f682",
+  "tests/stage-run.test.js": "e57aaebc897bac0c9f497b98b0b256c647fc483ca9c87cf77cd2c812492cb1a5",
+  "tests/step06.test.js": "3a2429ea1c1f5413f188de0b7ecbeec47aecb02a4af07ddb632be5e3616035bd",
+  "tests/step07.test.js": "2cf2c97f274ffc2397f52c7b0c4273941503643d17dc2938ece7e13a649e9d17"
  }
 }
