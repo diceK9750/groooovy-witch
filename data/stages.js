@@ -138,9 +138,12 @@ export function stageSchedule(index, rules = stageRules) {
       const x = fixed ? 620 + ((w + j) % 3) * 90 : vertical ? 120 + ((w * 5 + j * 3) % 9) * 85 : direction === 'L' ? 0 : 960;
       const y = vertical ? (direction === 'T' ? 56 : 540) : 96 + ((w * 3 + j * 2) % 8) * 50;
       const due = spawnTick(wave.start, wave.interval, j);
+      // Screen-space fit for the first foreground row only (N01/N02, STEP07R3D_SOURCE_MATRIX).
+      const opening = rules.observedOpeningFormation && index === 0 && w === 1;
       return { scheduledId: (index + 1) + '-' + w + '-' + j, wave: w, index: j, kind: wave.kind,
         direction, x, y, due, drop: wave.drop, warningTicks: fixed ? rules.warning.fixed : rules.warning.edge,
-        ...config, radius: config.diameter / 2 };
+        ...config, radius: config.diameter / 2,
+        ...(opening && { y: 144, due: 222 + j * 10, speed: 448 }) };
     });
   });
   if (index === 1) {

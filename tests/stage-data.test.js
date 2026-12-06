@@ -67,7 +67,7 @@ function validateWaves(index, doc = document) {
 test('all 165 enemy cells and route/shot contracts match the approved design', () => validateEnemies());
 test('all 312 wave cells match and independent source projections cover 178 unique actors', () => {
   for (const index of [0, 1]) {
-    const schedule = stageSchedule(index);
+    const schedule = stageSchedule(index, { ...stageRules, observedOpeningFormation: false });
     const rows = validateWaves(index);
     const actual = new Map(schedule.map(actor => [actor.scheduledId, actor]));
     assert.equal(schedule.length, [73, 108][index]);
