@@ -93,7 +93,7 @@ export const bosses = [
     period: 540, fan: [84, 0, 78], radial: [0, 90, 0], special: [0, 360, 300] },
 ];
 
-export const stageRules = {
+export const legacyStageRules = {
   ...combat,
   balanceVersion: 'step04-stages-3',
   source: 'STEP01_STAGE / STEP01_COMBAT / CODEX-GW-04',
@@ -105,6 +105,14 @@ export const stageRules = {
     placements: [[40, 180], [90, 400], [135, 280]] },
   motion: { owlStop: 125, hawkStop: 690, hawkCharge: 290, squadStop: 760, squadCharge: 300,
     squidCharge: 240, standOff: 190, laserAnchor: 128, chargeX: 100 },
+};
+
+export const stageRules = {
+  ...legacyStageRules,
+  balanceVersion: 'step07-fidelity-r3d-1',
+  rearLancePierces: true,
+  fireDuringBomb: true,
+  observedOpeningFormation: true,
 };
 
 const hundredths = value => {

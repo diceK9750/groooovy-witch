@@ -1,4 +1,4 @@
-import { bosses, stageRules, stageSchedule, stages } from '../../data/stages.js';
+import { bosses, legacyStageRules, stageRules, stageSchedule, stages } from '../../data/stages.js';
 import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
@@ -142,6 +142,12 @@ export function createStageDirector(rules, practice = 0) {
 
 // Production always starts at the first road with the shared default ledger.
 export const createStageRun = () => createStageSimulation();
+
+export function createStageReplay(version) {
+  if (version === legacyStageRules.balanceVersion) return createStageSimulation(legacyStageRules);
+  if (version === stageRules.balanceVersion) return createStageRun();
+  throw new RangeError('Unsupported campaign replay version: ' + version);
+}
 
 // Rules are a developer-side seam for boundary tests and archived balance runs.
 // The title and browser diagnostics expose only the zero-argument constructor.
