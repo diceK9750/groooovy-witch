@@ -318,6 +318,15 @@ test('evaluation thresholds and share numbers agree, with independent completion
   for(const term of ['銀河の魔女','全クリア','500,000','被弾 2','1.00','ローカル記録・未認証']) assert.ok(share.includes(term),term);
 });
 
+test('the bomb lesson accepts the same simultaneous normal attack as the current campaign', () => {
+  const lesson = createTutorialRun(3, 'pc');
+  lesson.advance({ attack:1, bomb:true }, 'pc');
+  const frame = lesson.snapshot();
+  assert.ok(frame.events.some(e => e.type === 'bomb'));
+  assert.ok(frame.events.some(e => e.type === 'fire' && e.weapon === 'F1'));
+  assert.equal(lesson.replay().balanceVersion, balanceVersion);
+});
+
 test('practice 1 runs the real first stage and stops at the boss without the production transfer', () => {
   const sample=readReplays('candidate').find(run=>run.name==='plan'&&run.reaction===6);
   const run=createPracticeRun(1);

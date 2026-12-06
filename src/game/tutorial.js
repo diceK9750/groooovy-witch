@@ -1,4 +1,4 @@
-import { combat } from '../../data/combat.js';
+import { stageRules } from '../../data/stages.js';
 import { lessons } from '../../data/ui.js';
 import { createCombat } from './combat.js';
 
@@ -6,9 +6,9 @@ const movement = (before, after) => Math.hypot(before.x - after.x, before.y - af
 const firing = new Map([[1,'F'], [4,'R'], [2,'V'], [5,'V'], [3,'V'], [6,'V'], [7,'V']]);
 
 export function createTutorialRun(index, inputMode) {
-  const initial = index === 3 ? { ene: combat.ene.bombCost } : {};
+  const initial = index === 3 ? { ene: stageRules.ene.bombCost } : {};
   const spawns = index === 2 ? [{ tick: 1, type: 'item', kind: 'F', x: 258, y: 270 }] : [];
-  const run = createCombat({ id: 'tutorial-' + (index + 1), initial, spawns, maxTicks: 7200 });
+  const run = createCombat({ id: 'tutorial-' + (index + 1), initial, spawns, maxTicks: 7200 }, undefined, stageRules);
   const passed = new Set();
   const movementTotal = { pc: 0, pad: 0, field: 0 };
   const objectives = [
