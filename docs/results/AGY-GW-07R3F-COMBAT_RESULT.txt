@@ -1,0 +1,80 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-COMBAT
+関連依頼ID：AGY-GW-07R3F-QA v1.2.32
+同期版：v1.2.33
+送信元→先：Antigravity→ChatGPT Chat（Private GitHub 直接登録・Web直読回収）
+対象Step：07R3F後続の根拠ある戦闘挙動・限定検証改善
+Chat：QA独立監査・限定技術採用判断済み（main統合基準 4d1f2d6db73f7a68a8d88a4b6181e52af929c283）
+Antigravity：COMBAT限定候補実装・単独対照・全回帰・2ブラウザ実プレイ・57保存入力保全完了（feature/step-07r3f-agy-combat 登録、独立監査待ち）
+状態：原作再現性PARTIAL、COMBAT限定候補 step07-fidelity-r3f-combat-1 登録済み、Chat独立監査待ち、ユーザー検収保留
+成果版：SPEC v1.2、戦闘 step07-fidelity-r3f-combat-1（旧4版 step04-stages-3 / r3d-1 / r3e-1 / r3f-1 完全保全）、素材 step07-visual-1、UI step07-ui-1
+検証：Windows native 188/188 + 遮弾対照9/9 + 品質117/27/77 + 旧4版57/57 + Chrome/Edge各12スイート + 2ブラウザ1x完走 + Practice2 + 3被弾未進出 + 8/8 3ランタイム一致
+最先行AI：Antigravity（COMBAT実行・Private証拠登録完了）
+次担当：Chat（feature/step-07r3f-agy-combat の独立監査・main統合可否判断）
+同期判定：最新main 4d1f2d6d・D024/D028/D029・QA固定ref 9a5d8154・未重複確認済み
+
+# AGY-GW-07R3F-COMBAT RESULT (PARTIAL)
+2026-12-08 JST。D024第3項・D029承認範囲内で、A01・A04等既存資料に定性的根拠のある戦闘差3件（V3通常弾吸引→消去、距離依存通常弾速、RATE4刻み通常弾同時上限）のみを新 balanceVersion `step07-fidelity-r3f-combat-1` にオプトイン隔離実装し、単独対照・感度/安全性分析・全回帰・2ブラウザ実プレイ・旧4版57保存入力保全を完了して `feature/step-07r3f-agy-combat` に登録しました。原作内部定数の未測定・19未確認イベント・物理実機・人の検収が未了のため、全体ステータスは引き続き PARTIAL、ユーザー検収は保留です。
+
+## 1. 基準リファレンスとコミット構成（Private固定保全確認）
+- Repository: `diceK9750/groooovy-witch`（Private確認、account: `diceK9750`）
+- Feature Branch: `feature/step-07r3f-agy-combat`
+- Base `main` (`handoff/step-07r3f-agy-qa-audit-v1.2.33`): `4d1f2d6db73f7a68a8d88a4b6181e52af929c283`
+- Fixed QA HEAD (`feature/step-07r3f-agy-qa`): `9a5d8154753557a05481a4dbebb044b8c575719e`（非変更・未接触）
+- Fixed Original AGY HEAD (`feature/step-07r3f-agy`): `c3d0a3bd68e2c3f385d54c63c941bacfd5e566b4`（CODE `2aa538c515d07a34c4664030a13cb29f4e9a4c11`、非変更）
+- `CODE_SHA`（製品コード＋テスト変更18ファイル `[skip ci]`）: `eb3a6ad9d3855ec6e518be389ae8ef8fd6a1bb30`
+- `EVIDENCE_SHA`（証拠一式13件＋`docs/STEP07R3F_COMBAT_VERIFICATION.md` `[skip ci]`）: `b4324d2aa6c00504000abc40e90ae2bd45733a75`
+- Isolated Windows Work Root: `J:\AI\Temp\GROOOOVY-WITCH-20261204\AGY-GW-07R3F-COMBAT_20261208_065149\Work`（`J:\Codex\groooovy-witch` 非接触・非変更）
+
+## 2. 根拠・暫定値・単独対照結果の要約
+詳細は `docs/STEP07R3F_COMBAT_VERIFICATION.md` および `tests/evidence/step07r3f-combat/combat-contrast-sensitivity.json` を参照。
+
+1. **V3（スパークウェーブ）の通常小型弾吸引→消去**
+   - 原作根拠: A01 / A04（定性的効果）。数値は暫定: `v3Attraction: { pullRadius: 112, eraseRadius: 42, pullSpeed: 340, pullRate: 24, minPullFactor: 0.45, duration: 10 }`。
+   - 単独対照実測: 既存 `step07-fidelity-r3f-1` は 1tick の `r=42` 即時消去のみで `(270, 200)`（距離~76px）通常弾は `vy=0` で素通り。改善候補は tick 1 に吸引曲線開始→tick 9 に `enemy-shot-erased` (`V3`) で消去（被弾0）。
+   - 安全・除外確認: `135px` 圏外は非吸引・非消去、`shot.x < effect.x - eraseRadius` の後方弾は引き戻し抑止、`rock`/`fire`/`freeze`/`laser` 特殊弾は一切非対象。V3火力(`6`/cap`6`)・ボム併用・移動壁遮蔽不変。広域16発外縁弾幕での消去数は `7/16` → `16/16`（被弾0）。
+
+2. **通常弾の距離依存速度**
+   - 原作根拠: A01（発射地点から自機が遠いほど速い）。数値は暫定: `distanceScaling: { minDistance: 120, maxDistance: 720, minMultiplier: 0.75, maxMultiplier: 1.5 }`（`105〜210 px/s`）。
+   - 単独対照実測: `E04`・`E09`・`B01`・`B02` において既存版は `d=80..860` で `140 px/s` 固定、改善候補は `d<=120` で `105`、`320` で `140`、`d>=720` で `210 px/s` の厳密単調増加＋境界クランプを確認。`210 px/s < 自機220 px/s` のため垂直回避 (`0`被弾) 成立。`rock`/`fire`/`freeze`/`laser` 不変。
+
+3. **RATE 4刻みの通常弾同時上限**
+   - 原作根拠: A01（RATE 4刻みで通常弾同時上限増加）。数値は暫定: `rateScaling: { step: 4, baseCap: 6, perStep: 3, maxTier: 7 }`（`RATE <4→6`, `4→9`, ..., `>=28→27`）。
+   - 単独対照実測: 既存版は `RATE=1..28` で30発全通、改善候補は4刻み境界（`3.99/4.00`, `15.99/16.00` 等）で正確切替・`normal-shot-capped` 発行、技術cap `256`（`cap-suppressed`）・特殊弾は無影響。被弾によるRATE半減時（例 `24.00→12.00` で20発飛行中→上限15低下）は根拠なき一括消去を行わず既存飛行弾を保持し新規スポーンのみ抑止。
+
+## 3. 変更範囲と非変更保全（旧4版・57保存入力）
+- 変更製品ファイル8件: `data/stages.js`, `data/ui.js`, `src/game/combat.js`, `src/game/stage-actors.js`, `src/game/stage-run.js`, `src/render/battle-art.js`, `src/render/canvas.js`, `src/render/opening-depth.js`
+- 変更・追加テスト10件: `tests/archived-boards-browser.js`, `tests/observed-reachability.test.js`, `tests/observed-rows.test.js`, `tests/stage-actors.test.js`, `tests/stage-assessment.test.js`, `tests/stage-replay.js`, `tests/stage-run.test.js`, `tests/step06.test.js`, `tests/step07r3f-reconstruction.test.js`, `tests/step07r3f-combat-mechanics.test.js`
+- 旧4版（`step04-stages-3`, `step07-fidelity-r3d-1`, `step07-fidelity-r3e-1`, `step07-fidelity-r3f-1`）はオプトイン分岐外であり計算・描画・スコアボード完全分離・不変。
+- **57保存入力保全（`tests/evidence/step07r3f-combat/preserved-57-replays.json`）**: 4版固定44＋旧実測9＋R3F本編実走2＋R3F QA補完2（Practice 2 `53a2d701`・第1面3被弾 `38ca80bf`）＝ **57 / 57 完全再生・ハッシュ一致**、および4旧版固定バランス台帳（60ケース）完全一致。
+
+## 4. 全回帰・2ブラウザ実プレイ・クロスランタイム・SHA-256検証
+- Windows native (`node v26.14.0`): `npm test` **188/188 PASS** / `agy-wall-positive-control.test.js` **9/9 PASS** / `check-quality.js` **117/27/77 PASS** / `stage-replay.js` 5コホート（`default`, `--r3d`, `--candidate`, `--r3f`, `--combat`）完了 / `step07r3e-input-digests.mjs` 33入力 / `step07r3e-play-replay.mjs` 8プレイ一致。
+- Chrome (`Chrome/158.0.8127.108`)・Edge (`Edg/158.0.4370.61`) 各12スイート（`default`, `step06`, `step06_fixed` [4旧版ストレージ保全実測], `fidelity_input`, `asset_verify`, `asset_r1`, `replay_r3f`, `replay_combat`, `replay_current`, `replay_r3d`, `replay_candidate`, `replay_live_r3e`）**全合格**、エラー・外部通信0。
+- Chrome 1×通し (`plan` rx8): `tick 13395` / `score 817,152` / `hits 1` / `all-clear` / hash `0fc567f7`（第1面通過 `6856t / 275,000 / 0被弾`）
+- Edge 1×通し (`tactic-b` rx6、第2面中央壁下側): `tick 13091` / `score 976,614` / `hits 1` / `all-clear` / hash `42269a87`（第1面通過 `6603t / 366,577 / 0被弾`、先行試行 `rx8` は道中2被弾 `163,726 / stage-one-clear` のため `rx6` へ切替再試験で成立）
+- Chrome Practice 2 1×通し: `tick 6554` / `score 562,496` / `hits 0` / `practice-clear` / hash `6c31f0e1` / 記録非破壊確認
+- Chrome 第1面3被弾未進出境界（正規化鍵）: `tick 8133` / `score 227,223` / `hits 3` / `stage-one-clear` / hash `4340d024` / `stageTwo=false` / 4旧版保全確認
+- Node/Chrome/Edge クロスランタイム全action・イベント一致: 新4入力＋R3F保全4入力 計 **8 / 8 一致**
+- 証拠マニフェスト (`tests/evidence/step07r3f-combat/verification.json`): 12成果物のバイト数・SHA-256 を格納済み。
+
+## 5. 未達・残課題・結果確認案内
+- 未確認: PS実機数値（V3引力定数、距離弾速式、RATE別通常弾上限表・低下時既存弾仕様）、19未確認イベント、最高Lv弱体化対象、ボーナス実加算式、物理スマホ/パッド、人の最終検収。
+- 結果確認先: ChatGPT Chat `「[ゲーム制作]STG2」`（ https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589 ）の末尾にある「最新結果を取得・監査する」ボタンを押してください（ファイル添付・手入力は不要です）。main への統合および公開・Step 08 以降は Chat 独立監査完了まで禁止です。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-COMBAT
+関連依頼ID：AGY-GW-07R3F-QA v1.2.32
+同期版：v1.2.33
+送信元→先：Antigravity→ChatGPT Chat（Private GitHub 直接登録・Web直読回収）
+対象Step：07R3F後続の根拠ある戦闘挙動・限定検証改善
+Chat：QA独立監査・限定技術採用判断済み（main統合基準 4d1f2d6db73f7a68a8d88a4b6181e52af929c283）
+Antigravity：COMBAT限定候補実装・単独対照・全回帰・2ブラウザ実プレイ・57保存入力保全完了（feature/step-07r3f-agy-combat 登録、独立監査待ち）
+状態：原作再現性PARTIAL、COMBAT限定候補 step07-fidelity-r3f-combat-1 登録済み、Chat独立監査待ち、ユーザー検収保留
+成果版：SPEC v1.2、戦闘 step07-fidelity-r3f-combat-1（旧4版 step04-stages-3 / r3d-1 / r3e-1 / r3f-1 完全保全）、素材 step07-visual-1、UI step07-ui-1
+検証：Windows native 188/188 + 遮弾対照9/9 + 品質117/27/77 + 旧4版57/57 + Chrome/Edge各12スイート + 2ブラウザ1x完走 + Practice2 + 3被弾未進出 + 8/8 3ランタイム一致
+最先行AI：Antigravity（COMBAT実行・Private証拠登録完了）
+次担当：Chat（feature/step-07r3f-agy-combat の独立監査・main統合可否判断）
+同期判定：最新main 4d1f2d6d・D024/D028/D029・QA固定ref 9a5d8154・未重複確認済み
