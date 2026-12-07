@@ -1,0 +1,363 @@
+{
+  "requestId": "AGY-GW-07R3F-COMBAT",
+  "relatedRequestId": "AGY-GW-07R3F-QA",
+  "syncVersion": "v1.2.33",
+  "projectId": "GROOOOVY-WITCH-20261204",
+  "branch": "feature/step-07r3f-agy-combat",
+  "generatedAtJst": "2026-12-08T07:30:17.511+09:00",
+  "sourceRefs": {
+    "mainAtStart": "4d1f2d6db73f7a68a8d88a4b6181e52af929c283",
+    "handoffQaAuditV1233": "4d1f2d6db73f7a68a8d88a4b6181e52af929c283",
+    "fixedQaFeature": "9a5d8154753557a05481a4dbebb044b8c575719e",
+    "fixedOriginalAgy": "c3d0a3bd68e2c3f385d54c63c941bacfd5e566b4",
+    "fixedOriginalAgyCode": "2aa538c515d07a34c4664030a13cb29f4e9a4c11"
+  },
+  "candidateBalanceVersion": "step07-fidelity-r3f-combat-1",
+  "balanceVersionsPreserved": [
+    "step04-stages-3",
+    "step07-fidelity-r3d-1",
+    "step07-fidelity-r3e-1",
+    "step07-fidelity-r3f-1",
+    "step07-fidelity-r3f-combat-1"
+  ],
+  "environment": {
+    "os": "Windows 11",
+    "nodeVersion": "v26.14.0",
+    "chromeVersion": "Chrome/158.0.8127.108",
+    "edgeVersion": "Edg/158.0.4370.61",
+    "isolatedTempRoot": "J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F-COMBAT_20261208_065149"
+  },
+  "nativeNodeVerification": {
+    "npmTest": {
+      "tests": 188,
+      "pass": 188,
+      "fail": 0,
+      "skipped": 0
+    },
+    "agyWallPositiveControl": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "checkQuality": {
+      "specRows": 117,
+      "assetFiles": 27,
+      "syntaxFiles": 77
+    },
+    "stageReplaySuites": [
+      "default",
+      "--r3d",
+      "--candidate",
+      "--r3f",
+      "--combat",
+      "step07r3e-input-digests.mjs",
+      "step07r3e-play-replay.mjs"
+    ],
+    "preserved57InputsVerified": 57,
+    "preserved4VersionFixedLedgersVerified": 4,
+    "fixedLedgersCasesPerVersion": 15
+  },
+  "browserMatrixVerification": {
+    "chromeSuites12": [
+      "default (15)",
+      "step06 (6)",
+      "step06_fixed (4)",
+      "fidelity_input (4)",
+      "asset_verify",
+      "asset_r1",
+      "replay_r3f (11/11)",
+      "replay_combat (11/11)",
+      "replay_current (11/11)",
+      "replay_r3d (11/11)",
+      "replay_candidate (11/11)",
+      "replay_live_r3e (8/8)"
+    ],
+    "edgeSuites12": [
+      "default (15)",
+      "step06 (6)",
+      "step06_fixed (4)",
+      "fidelity_input (4)",
+      "asset_verify",
+      "asset_r1",
+      "replay_r3f (11/11)",
+      "replay_combat (11/11)",
+      "replay_current (11/11)",
+      "replay_r3d (11/11)",
+      "replay_candidate (11/11)",
+      "replay_live_r3e (8/8)"
+    ],
+    "consoleAndNetworkErrors": 0
+  },
+  "liveAndBoundaryEvidence": {
+    "liveChromeAllClear": {
+      "tick": 13395,
+      "score": 817152,
+      "hits": 1,
+      "maxRate": 192000,
+      "hash": "0fc567f7",
+      "weapons": {
+        "F1": 8,
+        "R1": 103,
+        "F2": 18,
+        "F3": 638,
+        "V3": 6,
+        "R2": 75,
+        "R3": 22
+      },
+      "v3Erased": 1,
+      "normalShotsFired": 245,
+      "normalShotsCapped": 3,
+      "normalSpeedRangePxPerSec": [
+        105,
+        165.02
+      ],
+      "walls": {
+        "1-上下の対": {
+          "ticks": 48,
+          "insideBand": 0,
+          "minimumMarginPx": 42.028,
+          "bombTicks": 0,
+          "actualHits": 0
+        },
+        "2-中央の連続壁": {
+          "ticks": 384,
+          "insideBand": 0,
+          "minimumMarginPx": 33.994,
+          "bombTicks": 0,
+          "actualHits": 0
+        }
+      }
+    },
+    "liveEdgeAllClear": {
+      "tick": 13091,
+      "score": 976614,
+      "hits": 1,
+      "maxRate": 192000,
+      "hash": "42269a87",
+      "weapons": {
+        "F1": 7,
+        "R1": 9,
+        "F2": 56,
+        "R2": 24,
+        "F3": 590,
+        "R3": 108,
+        "V3": 14
+      },
+      "v3Erased": 0,
+      "normalShotsFired": 194,
+      "normalShotsCapped": 2,
+      "normalSpeedRangePxPerSec": [
+        105,
+        169.04
+      ],
+      "walls": {
+        "1-上下の対": {
+          "ticks": 68,
+          "insideBand": 0,
+          "minimumMarginPx": 60.821,
+          "bombTicks": 0,
+          "actualHits": 0
+        },
+        "2-中央の連続壁": {
+          "ticks": 380,
+          "insideBand": 0,
+          "minimumMarginPx": 37.269,
+          "bombTicks": 0,
+          "actualHits": 0
+        }
+      }
+    },
+    "practice2ChromeClear": {
+      "tick": 6554,
+      "score": 562496,
+      "hits": 0,
+      "maxRate": 192000,
+      "hash": "6c31f0e1",
+      "weapons": {
+        "F3": 338,
+        "R3": 88,
+        "V3": 11
+      },
+      "v3Erased": 0,
+      "normalShotsFired": 102,
+      "normalShotsCapped": 0,
+      "normalSpeedRangePxPerSec": [
+        105,
+        151.1
+      ],
+      "walls": {
+        "2-中央の連続壁": {
+          "ticks": 379,
+          "insideBand": 0,
+          "minimumMarginPx": 32.8,
+          "bombTicks": 0,
+          "actualHits": 0
+        }
+      }
+    },
+    "stage1NonQualifying3Hit": {
+      "tick": 8133,
+      "score": 227223,
+      "hits": 3,
+      "maxRate": 192000,
+      "hash": "4340d024",
+      "weapons": {
+        "F1": 9,
+        "R1": 8,
+        "F2": 334,
+        "R2": 34,
+        "R3": 28,
+        "V3": 3
+      },
+      "v3Erased": 0,
+      "normalShotsFired": 113,
+      "normalShotsCapped": 87,
+      "normalSpeedRangePxPerSec": [
+        105,
+        166.2
+      ],
+      "walls": {
+        "1-上下の対": {
+          "ticks": 45,
+          "insideBand": 0,
+          "minimumMarginPx": 57.629,
+          "bombTicks": 27,
+          "actualHits": 0
+        }
+      }
+    },
+    "crossRuntimeParity8of8": {
+      "combat-live-chrome": {
+        "lastHash": "0fc567f7",
+        "nodeChromeEdgeMatched": true
+      },
+      "combat-live-edge": {
+        "lastHash": "42269a87",
+        "nodeChromeEdgeMatched": true
+      },
+      "combat-practice-2": {
+        "lastHash": "6c31f0e1",
+        "nodeChromeEdgeMatched": true
+      },
+      "combat-3hit-nq": {
+        "lastHash": "4340d024",
+        "nodeChromeEdgeMatched": true
+      },
+      "r3f-live-chrome": {
+        "lastHash": "b10599e5",
+        "nodeChromeEdgeMatched": true
+      },
+      "r3f-live-edge": {
+        "lastHash": "c937b1d9",
+        "nodeChromeEdgeMatched": true
+      },
+      "r3f-practice-2": {
+        "lastHash": "53a2d701",
+        "nodeChromeEdgeMatched": true
+      },
+      "r3f-3hit-nq": {
+        "lastHash": "38ca80bf",
+        "nodeChromeEdgeMatched": true
+      }
+    },
+    "v3DefenseBenchmark": {
+      "idleControl": {
+        "hitsTaken": 2,
+        "shotsErased": 0
+      },
+      "baselineR3fV3": {
+        "hitsTaken": 0,
+        "shotsErased": 42
+      },
+      "candidateCombatV3": {
+        "hitsTaken": 0,
+        "shotsErased": 42
+      }
+    },
+    "v3OuterLaneBarrageComparison": {
+      "baselineR3fErased": 7,
+      "adoptedCandidateErased": 16,
+      "totalShots": 16
+    }
+  },
+  "provisionalParametersAdopted": {
+    "v3Attraction": {
+      "pullRadius": 112,
+      "eraseRadius": 42,
+      "pullSpeed": 340,
+      "pullRate": 24,
+      "minPullFactor": 0.45,
+      "duration": 10
+    },
+    "distanceScaling": {
+      "minDistance": 120,
+      "maxDistance": 720,
+      "minMultiplier": 0.75,
+      "maxMultiplier": 1.5
+    },
+    "rateScaling": {
+      "step": 4,
+      "baseCap": 6,
+      "perStep": 3,
+      "maxTier": 7
+    },
+    "rateDropExistingShotsRule": "Preserve already-flying normal shots; gate only new normal spawns when activeNormal >= normalShotCap(state.rate, rules)."
+  },
+  "unconfirmedAndReserved": [
+    "PS原作実機における V3 吸引半径・引力定数・作用持続tick の厳密数値（A01/A04の定性的挙動のみ確認済み、本作数値は暫定）",
+    "PS原作実機における通常弾の距離依存速度計算式・上下限クランプ値（A01の「発射地点から自機が遠いほど速い」定性的性質のみ確認済み、本作数値は暫定）",
+    "PS原作実機における RATE 4刻みごとの通常弾同時上限テーブルと上限低下時（被弾半減時）の既存弾扱い（A01の「4の倍数を越えるごとに同時上限増」定性的性質のみ確認済み、低下時は既存弾保持・新規スポーン抑止を暫定採用）",
+    "19件の未確認暫定ステージイベント、最高Lv弱体化の適用範囲、ボーナス実加算式、ボス詳細スクリプト、壁遮蔽特殊仕様、物理スマホ/パッド実機操作、人の最終検収（今回スコープ外）"
+  ],
+  "evidenceFilesSha256": {
+    "candidate-replays.json.gz": {
+      "bytes": 48500,
+      "sha256": "ef650ee90c0dc67e04eac9fe4c8a42ef86be9479c99816d5784887c771f8205e"
+    },
+    "combat-contrast-sensitivity.json": {
+      "bytes": 16714,
+      "sha256": "4b4d37ed2aef46743a51e3b5940dcc66dc263c0085b15154001265812252eeec"
+    },
+    "live-chrome-all-clear.png": {
+      "bytes": 88533,
+      "sha256": "e1767dfb40355d290f0d418321656717f90d8afd015118bf44ea5d15c78786c2"
+    },
+    "live-chrome-tactic-a.json.gz": {
+      "bytes": 2316,
+      "sha256": "ea0b05d5c2a6b14c3ad9e55605d6fa49428c9afc6806445a2a70981736fe525e"
+    },
+    "live-edge-all-clear.png": {
+      "bytes": 90774,
+      "sha256": "bcb7e1b4ccd53e54a7978d4bf266c35aab640e5b93d901b54ef014c86dde0195"
+    },
+    "live-edge-tactic-b.json.gz": {
+      "bytes": 2585,
+      "sha256": "e2a412d49e3f604737b07796008835b4e37e863e3510e2f5cad09b0cbd61102f"
+    },
+    "practice2-chrome-plan.json.gz": {
+      "bytes": 1275,
+      "sha256": "18f6351ad281bfe6bacb1cbb7b030ac3518d938bc5c010f93d13ad9f46db92a0"
+    },
+    "practice2-chrome-result.png": {
+      "bytes": 91712,
+      "sha256": "120b98ce49d7a5f45b332bfcb6314922ecb65cb70dc9b0fa5256edee07c3cf3a"
+    },
+    "preserved-57-replays.json": {
+      "bytes": 15701,
+      "sha256": "12f955371809c1a3541dad7e49a21b06e32064e852807b2e4f58ead16e9bc3e4"
+    },
+    "stage1-nonqualifying-3hit.json.gz": {
+      "bytes": 1888,
+      "sha256": "651667a4a4e6802f2924fa297b8502504d5e6342642b67f6f296a2e4878a02c7"
+    },
+    "stage1-nonqualifying-3hit.png": {
+      "bytes": 100889,
+      "sha256": "79126262e12a8e3f8b2aef863f8de1071c4e6b2bf5dceb7c782a35016fa4d9ed"
+    },
+    "v3-defense-and-wall-telemetry.json": {
+      "bytes": 8331,
+      "sha256": "2ea4123a928b41a8fa65e13f61e8aeeb3d0a149c38d2b08688d387facb1bf775"
+    }
+  }
+}
