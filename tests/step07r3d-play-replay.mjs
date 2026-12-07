@@ -21,9 +21,9 @@ function ledger(view) {
 // input decoder. No browser storage, wall clock or player account is needed.
 export async function replayCampaign(repo, replay, { openingOnly = false } = {}) {
   const fromRepo = path => import(pathToFileURL(resolve(repo, path)));
-  const { createStageRun } = await fromRepo('src/game/stage-run.js');
+  const { createStageReplay, createStageRun } = await fromRepo('src/game/stage-run.js');
   const { actions } = await fromRepo('tests/stage-replay.js');
-  const sim = createStageRun();
+  const sim = createStageReplay ? createStageReplay(replay.balanceVersion) : createStageRun();
   for (const key of ['fixtureId', 'balanceVersion', 'seed']) {
     assert.equal(sim.replay()[key], replay[key], 'incompatible checkout: ' + key);
   }
@@ -111,9 +111,9 @@ export async function replayCampaign(repo, replay, { openingOnly = false } = {})
 // here, before a different boss result could change the meaning of later inputs.
 export async function replayOpening(repo, replay) {
   const fromRepo = path => import(pathToFileURL(resolve(repo, path)));
-  const { createStageRun } = await fromRepo('src/game/stage-run.js');
+  const { createStageReplay, createStageRun } = await fromRepo('src/game/stage-run.js');
   const { actions } = await fromRepo('tests/stage-replay.js');
-  const sim = createStageRun();
+  const sim = createStageReplay ? createStageReplay(replay.balanceVersion) : createStageRun();
   assert.equal(sim.replay().seed, replay.seed);
   assert.equal(sim.replay().fixtureId, replay.fixtureId);
   const checkpoints = {};

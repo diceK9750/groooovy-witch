@@ -13,6 +13,16 @@ const hitbox = engine.player.hit;
 const rel = (point, center) => ({ x: point.x - center.x, y: point.y - center.y });
 
 function outOfField(entity, margin = entity.radius ?? 0) {
+  // Opt-in moving obstacles use their full extent and retain inbound actors.
+  // All archived stationary actors and ordinary projectiles keep the old rule.
+  if (entity.type === 'obstacle' && entity.route === 'translate' && isRectangle(entity)) {
+    const xPad = margin + entity.width / 2;
+    const yPad = margin + entity.height / 2;
+    return (entity.x < -xPad && entity.vx <= 0) ||
+      (entity.x > width + xPad && entity.vx >= 0) ||
+      (entity.y < hudHeight - yPad && entity.vy <= 0) ||
+      (entity.y > height + yPad && entity.vy >= 0);
+  }
   return entity.x < -margin || entity.x > width + margin || entity.y < hudHeight - margin || entity.y > height + margin;
 }
 
@@ -110,7 +120,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     while (nextSpawn < spawnList.length && spawnList[nextSpawn].tick <= tick) spawn(spawnList[nextSpawn++]);
     for (const actor of [...enemies, ...hostile, ...items]) {
       actor.from = { x: actor.x, y: actor.y };
-      if (actor.kind === 'laser' || actor.type === 'obstacle') continue;
+      if (actor.kind === 'laser' || (actor.type === 'obstacle' && actor.route !== 'translate')) continue;
       actor.x += ('type' in actor ? actor.vx : -rules.item.speed) / hz;
       actor.y += (actor.vy ?? 0) / hz;
     }
@@ -290,7 +300,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     resolveBomb();
     const hit = collision(previous);
     const kills = enemies.filter(enemy => enemy.hp === 0 && !enemy.indestructible);
-    const roadEnd = stage && phase === 'road' && stage.phaseTick === rules.roadTicks;
+    const roadEnd = stage && phase === 'road' && stage.phaseTick === (stage.roadTicks ?? rules.roadTicks);
     const escapes = enemies.filter(enemy => enemy.hp > 0 && (!stage || !enemy.boss) &&
       (roadEnd || tick >= enemy.endTick || outOfField(enemy, 32)));
     const pickups = items.filter(item => tick > item.born && tick - item.born < rules.item.ticks && !outOfField(item) &&

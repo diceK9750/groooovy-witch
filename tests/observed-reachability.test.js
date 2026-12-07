@@ -3,7 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { createPracticeRun, createStageRun } from '../src/game/stage-run.js';
+import { r3eStageRules, stages } from '../data/stages.js';
+import { createCombat } from '../src/game/combat.js';
+import { createPracticeRun, createStageDirector, createStageReplay, createStageRun } from '../src/game/stage-run.js';
 import { createKeyboard } from '../src/input/pc.js';
 import { actions } from './stage-replay.js';
 
@@ -57,7 +59,7 @@ function play(sim, trial, targets) {
 
 test('fresh campaign V1 reaches the high E01 and F1 collects the first F carrier drop', () => {
   const high = '1-high-row-0', carrier = '1-3-0';
-  const { spawns, hits, kills } = play(createStageRun(), evidence.trials[0], [high, carrier]);
+  const { spawns, hits, kills } = play(createStageReplay(r3eStageRules.balanceVersion), evidence.trials[0], [high, carrier]);
   assert.deepEqual(spawns, [[high, 64], [carrier, 103]]);
   assert.deepEqual(hits, [
     [high, 648, 'V1', 5], [high, 650, 'V1', 5], [high, 653, 'V1', 2],
@@ -68,7 +70,11 @@ test('fresh campaign V1 reaches the high E01 and F1 collects the first F carrier
 
 test('stage-two practice can collect all three opening carrier drops in one run', () => {
   const carriers = [0, 1, 2].map(i => '2-opening-carrier-' + i);
-  const { spawns, hits, kills } = play(createPracticeRun(2), evidence.trials[1], carriers);
+  const r3ePractice2 = createCombat(
+    { id: 'practice-2', initial: { levels: { F: 3, R: 3, V: 3 }, ene: 100, rate: r3eStageRules.rate.scale * 16 }, spawns: [] },
+    stages[1].seed, r3eStageRules, createStageDirector(r3eStageRules, 2),
+  );
+  const { spawns, hits, kills } = play(r3ePractice2, evidence.trials[1], carriers);
   assert.deepEqual(spawns, carriers.map((id, i) => [id, [97, 254, 410][i]]));
   assert.deepEqual(hits, carriers.map(id => [id, 36, 'bomb', 10]));
   assert.deepEqual(kills, carriers.map(id => [id, 36]));
@@ -78,7 +84,7 @@ test('eligible campaign F2 reaches and collects all three opening carriers at st
   const trial = evidence.trials[2];
   const prefix = readFileSync(new URL('./evidence/step07r3e/' + trial.prefixFile, import.meta.url));
   assert.equal(createHash('sha256').update(prefix).digest('hex'), trial.prefixSha256);
-  const sim = createStageRun();
+  const sim = createStageReplay(r3eStageRules.balanceVersion);
   let enteredTransfer = false;
   for (const action of actions(JSON.parse(gunzipSync(prefix)))) {
     if (action.type === 'pause' || action.type === 'resume') sim.setPaused(action.type === 'pause', action.reasons);
@@ -96,4 +102,23 @@ test('eligible campaign F2 reaches and collects all three opening carriers at st
   assert.equal(hits.length, 6);
   assert.ok(hits.every(([, , weapon, damage]) => weapon === 'F2' && damage === 5));
   assert.deepEqual(kills, targets.map((id, i) => [id, entry.tick + [96, 106, 137][i]]));
+});
+
+test('R3F default campaign and Stage 2 practice preserve opening reachability and pickups', () => {
+  const run = createStageRun();
+  assert.equal(run.snapshot().balanceVersion, 'step07-fidelity-r3f-1');
+  for (let t = 0; t < 549; t++) run.advance({ motion: { x: 0, y: 1 } });
+  for (let t = 0; t < 111; t++) run.advance({ motion: { x: 0, y: -1 }, attack: 2 });
+  for (let t = 0; t < 71; t++) run.advance({ motion: { x: 0, y: -1 }, attack: 1 });
+  for (let t = 0; t < 90; t++) run.advance({ motion: { x: 1, y: 0 }, attack: 1 });
+  assert.equal(run.snapshot().combat.levels.F, 2);
+  const practice = createPracticeRun(2);
+  for (let t = 0; t < 35; t++) practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 } });
+  practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 }, bomb: true });
+  for (let t = 0; t < 27; t++) practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 } });
+  for (let t = 0; t < 135; t++) practice.advance({ motion: { x: 1, y: 0 } });
+  for (let t = 0; t < 49; t++) practice.advance({ motion: { x: 0, y: 1 } });
+  for (let t = 0; t < 17; t++) practice.advance({ motion: { x: -Math.SQRT1_2, y: Math.SQRT1_2 } });
+  for (let t = 0; t < 13; t++) practice.advance({ motion: { x: 0, y: 1 } });
+  assert.deepEqual(practice.snapshot().combat.levels, { F: 3, R: 3, V: 3 });
 });

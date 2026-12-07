@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { legacyStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { legacyStageRules, r3dStageRules, r3eStageRules, roadTicksFor, stageRules, stageSchedule } from '../data/stages.js';
 import { createClock } from '../src/core/clock.js';
 import { stageHashJson } from '../src/core/determinism.js';
 import { createLedger } from '../src/game/combat-rules.js';
@@ -10,7 +10,7 @@ import { createStrategy } from './stage-strategies.js';
 
 const campaign = readReplays().find(run => run.name === 'plan' && run.reaction === 15);
 test('campaign replay routes each known version explicitly and rejects unknown inputs', () => {
-  for (const rules of [legacyStageRules, stageRules]) {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, stageRules]) {
     assert.equal(createStageReplay(rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
   }
   assert.throws(() => createStageReplay('unknown'), RangeError);
@@ -86,7 +86,7 @@ test('first road warnings start 30 ticks before exact spawn, and all born actors
 });
 
 test('fixed obstacle warning delays precisely twice at distances below 80 and then cancels', () => {
-  const { director, prepare, complete, state, events } = stageHarness();
+  const { director, prepare, complete, state, events } = stageHarness({}, r3eStageRules);
   prepare(9000);
   complete();
   state.score = 200000;
@@ -107,25 +107,26 @@ test('fixed obstacle warning delays precisely twice at distances below 80 and th
 });
 
 test('the production phase director settles exact score and hit boundaries, with death taking precedence', () => {
+  const road = roadTicksFor(stageRules, 0);
   for (const [score, hits, life, defeated, expected] of [
     [199999, 2, 2, true, 'stage-one-clear'], [200000, 2, 2, true, 'transition'],
     [300000, 3, 1, true, 'stage-one-clear'], [300000, 3, 0, true, 'game-over'],
     [300000, 0, 4, false, 'boss-timeout'], [200000, 2, 2, true, 'transition'],
   ]) {
     const { director, state, prepare, complete, clearLog } = stageHarness();
-    prepare(8999);
+    prepare(road - 1);
     complete();
     assert.equal(director.phase, 'road');
-    prepare(9000);
+    prepare(road);
     complete();
     assert.equal(director.phase, 'boss');
     assert.deepEqual(clearLog, ['boss']);
-    prepare(14399);
+    prepare(road + stageRules.bossTicks - 1);
     complete();
     assert.equal(director.phase, 'boss');
     Object.assign(state, { score, hits, life, bossDefeated: defeated });
     if (life === 0) state.result = { reason: 'game-over' }; // Same-tick lethal settlement precedes the director.
-    prepare(14400);
+    prepare(road + stageRules.bossTicks);
     complete();
     assert.equal(state.result?.reason ?? director.phase, expected);
     assert.equal(director.resultState().cleared[0], life > 0 && defeated);
@@ -140,7 +141,7 @@ test('actual unfinished boss hits the configured deadline without a boss reward 
     run.advance(view.stage.phase === 'road' ? strategy(view) : {});
     view = run.snapshot();
   }
-  assert.equal(view.tick, 9100);
+  assert.equal(view.tick, roadTicksFor(stageRules, 0) + 100);
   assert.equal(view.combat.result.reason, 'boss-timeout');
   assert.equal(view.combat.bossScore, 0);
   assert.deepEqual(view.stage.visited, [true, false]);
@@ -148,18 +149,19 @@ test('actual unfinished boss hits the configured deadline without a boss reward 
   assert.deepEqual(run.snapshot(), view);
 });
 
-test('a surviving second boss times out on the same last tick in both rule versions', () => {
-  for (const rules of [legacyStageRules, stageRules]) {
+test('a surviving second boss times out on the same last tick in all four rule versions', () => {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, stageRules]) {
+    const road = roadTicksFor(rules, 1);
     const { director, prepare, complete, state } = stageHarness({}, rules, 2);
-    prepare(rules.roadTicks);
+    prepare(road);
     complete();
-    prepare(rules.roadTicks + 1);
+    prepare(road + 1);
     complete();
     assert.equal(director.snapshot().boss.hp, 1500);
-    prepare(rules.roadTicks + rules.bossTicks - 1);
+    prepare(road + rules.bossTicks - 1);
     complete();
     assert.equal(director.phase, 'boss');
-    prepare(rules.roadTicks + rules.bossTicks);
+    prepare(road + rules.bossTicks);
     complete();
     assert.equal(state.result.reason, 'boss-timeout');
     assert.equal(state.bossScore, 0);

@@ -18,7 +18,7 @@ export function drawHud(snapshot, mode, fallback) {
   const label = tutorial ? '課題 ' + (tutorial.index + 1) + '　' + stage.name
     : '第' + stage.stage + '面　' + (stage.phase === 'boss' && stage.boss
       ? 'BOSS ' + stage.boss.hp + '/' + stage.boss.maxHp + '　P' + stage.boss.phase
-      : stage.phase === 'road' ? Math.max(0, Math.ceil((stageRules.roadTicks - stage.phaseTick) / 60)) + '秒' : stage.name);
+      : stage.phase === 'road' ? Math.max(0, Math.ceil(((stage.roadTicks ?? stageRules.roadTicks) - stage.phaseTick) / 60)) + '秒' : stage.name);
   setText('flight-stage', label);
   setText('flight-hits', '被弾 ' + stats.hits);
   const transferGrade = stage.phase === 'transition' &&

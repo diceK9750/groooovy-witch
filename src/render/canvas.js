@@ -106,11 +106,12 @@ export function createRenderer(canvas, artBank) {
       } else {
         const dx = direction === 'R' ? -1 : direction === 'L' ? 1 : 0;
         const dy = direction === 'T' ? 1 : direction === 'B' ? -1 : 0;
-        const half = (dx ? h : w) / 2;
+        const half = Math.min((dx ? h : w) / 2, 36);
+        const wx = direction === 'R' && x > width ? width : x;
         ctx.beginPath();
-        ctx.moveTo(x + dx * 24, y + dy * 24);
-        ctx.lineTo(x + dy * half, y + dx * half);
-        ctx.lineTo(x - dy * half, y - dx * half);
+        ctx.moveTo(wx + dx * 24, y + dy * 24);
+        ctx.lineTo(wx + dy * half, y + dx * half);
+        ctx.lineTo(wx - dy * half, y - dx * half);
         ctx.closePath();
         ctx.fill();
       }

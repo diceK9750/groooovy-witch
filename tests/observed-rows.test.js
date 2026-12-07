@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { r3dStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { r3dStageRules, r3eStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { createStageReplay } from '../src/game/stage-run.js';
 import { drawOpeningDepth } from '../src/render/opening-depth.js';
 import { updateEnemy } from '../src/game/stage-actors.js';
@@ -19,7 +19,8 @@ test('an independent second row of six straight bees crosses the lower lane befo
   }
   assert.ok(lower[0].due / 60 >= 5.77 && lower[0].due / 60 <= 5.94);
   const retained = a => typeof a.wave === 'number' && ![2,3].includes(a.wave);
-  assert.deepEqual(schedule.filter(retained), stageSchedule(0, r3dStageRules).filter(retained));
+  assert.deepEqual(stageSchedule(0, r3eStageRules).filter(retained), stageSchedule(0, r3dStageRules).filter(retained));
+  assert.equal(schedule.filter(a => a.wave === 'lower-row').length, 6);
   assert.ok(lower.at(-1).due < schedule.find(a => a.wave === 'middle-row').due);
 });
 
@@ -85,7 +86,7 @@ test('the third encounter crosses as eight straight bees at the measured mid hei
 });
 
 test('distant upper-row artwork grows before the first real enemy can be hit', () => {
-  for (const rules of [stageRules, r3dStageRules]) {
+  for (const rules of [stageRules, r3eStageRules, r3dStageRules]) {
     const game = createStageReplay(rules.balanceVersion);
     const lead = new Map();
     for (let t = 1; t <= 225; t++) {

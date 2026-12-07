@@ -1,4 +1,5 @@
 import { combat } from './combat.js';
+import { buildR3fSchedule, r3fRoadTicks } from './stages-reconstruction.js';
 
 const enemy = (name, stages, base, ene, hp, diameter, speed, route, attack = 'none') =>
   ({ name, stages, base, ene, hp, diameter, speed, route, attack });
@@ -115,7 +116,7 @@ export const r3dStageRules = {
   observedOpeningFormation: true,
 };
 
-export const stageRules = {
+export const r3eStageRules = {
   ...r3dStageRules,
   balanceVersion: 'step07-fidelity-r3e-1',
   openingCarriers: { firstTick: 36, speed: 448, lanes: [[97,'F'], [254,'R'], [410,'V']] },
@@ -133,6 +134,13 @@ export const stageRules = {
   ],
 };
 
+export const stageRules = {
+  ...r3eStageRules,
+  balanceVersion: 'step07-fidelity-r3f-1',
+  roadTicksByStage: r3fRoadTicks,
+  r3fReconstruction: true,
+};
+
 const hundredths = value => {
   if (!/^\d+(?:\.\d{1,2})?$/.test(value)) throw new Error('Invalid decimal time: ' + value);
   const [whole, fraction = ''] = value.split('.');
@@ -140,60 +148,77 @@ const hundredths = value => {
 };
 export const spawnTick = (start, interval, index) => Math.floor(((hundredths(start) + index * hundredths(interval)) * 60 + 50) / 100);
 
-export function stageSchedule(index, rules = stageRules) {
-  const stage = stages[index];
-  let actors = stage.waves.flatMap(wave => {
-    const config = enemies[wave.kind];
-    if (!config?.stages.includes(String(index + 1)) || Boolean(wave.drop) !== (wave.kind === 'E03')) {
-      throw new Error('Invalid stage wave: ' + wave.number);
-    }
-    return Array.from({ length: wave.count }, (_, j) => {
-      const w = wave.number;
-      const fixed = config.route === 'fixed';
-      const vertical = ['dive', 'verticalEntry', 'verticalCharge'].includes(config.route);
-      const direction = fixed ? 'fixed' : vertical ? (j % 2 && config.route !== 'dive' ? 'B' : 'T')
-        : ['reverse', 'pursuit', 'laserStop'].includes(config.route) ? 'L' : 'R';
-      const x = fixed ? 620 + ((w + j) % 3) * 90 : vertical ? 120 + ((w * 5 + j * 3) % 9) * 85 : direction === 'L' ? 0 : 960;
-      const y = vertical ? (direction === 'T' ? 56 : 540) : 96 + ((w * 3 + j * 2) % 8) * 50;
-      const due = spawnTick(wave.start, wave.interval, j);
-      // Screen-space fit for the first foreground row only (N01/N02, STEP07R3D_SOURCE_MATRIX).
-      const opening = rules.observedOpeningFormation && index === 0 && w === 1;
-      return { scheduledId: (index + 1) + '-' + w + '-' + j, wave: w, index: j, kind: wave.kind,
-        direction, x, y, due, drop: wave.drop, warningTicks: fixed ? rules.warning.fixed : rules.warning.edge,
-        ...config, radius: config.diameter / 2,
-        ...(opening && { y: 144, due: 222 + j * 10, speed: 448 }) };
-    });
-  });
-  if (index === 0 && rules.observedRows) {
-    const observed = rules.observedRows.flatMap(row => {
-      const template = actors.find(a => a.wave === row.template);
-      return Array.from({ length: row.count }, (_, index) => ({
-        ...template, wave: row.wave, index, scheduledId: '1-' + row.wave + '-' + index,
-        due: row.firstTick + index * row.spacingTicks, y: row.y, speed: row.speed,
-        ...(row.sine && { sine: row.sine }),
-      }));
-    });
-    const replaced = new Set(rules.observedRows.map(row => row.wave));
-    actors = actors.filter(actor => !replaced.has(actor.wave)).concat(observed);
+// Optional per-stage clock for independently designed future stages.
+export function roadTicksFor(rules, index) {
+  if (rules.roadTicksByStage === undefined) return rules.roadTicks;
+  const limits = rules.roadTicksByStage;
+  if (!Array.isArray(limits) || limits.length !== stages.length ||
+      limits.some(n => !Number.isSafeInteger(n) || n <= 0) ||
+      !Number.isInteger(index) || index < 0 || index >= limits.length) {
+    throw new RangeError('Invalid per-stage road clock');
   }
-  if (index === 1) {
-    if (rules.openingCarriers) {
-      const template = actors.find(actor => actor.kind === 'E03');
-      const { firstTick, speed, lanes } = rules.openingCarriers;
-      for (const [index, [y, drop]] of lanes.entries()) {
-        actors.push({ ...template, wave: 'opening-carriers', scheduledId: '2-opening-carrier-' + index,
-          index, due: firstTick, speed, y, drop });
+  return limits[index];
+}
+
+export function stageSchedule(index, rules = stageRules) {
+  let actors;
+  if (rules.r3fReconstruction) {
+    actors = buildR3fSchedule(index, rules);
+  } else {
+    const stage = stages[index];
+    actors = stage.waves.flatMap(wave => {
+      const config = enemies[wave.kind];
+      if (!config?.stages.includes(String(index + 1)) || Boolean(wave.drop) !== (wave.kind === 'E03')) {
+        throw new Error('Invalid stage wave: ' + wave.number);
       }
-    }
-    rules.obstacle.placements.forEach(([seconds, y], index) => {
-      const { kind, name, width, height, x } = rules.obstacle;
-      actors.push({ scheduledId: '2-O01-' + index, kind, name, direction: 'fixed', x, y, width, height,
-        type: 'obstacle', due: seconds * 60, warningTicks: rules.warning.fixed });
+      return Array.from({ length: wave.count }, (_, j) => {
+        const w = wave.number;
+        const fixed = config.route === 'fixed';
+        const vertical = ['dive', 'verticalEntry', 'verticalCharge'].includes(config.route);
+        const direction = fixed ? 'fixed' : vertical ? (j % 2 && config.route !== 'dive' ? 'B' : 'T')
+          : ['reverse', 'pursuit', 'laserStop'].includes(config.route) ? 'L' : 'R';
+        const x = fixed ? 620 + ((w + j) % 3) * 90 : vertical ? 120 + ((w * 5 + j * 3) % 9) * 85 : direction === 'L' ? 0 : 960;
+        const y = vertical ? (direction === 'T' ? 56 : 540) : 96 + ((w * 3 + j * 2) % 8) * 50;
+        const due = spawnTick(wave.start, wave.interval, j);
+        // Screen-space fit for the first foreground row only (N01/N02, STEP07R3D_SOURCE_MATRIX).
+        const opening = rules.observedOpeningFormation && index === 0 && w === 1;
+        return { scheduledId: (index + 1) + '-' + w + '-' + j, wave: w, index: j, kind: wave.kind,
+          direction, x, y, due, drop: wave.drop, warningTicks: fixed ? rules.warning.fixed : rules.warning.edge,
+          ...config, radius: config.diameter / 2,
+          ...(opening && { y: 144, due: 222 + j * 10, speed: 448 }) };
+      });
     });
+    if (index === 0 && rules.observedRows) {
+      const observed = rules.observedRows.flatMap(row => {
+        const template = actors.find(a => a.wave === row.template);
+        return Array.from({ length: row.count }, (_, index) => ({
+          ...template, wave: row.wave, index, scheduledId: '1-' + row.wave + '-' + index,
+          due: row.firstTick + index * row.spacingTicks, y: row.y, speed: row.speed,
+          ...(row.sine && { sine: row.sine }),
+        }));
+      });
+      const replaced = new Set(rules.observedRows.map(row => row.wave));
+      actors = actors.filter(actor => !replaced.has(actor.wave)).concat(observed);
+    }
+    if (index === 1) {
+      if (rules.openingCarriers) {
+        const template = actors.find(actor => actor.kind === 'E03');
+        const { firstTick, speed, lanes } = rules.openingCarriers;
+        for (const [index, [y, drop]] of lanes.entries()) {
+          actors.push({ ...template, wave: 'opening-carriers', scheduledId: '2-opening-carrier-' + index,
+            index, due: firstTick, speed, y, drop });
+        }
+      }
+      rules.obstacle.placements.forEach(([seconds, y], index) => {
+        const { kind, name, width, height, x } = rules.obstacle;
+        actors.push({ scheduledId: '2-O01-' + index, kind, name, direction: 'fixed', x, y, width, height,
+          type: 'obstacle', due: seconds * 60, warningTicks: rules.warning.fixed });
+      });
+    }
   }
   const ids = new Set();
   for (const actor of actors) {
-    if (ids.has(actor.scheduledId) || actor.due <= actor.warningTicks || actor.due > rules.roadTicks) {
+    if (ids.has(actor.scheduledId) || actor.due <= actor.warningTicks || actor.due > roadTicksFor(rules, index)) {
       throw new Error('Invalid scheduled actor: ' + actor.scheduledId);
     }
     ids.add(actor.scheduledId);
