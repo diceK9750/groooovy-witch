@@ -65,3 +65,6 @@ AGY-GW-07R3FはGrok Botを介さずAntigravity CLIで直接実行。旧経路は
 
 ## 最新進捗（v1.2.32／D028）
 Antigravity R3F候補は両面道中92.35/85.25秒・移動壁・通常速度全クリア2走を実装し、Chat独立55入力再生と追加遮弾対照9試験に合格。原作の厳密値・一部観測根拠と入力証拠、統合候補の検証が残るためPARTIAL、mainのゲームコードは未統合。[独立監査](https://github.com/diceK9750/groooovy-witch/blob/845769ca8a09f512d70eb70783fe2567abc813d6/docs/STEP07R3F_AGY_CHAT_AUDIT.md)／[次の限定QA依頼](docs/requests/AGY-GW-07R3F-QA_REQUEST.txt)。旧依頼の再実行なし。Antigravityへの開始指示のみユーザー経由、GitHub直接結果回収、添付不要。人の検収はAI監査後。Step08以降・公開・追加課金禁止。
+
+## 最新進捗（v1.2.33／D029）
+R3F限定QAは独立監査合格。戦闘step07-fidelity-r3f-1（両面92.35/85.25秒・移動壁）を限定技術採用、旧3戦闘版保全。累積57入力独立再生一致、根拠参照176/176、追加遮弾9試験含むWindows184試験報告。原作未確認・端末・主観が残るためPARTIAL。ユーザー検収はAI監査後。 [QA独立監査](docs/STEP07R3F_AGY_QA_CHAT_AUDIT.md) ／ [残る戦闘差の限定依頼](docs/requests/AGY-GW-07R3F-COMBAT_REQUEST.txt)。旧依頼は再実行しない。Antigravityへの開始指示のみユーザー経由、結果の手動添付不要。Step08以降・外部公開・追加課金禁止。
