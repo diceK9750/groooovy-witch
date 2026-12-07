@@ -40,3 +40,6 @@ CODEX-GW-07R3Fの停止結果を保全し、担当はAntigravity CLIへ変更。
 
 ## 最新実行ゲート（v1.2.32／D028）
 以前の実行依頼記載より優先する。AGY-GW-07R3F v1.2.31は結果取得済み、同一依頼は再実行しない。現在の唯一の実行依頼は docs/requests/AGY-GW-07R3F-QA_REQUEST.txt。AGY候補の限定QA補完・追加試験・統合候補整理を専用feature/step-07r3f-agy-qaで実施。[監査正本](https://github.com/diceK9750/groooovy-witch/blob/845769ca8a09f512d70eb70783fe2567abc813d6/docs/STEP07R3F_AGY_CHAT_AUDIT.md)を参照。ユーザー経由の開始指示のみ、Grok Bot/AI Relay・追加ランチャーなし。結果はPrivate GitHubと実Downloadsに保存、ユーザーに添付や手入力を求めない。原作再現性PARTIAL、ユーザー検収保留、Chat独立監査前mainコード統合なし。旧3版・AGY結果ref・全旧証拠保全、J:\AI\Temp配下、重要な新仕様変更は事前確認。Step08以降・外部公開/配布・追加課金・ホストCI・権限変更禁止。結果確認先：[ゲーム制作]STG2。
+
+## 最新実行ゲート（v1.2.33／D029）
+AGY-GW-07R3FおよびQAは監査済み、再実行しない。R3Fの限定技術採用、原作再現性PARTIAL、ユーザー検収保留。現在の唯一の実行依頼は docs/requests/AGY-GW-07R3F-COMBAT_REQUEST.txt。D024の根拠ある定性的戦闘差（V3吸引、距離依存通常弾速、RATE別通常弾上限）の単独対照・限定候補化・全回帰のみ。原作未確定の適用範囲等の重要変更は生成前確認。旧4版・57入力・固定ref・証拠・独自素材を保全。専用feature/step-07r3f-agy-combat、J:\AI\Temp配下。ユーザー経由の開始指示のみ、GitHub直接回収、添付・Grok Bot/AI Relay/追加ランチャー・重複実行・main無断統合・Step08以降・外部公開/配布・追加課金・ホストCI禁止。結果確認先：[ゲーム制作]STG2。
