@@ -112,3 +112,6 @@ D024の原作ゲーム性・観測根拠重視の目的を維持。D025の独自
 
 ## D027 Antigravity CLIとの直接連携・結果確認先の指定（ユーザー指示、2026-12-06 JST）
 同期v1.2.31／AGY-GW-07R3F。Grok Botを経由せず、Chatの単体起動ファイルでWindows上の既存agyを直接起動し、Private GitHubのゲーム正本から依頼を取得・結果を登録する。v1.2.30のAI Relay経由の起動依頼は失効、再実行なし。開始・終了・停止画面に結果確認先「[ゲーム制作]STG2」 https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589 を明示する。D024/D026の目的・許可範囲は不変。旧成果保全、重複実行防止、追加課金・インストール・公開・Step08以降・権限変更禁止。
+
+## D028 R3F独立監査・限定QA実行判断（D024/D026/D027範囲、2026-12-08 JST）
+同期v1.2.32、AGY-GW-07R3F-QA。Antigravity候補c3d0a3bd68e2c3f385d54c63c941bacfd5e566b4の新規証拠12件取得、11SHA256/サイズ・117行・旧3版45固定得点・55入力独立再生一致。両面道中5541/5115tick、移動壁4/6、通常速度2走の全クリアを確認。追加遮弾対照試験9件合格。実装成果は採用候補だが、根拠24参照の追跡性・文書差異・不足する新規入力証拠・ネイティブ追加試験と分岐統合の確認が残るためPARTIAL、mainへのゲームコード統合保留。[独立監査](https://github.com/diceK9750/groooovy-witch/blob/845769ca8a09f512d70eb70783fe2567abc813d6/docs/STEP07R3F_AGY_CHAT_AUDIT.md)。新規設計承認ではなく既承認内のQA判断。正式依頼 docs/requests/AGY-GW-07R3F-QA_REQUEST.txt。過去のAGY依頼を再実行せず、ユーザー経由の開始指示・Private GitHubへの直接結果回収。Grok Bot/AI Relay・ファイル添付要求・重複実行・Step08以降・公開・追加課金・ホストCI禁止。ユーザー検収はAI監査後。
