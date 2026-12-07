@@ -1,0 +1,86 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-QA
+関連依頼ID：AGY-GW-07R3F v1.2.31
+同期版：v1.2.32
+送信元→先：Antigravity→ChatGPT Chat
+対象Step：07R3F 既存候補の監査指摘補完・統合可否検証
+Chat：55入力独立再生・SHA256 11件・117行・追加遮弾9試験合格、原作根拠と証拠欠落を特定
+Antigravity：統合候補 feature/step-07r3f-agy-qa 構築、184/184試験（追加9試験含む）、79件根拠追跡表・文書補遺、Practice 2・3被弾入力採取と3ランタイム一致・ハッシュ差解明を完了
+状態：PARTIAL（QA補完ゲート通過、原作未確認内部値・一部未確認暫定波・物理端末・主観・人の検収およびChat独立監査待ち／main統合保留）
+成果版：SPEC v1.2、戦闘 step07-fidelity-r3f-1（step04-stages-3 / step07-fidelity-r3d-1 / step07-fidelity-r3e-1 の4版共存・保全）、素材 step07-visual-1、UI step07-ui-1
+検証：Windows Node 184/184 PASS・品質 117/27/76・4版リプレイ全合格・11/11 SHA256一致再利用・Practice 2 (53a2d701) & 第1面3被弾 (38ca80bf) Node/Chrome/Edge 一致
+最先行AI：Antigravity
+次担当：ChatGPT Chat（QA結果・証拠・統合候補の独立監査、main統合・次工程判断）
+結果確認先：ChatGPT「[ゲーム制作]STG2」（https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589）の「最新結果を取得・監査する」ボタン
+
+【RESULT】PARTIAL
+Private リポジトリ diceK9750/groooovy-witch、専用統合候補ブランチ feature/step-07r3f-agy-qa。
+docs/requests/AGY-GW-07R3F-QA_REQUEST.txt（v1.2.32 / D028）および監査正本 docs/STEP07R3F_AGY_CHAT_AUDIT.md に従い、既存成果（2aa538c515d07a34c4664030a13cb29f4e9a4c11）の製品コード無変更のまま QA 補完と統合可否検証を実施した。
+
+【ブランチ・コミット・保全（自己参照なし）】
+- 開始基準 main HEAD (START_HEAD)：fe9c66b924d365993b781b698fb42219b69ab869
+- 参照 AGY 候補 HEAD：c3d0a3bd68e2c3f385d54c63c941bacfd5e566b4（CODE_SHA: 2aa538c515d07a34c4664030a13cb29f4e9a4c11）
+- 参照 Chat 監査 handoff HEAD：845769ca8a09f512d70eb70783fe2567abc813d6（追加対照試験: 8c8cdbb26534e81206710bea10345fe8139da906）
+- 共通祖先：c16acb777219308fccaa909803cb775f318a9e7d／汎用基盤：b3d3fbb6dad9a3acdb1b91676bb54d5bc4db21b1
+- 統合マージコミット (MERGE_HEAD)：c29640816891874db98304f8d286b05c41cb05b6（main + 845769ca を --no-ff 統合、競合 0 件、製品コード差分 0 バイト）
+- QA 補遺・証拠登録コミット (EVIDENCE_SHA)：2a1d8cbecfb93fda5f47892a8f83475ccf70d095
+- 最終成果コミット (FINAL_SHA)：本 RESULT ファイルを追加した次コミットであり、Private push 後の GitHub API 読み戻しおよび Windows 実 Downloads 控えの追記で確定・照合する。
+- 保全確認：main、feature/step-07r3f-agy、handoff/step-07r3f-agy-audit-v1.2.32、旧3戦闘版、SPEC 117行、既存27素材、旧証拠 tests/evidence/step07r3f-agy/、元文書（AGY-GW-07R3F_RESULT.txt / STEP07R3F_AGY_RECONSTRUCTION.md / STEP07R3F_AGY_VERIFICATION.md）、前回一時領域および J:\Codex\groooovy-witch はすべて無変更のまま保全した。
+
+【実行環境・ガバナンス】
+- Windows 11 / Node v26.14.0 / npm 11.21.3 / git 2.56.1.windows.1 / Google Chrome Chrome/158.0.8127.108 / Microsoft Edge Edg/158.0.4370.61
+- 隔離作業領域：J:\AI\Temp\GROOOOVY-WITCH-20261204\AGY-GW-07R3F-QA_20261208_061107\（Work / Tests / Relay）
+- 禁止事項遵守：製品コード変更 0、Step 08 以降未着手、main 無断統合・外部公開・PR・Release/tag・追加課金・新規インストール・OS/グローバル設定変更・Grok Bot / AI Relay・追加ランチャー・GitHub Actions 起動（[skip ci] 指定、0 回）なし。
+
+【実施・検証サマリー（実測／再利用／未実施の明確分離）】
+1. 根拠追跡表・117項目保全（実測）：
+   - Stage 2 観測 CSV（tests/evidence/step07r3e/stage2-events.csv）に S2-xx 列がないため直接解決不能だった 24 件（計 31 件の stage2-events.csv 参照）を含め、全 79 イベントについて実在 CSV 行番号・source・動画秒・相対秒・測定ファイルを対応付けた tests/evidence/step07r3f-agy-qa/event-traceability-79.csv (.json) を作成・検証した。
+   - 79 件内訳（第1面 45 / 第2面 34、全 actor 第1面 164・壁4 / 第2面 90・壁6）：observed 11 / observed-approx 12 / provisional 56。追跡性区分は direct-observed-row 11 / direct-observed-row-approx 12 / window-observed-provisional 37 / unconfirmed-provisional-only 19（観測根拠のない暫定運搬敵・中央壁随伴波は NONE として明記し捏造なし）。
+   - source-delta-117-r3f.csv の先頭 9 列・117 行が source-delta-117.csv と完全一致することを確認。
+2. 監査補遺・正誤表（実測）：
+   - docs/STEP07R3F_AGY_QA_VERIFICATION.md にて、壁枚数（3/5 誤 -> 実コード 4/6）、中央壁 ID（S2-26-wall 誤 -> 実コード S2-18-wall / 2-S2-18-wall）、第1面最初の E03 時刻（0.60/1.12s 混同 -> 第1面 S1-09 680t=11.33s, 第2面 S2-02 36t=0.60s）、S2-02 方向表現差（catalog 未定義 -> schedule 出力 R、E11/E15 T/B 交互）、中央壁集計窓定義（3540..3950 窓の mixed と X 重複時 upper の違い）、GitHub 相対リンク（37件検証済み・file:// リンク 0）を訂正・記録した。
+3. Windows ネイティブ Node 全試験・遮蔽範囲確認（実測）：
+   - npm test：184 / 184 PASS (fail 0, skip 0)（既存 175 + tests/agy-wall-positive-control.test.js 9）。
+   - node --test tests/agy-wall-positive-control.test.js：9 / 9 PASS（150t 移動壁 vx=-6 対照：壁なし F1/F2/F3=72/50/175, R1/R2/R3=60/48/104, V1/V2/V3=45/60/54、移動壁あり全 0）。
+   - 旧 50t vx=0 試験（step07r3f-reconstruction.test.js）の欠陥再現：壁なしで 8/9 武器が与ダメージ 0（F3 のみ 50）であることを正誤・数値ファイル（positive-control-metrics.json）に隠さず記録。
+   - 現行コードの遮蔽範囲区別：通常 9 武器は移動壁で遮蔽される一方、V3 特殊パルス（壁越し 18 ダメージ）・ボム（壁背後 500->430）・敵通常弾（壁越し被弾 1）は障害物遮蔽対象外（原作仕様未確認のため暫定）。
+   - check-quality.js：specRows 117 / assetFiles 27 / syntaxFiles 76。stage-replay.js 4版・step07r3e-input-digests.mjs・step07r3e-play-replay.mjs 全合格。
+4. 不足実入力証拠の採取・3ランタイム一致・壁/武器集計（実測）：
+   - 前回一次領域に .json.gz が未保存であることを自動検出し、対象 2 試験のみ実行。
+   - Stage 2 Practice 1倍速クリア（Chrome）：tick 6637, SCORE 588964, 被弾 0, maxRate 32.00 (192000), 撃破 31, ボム 1, eventCount 1437, hash 53a2d701, safetyResumes 0。practice2-chrome-plan.json.gz (1223 B) と practice2-chrome-result.png を保存（目視確認済み）。本編および旧3版記録非破壊（recordsUnchanged: true）、Node == Chrome == Edge 完全一致。
+   - 第1面 20万点以上・3被弾未進出：tick 6714, SCORE 202085, 被弾 3, life 1, maxRate 164061, 撃破 33, ボム 1, eventCount 1686, reason stage-one-clear, hash 38ca80bf。stage1-nonqualifying-3hit.json.gz (1486 B) と nonqualifying-hash-diff.json を保存。stageTwo=false・旧3版記録無傷、Node == Chrome == Edge 完全一致。
+   - ハッシュ差（fef0b64f vs 38ca80bf）解明：Node シードの未正規化斜め入力 {±1, ±1} と UI キーボードの unit() 正規化入力 {±0.7071...} の差が 6,714t 中 1,923t（初回 tick 121）で発生。movePlayer() が内部で unit() を適用するため座標・得点等の物理/台帳乖離は 0 tick だが、combat.js が正規化前 raw 入力を rollingHash に含めるためハッシュのみが分かれることを実証（Node に unit() 適用で 38ca80bf に全 tick 一致）。
+   - 壁 X 重複集計・実プレイ武器使用（wall-overlap-and-weapons.json）：自機当たり半軸 {rx:10, ry:6} 基準で第2面中央壁 2-S2-18-wall は Chrome 385t / Edge 370t / Practice2 383t すべて上側通過（帯内 0・壁被弾 0）、第1面 Chrome の帯内 94t はすべてボム無敵中（無防備帯内 0）。実プレイ通常速度 2 走および 3 被弾走とも発射武器は 7 種（V1/V2 は未発射 0）であり、9 武器対照試験合格と区別して記録。
+5. 既認証証拠の再利用（SHA-256 照合のみ・再走行省略）：
+   - 製品コード変更 0 のため、55 入力独立一致・24 モードブラウザ回帰・通常速度本編 2 走を再利用し、tests/evidence/step07r3f-agy/ 内 11 ファイルの SHA-256 を 11/11 一致検証した。
+6. 未実施・未確定（PARTIAL 理由）：
+   - 原作固有内部式（自機判定形状・RATE減算追従・10万点武器Lv低下・余剰ENE変換・後半敵HP/弾威力・V3パルス/ボム/敵弾の壁遮蔽仕様）、19 件の未確認暫定波、物理スマホ/パッド実機検証、主観音質/手触り・ユーザー最終検収は未確定のため、main コード統合を保留し PARTIAL で停止する。
+
+【主要新規成果物】
+- 監査補遺：docs/STEP07R3F_AGY_QA_VERIFICATION.md
+- QA マニフェスト：tests/evidence/step07r3f-agy-qa/verification.json
+- 79イベント追跡表：tests/evidence/step07r3f-agy-qa/event-traceability-79.csv / event-traceability-79.json
+- 対照試験・遮蔽範囲・旧11件照合：tests/evidence/step07r3f-agy-qa/positive-control-metrics.json
+- Practice 2 入力・画面：tests/evidence/step07r3f-agy-qa/practice2-chrome-plan.json.gz / practice2-chrome-result.png
+- 第1面 3被弾入力・ハッシュ差：tests/evidence/step07r3f-agy-qa/stage1-nonqualifying-3hit.json.gz / nonqualifying-hash-diff.json
+- 壁 X 重複・武器集計：tests/evidence/step07r3f-agy-qa/wall-overlap-and-weapons.json
+
+【次工程・確認案内】
+次担当は ChatGPT Chat です。Private リポジトリの feature/step-07r3f-agy-qa ブランチから RESULT・補遺・証拠を直接取得し、独立監査と main 統合可否を判断してください。結果確認先は「[ゲーム制作]STG2」（https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589）です。ユーザーへのファイル添付・手入力は不要です。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-QA
+関連依頼ID：AGY-GW-07R3F v1.2.31
+同期版：v1.2.32
+送信元→先：Antigravity→ChatGPT Chat
+対象Step：07R3F 既存候補の監査指摘補完・統合可否検証
+Chat：55入力独立再生・SHA256 11件・117行・追加遮弾9試験合格、原作根拠と証拠欠落を特定
+Antigravity：統合候補 feature/step-07r3f-agy-qa 構築、184/184試験（追加9試験含む）、79件根拠追跡表・文書補遺、Practice 2・3被弾入力採取と3ランタイム一致・ハッシュ差解明を完了
+状態：PARTIAL（QA補完ゲート通過、原作未確認内部値・一部未確認暫定波・物理端末・主観・人の検収およびChat独立監査待ち／main統合保留）
+成果版：SPEC v1.2、戦闘 step07-fidelity-r3f-1（step04-stages-3 / step07-fidelity-r3d-1 / step07-fidelity-r3e-1 の4版共存・保全）、素材 step07-visual-1、UI step07-ui-1
+検証：Windows Node 184/184 PASS・品質 117/27/76・4版リプレイ全合格・11/11 SHA256一致再利用・Practice 2 (53a2d701) & 第1面3被弾 (38ca80bf) Node/Chrome/Edge 一致
+最先行AI：Antigravity
+次担当：ChatGPT Chat（QA結果・証拠・統合候補の独立監査、main統合・次工程判断）
+結果確認先：ChatGPT「[ゲーム制作]STG2」（https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589）の「最新結果を取得・監査する」ボタン
