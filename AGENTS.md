@@ -37,3 +37,6 @@ CODEX-GW-07R3Fの停止結果を保全し、担当はAntigravity CLIへ変更。
 
 ## 最新実行経路（v1.2.31／D027）
 上記v1.2.30のGrok Bot/AI Relay経由の記述に優先する。現在の唯一の実行依頼は docs/requests/AGY-GW-07R3F_REQUEST.txt v1.2.31。Antigravity CLIを直接起動し、結果はPrivate GitHubとWindows Downloadsへ登録。旧依頼を再実行しない。終了・停止画面には「[ゲーム制作]STG2」https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589 を明示。D024/D026と禁止事項は不変。
+
+## 最新実行ゲート（v1.2.32／D028）
+以前の実行依頼記載より優先する。AGY-GW-07R3F v1.2.31は結果取得済み、同一依頼は再実行しない。現在の唯一の実行依頼は docs/requests/AGY-GW-07R3F-QA_REQUEST.txt。AGY候補の限定QA補完・追加試験・統合候補整理を専用feature/step-07r3f-agy-qaで実施。[監査正本](https://github.com/diceK9750/groooovy-witch/blob/845769ca8a09f512d70eb70783fe2567abc813d6/docs/STEP07R3F_AGY_CHAT_AUDIT.md)を参照。ユーザー経由の開始指示のみ、Grok Bot/AI Relay・追加ランチャーなし。結果はPrivate GitHubと実Downloadsに保存、ユーザーに添付や手入力を求めない。原作再現性PARTIAL、ユーザー検収保留、Chat独立監査前mainコード統合なし。旧3版・AGY結果ref・全旧証拠保全、J:\AI\Temp配下、重要な新仕様変更は事前確認。Step08以降・外部公開/配布・追加課金・ホストCI・権限変更禁止。結果確認先：[ゲーム制作]STG2。
