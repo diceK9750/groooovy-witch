@@ -62,3 +62,6 @@ R3Fの担当をAntigravity CLIに変更。D024の原作ゲーム性重視を維�
 
 ## 実行経路更新（v1.2.31）
 AGY-GW-07R3FはGrok Botを介さずAntigravity CLIで直接実行。旧経路は失効。結果確認先：[ゲーム制作]STG2（https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589）。
+
+## 最新進捗（v1.2.32／D028）
+Antigravity R3F候補は両面道中92.35/85.25秒・移動壁・通常速度全クリア2走を実装し、Chat独立55入力再生と追加遮弾対照9試験に合格。原作の厳密値・一部観測根拠と入力証拠、統合候補の検証が残るためPARTIAL、mainのゲームコードは未統合。[独立監査](https://github.com/diceK9750/groooovy-witch/blob/845769ca8a09f512d70eb70783fe2567abc813d6/docs/STEP07R3F_AGY_CHAT_AUDIT.md)／[次の限定QA依頼](docs/requests/AGY-GW-07R3F-QA_REQUEST.txt)。旧依頼の再実行なし。Antigravityへの開始指示のみユーザー経由、GitHub直接結果回収、添付不要。人の検収はAI監査後。Step08以降・公開・追加課金禁止。
