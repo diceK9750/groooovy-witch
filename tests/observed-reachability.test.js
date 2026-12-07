@@ -3,9 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { r3eStageRules, stages } from '../data/stages.js';
+import { r3eStageRules, r3fStageRules, stages } from '../data/stages.js';
 import { createCombat } from '../src/game/combat.js';
-import { createPracticeRun, createStageDirector, createStageReplay, createStageRun } from '../src/game/stage-run.js';
+import { createPracticeReplay, createPracticeRun, createStageDirector, createStageReplay, createStageRun } from '../src/game/stage-run.js';
 import { createKeyboard } from '../src/input/pc.js';
 import { actions } from './stage-replay.js';
 
@@ -105,20 +105,23 @@ test('eligible campaign F2 reaches and collects all three opening carriers at st
 });
 
 test('R3F default campaign and Stage 2 practice preserve opening reachability and pickups', () => {
-  const run = createStageRun();
-  assert.equal(run.snapshot().balanceVersion, 'step07-fidelity-r3f-1');
-  for (let t = 0; t < 549; t++) run.advance({ motion: { x: 0, y: 1 } });
-  for (let t = 0; t < 111; t++) run.advance({ motion: { x: 0, y: -1 }, attack: 2 });
-  for (let t = 0; t < 71; t++) run.advance({ motion: { x: 0, y: -1 }, attack: 1 });
-  for (let t = 0; t < 90; t++) run.advance({ motion: { x: 1, y: 0 }, attack: 1 });
-  assert.equal(run.snapshot().combat.levels.F, 2);
-  const practice = createPracticeRun(2);
-  for (let t = 0; t < 35; t++) practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 } });
-  practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 }, bomb: true });
-  for (let t = 0; t < 27; t++) practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 } });
-  for (let t = 0; t < 135; t++) practice.advance({ motion: { x: 1, y: 0 } });
-  for (let t = 0; t < 49; t++) practice.advance({ motion: { x: 0, y: 1 } });
-  for (let t = 0; t < 17; t++) practice.advance({ motion: { x: -Math.SQRT1_2, y: Math.SQRT1_2 } });
-  for (let t = 0; t < 13; t++) practice.advance({ motion: { x: 0, y: 1 } });
-  assert.deepEqual(practice.snapshot().combat.levels, { F: 3, R: 3, V: 3 });
+  for (const [campaign, practice, expectedVersion] of [
+    [createStageReplay(r3fStageRules.balanceVersion), createPracticeReplay(2, r3fStageRules.balanceVersion), 'step07-fidelity-r3f-1'],
+    [createStageRun(), createPracticeRun(2), 'step07-fidelity-r3f-combat-1'],
+  ]) {
+    assert.equal(campaign.snapshot().balanceVersion, expectedVersion);
+    for (let t = 0; t < 549; t++) campaign.advance({ motion: { x: 0, y: 1 } });
+    for (let t = 0; t < 111; t++) campaign.advance({ motion: { x: 0, y: -1 }, attack: 2 });
+    for (let t = 0; t < 71; t++) campaign.advance({ motion: { x: 0, y: -1 }, attack: 1 });
+    for (let t = 0; t < 90; t++) campaign.advance({ motion: { x: 1, y: 0 }, attack: 1 });
+    assert.equal(campaign.snapshot().combat.levels.F, 2);
+    for (let t = 0; t < 35; t++) practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 } });
+    practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 }, bomb: true });
+    for (let t = 0; t < 27; t++) practice.advance({ motion: { x: Math.SQRT1_2, y: -Math.SQRT1_2 } });
+    for (let t = 0; t < 135; t++) practice.advance({ motion: { x: 1, y: 0 } });
+    for (let t = 0; t < 49; t++) practice.advance({ motion: { x: 0, y: 1 } });
+    for (let t = 0; t < 17; t++) practice.advance({ motion: { x: -Math.SQRT1_2, y: Math.SQRT1_2 } });
+    for (let t = 0; t < 13; t++) practice.advance({ motion: { x: 0, y: 1 } });
+    assert.deepEqual(practice.snapshot().combat.levels, { F: 3, R: 3, V: 3 });
+  }
 });

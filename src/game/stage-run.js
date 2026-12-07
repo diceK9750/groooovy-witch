@@ -1,4 +1,4 @@
-import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
+import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
 import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
@@ -149,6 +149,7 @@ export function createStageReplay(version) {
   if (version === legacyStageRules.balanceVersion) return createStageSimulation(legacyStageRules);
   if (version === r3dStageRules.balanceVersion) return createStageSimulation(r3dStageRules);
   if (version === r3eStageRules.balanceVersion) return createStageSimulation(r3eStageRules);
+  if (version === r3fStageRules.balanceVersion) return createStageSimulation(r3fStageRules);
   if (version === stageRules.balanceVersion) return createStageRun();
   throw new RangeError('Unsupported campaign replay version: ' + version);
 }
@@ -160,9 +161,20 @@ export function createStageSimulation(rules = stageRules) {
     stages[0].seed, rules, createStageDirector(rules));
 }
 
-export function createPracticeRun(stage) {
+export function createPracticeSimulation(stage, rules = stageRules) {
   if (stage !== 1 && stage !== 2) throw new RangeError('Practice stage');
-  const initial = stage === 2 ? { levels: { F: 3, R: 3, V: 3 }, ene: 100, rate: stageRules.rate.scale * 16 } : {};
+  const initial = stage === 2 ? { levels: { F: 3, R: 3, V: 3 }, ene: 100, rate: rules.rate.scale * 16 } : {};
   return createCombat({ id: 'practice-' + stage, initial, spawns: [] },
-    stages[stage - 1].seed, stageRules, createStageDirector(stageRules, stage));
+    stages[stage - 1].seed, rules, createStageDirector(rules, stage));
 }
+
+export function createPracticeReplay(stage, version) {
+  if (version === legacyStageRules.balanceVersion) return createPracticeSimulation(stage, legacyStageRules);
+  if (version === r3dStageRules.balanceVersion) return createPracticeSimulation(stage, r3dStageRules);
+  if (version === r3eStageRules.balanceVersion) return createPracticeSimulation(stage, r3eStageRules);
+  if (version === r3fStageRules.balanceVersion) return createPracticeSimulation(stage, r3fStageRules);
+  if (version === stageRules.balanceVersion) return createPracticeRun(stage);
+  throw new RangeError('Unsupported practice replay version: ' + version);
+}
+
+export const createPracticeRun = stage => createPracticeSimulation(stage, stageRules);

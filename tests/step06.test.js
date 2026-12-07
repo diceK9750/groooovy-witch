@@ -82,10 +82,10 @@ test('locked latest-value merge keeps rank ties, only ten, and rejects repeat or
 
 test('candidate score, unlock and reset keep both previous campaign boards intact across reload', async () => {
   const { data, store } = fakeStorage();
-  const older = ['step04-stages-3', 'step07-fidelity-r3d-1', 'step07-fidelity-r3e-1'];
+  const older = ['step04-stages-3', 'step07-fidelity-r3d-1', 'step07-fidelity-r3e-1', 'step07-fidelity-r3f-1'];
   const boards = Object.fromEntries(older.map((version, i) => [version, { stageTwo:true,
     rows:[{ ...row(i + 5), balanceVersion:version, sequence:i + 1 }] }]));
-  data.set(recordsKey, JSON.stringify({ schemaVersion:1, nextSequence:3, boards }));
+  data.set(recordsKey, JSON.stringify({ schemaVersion:1, nextSequence:5, boards }));
   const saves = store();
   assert.deepEqual(saves.board(), { stageTwo:false, rows:[] });
   for (const version of older) assert.equal(await saves.record({ ...row(2), balanceVersion:version }),false);

@@ -12,8 +12,18 @@ const step = (actor, angle, speed = actor.speed) => {
 };
 const toward = (value, goal, amount) => value + clamp(goal - value, -amount, amount);
 
-function fire(source, kind, angle, { rules, spawn, emit }, detail = {}) {
-  const speed = rules.enemyShots[kind].speed ?? 0;
+export function normalShotSpeed(source, target, rules) {
+  const base = rules.enemyShots.normal.speed;
+  const scaling = rules.enemyShots?.distanceScaling;
+  if (!scaling || !target) return base;
+  const distance = Math.hypot(target.x - source.x, target.y - source.y);
+  const ratio = clamp((distance - scaling.minDistance) / (scaling.maxDistance - scaling.minDistance), 0, 1);
+  return base * (scaling.minMultiplier + (scaling.maxMultiplier - scaling.minMultiplier) * ratio);
+}
+
+function fire(source, kind, angle, context, detail = {}) {
+  const { rules, spawn, emit, position } = context;
+  const speed = kind === 'normal' ? normalShotSpeed(source, position, rules) : (rules.enemyShots[kind].speed ?? 0);
   const shot = spawn({ type: 'hostile', kind, x: source.x, y: source.y, sourceId: source.id,
     vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, ...detail });
   if (shot) emit('enemy-fire', { objectId: source.id, source: source.kind, kind, shotId: shot.id });

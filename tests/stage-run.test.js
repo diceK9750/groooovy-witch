@@ -1,19 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { legacyStageRules, r3dStageRules, r3eStageRules, roadTicksFor, stageRules, stageSchedule } from '../data/stages.js';
+import { legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, roadTicksFor, stageRules, stageSchedule } from '../data/stages.js';
 import { createClock } from '../src/core/clock.js';
 import { stageHashJson } from '../src/core/determinism.js';
 import { createLedger } from '../src/game/combat-rules.js';
-import { createStageDirector, createStageReplay, createStageRun, createStageSimulation } from '../src/game/stage-run.js';
+import { createPracticeReplay, createStageDirector, createStageReplay, createStageRun, createStageSimulation } from '../src/game/stage-run.js';
 import { actions, readReplays, replayRun } from './stage-replay.js';
 import { createStrategy } from './stage-strategies.js';
 
 const campaign = readReplays().find(run => run.name === 'plan' && run.reaction === 15);
 test('campaign replay routes each known version explicitly and rejects unknown inputs', () => {
-  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, stageRules]) {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules]) {
     assert.equal(createStageReplay(rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
+    assert.equal(createPracticeReplay(2, rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
   }
   assert.throws(() => createStageReplay('unknown'), RangeError);
+  assert.throws(() => createPracticeReplay(2, 'unknown'), RangeError);
 });
 const carryFields = ['life', 'levels', 'ene', 'rate', 'score', 'enemyScore', 'bossScore', 'kills', 'hits',
   'bonuses', 'ranks', 'safeTicks', 'fullTicks', 'bombCount'];
@@ -149,8 +151,8 @@ test('actual unfinished boss hits the configured deadline without a boss reward 
   assert.deepEqual(run.snapshot(), view);
 });
 
-test('a surviving second boss times out on the same last tick in all four rule versions', () => {
-  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, stageRules]) {
+test('a surviving second boss times out on the same last tick in all five rule versions', () => {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules]) {
     const road = roadTicksFor(rules, 1);
     const { director, prepare, complete, state } = stageHarness({}, rules, 2);
     prepare(road);

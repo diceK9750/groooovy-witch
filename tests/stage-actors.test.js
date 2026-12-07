@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bosses, r3eStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { bosses, r3eStageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { engine } from '../data/engine.js';
 import { combat } from '../data/combat.js';
 import { ellipseLaserContact, shotTime } from '../src/game/combat-collision.js';
@@ -17,7 +17,7 @@ function exercise(kind, options = {}) {
   const shots = [];
   const events = [];
   const context = {
-    tick: 0, position: options.position ?? { x: 500, y: actor.y }, rules: stageRules,
+    tick: 0, position: options.position ?? { x: 500, y: actor.y }, rules: options.rules ?? r3fStageRules,
     spawn(shot) { shots.push({ tick: context.tick, ...shot }); return { id: shots.length }; },
     emit(type, details) { events.push({ tick: context.tick, type, ...details }); },
   };
@@ -154,7 +154,7 @@ function bossTrial(index) {
   const shots = [];
   const events = [];
   const context = {
-    tick: 0, position: { x: 470, y: 300 }, rules: stageRules,
+    tick: 0, position: { x: 470, y: 300 }, rules: r3fStageRules,
     spawn(shot) { shots.push({ tick: context.tick, ...shot }); return { id: shots.length }; },
     emit(type, detail) { events.push({ tick: context.tick, type, ...detail }); },
     eraseHostile(reason) { events.push({ tick: context.tick, type: reason }); },

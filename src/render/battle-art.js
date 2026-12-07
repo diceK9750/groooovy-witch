@@ -194,7 +194,10 @@ export function createBattleArt(ctx, bank) {
         line(ends, effect.width, '#50354bd9');
         line(ends, effect.width * .65, '#f4b76b');
         line(ends, Math.min(4, effect.width), '#fff1d7');
-      } else ellipse(effect.x, effect.y, effect.radius, effect.radius, '#bdc2f0c7');
+      } else {
+        if (effect.pullRadius) ellipse(effect.x, effect.y, effect.pullRadius, effect.pullRadius, '#90a6eb48');
+        ellipse(effect.x, effect.y, effect.radius, effect.radius, '#bdc2f0c7');
+      }
     }
     for (const shot of view.shots) {
       const size = shot.band ?? pointArtSize[shot.weapon] ?? [shot.radius * 2, shot.radius * 2];

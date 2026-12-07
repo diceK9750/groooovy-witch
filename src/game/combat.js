@@ -12,6 +12,13 @@ const hz = engine.time.hz;
 const hitbox = engine.player.hit;
 const rel = (point, center) => ({ x: point.x - center.x, y: point.y - center.y });
 
+export function normalShotCap(rate, rules) {
+  const scaling = rules.enemyShots?.rateScaling;
+  if (!scaling) return Infinity;
+  const tier = Math.max(0, Math.min(scaling.maxTier, Math.floor(rate / (scaling.step * rules.rate.scale))));
+  return scaling.baseCap + tier * scaling.perStep;
+}
+
 function outOfField(entity, margin = entity.radius ?? 0) {
   // Opt-in moving obstacles use their full extent and retain inbound actors.
   // All archived stationary actors and ordinary projectiles keep the old rule.
@@ -75,6 +82,15 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       addItem(spec);
     } else if (spec.type === 'hostile') {
       if (hostile.length >= rules.caps.hostile) return suppressed('hostile', spec);
+      if (spec.kind === 'normal' && rules.enemyShots?.rateScaling) {
+        const cap = normalShotCap(state.rate, rules);
+        let activeNormal = 0;
+        for (const existing of hostile) if (existing.kind === 'normal') activeNormal++;
+        if (activeNormal >= cap) {
+          emit('normal-shot-capped', { kind: spec.kind, cap, active: activeNormal, rate: state.rate });
+          return null;
+        }
+      }
       const config = rules.enemyShots[spec.kind];
       if (spec.jitter) random = xorshift(random);
       const y = spec.y + (spec.jitter ? random % (2 * spec.jitter + 1) - spec.jitter : 0);
@@ -169,12 +185,41 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
           hit(enemy, pulse.weapon, pulse.volleyId, rules.weapons[pulse.weapon].damage);
         }
       }
-      hostile = hostile.filter(shot => {
-        if (shot.kind !== 'normal' || circleTime(rel(shot.from, pulse), rel(shot, pulse), shot.radius + pulse.radius) === Infinity) return true;
-        emit('enemy-shot-erased', { objectId: shot.id, source: pulse.weapon });
-        return false;
-      });
-      effects.push({ ...pulse, kind: 'pulse', id: pulse.volleyId, until: tick + 6 });
+      if (!rules.v3Attraction) {
+        hostile = hostile.filter(shot => {
+          if (shot.kind !== 'normal' || circleTime(rel(shot.from, pulse), rel(shot, pulse), shot.radius + pulse.radius) === Infinity) return true;
+          emit('enemy-shot-erased', { objectId: shot.id, source: pulse.weapon });
+          return false;
+        });
+        effects.push({ ...pulse, kind: 'pulse', id: pulse.volleyId, until: tick + 6 });
+      } else {
+        effects.push({ ...pulse, kind: 'pulse', id: pulse.volleyId, pullRadius: rules.v3Attraction.pullRadius,
+          until: tick + rules.v3Attraction.duration });
+      }
+    }
+    if (rules.v3Attraction) {
+      const { pullRadius, eraseRadius, pullSpeed, pullRate, minPullFactor } = rules.v3Attraction;
+      for (const effect of effects) {
+        if (effect.kind !== 'pulse') continue;
+        hostile = hostile.filter(shot => {
+          if (shot.kind !== 'normal') return true;
+          if (circleTime(rel(shot.from ?? shot, effect), rel(shot, effect), shot.radius + eraseRadius) !== Infinity) {
+            emit('enemy-shot-erased', { objectId: shot.id, source: effect.weapon });
+            return false;
+          }
+          const dx = effect.x - shot.x;
+          const dy = effect.y - shot.y;
+          const dist = Math.hypot(dx, dy);
+          // Attract normal shots in front of or entering the gravity wave; never pull rear shots across the player.
+          if (dist > 0 && dist <= pullRadius && shot.x >= effect.x - eraseRadius) {
+            const strength = minPullFactor + (1 - minPullFactor) * (1 - dist / pullRadius);
+            const blend = Math.min(1, pullRate * strength / hz);
+            shot.vx += (dx / dist * pullSpeed - shot.vx) * blend;
+            shot.vy += (dy / dist * pullSpeed - shot.vy) * blend;
+          }
+          return true;
+        });
+      }
     }
     shots = shots.filter(shot => {
       const { paths, expired } = moveShot(shot);
