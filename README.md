@@ -13,7 +13,7 @@
 
 ## 現在の状態
 
-Step00〜06R1成果承認済み。Step07全体PARTIAL。D019/D020/D021により原作再現性優先。Step07R3 A〜C [独立監査](docs/STEP07R3_CHAT_AUDIT.md) を完了（原作実測の未確定あり）。[最新依頼 CODEX-GW-07R3D](docs/requests/CODEX-GW-07R3D_REQUEST.txt) のD/Eを先行し、根拠の確定した差の修正、追加原作観測、回帰、AI実プレイを行う。ゲーム本体は現時点で未改修、step04-stages-3、step07-visual-1、step07-ui-1。旧検収refとA〜C feature固定。人の検収保留。Step08以降・外部公開/配布・追加課金・CI起動禁止。J:\AI\Temp配下を維持。
+Step00〜06R1成果承認済み。Step07全体PARTIAL。D031／同期v1.2.36（2026-12-09 JST）：ユーザー承認に基づきCOMBAT-2を監査正本23c0941aへfast-forward統合済み。正式戦闘版 `step07-fidelity-r3f-combat-2`、素材 `step07-visual-1`、UI `step07-ui-1`。旧5版72入力・旧証拠・固定refを保全。旧依頼はすべて終了、再実行禁止。追加論理tick検証で中央壁下側無被弾通過と全9武器発射・本編無被弾両面クリアを確認。実ブラウザでの該当ルート・武器発射、物理端末、原作未確定仕様、人間検収は未完了。次は未達事項のみ。Step08以降・外部公開/配布・追加課金・ホストCI禁止。詳細は[統合監査](docs/STEP07R3F_COMBAT_QA_INTEGRATION_AUDIT.md)と[進捗](docs/PROGRESS.md)。
 
 ## 起動と遊び方
 
@@ -33,7 +33,7 @@ Windows PowerShellで `npm.cmd start` を実行し、ChromeまたはEdgeで `htt
 - Windowsの視覚再検収（R3のAI先行監査終了まで実施保留）は [device-check.cmd](device-check.cmd) で開始できる。`127.0.0.1:8766` の隔離ブラウザで自機弾とリュミナを確認し、2項目の結果をローカル保存できる。16音の試聴は任意。 [検収手順](docs/STEP07_DEVICE_CHECK.md)
 
 - 診断の直通は `/?fixture=trial`、`/?fixture=arsenal`、`/?fixture=hazards`、`/?fixture=engine`。再現入力は開発者コンソールの `gwDiagnostics.replay()`。
-- `npm.cmd test` でロジックと入力、`node tests/stage-replay.js` で現行版の保存済み11試行を再検証できる。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。
+- `npm.cmd test` でロジックと入力、`node tests/stage-replay.js --combat-qa` で現行COMBAT-2の保存済み11試行を再検証できる。引数なしは旧版の保存入力を対象とする。`node tests/stage-replay.js --compare-old` で初回版の戦闘入力を現行版へ流して比較できる。
 - `npm.cmd run test:browser` はChromeを一時プロファイルで起動し、スクリーンショットの保存先を出力する。Edgeは `GW_CHROMIUM` に実行ファイルを指定し、Chrome通常表示は `GW_HEADFUL=1`。正式画面は `GW_STEP06=1`、固定URL再起動は `GW_STEP06_FIXED=1`、通常速度の本編は `GW_STAGE_LONG=1`。同試験で第2面練習まで走行する場合は `GW_PRACTICE_LONG=1` も設定する。
 - PowerShellで `$env:GW_STAGE_REPLAY='current'; npm.cmd run test:browser` を実行すると、同じ固定入力の進行・イベント・ハッシュをNodeとChromiumで比較できる。
 - `$env:GW_ASSET_VERIFY='1'; npm.cmd run test:browser` で素材ロード、音声、画面と描画性能の比較を実行できる。R1機能試験は `$env:GW_ASSET_R1='1'; npm.cmd run test:browser`。 [素材台帳と再生成手順](docs/ASSET_MANIFEST.md)
@@ -71,3 +71,6 @@ R3F限定QAは独立監査合格。戦闘step07-fidelity-r3f-1（両面92.35/85.
 
 ## 最新進捗（v1.2.34／D030）
 COMBAT候補の72入力と75固定得点の独立再生・照合は合格。V3吸引で追加被弾する反例を発見し、mainはR3F-1のまま保全。隔離修正試作で117条件の追加被弾8→0、吸引の改善を維持。製品修正・全回帰待ち、原作再現性PARTIAL。[独立監査](https://github.com/diceK9750/groooovy-witch/blob/abdcde18289dc13726d83196a14d3bbd88e13e47/docs/STEP07R3F_COMBAT_CHAT_AUDIT.md)／[V3限定QA依頼](docs/requests/AGY-GW-07R3F-COMBAT-QA_REQUEST.txt)。ユーザー検収はAI監査後、Step08以降・外部公開・追加課金・Grok Bot・重複実行禁止、結果の添付不要。
+
+## 最新進捗（v1.2.36／D031）
+上記の旧進捗・依頼は履歴。COMBAT-2正式統合済み。追加論理tick試験3件（初回レーザー被弾1件も含め保存）、下側通過改善後は562,052点・0被弾、全9武器を発射した本編は928,854点・0被弾。製品変更なし。[統合監査](docs/STEP07R3F_COMBAT_QA_INTEGRATION_AUDIT.md)／[追加入力証拠](tests/evidence/step07r3f-post-integration/logical-route-and-weapon-probes.json)。旧依頼を再実行しない。Step07全体PARTIAL、ユーザー検収保留。
