@@ -68,3 +68,6 @@ Antigravity R3F候補は両面道中92.35/85.25秒・移動壁・通常速度全
 
 ## 最新進捗（v1.2.33／D029）
 R3F限定QAは独立監査合格。戦闘step07-fidelity-r3f-1（両面92.35/85.25秒・移動壁）を限定技術採用、旧3戦闘版保全。累積57入力独立再生一致、根拠参照176/176、追加遮弾9試験含むWindows184試験報告。原作未確認・端末・主観が残るためPARTIAL。ユーザー検収はAI監査後。 [QA独立監査](docs/STEP07R3F_AGY_QA_CHAT_AUDIT.md) ／ [残る戦闘差の限定依頼](docs/requests/AGY-GW-07R3F-COMBAT_REQUEST.txt)。旧依頼は再実行しない。Antigravityへの開始指示のみユーザー経由、結果の手動添付不要。Step08以降・外部公開・追加課金禁止。
+
+## 最新進捗（v1.2.34／D030）
+COMBAT候補の72入力と75固定得点の独立再生・照合は合格。V3吸引で追加被弾する反例を発見し、mainはR3F-1のまま保全。隔離修正試作で117条件の追加被弾8→0、吸引の改善を維持。製品修正・全回帰待ち、原作再現性PARTIAL。[独立監査](https://github.com/diceK9750/groooovy-witch/blob/abdcde18289dc13726d83196a14d3bbd88e13e47/docs/STEP07R3F_COMBAT_CHAT_AUDIT.md)／[V3限定QA依頼](docs/requests/AGY-GW-07R3F-COMBAT-QA_REQUEST.txt)。ユーザー検収はAI監査後、Step08以降・外部公開・追加課金・Grok Bot・重複実行禁止、結果の添付不要。
