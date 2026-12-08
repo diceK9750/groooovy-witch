@@ -1,0 +1,44 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-COMBAT-QA
+関連依頼：AGY-GW-07R3F-COMBAT v1.2.33
+同期版：v1.2.34
+送信元→先：ChatGPT Chat→Antigravity（ユーザー経由の開始指示、GitHub直接回収）
+対象Step：07R3F COMBAT候補のV3追加被弾の限定修正
+Chat：旧57＋新15入力独立再生72/72、得点75/75、証拠SHA256 12/12、追加被弾8件再現、試作0件
+Antigravity：COMBAT-1実装・188試験/24ブラウザ報告完了、QA修正未着手
+状態：PARTIAL、COMBAT-1統合保留、現main R3F-1保全
+成果版：SPEC v1.2、main step07-fidelity-r3f-1、候補 step07-fidelity-r3f-combat-1、素材step07-visual-1、UI step07-ui-1
+検証：独立戦闘4・遮弾9・得点23試験、赤試験1/2→隔離試作2/2、実機追加検証未実施
+最先行AI：Chat（独立反証・修正試作・再現試験）
+次担当：Antigravity（限定修正候補、対照、回帰、実プレイ、統合候補）
+同期判定：最新main・D024/D029/D030・全候補/監査固定ref・既実行有無照合
+
+# AGY-GW-07R3F-COMBAT-QA
+2026-12-08 JST。D024の既承認範囲でV3防御回帰だけを改善。全ゲームの再制作やCOMBAT-1の再実行ではない。観測された原作の定性的な吸引→消去を維持し、原作内部の厳密数値は未確定。
+## 開始
+Private diceK9750/groooovy-witch。最新mainのD024/D029/D030・依頼を確認し、固定COMBAT結果606b370066b45904aa02cc47a9b74e49a8396ca1、監査handoff abdcde18289dc13726d83196a14d3bbd88e13e47 を取得。監査正本 docs/STEP07R3F_COMBAT_CHAT_AUDIT.md、試作 docs/STEP07R3F_COMBAT_V3_CAPTURE_PROBE.md、赤試験 tests/v3-absorption-regression.test.js を必読。専用feature/step-07r3f-agy-combat-qaに最新mainと監査handoffを整合。旧ref/証拠/記録保全、同IDの実行済み/実行中確認。Windows追加作業J:\AI\Temp内のみ。追加課金・インストール・権限/OS変更なし、Grok Bot/AI Relay/ランチャーなし。
+## 必須修正
+1. 赤試験をまず再現（現候補8/117追加被弾、120tick、例350,240→tick30被弾）。有限時間の吸引後に弾の変更速度が残留する原因を確認。既存の試作は「残り有効時間でコア到達が予測できる場合だけ引力を適用」して追加被弾0/117、外縁単発tick9消去、16発比較7→13消去（現候補16、全条件被弾0）を達成した。再利用を優先し、安全・性能・保守性がより良い解があれば同じ対照で検証する。原作の真の引力式と称さない。単に吸引OFF、被弾無効化、消去半径を過大化、進出条件緩和して合格させない。
+2. 赤→緑の両対照、117全条件で追加被弾0・予防効果維持。移動中の自機・左右/上下・単発/連続パルス・射出/効果終了/寿命境界、特殊弾非対象・通常弾上限・ボム併用・壁遮蔽・決定論・性能を追加確認。連続パルス・複数効果・境界で捕捉予測と実軌道の差があれば修正。無根拠に全弾消去・無敵・新しいゲームルールを導入しない。原作未確認の重要な範囲変更は該当箇所のみ停止しChatへ判断を求める。
+3. 距離依存・RATE別上限はCOMBAT-1の検証済み条件を維持。新しい修正版balanceVersionを分離し旧5版（旧4＋COMBAT-1）72入力（旧固定44＋旧実走/境界13＋COMBAT固定11＋実走/練習/境界4）の終端とイベント数を全再生。旧練習は版指定。旧5版得点台帳75行、記録/評価/素材/入力/ステージ92.35秒・85.25秒/進出20万点かつ2被弾以下を保全。今回改修以外を変更しない。原作未確認19イベント、弱体化対象、得点式、壁特殊遮蔽は変更対象外。
+4. Windows全188既存＋追加試験、品質、旧5版・修正版の固定入力とブラウザ決定論、Chrome/Edge回帰、通常速度の両面クリア各1本、練習・3被弾未進出、実プレイのV3防御効果。実証された不合格→限定修正→再試験、判定を緩めない。失敗実走も保存できる範囲で入力・原因・終端を記録。報告の中央壁「Edge下側通過」を訂正。箒半軸rx10/ry6と水平重複基準で独立確認値Chrome387/Edge383/練習383t、全上側・帯内0。再集計の定義を明記、下側は未実走ならそう記録。既存コードの差分に応じた回帰を実行。合格済み別工程の反復はしない。
+## 結果
+docs/results/AGY-GW-07R3F-COMBAT-QA_RESULT.txt、docs/STEP07R3F_COMBAT_QA_VERIFICATION.md、tests/evidence/step07r3f-combat-qa/へ根拠/変更/赤緑/全入力/回帰/失敗/性能/実プレイ/ハッシュ/SHA256/未確定と対象SHAを登録。SUCCESS/PARTIAL/BLOCKED/FAILED全状態で報告しPrivate featureへpush・読み戻し。元RESULTを上書きせず、最新mainを含む統合候補を作り、Chat独立監査前main統合なし。
+ChatGPT Chatへのフィードバック：冒頭末尾同期完全一致、旧5版保全・実行環境・許可範囲・変更・検証/未実施・開始/終了HEAD・次担当を明示。実Downloads控えも保存、ユーザー添付不要。結果確認先「[ゲーム制作]STG2」 https://chatgpt.com/c/6b149a19-63e8-83e8-83e1-596a0c7a7589。Step08以降・外部公開・配布・追加課金・ホストCI・Grok Bot・重複実行禁止。ユーザー検収はAI監査後。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-COMBAT-QA
+関連依頼：AGY-GW-07R3F-COMBAT v1.2.33
+同期版：v1.2.34
+送信元→先：ChatGPT Chat→Antigravity（ユーザー経由の開始指示、GitHub直接回収）
+対象Step：07R3F COMBAT候補のV3追加被弾の限定修正
+Chat：旧57＋新15入力独立再生72/72、得点75/75、証拠SHA256 12/12、追加被弾8件再現、試作0件
+Antigravity：COMBAT-1実装・188試験/24ブラウザ報告完了、QA修正未着手
+状態：PARTIAL、COMBAT-1統合保留、現main R3F-1保全
+成果版：SPEC v1.2、main step07-fidelity-r3f-1、候補 step07-fidelity-r3f-combat-1、素材step07-visual-1、UI step07-ui-1
+検証：独立戦闘4・遮弾9・得点23試験、赤試験1/2→隔離試作2/2、実機追加検証未実施
+最先行AI：Chat（独立反証・修正試作・再現試験）
+次担当：Antigravity（限定修正候補、対照、回帰、実プレイ、統合候補）
+同期判定：最新main・D024/D029/D030・全候補/監査固定ref・既実行有無照合
