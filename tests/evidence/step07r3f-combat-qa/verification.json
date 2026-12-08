@@ -1,0 +1,214 @@
+{
+  "requestId": "AGY-GW-07R3F-COMBAT-QA",
+  "relatedRequestId": "AGY-GW-07R3F-COMBAT",
+  "syncVersion": "v1.2.34",
+  "projectId": "GROOOOVY-WITCH-20261204",
+  "branch": "feature/step-07r3f-agy-combat-qa",
+  "generatedAtJst": "2026-12-08T23:54:53.842+09:00",
+  "sourceRefs": {
+    "mainAtStart": "ff808ef33b066048d70a9e7a43e535ba078317e2",
+    "handoffCombatQaV1234": "ff808ef33b066048d70a9e7a43e535ba078317e2",
+    "handoffCombatAuditV1234": "abdcde18289dc13726d83196a14d3bbd88e13e47",
+    "fixedCombat1Feature": "606b370066b45904aa02cc47a9b74e49a8396ca1",
+    "fixedQaFeature": "9a5d8154753557a05481a4dbebb044b8c575719e",
+    "fixedOriginalAgy": "c3d0a3bd68e2c3f385d54c63c941bacfd5e566b4",
+    "mergeCommit": "ab69f01db4fa6963f44c3b343344fa7842423d13",
+    "codeCommit": "7be9f0db41bd78bad630aa57e07038869234c885"
+  },
+  "candidateBalanceVersion": "step07-fidelity-r3f-combat-2",
+  "balanceVersionsPreserved": [
+    "step04-stages-3",
+    "step07-fidelity-r3d-1",
+    "step07-fidelity-r3e-1",
+    "step07-fidelity-r3f-1",
+    "step07-fidelity-r3f-combat-1"
+  ],
+  "environment": {
+    "os": "Windows 11",
+    "nodeVersion": "v26.14.0",
+    "chromeVersion": "Chrome/158.0.8127.108",
+    "edgeVersion": "Edg/158.0.4370.61",
+    "isolatedTempRoot": "J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\AGY-GW-07R3F-COMBAT-QA_20261208_102413"
+  },
+  "nativeNodeVerification": {
+    "v3AbsorptionRegressionBeforeFix": {
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "additionalHits117": 8
+    },
+    "v3AbsorptionRegressionAfterFix": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "additionalHits117": 0
+    },
+    "v3CaptureBoundaries": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0
+    },
+    "npmTest": {
+      "tests": 195,
+      "pass": 195,
+      "fail": 0,
+      "skipped": 0
+    },
+    "agyWallPositiveControl": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    "checkQuality": {
+      "specRows": 117,
+      "assetFiles": 27,
+      "syntaxFiles": 79
+    },
+    "step07r3eInputDigests": {
+      "decodedInputs": 33,
+      "status": "pass"
+    },
+    "step07r3ePlayReplay": {
+      "plays": 8,
+      "pass": 8
+    },
+    "preservedInputsVerified": 72,
+    "fixedLedgersVerified": 90
+  },
+  "browserVerification": {
+    "chromeMatrixSuites": 13,
+    "edgeMatrixSuites": 13,
+    "totalMatrixRuns": 26,
+    "allMatrixPassed": true,
+    "livePlaythroughsAndBoundaries": 5,
+    "crossRuntimeParityRuns": 13,
+    "allCrossRuntimeMatched": true
+  },
+  "v3FixSummary": {
+    "v3Attraction": {
+      "pullRadius": 112,
+      "eraseRadius": 42,
+      "pullSpeed": 340,
+      "pullRate": 24,
+      "minPullFactor": 0.45,
+      "duration": 10,
+      "rearOffset": 20,
+      "captureOnly": true
+    },
+    "grid117_after": {
+      "additionalCount": 0,
+      "preventedCount": 6,
+      "sameCount": 111,
+      "additional": []
+    },
+    "barrage16_120tick": {
+      "baselineR3f1": {
+        "erased": 7,
+        "hits": 0
+      },
+      "archivedCombat1": {
+        "erased": 16,
+        "hits": 0
+      },
+      "candidateCombat2": {
+        "erased": 13,
+        "hits": 0
+      }
+    },
+    "liveStageV3Probe": [
+      {
+        "version": "step07-fidelity-r3f-1",
+        "v3Fires": 67,
+        "v3ErasedShots": 24,
+        "hits": 2,
+        "score": 345094,
+        "hash": "f2f90fee"
+      },
+      {
+        "version": "step07-fidelity-r3f-combat-1",
+        "v3Fires": 67,
+        "v3ErasedShots": 57,
+        "hits": 3,
+        "score": 305094,
+        "hash": "d073aacf"
+      },
+      {
+        "version": "step07-fidelity-r3f-combat-2",
+        "v3Fires": 67,
+        "v3ErasedShots": 48,
+        "hits": 0,
+        "score": 585094,
+        "hash": "90991fda"
+      }
+    ]
+  },
+  "unconfirmedAndReserved": [
+    "PS原作実機における V3 吸引半径・引力定数・作用持続tick・捕捉予測の厳密内部実装（本版の捕捉予測＋rearOffset=20 は防御回帰解消のためのゲーム内暫定解であり、原作の真の引力式と主張しない）",
+    "PS原作実機における通常弾の距離依存計算式・RATE 4刻み同時上限テーブルと上限低下時扱い",
+    "19件の未確認暫定ステージイベント、最高Lv弱体化対象、ボーナス実加算式、ボス詳細スクリプト、壁特殊遮蔽",
+    "第2面中央壁の下側実プレイ通し通過（通常プレイでは上側のみ通過・lowerTicks=0；下側通過自体は単体試験 step07r3f-reconstruction.test.js のみ検証）",
+    "物理スマホ/パッド実機操作・人の主観・最終検収（Chat独立監査後）"
+  ],
+  "evidenceFilesSha256": {
+    "browser-matrix-summary.json": {
+      "bytes": 22978,
+      "sha256": "4df90d816c4dfdf7d2aa3d6171b4f094c975d9f0cfa26ae6b8846ca4320559b7"
+    },
+    "candidate-replays.json.gz": {
+      "bytes": 48503,
+      "sha256": "80a49f9018346b4b2548a44962619498d08a1dec042a29b2f768f98370eae7fc"
+    },
+    "live-chrome-all-clear.png": {
+      "bytes": 89668,
+      "sha256": "f44760f7cabe3996a5e83a3720d153814514b5f55b1af4b0c336a4deb5baa784"
+    },
+    "live-chrome-tactic-a.json.gz": {
+      "bytes": 2294,
+      "sha256": "3293e805264d1023b954264f85d0593eeb8816a4f26fddce1727a64da8a22718"
+    },
+    "live-edge-all-clear.png": {
+      "bytes": 90305,
+      "sha256": "852d89bd7670d9ffdafb3f2b2b7262408c8349214eaae5c970d0e26ece689984"
+    },
+    "live-edge-tactic-b.json.gz": {
+      "bytes": 2726,
+      "sha256": "98d713ea548058d1c767c09a4311f7a14dac5c774e2862e3e81d3945982cac0e"
+    },
+    "live-v3-defense-stage-probe.json.gz": {
+      "bytes": 1514,
+      "sha256": "e5b9ad61dbb1f3d08adbe121d738c9ebc659bc8f2c1d6773f33377e026953b5e"
+    },
+    "live-v3-defense-stage-probe.png": {
+      "bytes": 92860,
+      "sha256": "ac4831919d0dcae07a39f6b5a8549853de58e40c943a89d74858d85fbb3c373d"
+    },
+    "practice2-chrome-plan.json.gz": {
+      "bytes": 1199,
+      "sha256": "6a1a0115f5c03db1ef4b8a886e616972dd652f9ff73d0d375703e4b07e45fd20"
+    },
+    "practice2-chrome-result.png": {
+      "bytes": 90888,
+      "sha256": "6cab7b8fbbee86bfdcdc3338dce7526f85dc40b033da1df18de7834a20ed9353"
+    },
+    "preserved-72-replays.json": {
+      "bytes": 24750,
+      "sha256": "b0538775d97d44c11c4bf8059a4838d650617e504c01c8bec92d0462f9e83cb8"
+    },
+    "red-to-green-v3-proof.json": {
+      "bytes": 7280,
+      "sha256": "c0f2728ec08ec81ed84d2e786aa6d9e6aef27ea425c914210739ca994133ac1d"
+    },
+    "stage1-nonqualifying-3hit.json.gz": {
+      "bytes": 1506,
+      "sha256": "30c0b034ab765a959f6b004f657283e31f7d9dcdf6be34acb07e2a1467dbffe8"
+    },
+    "stage1-nonqualifying-3hit.png": {
+      "bytes": 104020,
+      "sha256": "dc6e2e22e0ee0540fdd4f1f52f93f26c7e51f4e554ef3a95b5baf40fbc5146c2"
+    },
+    "v3-defense-and-wall-telemetry.json": {
+      "bytes": 21069,
+      "sha256": "2c76394352a1151262cafe0974744194df60a8119ee97b9a375d450d8d0b899d"
+    }
+  }
+}

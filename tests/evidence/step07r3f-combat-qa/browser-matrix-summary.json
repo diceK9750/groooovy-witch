@@ -1,0 +1,721 @@
+{
+  "generatedAtJst": "2026-12-08T23:54:53.826+09:00",
+  "browserSuites": {
+    "totalRuns": 26,
+    "allPassed": true,
+    "chromeCount": 13,
+    "edgeCount": 13,
+    "rows": [
+      {
+        "browser": "chrome",
+        "suite": "default",
+        "exitCode": 0,
+        "passedGroups": 15,
+        "elapsedMs": 20204,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": ""
+      },
+      {
+        "browser": "chrome",
+        "suite": "step06",
+        "exitCode": 0,
+        "passedGroups": 6,
+        "elapsedMs": 23917,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": ""
+      },
+      {
+        "browser": "chrome",
+        "suite": "step06_fixed",
+        "exitCode": 0,
+        "passedGroups": 4,
+        "elapsedMs": 5376,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": ""
+      },
+      {
+        "browser": "chrome",
+        "suite": "fidelity_input",
+        "exitCode": 0,
+        "passedGroups": 4,
+        "elapsedMs": 4380,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": ""
+      },
+      {
+        "browser": "chrome",
+        "suite": "asset_verify",
+        "exitCode": 0,
+        "passedGroups": 4,
+        "elapsedMs": 18010,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": ""
+      },
+      {
+        "browser": "chrome",
+        "suite": "asset_r1",
+        "exitCode": 0,
+        "passedGroups": 3,
+        "elapsedMs": 9591,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": ""
+      },
+      {
+        "browser": "chrome",
+        "suite": "replay_combat_qa",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 22825,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": "Fixed replay parity: 11/11, 86627 sampled states"
+      },
+      {
+        "browser": "chrome",
+        "suite": "replay_combat",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 21567,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": "Fixed replay parity: 11/11, 86627 sampled states"
+      },
+      {
+        "browser": "chrome",
+        "suite": "replay_r3f",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 21449,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": "Fixed replay parity: 11/11, 85024 sampled states"
+      },
+      {
+        "browser": "chrome",
+        "suite": "replay_current",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 27108,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": "Fixed replay parity: 11/11, 184989 sampled states"
+      },
+      {
+        "browser": "chrome",
+        "suite": "replay_r3d",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 27560,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": "Fixed replay parity: 11/11, 180126 sampled states"
+      },
+      {
+        "browser": "chrome",
+        "suite": "replay_candidate",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 33594,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": "Fixed replay parity: 11/11, 194492 sampled states"
+      },
+      {
+        "browser": "chrome",
+        "suite": "replay_live_r3e",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 39183,
+        "uaLine": "Chrome/158.0.8127.108 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "parityLine": ""
+      },
+      {
+        "browser": "edge",
+        "suite": "default",
+        "exitCode": 0,
+        "passedGroups": 15,
+        "elapsedMs": 19956,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": ""
+      },
+      {
+        "browser": "edge",
+        "suite": "step06",
+        "exitCode": 0,
+        "passedGroups": 6,
+        "elapsedMs": 23606,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": ""
+      },
+      {
+        "browser": "edge",
+        "suite": "step06_fixed",
+        "exitCode": 0,
+        "passedGroups": 4,
+        "elapsedMs": 5643,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": ""
+      },
+      {
+        "browser": "edge",
+        "suite": "fidelity_input",
+        "exitCode": 0,
+        "passedGroups": 4,
+        "elapsedMs": 4446,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": ""
+      },
+      {
+        "browser": "edge",
+        "suite": "asset_verify",
+        "exitCode": 0,
+        "passedGroups": 4,
+        "elapsedMs": 18256,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": ""
+      },
+      {
+        "browser": "edge",
+        "suite": "asset_r1",
+        "exitCode": 0,
+        "passedGroups": 3,
+        "elapsedMs": 9643,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": ""
+      },
+      {
+        "browser": "edge",
+        "suite": "replay_combat_qa",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 21872,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": "Fixed replay parity: 11/11, 86627 sampled states"
+      },
+      {
+        "browser": "edge",
+        "suite": "replay_combat",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 22099,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": "Fixed replay parity: 11/11, 86627 sampled states"
+      },
+      {
+        "browser": "edge",
+        "suite": "replay_r3f",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 22700,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": "Fixed replay parity: 11/11, 85024 sampled states"
+      },
+      {
+        "browser": "edge",
+        "suite": "replay_current",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 27847,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": "Fixed replay parity: 11/11, 184989 sampled states"
+      },
+      {
+        "browser": "edge",
+        "suite": "replay_r3d",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 28987,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": "Fixed replay parity: 11/11, 180126 sampled states"
+      },
+      {
+        "browser": "edge",
+        "suite": "replay_candidate",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 34016,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": "Fixed replay parity: 11/11, 194492 sampled states"
+      },
+      {
+        "browser": "edge",
+        "suite": "replay_live_r3e",
+        "exitCode": 0,
+        "passedGroups": 2,
+        "elapsedMs": 42104,
+        "uaLine": "Edg/158.0.4370.61 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "parityLine": ""
+      }
+    ]
+  },
+  "livePlaythroughsAndBoundaries": {
+    "generatedAtJst": "2026-12-08T23:47:26.364+09:00",
+    "failedCampaignRunsCount": 0,
+    "failedCampaignRunsNote": "All 4 live playthrough/boundary runs succeeded on first valid launch; earlier Stage 1 3-hit script attempts timed out before tick 1 due to missing startupStall resume handling in the test harness (fixed before launch).",
+    "finals": {
+      "chromeCampaign": {
+        "browser": "chrome",
+        "strategy": "plan",
+        "reaction": 8,
+        "png": "live-chrome-all-clear.png",
+        "file": "live-chrome-tactic-a.json.gz",
+        "balanceVersion": "step07-fidelity-r3f-combat-2",
+        "fixtureId": "stages",
+        "tick": 13122,
+        "score": 1020261,
+        "hits": 0,
+        "eventCount": 3062,
+        "hash": "0025c23b",
+        "reason": "all-clear"
+      },
+      "edgeCampaign": {
+        "browser": "edge",
+        "strategy": "tactic-b",
+        "reaction": 6,
+        "png": "live-edge-all-clear.png",
+        "file": "live-edge-tactic-b.json.gz",
+        "balanceVersion": "step07-fidelity-r3f-combat-2",
+        "fixtureId": "stages",
+        "tick": 14587,
+        "score": 957330,
+        "hits": 0,
+        "eventCount": 3154,
+        "hash": "492b909e",
+        "reason": "all-clear"
+      },
+      "practice2": {
+        "browser": "chrome",
+        "strategy": "plan",
+        "reaction": 8,
+        "older5Intact": true,
+        "png": "practice2-chrome-result.png",
+        "file": "practice2-chrome-plan.json.gz",
+        "balanceVersion": "step07-fidelity-r3f-combat-2",
+        "fixtureId": "practice-2",
+        "tick": 6554,
+        "score": 581728,
+        "hits": 0,
+        "eventCount": 1396,
+        "hash": "8303e7e9",
+        "reason": "practice-clear"
+      },
+      "stage1NonQualifying": {
+        "browser": "chrome",
+        "strategy": "plan-3hit-probe",
+        "reaction": 6,
+        "stageTwo": false,
+        "older5Intact": true,
+        "png": "stage1-nonqualifying-3hit.png",
+        "file": "stage1-nonqualifying-3hit.json.gz",
+        "balanceVersion": "step07-fidelity-r3f-combat-2",
+        "fixtureId": "stages",
+        "tick": 6928,
+        "score": 217026,
+        "hits": 3,
+        "eventCount": 1711,
+        "hash": "45b4c962",
+        "reason": "stage-one-clear"
+      },
+      "liveV3DefenseProbe": {
+        "browser": "chrome",
+        "strategy": "plan+v3DefensiveOverride",
+        "reaction": 8,
+        "png": "live-v3-defense-stage-probe.png",
+        "file": "live-v3-defense-stage-probe.json.gz",
+        "version": "step07-fidelity-r3f-combat-2",
+        "tick": 7227,
+        "score": 585094,
+        "hits": 0,
+        "reason": "practice-clear",
+        "hash": "90991fda",
+        "weaponsFired": {
+          "F3": 350,
+          "R3": 96,
+          "V3": 67
+        },
+        "v3Fires": 67,
+        "v3ErasedShots": 48,
+        "normalShotsFired": 154,
+        "normalShotCapped": 0,
+        "capSuppressed": 0,
+        "normalShotSpeedPxPerSec": {
+          "min": 105,
+          "max": 142.8521
+        }
+      }
+    }
+  },
+  "crossRuntimeParity13of13": [
+    {
+      "group": "combat-2",
+      "file": "live-chrome-tactic-a.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-2",
+      "fixtureId": "stages",
+      "samples": 13303,
+      "events": 3062,
+      "result": {
+        "tick": 13122,
+        "reason": "all-clear",
+        "score": 1020261,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "0025c23b",
+      "statesSha256": "07d06a3fd74099c0cd7d7dc6611cd87236c856824f0f131ca4ae46fef3529957",
+      "decisionsSha256": "41738d2a2db8af4de89177ba2f70914be72cf355cb3143ae71ac28093aa3aa03",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-2",
+      "file": "live-edge-tactic-b.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-2",
+      "fixtureId": "stages",
+      "samples": 14768,
+      "events": 3154,
+      "result": {
+        "tick": 14587,
+        "reason": "all-clear",
+        "score": 957330,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "492b909e",
+      "statesSha256": "53e28f8658212c6222f36ba3b0c8d120b279f74bfb6e3b82e1e5981ac3010c3d",
+      "decisionsSha256": "25af48d5c6958008c619dd678147e4d2423f650767a0d492efc24e1ef8a4a29f",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-2",
+      "file": "practice2-chrome-plan.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-2",
+      "fixtureId": "practice-2",
+      "samples": 6555,
+      "events": 1396,
+      "result": {
+        "tick": 6554,
+        "reason": "practice-clear",
+        "score": 581728,
+        "stage": 2,
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "8303e7e9",
+      "statesSha256": "5fbcdc251764286bdb370f8d5a1657337e89e4135559ad0f42bf49b6e518c51d",
+      "decisionsSha256": "d4892410953cafcefac65850a395c0f871d469edc58cec723f81d72460dfd341",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-2",
+      "file": "stage1-nonqualifying-3hit.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-2",
+      "fixtureId": "stages",
+      "samples": 6929,
+      "events": 1711,
+      "result": {
+        "tick": 6928,
+        "reason": "stage-one-clear",
+        "score": 217026,
+        "stage": 1,
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ],
+        "maxRate": 109001
+      },
+      "lastHash": "45b4c962",
+      "statesSha256": "d2977edfab7c874c6233e0c2f0c7d80ee91f4e11bcc8b9385a66d69b21b60cff",
+      "decisionsSha256": "64f9262fa4d10ea53c4bce20528ef32898d6d3c214abb5cb7579da74c8d09912",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-1",
+      "file": "live-chrome-tactic-a.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-1",
+      "fixtureId": "stages",
+      "samples": 13576,
+      "events": 3043,
+      "result": {
+        "tick": 13395,
+        "reason": "all-clear",
+        "score": 817152,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "0fc567f7",
+      "statesSha256": "728525fd025876ed033ea4521c64ffe435ed5b2c9ca3cebb384bafc0a4aaa31a",
+      "decisionsSha256": "0027100a5521353740099724d5c2e4d10f613983b8d6d43c6962d198bb4f7e60",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-1",
+      "file": "live-edge-tactic-b.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-1",
+      "fixtureId": "stages",
+      "samples": 13272,
+      "events": 3036,
+      "result": {
+        "tick": 13091,
+        "reason": "all-clear",
+        "score": 976614,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "42269a87",
+      "statesSha256": "0b8b902a2a9b22048f2be27e2a09b8de903bb796a6d5ee6b3b020f105685284a",
+      "decisionsSha256": "5d99480265b24dc025a12eb711b4a017b8452129de207a368bfc07692c1bd75e",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-1",
+      "file": "practice2-chrome-plan.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-1",
+      "fixtureId": "practice-2",
+      "samples": 6555,
+      "events": 1407,
+      "result": {
+        "tick": 6554,
+        "reason": "practice-clear",
+        "score": 562496,
+        "stage": 2,
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "6c31f0e1",
+      "statesSha256": "e374359092043122e767ad460fcb0f7048798c70f6f1066be309707d191d1180",
+      "decisionsSha256": "ded951b516da775025ae9b7218448c5126c7004495e3c84a508aba861b704231",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-1",
+      "file": "stage1-nonqualifying-3hit.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-1",
+      "fixtureId": "stages",
+      "samples": 8134,
+      "events": 1826,
+      "result": {
+        "tick": 8133,
+        "reason": "stage-one-clear",
+        "score": 227223,
+        "stage": 1,
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "4340d024",
+      "statesSha256": "0c8d24fd847a74d146d45d3505491d6872f5ba0c4333ab109ee5a2cfcbb61494",
+      "decisionsSha256": "4476a76d3366c697897d2ee8720e1d57fb029ab300a26d4c254c2d2db545d909",
+      "allThreeMatch": true
+    },
+    {
+      "group": "r3f-1",
+      "file": "live-chrome-tactic-a.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-1",
+      "fixtureId": "stages",
+      "samples": 14778,
+      "events": 3166,
+      "result": {
+        "tick": 14597,
+        "reason": "all-clear",
+        "score": 919956,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "b10599e5",
+      "statesSha256": "6e7c13dc5b0a647d1707159c12f7c5645aea6e7cdd05bedd5b4f72e799239c31",
+      "decisionsSha256": "3a149bf14cb9e42d6eb57a4b47e01e8f3d6f8eb383e63ea29f054cb9eab72fc6",
+      "allThreeMatch": true
+    },
+    {
+      "group": "r3f-1",
+      "file": "live-edge-tactic-b.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-1",
+      "fixtureId": "stages",
+      "samples": 13674,
+      "events": 3063,
+      "result": {
+        "tick": 13493,
+        "reason": "all-clear",
+        "score": 795867,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "c937b1d9",
+      "statesSha256": "39553bd8c39a4a6d2a30f95d59a50127079cc5137bccd4b512c7596a5d6ed27c",
+      "decisionsSha256": "701f22c20789866af52d4e0b5a219e3a1b379bed184c2d5f78935aa30c689411",
+      "allThreeMatch": true
+    },
+    {
+      "group": "r3f-1",
+      "file": "practice2-chrome-plan.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-1",
+      "fixtureId": "practice-2",
+      "samples": 6638,
+      "events": 1437,
+      "result": {
+        "tick": 6637,
+        "reason": "practice-clear",
+        "score": 588964,
+        "stage": 2,
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "lastHash": "53a2d701",
+      "statesSha256": "48a14e3700aea798ddf992e8cdadd9e7a16006f7323bcb0e1c74d0a545a786ef",
+      "decisionsSha256": "0013b7fc3fc1c346c3d578cf01c2b4c60247c455ce012449d7d468142fa77118",
+      "allThreeMatch": true
+    },
+    {
+      "group": "r3f-1",
+      "file": "stage1-nonqualifying-3hit.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-1",
+      "fixtureId": "stages",
+      "samples": 6715,
+      "events": 1686,
+      "result": {
+        "tick": 6714,
+        "reason": "stage-one-clear",
+        "score": 202085,
+        "stage": 1,
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ],
+        "maxRate": 164061
+      },
+      "lastHash": "38ca80bf",
+      "statesSha256": "2c511df98495afda6119695f72f57dc8efa6fc7ce4499de5d8e0d3be881f53a2",
+      "decisionsSha256": "b7e7f85e45adcbb496b225a3468a6801377b7f2a20430d6698ee3d7895d5c4bf",
+      "allThreeMatch": true
+    },
+    {
+      "group": "combat-2-v3-probe",
+      "file": "live-v3-defense-stage-probe.json.gz",
+      "balanceVersion": "step07-fidelity-r3f-combat-2",
+      "fixtureId": "practice-2",
+      "samples": 7228,
+      "statesSha256": "5de1518c3b79117d87c8382631554826d5d25515b7fa71539d857e71c2a7e227",
+      "decisionsSha256": "7a7b25e0a9ffef8c8b74feaffef8217b1fb15efad5a5ca1b2b1fe7265fc1ca59",
+      "boundaries": [
+        [
+          0,
+          0,
+          2,
+          "road",
+          0,
+          0
+        ],
+        [
+          5115,
+          5115,
+          2,
+          "boss",
+          265094,
+          0
+        ],
+        [
+          7227,
+          7227,
+          2,
+          "result",
+          585094,
+          0
+        ]
+      ],
+      "result": {
+        "tick": 7227,
+        "reason": "practice-clear",
+        "score": 585094,
+        "stage": 2,
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "events": 1590,
+      "lastHash": "90991fda",
+      "allThreeMatch": true
+    }
+  ]
+}
