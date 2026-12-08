@@ -1,4 +1,4 @@
-import { r3eStageRules, stageRules } from './stages.js';
+import { r3eStageRules, r3fStageRules, stageRules } from './stages.js';
 
 export const uiVersion = 'step07-ui-1';
 
@@ -29,7 +29,7 @@ const firstStageRanks = [
 ];
 
 export function stageOneAssessment(version, mode, stage, cleared, score) {
-  if (![r3eStageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
+  if (![r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
   return '第1面評価　' + firstStageRanks.find(([minimum]) => score >= minimum)[1];
 }
 

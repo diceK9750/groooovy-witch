@@ -3,7 +3,7 @@ import test from 'node:test';
 import { stageOneAssessment } from '../data/ui.js';
 import { resultLines } from '../src/ui/result.js';
 import { drawHud } from '../src/ui/hud.js';
-import { legacyStageRules, r3dStageRules, r3eStageRules, stageRules } from '../data/stages.js';
+import { legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules } from '../data/stages.js';
 import { createStageReplay } from '../src/game/stage-run.js';
 
 const boundaries = [50000, 100000, 150000, 200000, 350000, 435576, 450000, 500000];
@@ -22,6 +22,7 @@ test('a cleared first campaign boss receives one of the nine independent score a
     assert.equal(stageOneAssessment(archived.balanceVersion, 'campaign', 1, true, 500000), '');
   }
   assert.equal(stageOneAssessment(r3eStageRules.balanceVersion, 'campaign', 1, true, 500000), grade(500000));
+  assert.equal(stageOneAssessment(r3fStageRules.balanceVersion, 'campaign', 1, true, 500000), grade(500000));
   for (const [mode, stage, clear] of [['practice-1',1,true], ['campaign',1,false], ['campaign',2,true]]) {
     assert.equal(stageOneAssessment(version, mode, stage, clear, 500000), '');
   }

@@ -134,11 +134,25 @@ export const r3eStageRules = {
   ],
 };
 
-export const stageRules = {
+export const r3fStageRules = {
   ...r3eStageRules,
   balanceVersion: 'step07-fidelity-r3f-1',
   roadTicksByStage: r3fRoadTicks,
   r3fReconstruction: true,
+};
+
+export const stageRules = {
+  ...r3fStageRules,
+  balanceVersion: 'step07-fidelity-r3f-combat-1',
+  enemyShots: {
+    ...r3fStageRules.enemyShots,
+    // Provisional (A01 qualitative: farther player from firing origin -> faster normal shot; exact PS formula unconfirmed).
+    distanceScaling: { minDistance: 120, maxDistance: 720, minMultiplier: 0.75, maxMultiplier: 1.5 },
+    // Provisional (A01 qualitative: concurrent normal shot cap rises per +4 RATE step; exact PS table unconfirmed).
+    rateScaling: { step: 4, baseCap: 6, perStep: 3, maxTier: 7 },
+  },
+  // Provisional (A01/A04 qualitative: forward V3 gravity wave attracts & erases normal enemy shots; exact PS values unconfirmed).
+  v3Attraction: { pullRadius: 112, eraseRadius: 42, pullSpeed: 340, pullRate: 24, minPullFactor: 0.45, duration: 10 },
 };
 
 const hundredths = value => {

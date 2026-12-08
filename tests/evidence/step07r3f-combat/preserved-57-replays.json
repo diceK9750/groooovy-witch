@@ -1,0 +1,784 @@
+{
+  "generatedAtJst": "2026-12-08T07:01:09.257+09:00",
+  "totalInputsVerified": 57,
+  "fixedGroups": [
+    {
+      "mode": "current",
+      "version": "step04-stages-3",
+      "count": 11,
+      "rows": [
+        {
+          "name": "idle",
+          "reaction": 0,
+          "tick": 3359,
+          "score": 4300,
+          "hits": 4,
+          "hash": "1ef34271",
+          "reason": "game-over"
+        },
+        {
+          "name": "front",
+          "reaction": 0,
+          "tick": 3359,
+          "score": 4632,
+          "hits": 4,
+          "hash": "c0ee0fdd",
+          "reason": "game-over"
+        },
+        {
+          "name": "react",
+          "reaction": 15,
+          "tick": 22804,
+          "score": 1345345,
+          "hits": 0,
+          "hash": "59006fd4",
+          "reason": "all-clear"
+        },
+        {
+          "name": "held",
+          "reaction": 15,
+          "tick": 21746,
+          "score": 1316026,
+          "hits": 0,
+          "hash": "e8e5e4b9",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 6,
+          "tick": 21140,
+          "score": 1420920,
+          "hits": 0,
+          "hash": "de36c187",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 12,
+          "tick": 21224,
+          "score": 1434859,
+          "hits": 0,
+          "hash": "a4b34a5c",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 15,
+          "tick": 22804,
+          "score": 1424389,
+          "hits": 0,
+          "hash": "f82b8c8e",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 21,
+          "tick": 22331,
+          "score": 1296253,
+          "hits": 1,
+          "hash": "2ba9e9de",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 35,
+          "tick": 10566,
+          "score": 154754,
+          "hits": 4,
+          "hash": "843981cd",
+          "reason": "game-over"
+        },
+        {
+          "name": "plan",
+          "reaction": 24,
+          "tick": 11479,
+          "score": 259597,
+          "hits": 3,
+          "hash": "36603fbe",
+          "reason": "stage-one-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 30,
+          "tick": 22892,
+          "score": 1081982,
+          "hits": 3,
+          "hash": "878d98cb",
+          "reason": "all-clear"
+        }
+      ]
+    },
+    {
+      "mode": "r3d",
+      "version": "step07-fidelity-r3d-1",
+      "count": 11,
+      "rows": [
+        {
+          "name": "idle",
+          "reaction": 0,
+          "tick": 3359,
+          "score": 4300,
+          "hits": 4,
+          "hash": "d9693aab",
+          "reason": "game-over"
+        },
+        {
+          "name": "front",
+          "reaction": 0,
+          "tick": 3359,
+          "score": 4632,
+          "hits": 4,
+          "hash": "a192aeca",
+          "reason": "game-over"
+        },
+        {
+          "name": "react",
+          "reaction": 15,
+          "tick": 22221,
+          "score": 1199944,
+          "hits": 1,
+          "hash": "3abde87d",
+          "reason": "all-clear"
+        },
+        {
+          "name": "held",
+          "reaction": 15,
+          "tick": 21400,
+          "score": 1297909,
+          "hits": 0,
+          "hash": "2efb8cde",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 6,
+          "tick": 20540,
+          "score": 1410039,
+          "hits": 0,
+          "hash": "e5e59b51",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 12,
+          "tick": 22095,
+          "score": 1325508,
+          "hits": 1,
+          "hash": "2e2bc8bd",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 15,
+          "tick": 21572,
+          "score": 1320341,
+          "hits": 1,
+          "hash": "fa36bbec",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 21,
+          "tick": 21800,
+          "score": 1341762,
+          "hits": 1,
+          "hash": "6f3a980c",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 35,
+          "tick": 10321,
+          "score": 154439,
+          "hits": 4,
+          "hash": "188a5b0d",
+          "reason": "game-over"
+        },
+        {
+          "name": "plan",
+          "reaction": 24,
+          "tick": 11467,
+          "score": 259391,
+          "hits": 3,
+          "hash": "1cda1d81",
+          "reason": "stage-one-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 30,
+          "tick": 20707,
+          "score": 892615,
+          "hits": 4,
+          "hash": "253e1f86",
+          "reason": "game-over"
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "version": "step07-fidelity-r3e-1",
+      "count": 11,
+      "rows": [
+        {
+          "name": "idle",
+          "reaction": 0,
+          "tick": 3359,
+          "score": 4300,
+          "hits": 4,
+          "hash": "f23ae691",
+          "reason": "game-over"
+        },
+        {
+          "name": "front",
+          "reaction": 0,
+          "tick": 3359,
+          "score": 4409,
+          "hits": 4,
+          "hash": "5f1319cd",
+          "reason": "game-over"
+        },
+        {
+          "name": "react",
+          "reaction": 15,
+          "tick": 22221,
+          "score": 1180092,
+          "hits": 2,
+          "hash": "60ef1551",
+          "reason": "all-clear"
+        },
+        {
+          "name": "held",
+          "reaction": 15,
+          "tick": 21877,
+          "score": 1169449,
+          "hits": 2,
+          "hash": "88719021",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 6,
+          "tick": 21883,
+          "score": 1276092,
+          "hits": 1,
+          "hash": "dceb36d1",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 12,
+          "tick": 21272,
+          "score": 1505406,
+          "hits": 0,
+          "hash": "2ab787d2",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 15,
+          "tick": 22221,
+          "score": 1299250,
+          "hits": 1,
+          "hash": "0a722ba0",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 21,
+          "tick": 22772,
+          "score": 1225933,
+          "hits": 2,
+          "hash": "c2b12b8f",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 35,
+          "tick": 10668,
+          "score": 164421,
+          "hits": 4,
+          "hash": "de86ad3e",
+          "reason": "game-over"
+        },
+        {
+          "name": "plan",
+          "reaction": 24,
+          "tick": 22686,
+          "score": 1241173,
+          "hits": 1,
+          "hash": "ddffa50a",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 30,
+          "tick": 20707,
+          "score": 893422,
+          "hits": 4,
+          "hash": "51e9555d",
+          "reason": "game-over"
+        }
+      ]
+    },
+    {
+      "mode": "r3f",
+      "version": "step07-fidelity-r3f-1",
+      "count": 11,
+      "rows": [
+        {
+          "name": "idle",
+          "reaction": 0,
+          "tick": 2249,
+          "score": 2300,
+          "hits": 4,
+          "hash": "ffdca5f4",
+          "reason": "game-over"
+        },
+        {
+          "name": "front",
+          "reaction": 0,
+          "tick": 2249,
+          "score": 3258,
+          "hits": 4,
+          "hash": "7f381936",
+          "reason": "game-over"
+        },
+        {
+          "name": "react",
+          "reaction": 15,
+          "tick": 8578,
+          "score": 100972,
+          "hits": 2,
+          "hash": "ae550203",
+          "reason": "stage-one-clear"
+        },
+        {
+          "name": "held",
+          "reaction": 15,
+          "tick": 8040,
+          "score": 159578,
+          "hits": 2,
+          "hash": "c0312644",
+          "reason": "stage-one-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 6,
+          "tick": 14870,
+          "score": 923919,
+          "hits": 0,
+          "hash": "3518a923",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 12,
+          "tick": 14024,
+          "score": 828795,
+          "hits": 0,
+          "hash": "f1b34c37",
+          "reason": "all-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 15,
+          "tick": 8142,
+          "score": 182033,
+          "hits": 1,
+          "hash": "7a814ac0",
+          "reason": "stage-one-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 21,
+          "tick": 8425,
+          "score": 62206,
+          "hits": 3,
+          "hash": "b38c233c",
+          "reason": "stage-one-clear"
+        },
+        {
+          "name": "plan",
+          "reaction": 35,
+          "tick": 2724,
+          "score": 3667,
+          "hits": 4,
+          "hash": "f22e27d8",
+          "reason": "game-over"
+        },
+        {
+          "name": "plan",
+          "reaction": 24,
+          "tick": 10941,
+          "score": 86642,
+          "hits": 2,
+          "hash": "f491d63b",
+          "reason": "boss-timeout"
+        },
+        {
+          "name": "plan",
+          "reaction": 30,
+          "tick": 4407,
+          "score": 24104,
+          "hits": 4,
+          "hash": "4d3fd3e0",
+          "reason": "game-over"
+        }
+      ]
+    }
+  ],
+  "oldPlays": [
+    {
+      "id": "new-aim",
+      "version": "step07-fidelity-r3d-1",
+      "tick": 1202,
+      "score": 2691,
+      "hash": "b5292e4c"
+    },
+    {
+      "id": "new-held",
+      "version": "step07-fidelity-r3d-1",
+      "tick": 21443,
+      "score": 1132360,
+      "hash": "df5872bd"
+    },
+    {
+      "id": "new-hold",
+      "version": "step07-fidelity-r3d-1",
+      "tick": 21480,
+      "score": 1265847,
+      "hash": "ed9d7bea"
+    },
+    {
+      "id": "old-aim",
+      "version": "step04-stages-3",
+      "tick": 1202,
+      "score": 1624,
+      "hash": "120fc91d"
+    },
+    {
+      "id": "old-held",
+      "version": "step04-stages-3",
+      "tick": 22104,
+      "score": 1126284,
+      "hash": "3f04c561"
+    },
+    {
+      "id": "old-hold",
+      "version": "step04-stages-3",
+      "tick": 21653,
+      "score": 1156821,
+      "hash": "a8ca3ae5"
+    },
+    {
+      "id": "edge-final",
+      "version": "step07-fidelity-r3e-1",
+      "tick": 21879,
+      "score": 1329721,
+      "hash": "0c5341ee"
+    },
+    {
+      "id": "chrome-final",
+      "version": "step07-fidelity-r3e-1",
+      "tick": 22250,
+      "score": 1404095,
+      "hash": "c5c853b0"
+    },
+    {
+      "id": "grade-probe",
+      "version": "step07-fidelity-r3e-1",
+      "tick": 11596,
+      "score": 247465,
+      "hash": "8275f563"
+    }
+  ],
+  "r3fCampaignLives": [
+    {
+      "file": "live-chrome-tactic-a.json.gz",
+      "sha256": "f4c51c9622bc9135dd6b124796547db359544d2e3ce3a46184d6c1e2d698d60e",
+      "version": "step07-fidelity-r3f-1",
+      "tick": 14597,
+      "score": 919956,
+      "hits": 1,
+      "hash": "b10599e5"
+    },
+    {
+      "file": "live-edge-tactic-b.json.gz",
+      "sha256": "e2714822c0cb553483ef97195a67287201d0b1a4c397bacf5c5bf72f5f746d0b",
+      "version": "step07-fidelity-r3f-1",
+      "tick": 13493,
+      "score": 795867,
+      "hits": 1,
+      "hash": "c937b1d9"
+    }
+  ],
+  "r3fQaCaptures": [
+    {
+      "file": "practice2-chrome-plan.json.gz",
+      "sha256": "04360b0def242fddb5cc2be54c085590e5d674d914137409cf5e21bc5e9057a8",
+      "version": "step07-fidelity-r3f-1",
+      "tick": 6637,
+      "score": 588964,
+      "hits": 0,
+      "hash": "53a2d701",
+      "reason": "practice-clear"
+    },
+    {
+      "file": "stage1-nonqualifying-3hit.json.gz",
+      "sha256": "b7ed2458034e2d3649b62e6b70867e77c780f779196eced40d525e0babfc3546",
+      "version": "step07-fidelity-r3f-1",
+      "tick": 6714,
+      "score": 202085,
+      "hits": 3,
+      "hash": "38ca80bf",
+      "reason": "stage-one-clear"
+    }
+  ],
+  "fixedLedgers": {
+    "preservedVersionsVerified": 4,
+    "casesPerVersion": 15,
+    "candidateVersion": "step07-fidelity-r3f-combat-1",
+    "candidateLedgers": [
+      [
+        0,
+        0,
+        22.241,
+        0,
+        0,
+        [
+          5500,
+          0,
+          5000,
+          0,
+          0
+        ],
+        10500,
+        false
+      ],
+      [
+        160,
+        92.35,
+        25.735,
+        399618,
+        102940,
+        [
+          5500,
+          0,
+          6000,
+          18750,
+          1600
+        ],
+        534408,
+        true
+      ],
+      [
+        98,
+        47.2,
+        31.605,
+        495444,
+        126418,
+        [
+          5500,
+          0,
+          7000,
+          8250,
+          1000
+        ],
+        643612,
+        true
+      ],
+      [
+        0,
+        0,
+        9.761,
+        0,
+        0,
+        [
+          2500,
+          1200,
+          3000,
+          0,
+          0
+        ],
+        6700,
+        false
+      ],
+      [
+        160,
+        92.35,
+        12.135,
+        236486,
+        48540,
+        [
+          2500,
+          1200,
+          3000,
+          18750,
+          1600
+        ],
+        312076,
+        true
+      ],
+      [
+        98,
+        47.2,
+        14.419,
+        286502,
+        57676,
+        [
+          2500,
+          1200,
+          4000,
+          8250,
+          1000
+        ],
+        361128,
+        true
+      ],
+      [
+        0,
+        0,
+        7.278,
+        0,
+        0,
+        [
+          2500,
+          1200,
+          3000,
+          0,
+          0
+        ],
+        6700,
+        false
+      ],
+      [
+        160,
+        92.35,
+        9.435,
+        196364,
+        37740,
+        [
+          2500,
+          1200,
+          2000,
+          18750,
+          1600
+        ],
+        260154,
+        false
+      ],
+      [
+        98,
+        47.2,
+        11.044,
+        236358,
+        44178,
+        [
+          2500,
+          1200,
+          3000,
+          8250,
+          1000
+        ],
+        296486,
+        false
+      ],
+      [
+        87,
+        92.35,
+        25.735,
+        201258,
+        102940,
+        [
+          5500,
+          0,
+          6000,
+          2250,
+          1200
+        ],
+        319148,
+        true
+      ],
+      [
+        87,
+        92.35,
+        12.135,
+        117446,
+        48540,
+        [
+          2500,
+          1200,
+          3000,
+          2250,
+          1200
+        ],
+        176136,
+        false
+      ],
+      [
+        56,
+        40.95,
+        32,
+        255516,
+        128000,
+        [
+          5500,
+          0,
+          7000,
+          1500,
+          600
+        ],
+        398116,
+        true
+      ],
+      [
+        56,
+        40.95,
+        14.775,
+        145927,
+        59102,
+        [
+          2500,
+          1200,
+          4000,
+          1500,
+          600
+        ],
+        214829,
+        true
+      ],
+      [
+        98,
+        47.2,
+        9.169,
+        205757,
+        36676,
+        [
+          2500,
+          1200,
+          3000,
+          8250,
+          1000
+        ],
+        258383,
+        true
+      ],
+      [
+        98,
+        47.2,
+        16.669,
+        321107,
+        66676,
+        [
+          2500,
+          1200,
+          5000,
+          8250,
+          1000
+        ],
+        405733,
+        true
+      ]
+    ]
+  }
+}

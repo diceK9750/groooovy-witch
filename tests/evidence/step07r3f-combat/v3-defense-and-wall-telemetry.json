@@ -1,0 +1,361 @@
+{
+  "generatedAtJst": "2026-12-08T07:29:42.229+09:00",
+  "qaCaptures": {
+    "practice2": {
+      "tick": 6554,
+      "score": 562496,
+      "hits": 0,
+      "hash": "6c31f0e1",
+      "gzBytes": 1275,
+      "gzSha256": "18f6351ad281bfe6bacb1cbb7b030ac3518d938bc5c010f93d13ad9f46db92a0"
+    },
+    "nonQualifying3Hit": {
+      "tick": 8133,
+      "score": 227223,
+      "hits": 3,
+      "hash": "4340d024",
+      "stageTwo": false,
+      "preservedOlderCount": 4,
+      "text": "本編　第1面クリア・第2面未進出\nSCORE 227,223　天空の魔導士\n被弾 3　最大RATE 32.00　撃破 37　ボム 4\n到達 第1面　クリア 第1面　第1面評価　銀の風読み\n第2面への進出条件未達　被弾3回以上\nTOP10 第1位／記録更新済み\nstep07-fidelity-r3f-combat-1 / step07-visual-1 / step07-ui-1\nローカル記録・未認証"
+    }
+  },
+  "crossRuntimeParity": {
+    "combat-live-chrome": {
+      "sha256": "ea0b05d5c2a6b14c3ad9e55605d6fa49428c9afc6806445a2a70981736fe525e",
+      "bytes": 2316,
+      "samples": 13576,
+      "events": 3043,
+      "lastHash": "0fc567f7",
+      "result": {
+        "tick": 13395,
+        "reason": "all-clear",
+        "score": 817152,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "nodeChromeEdgeMatched": true
+    },
+    "combat-live-edge": {
+      "sha256": "e2a412d49e3f604737b07796008835b4e37e863e3510e2f5cad09b0cbd61102f",
+      "bytes": 2585,
+      "samples": 13272,
+      "events": 3036,
+      "lastHash": "42269a87",
+      "result": {
+        "tick": 13091,
+        "reason": "all-clear",
+        "score": 976614,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "nodeChromeEdgeMatched": true
+    },
+    "combat-practice-2": {
+      "sha256": "18f6351ad281bfe6bacb1cbb7b030ac3518d938bc5c010f93d13ad9f46db92a0",
+      "bytes": 1275,
+      "samples": 6555,
+      "events": 1407,
+      "lastHash": "6c31f0e1",
+      "result": {
+        "tick": 6554,
+        "reason": "practice-clear",
+        "score": 562496,
+        "stage": 2,
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "nodeChromeEdgeMatched": true
+    },
+    "combat-3hit-nq": {
+      "sha256": "651667a4a4e6802f2924fa297b8502504d5e6342642b67f6f296a2e4878a02c7",
+      "bytes": 1888,
+      "samples": 8134,
+      "events": 1826,
+      "lastHash": "4340d024",
+      "result": {
+        "tick": 8133,
+        "reason": "stage-one-clear",
+        "score": 227223,
+        "stage": 1,
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ],
+        "maxRate": 192000
+      },
+      "nodeChromeEdgeMatched": true
+    },
+    "r3f-live-chrome": {
+      "sha256": "f4c51c9622bc9135dd6b124796547db359544d2e3ce3a46184d6c1e2d698d60e",
+      "bytes": 2674,
+      "samples": 14778,
+      "events": 3166,
+      "lastHash": "b10599e5",
+      "result": {
+        "tick": 14597,
+        "reason": "all-clear",
+        "score": 919956,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "nodeChromeEdgeMatched": true
+    },
+    "r3f-live-edge": {
+      "sha256": "e2714822c0cb553483ef97195a67287201d0b1a4c397bacf5c5bf72f5f746d0b",
+      "bytes": 2534,
+      "samples": 13674,
+      "events": 3063,
+      "lastHash": "c937b1d9",
+      "result": {
+        "tick": 13493,
+        "reason": "all-clear",
+        "score": 795867,
+        "stage": 2,
+        "visited": [
+          true,
+          true
+        ],
+        "cleared": [
+          true,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "nodeChromeEdgeMatched": true
+    },
+    "r3f-practice-2": {
+      "sha256": "04360b0def242fddb5cc2be54c085590e5d674d914137409cf5e21bc5e9057a8",
+      "bytes": 1223,
+      "samples": 6638,
+      "events": 1437,
+      "lastHash": "53a2d701",
+      "result": {
+        "tick": 6637,
+        "reason": "practice-clear",
+        "score": 588964,
+        "stage": 2,
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ],
+        "maxRate": 192000
+      },
+      "nodeChromeEdgeMatched": true
+    },
+    "r3f-3hit-nq": {
+      "sha256": "b7ed2458034e2d3649b62e6b70867e77c780f779196eced40d525e0babfc3546",
+      "bytes": 1486,
+      "samples": 6715,
+      "events": 1686,
+      "lastHash": "38ca80bf",
+      "result": {
+        "tick": 6714,
+        "reason": "stage-one-clear",
+        "score": 202085,
+        "stage": 1,
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ],
+        "maxRate": 164061
+      },
+      "nodeChromeEdgeMatched": true
+    }
+  },
+  "replayTelemetry": {
+    "combat-live-chrome": {
+      "tick": 13395,
+      "score": 817152,
+      "hits": 1,
+      "maxRate": 192000,
+      "hash": "0fc567f7",
+      "weapons": {
+        "F1": 8,
+        "R1": 103,
+        "F2": 18,
+        "F3": 638,
+        "V3": 6,
+        "R2": 75,
+        "R3": 22
+      },
+      "v3Erased": 1,
+      "normalShotsFired": 245,
+      "normalShotsCapped": 3,
+      "normalSpeedRangePxPerSec": [
+        105,
+        165.02
+      ],
+      "walls": {
+        "1-上下の対": {
+          "ticks": 48,
+          "insideBand": 0,
+          "minimumMarginPx": 42.028,
+          "bombTicks": 0,
+          "actualHits": 0
+        },
+        "2-中央の連続壁": {
+          "ticks": 384,
+          "insideBand": 0,
+          "minimumMarginPx": 33.994,
+          "bombTicks": 0,
+          "actualHits": 0
+        }
+      }
+    },
+    "combat-live-edge": {
+      "tick": 13091,
+      "score": 976614,
+      "hits": 1,
+      "maxRate": 192000,
+      "hash": "42269a87",
+      "weapons": {
+        "F1": 7,
+        "R1": 9,
+        "F2": 56,
+        "R2": 24,
+        "F3": 590,
+        "R3": 108,
+        "V3": 14
+      },
+      "v3Erased": 0,
+      "normalShotsFired": 194,
+      "normalShotsCapped": 2,
+      "normalSpeedRangePxPerSec": [
+        105,
+        169.04
+      ],
+      "walls": {
+        "1-上下の対": {
+          "ticks": 68,
+          "insideBand": 0,
+          "minimumMarginPx": 60.821,
+          "bombTicks": 0,
+          "actualHits": 0
+        },
+        "2-中央の連続壁": {
+          "ticks": 380,
+          "insideBand": 0,
+          "minimumMarginPx": 37.269,
+          "bombTicks": 0,
+          "actualHits": 0
+        }
+      }
+    },
+    "combat-practice-2": {
+      "tick": 6554,
+      "score": 562496,
+      "hits": 0,
+      "maxRate": 192000,
+      "hash": "6c31f0e1",
+      "weapons": {
+        "F3": 338,
+        "R3": 88,
+        "V3": 11
+      },
+      "v3Erased": 0,
+      "normalShotsFired": 102,
+      "normalShotsCapped": 0,
+      "normalSpeedRangePxPerSec": [
+        105,
+        151.1
+      ],
+      "walls": {
+        "2-中央の連続壁": {
+          "ticks": 379,
+          "insideBand": 0,
+          "minimumMarginPx": 32.8,
+          "bombTicks": 0,
+          "actualHits": 0
+        }
+      }
+    },
+    "combat-3hit-nq": {
+      "tick": 8133,
+      "score": 227223,
+      "hits": 3,
+      "maxRate": 192000,
+      "hash": "4340d024",
+      "weapons": {
+        "F1": 9,
+        "R1": 8,
+        "F2": 334,
+        "R2": 34,
+        "R3": 28,
+        "V3": 3
+      },
+      "v3Erased": 0,
+      "normalShotsFired": 113,
+      "normalShotsCapped": 87,
+      "normalSpeedRangePxPerSec": [
+        105,
+        166.2
+      ],
+      "walls": {
+        "1-上下の対": {
+          "ticks": 45,
+          "insideBand": 0,
+          "minimumMarginPx": 57.629,
+          "bombTicks": 27,
+          "actualHits": 0
+        }
+      }
+    }
+  },
+  "v3DefenseBenchmark": {
+    "idleControl": {
+      "hitsTaken": 2,
+      "shotsErased": 0
+    },
+    "baselineR3fV3": {
+      "hitsTaken": 0,
+      "shotsErased": 42
+    },
+    "candidateCombatV3": {
+      "hitsTaken": 0,
+      "shotsErased": 42
+    }
+  }
+}
