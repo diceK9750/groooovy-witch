@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { r3dStageRules, r3eStageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { createStageReplay } from '../src/game/stage-run.js';
 import { drawOpeningDepth } from '../src/render/opening-depth.js';
 import { updateEnemy } from '../src/game/stage-actors.js';
@@ -86,7 +86,7 @@ test('the third encounter crosses as eight straight bees at the measured mid hei
 });
 
 test('distant upper-row artwork grows before the first real enemy can be hit', () => {
-  for (const rules of [stageRules, r3fStageRules, r3eStageRules, r3dStageRules]) {
+  for (const rules of [stageRules, r3fCombat1StageRules, r3fStageRules, r3eStageRules, r3dStageRules]) {
     const game = createStageReplay(rules.balanceVersion);
     const lead = new Map();
     for (let t = 1; t <= 225; t++) {

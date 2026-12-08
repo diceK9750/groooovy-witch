@@ -1,4 +1,4 @@
-import { r3eStageRules, r3fStageRules, stageRules } from '../../data/stages.js';
+import { r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules } from '../../data/stages.js';
 
 // N01/N02 first upper row only. Time is relative to each foreground entry.
 // These are drawing coordinates. The director owns spawns and all hit tests.
@@ -8,7 +8,7 @@ const approach = [
 ];
 
 export function drawOpeningDepth(view, draw) {
-  if (![r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, stageRules.balanceVersion].includes(view.balanceVersion) ||
+  if (![r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, stageRules.balanceVersion].includes(view.balanceVersion) ||
       !['stages', 'practice-1'].includes(view.fixtureId) ||
       view.stage?.stage !== 1 || view.stage.phase !== 'road') return;
   const tick = view.stage.phaseTick;

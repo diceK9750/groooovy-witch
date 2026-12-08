@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { createCombat, normalShotCap } from '../src/game/combat.js';
 import { normalShotSpeed, updateBoss, updateEnemy } from '../src/game/stage-actors.js';
 import { createPracticeReplay, createStageReplay } from '../src/game/stage-run.js';
@@ -292,8 +292,8 @@ test('RATE-stepped normal shot concurrent cap scales every 4 RATE, preserves spe
   assert.equal(blockedSnap.events.filter(e => e.type === 'normal-shot-capped').length, 1);
 });
 
-test('all five campaign and practice versions remain directly constructible and replay-routed', () => {
-  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules]) {
+test('all six campaign and practice versions remain directly constructible and replay-routed', () => {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, r3fCombat1StageRules, stageRules]) {
     assert.equal(createStageReplay(rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
     assert.equal(createPracticeReplay(2, rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
   }

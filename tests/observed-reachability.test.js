@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { r3eStageRules, r3fStageRules, stages } from '../data/stages.js';
+import { r3eStageRules, r3fCombat1StageRules, r3fStageRules, stages } from '../data/stages.js';
 import { createCombat } from '../src/game/combat.js';
 import { createPracticeReplay, createPracticeRun, createStageDirector, createStageReplay, createStageRun } from '../src/game/stage-run.js';
 import { createKeyboard } from '../src/input/pc.js';
@@ -107,7 +107,8 @@ test('eligible campaign F2 reaches and collects all three opening carriers at st
 test('R3F default campaign and Stage 2 practice preserve opening reachability and pickups', () => {
   for (const [campaign, practice, expectedVersion] of [
     [createStageReplay(r3fStageRules.balanceVersion), createPracticeReplay(2, r3fStageRules.balanceVersion), 'step07-fidelity-r3f-1'],
-    [createStageRun(), createPracticeRun(2), 'step07-fidelity-r3f-combat-1'],
+    [createStageReplay(r3fCombat1StageRules.balanceVersion), createPracticeReplay(2, r3fCombat1StageRules.balanceVersion), 'step07-fidelity-r3f-combat-1'],
+    [createStageRun(), createPracticeRun(2), 'step07-fidelity-r3f-combat-2'],
   ]) {
     assert.equal(campaign.snapshot().balanceVersion, expectedVersion);
     for (let t = 0; t < 549; t++) campaign.advance({ motion: { x: 0, y: 1 } });

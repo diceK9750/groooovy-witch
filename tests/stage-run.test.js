@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, roadTicksFor, stageRules, stageSchedule } from '../data/stages.js';
+import { legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, roadTicksFor, stageRules, stageSchedule } from '../data/stages.js';
 import { createClock } from '../src/core/clock.js';
 import { stageHashJson } from '../src/core/determinism.js';
 import { createLedger } from '../src/game/combat-rules.js';
@@ -10,7 +10,7 @@ import { createStrategy } from './stage-strategies.js';
 
 const campaign = readReplays().find(run => run.name === 'plan' && run.reaction === 15);
 test('campaign replay routes each known version explicitly and rejects unknown inputs', () => {
-  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules]) {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, r3fCombat1StageRules, stageRules]) {
     assert.equal(createStageReplay(rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
     assert.equal(createPracticeReplay(2, rules.balanceVersion).snapshot().balanceVersion, rules.balanceVersion);
   }
@@ -152,7 +152,7 @@ test('actual unfinished boss hits the configured deadline without a boss reward 
 });
 
 test('a surviving second boss times out on the same last tick in all five rule versions', () => {
-  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, stageRules]) {
+  for (const rules of [legacyStageRules, r3dStageRules, r3eStageRules, r3fStageRules, r3fCombat1StageRules, stageRules]) {
     const road = roadTicksFor(rules, 1);
     const { director, prepare, complete, state } = stageHarness({}, rules, 2);
     prepare(road);

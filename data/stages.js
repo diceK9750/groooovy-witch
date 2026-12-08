@@ -141,7 +141,7 @@ export const r3fStageRules = {
   r3fReconstruction: true,
 };
 
-export const stageRules = {
+export const r3fCombat1StageRules = {
   ...r3fStageRules,
   balanceVersion: 'step07-fidelity-r3f-combat-1',
   enemyShots: {
@@ -153,6 +153,13 @@ export const stageRules = {
   },
   // Provisional (A01/A04 qualitative: forward V3 gravity wave attracts & erases normal enemy shots; exact PS values unconfirmed).
   v3Attraction: { pullRadius: 112, eraseRadius: 42, pullSpeed: 340, pullRate: 24, minPullFactor: 0.45, duration: 10 },
+};
+
+export const stageRules = {
+  ...r3fCombat1StageRules,
+  balanceVersion: 'step07-fidelity-r3f-combat-2',
+  // Provisional (A01/A04 qualitative: capture-gated forward V3 gravity wave; prevents residual-velocity hits and rear-column pull).
+  v3Attraction: { ...r3fCombat1StageRules.v3Attraction, rearOffset: 20, captureOnly: true },
 };
 
 const hundredths = value => {

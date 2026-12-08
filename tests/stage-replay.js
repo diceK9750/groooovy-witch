@@ -13,6 +13,7 @@ const r3dArchive = new URL('step07r3d/candidate-replays.json.gz', evidence);
 const candidateArchive = new URL('step07r3e/candidate-replays.json.gz', evidence);
 const r3fArchive = new URL('step07r3f-agy/candidate-replays.json.gz', evidence);
 const combatArchive = new URL('step07r3f-combat/candidate-replays.json.gz', evidence);
+const combatQaArchive = new URL('step07r3f-combat-qa/candidate-replays.json.gz', evidence);
 const limits = { enemies: 32, hostile: 256, shots: 128, items: 64 };
 const phases = ['road', 'boss'];
 const add = (set, key, count = 1) => { set[key] = (set[key] ?? 0) + count; };
@@ -172,7 +173,7 @@ export function replayRun(recorded, options = {}) {
 }
 
 export function readReplays(mode = 'current') {
-  const archives = { old: previousArchive, current: archive, r3d: r3dArchive, candidate: candidateArchive, r3f: r3fArchive, combat: combatArchive };
+  const archives = { old: previousArchive, current: archive, r3d: r3dArchive, candidate: candidateArchive, r3f: r3fArchive, combat: combatArchive, 'combat-qa': combatQaArchive };
   assert.ok(Object.hasOwn(archives, mode), 'unknown replay archive');
   return JSON.parse(gunzipSync(readFileSync(archives[mode])));
 }
@@ -207,11 +208,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const candidate = process.argv.includes('--candidate');
   const r3f = process.argv.includes('--r3f');
   const combatMode = process.argv.includes('--combat');
+  const combatQaMode = process.argv.includes('--combat-qa');
   const r3d = process.argv.includes('--r3d');
-  if ([compare, applyLegacy, applyR3d, candidate, r3f, combatMode, r3d].filter(Boolean).length > 1) throw new Error('Select one replay comparison.');
-  if (record && !r3f && !combatMode) throw new Error('Use --combat --record or --r3f --record.');
+  if ([compare, applyLegacy, applyR3d, candidate, r3f, combatMode, combatQaMode, r3d].filter(Boolean).length > 1) throw new Error('Select one replay comparison.');
+  if (record && !r3f && !combatMode && !combatQaMode) throw new Error('Use --combat-qa --record, --combat --record or --r3f --record.');
   const runs = record ? checks.map(([name, reaction]) => recordStrategy(name, reaction))
-    : readReplays(compare ? 'old' : combatMode ? 'combat' : r3f ? 'r3f' : candidate ? 'candidate' : (r3d || applyR3d) ? 'r3d' : 'current');
+    : readReplays(compare ? 'old' : combatQaMode ? 'combat-qa' : combatMode ? 'combat' : r3f ? 'r3f' : candidate ? 'candidate' : (r3d || applyR3d) ? 'r3d' : 'current');
   for (const run of runs) {
     if (compare || applyLegacy || applyR3d) {
       const old = run.outcome;
@@ -226,7 +228,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       gate: telemetry.gate, weapons: telemetry.weapons, pickups: telemetry.pickups, attacks: telemetry.attacks, bombs: telemetry.bombs.length }));
   }
   if (record) {
-    const dest = combatMode ? combatArchive : r3fArchive;
+    const dest = combatQaMode ? combatQaArchive : combatMode ? combatArchive : r3fArchive;
     mkdirSync(new URL('./', dest), { recursive: true });
     writeFileSync(dest, gzipSync(JSON.stringify(runs), { level: 9 }));
   }

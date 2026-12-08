@@ -12,6 +12,50 @@ const hz = engine.time.hz;
 const hitbox = engine.player.hit;
 const rel = (point, center) => ({ x: point.x - center.x, y: point.y - center.y });
 
+function pullStep(vx, vy, x, y, effect, cfg, rear) {
+  const dx = effect.x - x;
+  const dy = effect.y - y;
+  const dist = Math.hypot(dx, dy);
+  // Attract normal shots in front of or entering the gravity wave; never pull rear shots across the player.
+  if (dist <= 0 || dist > cfg.pullRadius || x < effect.x - rear) return null;
+  const strength = cfg.minPullFactor + (1 - cfg.minPullFactor) * (1 - dist / cfg.pullRadius);
+  const blend = Math.min(1, cfg.pullRate * strength / hz);
+  return {
+    vx: vx + (dx / dist * cfg.pullSpeed - vx) * blend,
+    vy: vy + (dy / dist * cfg.pullSpeed - vy) * blend,
+  };
+}
+
+function gravityCaptureWithin(shot, pulses, cfg, tick) {
+  const rear = cfg.rearOffset ?? cfg.eraseRadius;
+  let x = shot.x;
+  let y = shot.y;
+  let vx = shot.vx;
+  let vy = shot.vy;
+  let maxUntil = 0;
+  for (const effect of pulses) if (effect.until > maxUntil) maxUntil = effect.until;
+  for (let n = tick; n + 1 < maxUntil; n++) {
+    if (n >= shot.endTick || outOfField({ x, y, radius: shot.radius })) return false;
+    for (const effect of pulses) {
+      if (n >= effect.until) continue;
+      const pulled = pullStep(vx, vy, x, y, effect, cfg, rear);
+      if (pulled) {
+        vx = pulled.vx;
+        vy = pulled.vy;
+      }
+    }
+    const nextX = x + vx / hz;
+    const nextY = y + vy / hz;
+    for (const effect of pulses) {
+      if (n + 1 >= effect.until) continue;
+      if (circleTime(rel({ x, y }, effect), rel({ x: nextX, y: nextY }, effect), shot.radius + cfg.eraseRadius) !== Infinity) return true;
+    }
+    x = nextX;
+    y = nextY;
+  }
+  return false;
+}
+
 export function normalShotCap(rate, rules) {
   const scaling = rules.enemyShots?.rateScaling;
   if (!scaling) return Infinity;
@@ -198,27 +242,53 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       }
     }
     if (rules.v3Attraction) {
-      const { pullRadius, eraseRadius, pullSpeed, pullRate, minPullFactor } = rules.v3Attraction;
-      for (const effect of effects) {
-        if (effect.kind !== 'pulse') continue;
-        hostile = hostile.filter(shot => {
-          if (shot.kind !== 'normal') return true;
-          if (circleTime(rel(shot.from ?? shot, effect), rel(shot, effect), shot.radius + eraseRadius) !== Infinity) {
-            emit('enemy-shot-erased', { objectId: shot.id, source: effect.weapon });
-            return false;
-          }
-          const dx = effect.x - shot.x;
-          const dy = effect.y - shot.y;
-          const dist = Math.hypot(dx, dy);
-          // Attract normal shots in front of or entering the gravity wave; never pull rear shots across the player.
-          if (dist > 0 && dist <= pullRadius && shot.x >= effect.x - eraseRadius) {
-            const strength = minPullFactor + (1 - minPullFactor) * (1 - dist / pullRadius);
-            const blend = Math.min(1, pullRate * strength / hz);
-            shot.vx += (dx / dist * pullSpeed - shot.vx) * blend;
-            shot.vy += (dy / dist * pullSpeed - shot.vy) * blend;
-          }
-          return true;
-        });
+      const cfg = rules.v3Attraction;
+      const { pullRadius, eraseRadius } = cfg;
+      if (cfg.captureOnly) {
+        const rear = cfg.rearOffset ?? eraseRadius;
+        const pulses = effects.filter(effect => effect.kind === 'pulse');
+        if (pulses.length) {
+          hostile = hostile.filter(shot => {
+            if (shot.kind !== 'normal') return true;
+            for (const effect of pulses) {
+              if (circleTime(rel(shot.from ?? shot, effect), rel(shot, effect), shot.radius + eraseRadius) !== Infinity) {
+                emit('enemy-shot-erased', { objectId: shot.id, source: effect.weapon });
+                return false;
+              }
+            }
+            const inRange = pulses.some(effect => {
+              const dist = Math.hypot(effect.x - shot.x, effect.y - shot.y);
+              return dist > 0 && dist <= pullRadius && shot.x >= effect.x - rear;
+            });
+            if (inRange && gravityCaptureWithin(shot, pulses, cfg, tick)) {
+              for (const effect of pulses) {
+                const pulled = pullStep(shot.vx, shot.vy, shot.x, shot.y, effect, cfg, rear);
+                if (pulled) {
+                  shot.vx = pulled.vx;
+                  shot.vy = pulled.vy;
+                }
+              }
+            }
+            return true;
+          });
+        }
+      } else {
+        for (const effect of effects) {
+          if (effect.kind !== 'pulse') continue;
+          hostile = hostile.filter(shot => {
+            if (shot.kind !== 'normal') return true;
+            if (circleTime(rel(shot.from ?? shot, effect), rel(shot, effect), shot.radius + eraseRadius) !== Infinity) {
+              emit('enemy-shot-erased', { objectId: shot.id, source: effect.weapon });
+              return false;
+            }
+            const pulled = pullStep(shot.vx, shot.vy, shot.x, shot.y, effect, cfg, eraseRadius);
+            if (pulled) {
+              shot.vx = pulled.vx;
+              shot.vy = pulled.vy;
+            }
+            return true;
+          });
+        }
       }
     }
     shots = shots.filter(shot => {
