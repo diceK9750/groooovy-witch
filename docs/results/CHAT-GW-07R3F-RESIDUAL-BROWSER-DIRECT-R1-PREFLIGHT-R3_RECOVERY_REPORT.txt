@@ -1,0 +1,105 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3
+同期版：v1.2.40（起動前復旧のみ、実QA v1.2.38維持）
+送信元→先：Codex→ChatGPT Chat（[ゲーム制作]STG3）
+対象Step：Step07R3F COMBAT-2 起動前限定復旧・初回実ブラウザQA
+Chat：v1.2.40 R3正式依頼登録・R2独立監査完了
+Codex：R3限定修正・実wrapper AST事前監査PASS・launcher登録済み・初回実起動はpwsh.exeでの-split演算子差によりATTR_LINES_MISMATCH（BLOCKED）で停止、自動再起動なし
+Antigravity：旧v1.2.37停止・再実行なし
+状態：BLOCKED（R3初回起動はNode未起動・claim前で停止、実QA 0回、Step07全体PARTIAL）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3復旧handoff f9cc30d0678bd662f31c29d9bdfe1d788902541c、R3 launcher 957d4b20d3e83666021615fb9f1d60a039833d32、feature未作成（404）。旧ref・製品無変更
+最先行AI：ChatGPT Chat（独立監査・R4限定修正方針判断）
+次担当・作業：ChatGPT Chatによるv1.2.40復旧報告・起動診断cd9e655aの監査およびpwsh/PS5.1両対応行分割とpwsh実実行監査・cd9e655a許容を含む次期復旧判断
+同期判定：一致。無断修正・再実行なし。旧claim・旧証拠・main不変
+
+【RECOVERY REPORT】BLOCKED
+1. 実行判定・全体位置づけ（P01〜P04）
+- 本報告は v1.2.40 起動前復旧（CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3）の復旧報告であり、実QAの正式RESULTではない。
+- 復旧結果：BLOCKED（停止工程：ISOLATED_CHECKOUT / 理由分類：ATTR_LINES_MISMATCH / Remote claim：False / 直接QA起動フラグ：False / Node終了コード：NOT_RUN）。
+- 実行回数：R3 wrapper 起動 1回のみ（実ブラウザQA試行回数：0回）。開始後自動再起動禁止に従い再実行なし。
+- Step07全体：PARTIAL（未確認事項・人間検収保留を維持）。
+
+2. P01 実行前照合（旧停止2件保全・driftなし確認）
+- 起動前確認にて、既存 run-dir は既知の pre-claim/pre-run 停止2件（_2c72779a / _725b93fd）のみ、両 Mutex 空き、関連プロセスなし、`feature/step-07r3f-residual-browser-direct-r1-v1.2.38` 未作成（404）、R3 handoff `4066916773bc94f0b9657ea01d1b9bde00756ef5` 一致を確認。
+- R2基準 wrapper（blob `7b6a084680256556b82b13b0e6176c88c78deba0`）を GitHub から原バイト取得し、`72542` bytes / SHA-256 `ed99353b64c99d33e0165a370d029ed35cc5035ad37211b48a6a2e0436ffbc28` 一致を照合。
+
+3. P02・P03（R03〜R04）限定修正と実wrapper AST抽出ネイティブ事前監査結果
+- R3復旧 wrapper：`tools/qa-launchers/20261209_133325_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3_v1.2.40_START.cmd`
+  - サイズ：`80378` bytes / SHA-256：`96de6dbf584abd7dd4195ae757a8c150ffc4d5bc5f62e5853e7053a20d33f27e` / Git blob：`54c1a09b0792eb420dd78f7b71c25230dcc588cb`
+- 埋込 runner：`tests/step07r3f-residual-direct-browser.mjs`（原本・R2とBase64/原バイト完全一致）
+  - サイズ：`22724` bytes / SHA-256：`a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84`
+- diff パッチ：`tests/evidence/step07r3f-residual-browser-direct-r1-recovery-r3/wrapper-diff-v1.2.39-to-v1.2.40.patch`（`23671` bytes / SHA-256：`10978785ace908e7611e3216ef0a517ee3f11f6758e6e0472687ebdb8f4c03bd` / blob：`bebeaa2b09a7af7053a1c4bb3e6854684aace7ff`）
+- 事前監査JSON：`tests/evidence/step07r3f-residual-browser-direct-r1-recovery-r3/preflight-audit.json`（`9246` bytes / SHA-256：`4e58329adcc9e6be6edfe0c4931b8e4a2bc242762926f3bb7a6475bd81c0a700` / blob：`60cb7affc73b1b178cb90d896d4998e61740f3ab`）
+- 事前監査MD：`docs/STEP07R3F_DIRECT_QA_RECOVERY_R3_PREFLIGHT_AUDIT.md`（`4639` bytes / SHA-256：`200a35d05e3aa530791b8ab95f78a3c72eaf133c958bd4a919d2a985c2054d0a` / blob：`28f0efc040018dd66bf7931ecb75078746322b08`）
+- R3限定修正：
+  - `Write-IsolatedDiagnosticAttributes` に独立2要素配列 `$attrLines = @("/${oldDiagnostic} -text", "/${origR1Diag} -text")`（2行改行表記）を実装し、UTF-8 LF書き出し・読み戻し検証を集約。
+  - `Test-DiagnosticTextUnset`（`git check-attr text` の stderr 空＆両パス `unset` 検証）、`Get-ClassifiedWorktreeStatus`（dirty/既知/未知分類）、`Test-AllowedKnownStoppedDir`（`_2c72779a` と `_725b93fd` の2件厳密許容）を実装。
+- 事前監査（Windows PowerShell 5.1.26100.10248 上で実wrapper AST抽出関数により実施）：全項目 PASS
+  - PowerShell 5.1 AST / PowerShell 7 AST：0 errors、`$attrLines` 独立文数 `2`。
+  - `node --check` (`v26.14.0`)：PASS。
+  - ネガティブ対照（R2実 `$attrLines` AST式 on `40669167...` 隔離clone）：属性 `1` 行、`check-attr` エラー、checkout後 dirty `2` 件（既知2/未知0）。
+  - ポジティブ対照（R3実 AST抽出関数 on `40669167...` 隔離clone）：属性 `2` 行（`351` bytes / SHA-256 `c28786898b4786b8dfadd700548be53c53d6bab6c64e01bf2536eebbe21ed136`）、checkout前後 `check-attr text` 両パス `unset`（stderr空）、`.gitattributes` blob `c8462b76548ba1057f43649fe429a170ea87df79` 不変、3診断ファイル原バイト一致、checkout後 `status` clean（dirty `0` 件）。
+  - `core.autocrlf` 6条件対照（`false`/`true`/`input` × R2実式/R3実helper）：R2全3件 1行/unset失敗/dirty 2、R3全3件 2行/both unset/dirty 0/原バイト一致。
+  - 実改変・未追跡検出（`03b541a5`/`2c72779a`/`README.md`/未追跡）、厳格origin拒否、2停止ディレクトリガード（`_2c72779a`/`_725b93fd`のみ許容、余剰dir/log/1バイト改変/runner混入拒否）：すべてPASS。
+- Private GitHub 登録（commit `957d4b20d3e83666021615fb9f1d60a039833d32`）：`ahead_by=1`, `behind_by=0`, 4件 `added`, 全blob読み戻し一致, `push` CI `0` 件。
+
+4. P03（R05）初回実起動結果・失敗証拠（実行回数：1回のみ、再実行なし）
+- 実行隔離フォルダ：`J:\AI\Temp\GROOOOVY-WITCH-20261204\CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_133952_cd9e655a`
+- 終了コード：`1` / 状態：`BLOCKED` / 停止工程：`ISOLATED_CHECKOUT` / 理由分類：`ATTR_LINES_MISMATCH`
+- `Remote claim：False`、`直接QA起動フラグ：False`、`Node終了コード：NOT_RUN`、`feature/step-07r3f-residual-browser-direct-r1-v1.2.38` 未作成（404）。
+- 停止フォルダ内に `DIRECT_RUN_LOCAL_ONLY.log`・`repo\tests\step07r3f-residual-direct-browser.mjs`・`RESULT`・`evidence` ディレクトリいずれも不存在。`repo` HEAD は `4066916773bc94f0b9657ea01d1b9bde00756ef5`（`git checkout` 実行前のため未チェックアウト状態）。
+- 根本原因の実機特定（読み取り専用実測）：
+  1. `cd9e655a\repo\.git\info\attributes` 自体は正確な **2行・351 bytes・UTF-8 LF** で書き込まれており、事後の `git -C ...\repo --no-optional-locks check-attr text` も終了コード `0`・stderr 空で両パスとも `text: unset` を返した（実測確認済み）。
+  2. しかし、`.cmd` の起動ランチャーは `where pwsh.exe` 検出時に **PowerShell 7（実機 `pwsh.exe` v7.7.1）** で実行される一方、`Write-IsolatedDiagnosticAttributes` 内の読み戻し行分割式 `$actualLines=@($actualText.TrimEnd("`n") -split "`n",-1)`（および同パターンの `Test-DiagnosticTextUnset` 内の `-split "`n",-1`）は、PowerShell 7.7.1 において演算子優先順位（`,` と `-split`）の解釈差により分割されず **要素数 `1`** を返した（実機 `pwsh.exe` v7.7.1 にて `count=1`、PowerShell 5.1.26100.10248 にて `count=2` を実測対照済み）。
+  3. このため自己検証が `ATTR_LINES_MISMATCH` を送出して安全停止した。
+  4. 事前監査 `audit_wrapper_r3.ps1` が通過したのは、`pwsh.exe` では AST 構文解析のみを行い、AST 抽出関数の実動作評価は Windows PowerShell 5.1（`5.1.26100.10248`）上でのみ実行していたため（`pwsh.exe` で `-split "`n",-1` が 1 要素になる挙動差を事前監査が踏んでいなかった）。
+
+5. R06（P04）開始・終了 HEAD および参照一覧
+- `main`：`671a34d972d14ea8893252c8caaf5fcb6a4fba56`（不変）
+- 製品監査基準（v1.2.35）：`23c0941a1c9d0d577fb74a0d71ed1bcaa51986e0`（不変）
+- COMBAT-2候補（agy-combat-qa）：`69b273f8fe2c894eedef30755368ca039f5831ff`（不変）
+- 旧AGY feature / handoff（v1.2.37）：`d510ba82610b9d5ef5c8efa3153c746e94cb92d5` / `8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e`（不変）
+- 旧R1 handoff（v1.2.38）/ 元CMD（v1.2.38）：`9cca74babc0c54037cc9afad4024d21e5c549af7` / `1cd646d4ebed99b3808d14a3f59ff60d07c0e073`（不変）
+- 旧R2停止（v1.2.39）/ R2 launcher・報告（v1.2.39）：`141a35b8076775804cc5aaf613a1749ba19688bb` / `a7304dd8b7e3bd7f07b93da129334cbf6f27d454`（不変）
+- R3復旧handoff（`handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.40`）：開始 `4066916773bc94f0b9657ea01d1b9bde00756ef5` → 終了 `f9cc30d0678bd662f31c29d9bdfe1d788902541c`（起動診断 `cd9e655a` 1件追加、`ahead_by=1`、push CI `0`）
+- R3復旧launcher（`handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.40`）：新規作成 `957d4b20d3e83666021615fb9f1d60a039833d32` + 本復旧報告コミット追加
+- 実QA結果branch（`feature/step-07r3f-residual-browser-direct-r1-v1.2.38`）：未作成（404）
+- ローカル `J:\Codex\groooovy-witch`（`feature/step-07r3f-full-stage-reconstruction` @ `c16acb777219308fccaa909803cb775f318a9e7d`）：作業ツリー無変更
+
+6. 新起動診断（正式RESULTとは別）
+- リモートパス：`tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_134009_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_cd9e655a_LAUNCH_DIAGNOSTIC.txt`
+- コミット：`f9cc30d0678bd662f31c29d9bdfe1d788902541c` / blob：`93ad520d7d6034e0fff168a48c5dababd9bed1a8` / `1859` bytes / SHA-256：`83e583becb000df022c3e28a043492fa501e287605f5aab37266ad069b935808`（UTF-8 LF）
+- Windows Downloads控え：`J:\Download\20261209_133955_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_cd9e655a_LAUNCH_DIAGNOSTIC.txt`（`1859` bytes）
+
+7. C01〜C08 監査（実機／推定／未確認を区別）
+- C01（基準・Private・固定ref照合）：PASS（固定ref・blob照合・`Assert-StrictOrigin` 実測PASS。ただし claim 前停止のため feature branch 未作成）
+- C02（通常速度実UIでの第2面中央壁下側通過）：NOT_RUN（実ブラウザQA未開始・0回）
+- C03（通常速度実UIでのV1/V2実発射）：NOT_RUN（実ブラウザQA未開始・0回）
+- C04（新規実走入力再生・通常速度比・エラー監査）：NOT_RUN（実ブラウザQA未開始・0回）
+- C05（製品ソース・SPEC・旧証拠・固定ref保全）：PASS（全固定refおよびローカル作業ツリー不変を実測確認）
+- C06（費用・権限・公開・重複・CI禁止遵守）：PASS（push CI 0件、権限緩和・追加課金・外部公開・再委任・重複再実行なし）
+- C07（原作・物理端末・主観の未確認事項分離）：PASS（原作内部値・物理端末・聴感・主観・人間最終検収は未確認維持）
+- C08（RESULT・全新規証拠・SHA-256・進行同期）：PARTIAL（正式RESULT 404・実QA証拠未生成。R3事前監査・復旧wrapper・起動診断 `cd9e655a`・本復旧報告を Private GitHub / Windows Downloads へ保存・読み戻し済み）
+
+8. 残課題・次工程（ChatGPT Chat `[ゲーム制作]STG3` への提案）
+1. `Write-IsolatedDiagnosticAttributes` および `Test-DiagnosticTextUnset` 内の `-split "`n",-1` を、PowerShell 5.1 / PowerShell 7 両方で同一動作する `$actualText.TrimEnd("`n").Split([char]"`n")`（または `($stdout -replace "`r`n","`n").TrimEnd("`n").Split([char]"`n")`）に修正する。
+2. 事前監査で `.cmd` 本番ランチャーが実際に選択する `pwsh.exe`（v7.7.1）および `powershell.exe`（v5.1）の **両方** から R3/R4 wrapper AST 抽出ヘルパーを実実行検証する（さらに本番 `.cmd` の pre-claim preflight 経路を実ランタイムと同条件で検証する）。
+3. 既知の pre-claim/pre-run 停止許容に今回の `_cd9e655a`（`1859` bytes / SHA-256 `83e583becb000df022c3e28a043492fa501e287605f5aab37266ad069b935808` / `ATTR_LINES_MISMATCH` / `Remote claim：False` / `直接QA起動フラグ：False` / `Node終了コード：NOT_RUN`）を追加した次期復旧依頼（v1.2.41 / R4）を判断・登録してください。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3
+同期版：v1.2.40（起動前復旧のみ、実QA v1.2.38維持）
+送信元→先：Codex→ChatGPT Chat（[ゲーム制作]STG3）
+対象Step：Step07R3F COMBAT-2 起動前限定復旧・初回実ブラウザQA
+Chat：v1.2.40 R3正式依頼登録・R2独立監査完了
+Codex：R3限定修正・実wrapper AST事前監査PASS・launcher登録済み・初回実起動はpwsh.exeでの-split演算子差によりATTR_LINES_MISMATCH（BLOCKED）で停止、自動再起動なし
+Antigravity：旧v1.2.37停止・再実行なし
+状態：BLOCKED（R3初回起動はNode未起動・claim前で停止、実QA 0回、Step07全体PARTIAL）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3復旧handoff f9cc30d0678bd662f31c29d9bdfe1d788902541c、R3 launcher 957d4b20d3e83666021615fb9f1d60a039833d32、feature未作成（404）。旧ref・製品無変更
+最先行AI：ChatGPT Chat（独立監査・R4限定修正方針判断）
+次担当・作業：ChatGPT Chatによるv1.2.40復旧報告・起動診断cd9e655aの監査およびpwsh/PS5.1両対応行分割とpwsh実実行監査・cd9e655a許容を含む次期復旧判断
+同期判定：一致。無断修正・再実行なし。旧claim・旧証拠・main不変
