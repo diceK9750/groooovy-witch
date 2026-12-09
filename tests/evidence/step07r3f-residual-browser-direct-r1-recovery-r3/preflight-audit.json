@@ -1,0 +1,138 @@
+{
+    "schema":  2,
+    "projectId":  "GROOOOVY-WITCH-20261204",
+    "recoveryRequestId":  "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3",
+    "recoverySyncVersion":  "v1.2.40",
+    "targetQaRequestId":  "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1",
+    "targetQaSyncVersion":  "v1.2.38",
+    "gitVersion":  "git version 2.56.1.windows.1",
+    "nodeVersion":  "v26.14.0",
+    "wrapper":  {
+                    "fileName":  "20261209_133325_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3_v1.2.40_START.cmd",
+                    "bytes":  80378,
+                    "sha256":  "96de6dbf584abd7dd4195ae757a8c150ffc4d5bc5f62e5853e7053a20d33f27e",
+                    "gitBlob":  "54c1a09b0792eb420dd78f7b71c25230dcc588cb",
+                    "r2BaseBytes":  72542,
+                    "r2BaseSha256":  "ed99353b64c99d33e0165a370d029ed35cc5035ad37211b48a6a2e0436ffbc28",
+                    "r2BaseBlob":  "7b6a084680256556b82b13b0e6176c88c78deba0"
+                },
+    "diffPatch":  {
+                      "fileName":  "wrapper-diff-v1.2.39-to-v1.2.40.patch",
+                      "bytes":  23671,
+                      "sha256":  "10978785ace908e7611e3216ef0a517ee3f11f6758e6e0472687ebdb8f4c03bd"
+                  },
+    "embeddedRunner":  {
+                           "bytes":  22724,
+                           "sha256":  "a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84",
+                           "identicalBase64ToR2AndOriginal":  true,
+                           "nodeSyntaxCheck":  true
+                       },
+    "checks":  {
+                   "powershellWindowsAst":  true,
+                   "powershellCoreAst":  true,
+                   "r3AttrLinesAstStatementCount":  2,
+                   "preservedChecks":  {
+                                           "requestId":  true,
+                                           "revision":  true,
+                                           "workRef":  true,
+                                           "resultPath":  true,
+                                           "evRel":  true,
+                                           "handoffRef":  true,
+                                           "handoffHead":  true,
+                                           "recoveryRequestBlob":  true,
+                                           "oldMutex":  true,
+                                           "newMutex":  true,
+                                           "existingRemoteWorkCheck":  true,
+                                           "concurrentWorkCheck":  true,
+                                           "createOnlyClaim":  true,
+                                           "noSkipWorktreeOrForce":  true,
+                                           "cmdIsCrlf":  true
+                                       },
+                   "negativeControl_realR2AstExpr":  {
+                                                         "attrLineCount":  1,
+                                                         "checkAttrUnsetFailed":  true,
+                                                         "checkAttrError":  "CHECK_ATTR_STDERR:/tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_103050_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_2c72779a_LAUNCH_DIAGNOSTIC.txt is not a valid attribute name: .git/info/attributes:1",
+                                                         "dirtyCount":  2,
+                                                         "knownDirtyCount":  2,
+                                                         "unknownDirtyCount":  0
+                                                     },
+                   "positiveControl_realR3AstHelpers":  {
+                                                            "attrLineCount":  2,
+                                                            "attrBytes":  351,
+                                                            "attrSha256":  "c28786898b4786b8dfadd700548be53c53d6bab6c64e01bf2536eebbe21ed136",
+                                                            "preCheckoutBothUnset":  true,
+                                                            "postCheckoutBothUnset":  true,
+                                                            "stderrEmpty":  true,
+                                                            "trackedGitAttributesBlob":  "c8462b76548ba1057f43649fe429a170ea87df79",
+                                                            "dirtyCount":  0,
+                                                            "clean":  true
+                                                        },
+                   "autocrlfMatrix6Conditions":  [
+                                                     {
+                                                         "autocrlf":  "false",
+                                                         "mode":  "R2_REAL_EXPR",
+                                                         "attrLines":  1,
+                                                         "bothUnset":  false,
+                                                         "dirtyCount":  2,
+                                                         "rawMatch":  true
+                                                     },
+                                                     {
+                                                         "autocrlf":  "false",
+                                                         "mode":  "R3_REAL_HELPER",
+                                                         "attrLines":  2,
+                                                         "bothUnset":  true,
+                                                         "dirtyCount":  0,
+                                                         "rawMatch":  true
+                                                     },
+                                                     {
+                                                         "autocrlf":  "true",
+                                                         "mode":  "R2_REAL_EXPR",
+                                                         "attrLines":  1,
+                                                         "bothUnset":  false,
+                                                         "dirtyCount":  2,
+                                                         "rawMatch":  true
+                                                     },
+                                                     {
+                                                         "autocrlf":  "true",
+                                                         "mode":  "R3_REAL_HELPER",
+                                                         "attrLines":  2,
+                                                         "bothUnset":  true,
+                                                         "dirtyCount":  0,
+                                                         "rawMatch":  true
+                                                     },
+                                                     {
+                                                         "autocrlf":  "input",
+                                                         "mode":  "R2_REAL_EXPR",
+                                                         "attrLines":  1,
+                                                         "bothUnset":  false,
+                                                         "dirtyCount":  2,
+                                                         "rawMatch":  true
+                                                     },
+                                                     {
+                                                         "autocrlf":  "input",
+                                                         "mode":  "R3_REAL_HELPER",
+                                                         "attrLines":  2,
+                                                         "bothUnset":  true,
+                                                         "dirtyCount":  0,
+                                                         "rawMatch":  true
+                                                     }
+                                                 ],
+                   "editAndUntrackedDetection":  {
+                                                     "diag03b541a5Detected":  true,
+                                                     "diag2c72779aDetected":  true,
+                                                     "productEditDetected":  true,
+                                                     "untrackedDetected":  true,
+                                                     "restoredClean":  true
+                                                 },
+                   "strictOriginReject":  true,
+                   "runDirGuard":  {
+                                       "allow2c72779a":  true,
+                                       "allow725b93fd":  true,
+                                       "rejectExtraDir":  true,
+                                       "rejectLogIn2c72779a":  true,
+                                       "rejectTamperedStatusIn725b93fd":  true,
+                                       "rejectRunnerIn725b93fd":  true
+                                   }
+               },
+    "overall":  "PASS"
+}
