@@ -2,19 +2,20 @@
 案件ID：GROOOOVY-WITCH-20261204
 依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4
 同期版：v1.2.41（起動前復旧のみ。実QA v1.2.38維持）
-送信元→先：ChatGPT Chat→Codex
+送信元→先：ChatGPT Chat→Antigravity CLI
 対象Step：Step07R3F COMBAT-2 起動前復旧・初回実ブラウザQA
 Chat：R3登録成果6件を取得・原バイトSHA256・wrapper差分13 hunk完全照合・報告同期一致、PowerShell7負数split仕様を公式資料と照合、R4最小改善設計
 Codex：R3属性2行生成・両unset実機報告済み。pwsh7.7.1の読み戻しsplitで再停止、実QA未開始
-Antigravity：旧依頼停止、再実行禁止
-状態：PARTIAL／R3 BLOCKED、実QA0回、R4未着手
+Antigravity CLI：旧v1.2.37依頼は停止済み・再実行禁止。今回R4限定復旧の実行担当（ユーザー指定）
+状態：PARTIAL／R3 BLOCKED、実QA0回、R4成果未受領（実機の未着手・競合は開始直前に確認）
 成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
 検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3依頼 4066916773bc94f0b9657ea01d1b9bde00756ef5、事前監査 957d4b20d3e83666021615fb9f1d60a039833d32、R3停止 f9cc30d0678bd662f31c29d9bdfe1d788902541c、R3報告 d8118c91b75a38cc8b12cae405c2ca56ae79f7f7、runner22724 bytes SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84 一致。既存R01/R02・属性2行生成・改変検出を再利用
 最先行AI：ChatGPT Chat（独立監査・限定改善判断）
-次担当・作業：Codex、R4読み戻し検証の最小修正、実配布CMDの両PowerShell pre-claim実行検証、合格後のみ初回QA
+次担当・作業：Antigravity CLI、R4読み戻し検証の最小修正、実配布CMDの両PowerShell pre-claim実行検証、合格後のみ初回QA
 同期判定：固定refs/旧成果保全。新しい実QA branchなし。旧CMD再実行・重複禁止
 
 # CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4 v1.2.41
+【送信先訂正・ユーザー指定】2026-12-09 JST。今回のR4限定復旧の唯一の担当はAntigravity CLI。以前のCodex向けR4送信指示は未実行の場合のみ本訂正に置き換え、並行実行しない。Codexが既に着手中・実行中・成果未同期の場合はAntigravity CLIは実行せず、既存結果の状態確認に限定する。開始直前に両Mutex、関連プロセス、旧/現run-dir、remote claim、実行痕跡、既存成果の有無を確認する。本訂正は担当だけの変更であり、依頼ID・同期版v1.2.41・元実QA v1.2.38・Q01〜Q04・最大3実走・C01〜C08・安全条件・保存先を変更しない。旧v1.2.37の権限制限で停止した依頼を再実行したり、当時の制限を回避したりしない。新規R4の許可された通常QAに限り、Antigravity CLI自身が通常権限で担当する。既存runnerは直接実行し、他AI/サブエージェントへの再委任、Grok Bot/AI Relay経由、権限緩和、追加課金は禁止。実行環境が許可しない操作は停止し、既存成果を保全して報告する。旧AGENTS/PROGRESSの実行指示は履歴として保持し、今回のR4に関しては本正式依頼を優先する。元の送信先訂正前正本 c3a1981c40572c044f1d5fe1ac680f39b9207eed / blob14596986e2c80214efe02b3b644a45c5b2a22ea6 はGit履歴に保全する。
 R3の合格済み成果を採用し、失敗した読み戻し検証と事前監査の実行環境不一致だけを改善する。新規ゲーム開発・原作調査・旧195/26/72・合格済み論理試験再走なし。元C01〜C08/B01〜B06、R3正式依頼P01〜P04の保護制約維持。
 固定Private diceK9750/groooovy-witch、main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3依頼 4066916773bc94f0b9657ea01d1b9bde00756ef5/blob181adfda83d116013b7109747e79e5b6c31116f8、R3 launcher 957d4b20d3e83666021615fb9f1d60a039833d32/blob54c1a09b0792eb420dd78f7b71c25230dcc588cb、80378 bytes/SHA256 96de6dbf584abd7dd4195ae757a8c150ffc4d5bc5f62e5853e7053a20d33f27e、R3停止 f9cc30d0678bd662f31c29d9bdfe1d788902541c/blob93ad520d7d6034e0fff168a48c5dababd9bed1a8、R3報告 d8118c91b75a38cc8b12cae405c2ca56ae79f7f7/blobc49f42a21177c647c401c743664d1e13c64d1236。R2報告a7304dd8、停止141a35b8、R1停止9cca74ba、原CMD1cd646d4、製品23c0941a、候補69b273f8を含む旧固定refを維持。新handoff handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.41、R4 launcher handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.41、元実QA結果 feature/step-07r3f-residual-browser-direct-r1-v1.2.38。runner22724 bytes/SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84、元実QA依頼ID/v1.2.38を不変維持。
 ## Q01 未実行・旧成果保全
@@ -38,14 +39,14 @@ ChatGPT Chatへのフィードバック：SUCCESS/PARTIAL/BLOCKED/FAILEDすべ�
 案件ID：GROOOOVY-WITCH-20261204
 依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4
 同期版：v1.2.41（起動前復旧のみ。実QA v1.2.38維持）
-送信元→先：ChatGPT Chat→Codex
+送信元→先：ChatGPT Chat→Antigravity CLI
 対象Step：Step07R3F COMBAT-2 起動前復旧・初回実ブラウザQA
 Chat：R3登録成果6件を取得・原バイトSHA256・wrapper差分13 hunk完全照合・報告同期一致、PowerShell7負数split仕様を公式資料と照合、R4最小改善設計
 Codex：R3属性2行生成・両unset実機報告済み。pwsh7.7.1の読み戻しsplitで再停止、実QA未開始
-Antigravity：旧依頼停止、再実行禁止
-状態：PARTIAL／R3 BLOCKED、実QA0回、R4未着手
+Antigravity CLI：旧v1.2.37依頼は停止済み・再実行禁止。今回R4限定復旧の実行担当（ユーザー指定）
+状態：PARTIAL／R3 BLOCKED、実QA0回、R4成果未受領（実機の未着手・競合は開始直前に確認）
 成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
 検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3依頼 4066916773bc94f0b9657ea01d1b9bde00756ef5、事前監査 957d4b20d3e83666021615fb9f1d60a039833d32、R3停止 f9cc30d0678bd662f31c29d9bdfe1d788902541c、R3報告 d8118c91b75a38cc8b12cae405c2ca56ae79f7f7、runner22724 bytes SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84 一致。既存R01/R02・属性2行生成・改変検出を再利用
 最先行AI：ChatGPT Chat（独立監査・限定改善判断）
-次担当・作業：Codex、R4読み戻し検証の最小修正、実配布CMDの両PowerShell pre-claim実行検証、合格後のみ初回QA
+次担当・作業：Antigravity CLI、R4読み戻し検証の最小修正、実配布CMDの両PowerShell pre-claim実行検証、合格後のみ初回QA
 同期判定：固定refs/旧成果保全。新しい実QA branchなし。旧CMD再実行・重複禁止
