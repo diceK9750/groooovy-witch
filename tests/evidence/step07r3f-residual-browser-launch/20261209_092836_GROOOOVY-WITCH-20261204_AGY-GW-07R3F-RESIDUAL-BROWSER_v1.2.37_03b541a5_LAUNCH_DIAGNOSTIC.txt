@@ -1,0 +1,25 @@
+【起動・連携診断（正式RESULTとは別）】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-RESIDUAL-BROWSER
+同期版：v1.2.37
+診断日時JST：20261209_092836
+診断ID：03b541a5
+基準main：671a34d972d14ea8893252c8caaf5fcb6a4fba56
+handoff：d510ba82610b9d5ef5c8efa3153c746e94cb92d5
+依頼blob：c68f57a1b1aeaf7c0c7980c2c79adb261e3734cd
+状態：PARTIAL
+停止工程：RESULT_CHECK
+停止理由分類：CLI_RETURNED_NO_VALID_REMOTE_RESULT
+CLI版：1.5.25
+実引数：-p
+費用事前確認：NO_EXPLICIT_EXTRA_BILLING_SETTINGS_FOUND
+ホストCI安全根拠：AUDITED_WORKFLOW_DISPATCH_ONLY
+Remote claim：True
+起動直前フラグ（実行完了証明ではない）：True
+CLI終了コード：0
+CLIログ分類：PERMISSION_RESTRICTED
+GitHub正式RESULT：BRANCH_PRESENT_RESULT_NOT_AVAILABLE
+専用branch HEAD：d510ba82610b9d5ef5c8efa3153c746e94cb92d5
+全合格はChat独立監査後に判定。既存成果やmainの変更・Step08・公開・追加費用・CI起動は禁止。
+共有範囲：分類情報のみ。生ログ・秘密・PC固有情報を送信しない。
+結果確認先：[ゲーム制作]STG3
