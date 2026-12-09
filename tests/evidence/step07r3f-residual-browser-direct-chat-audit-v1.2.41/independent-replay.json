@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "projectId": "GROOOOVY-WITCH-20261204",
+  "requestId": "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4",
+  "syncVersion": "v1.2.41",
+  "qaSyncVersion": "v1.2.38",
+  "scope": "independent logical replay of the two new recorded browser inputs only; no Windows/browser rerun",
+  "refs": {
+    "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+    "request": "19ee05471b4af55daf25b548530bcdda92fb24bc",
+    "qa": "cd3d5222577164ed69edc5ff2197ea7e6eaa5243",
+    "recoveryReport": "698477e5f509239bbd66622c1a9f9a45f87bf1d4",
+    "launcher": "1d71c587b3ead93958f3089b88c5db4cf43d3cab",
+    "diagnostic": "1cb80e5db8fc7780475226250de7e5265f26d244"
+  },
+  "sourceModules": 14,
+  "totalSpans": 876,
+  "totalCombatTicks": 13424,
+  "gzipCrcAndSizeVerified": true,
+  "allNewInputsConsumed": true,
+  "manifestMatches": 9,
+  "rawFilesRetrieved": 17,
+  "reportedHashMatches": 16,
+  "runnerBytes": 22724,
+  "runnerSha256": "a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84",
+  "diffHunks": 19,
+  "patchContextMismatch": 0,
+  "patchReconstructionMatches": true,
+  "screenshotsVisuallyChecked": 3,
+  "oldRefsMatches": 14,
+  "qaStatus": "SUCCESS",
+  "overallStep07": "PARTIAL",
+  "humanAcceptance": "PENDING",
+  "trials": [
+    {
+      "name": "trial-01",
+      "fixture": "stages",
+      "gzipCrc32": "824f25ff",
+      "uncompressedBytes": 33550,
+      "allSpansConsumed": 491,
+      "combat": 6889,
+      "display": 0,
+      "pauses": 0,
+      "resumes": 0,
+      "snapshot": {
+        "tick": 6889,
+        "score": 138394,
+        "hits": 3,
+        "eventCount": 1593,
+        "hash": "3b715ae6",
+        "reason": "stage-one-clear",
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ]
+      },
+      "metrics": {
+        "weapons": {
+          "V1": 3,
+          "F1": 5,
+          "R1": 90,
+          "F2": 20,
+          "V2": 3,
+          "F3": 278,
+          "V3": 1
+        },
+        "firstFires": {
+          "V1": 1,
+          "F1": 279,
+          "R1": 317,
+          "F2": 796,
+          "V2": 1278,
+          "F3": 2720,
+          "V3": 4987
+        },
+        "wall": {
+          "seen": false,
+          "overlap": 0,
+          "lower": 0,
+          "upper": 0,
+          "inside": 0,
+          "first": null,
+          "last": null,
+          "minLowerClearance": null,
+          "entryObserved": false,
+          "exitObserved": false,
+          "wallHits": 0,
+          "bombOverlap": 0,
+          "hurtOverlap": 0
+        },
+        "hits": [
+          {
+            "tick": 1826,
+            "stage": 1,
+            "stageTick": 1826,
+            "source": "rock",
+            "objectId": 555
+          },
+          {
+            "tick": 3895,
+            "stage": 1,
+            "stageTick": 3895,
+            "source": "fire",
+            "objectId": 1300
+          },
+          {
+            "tick": 4882,
+            "stage": 1,
+            "stageTick": 4882,
+            "source": "contact",
+            "objectId": 1744
+          }
+        ],
+        "wallObjectIds": []
+      },
+      "snapshotMatchesBrowser": true,
+      "snapshotMatchesNode": true,
+      "metricsMatch": true,
+      "timingCountMatch": true,
+      "speedRatioRecalculated": 0.9960844871661404,
+      "speedRatioReported": 0.9960809061555606,
+      "speedDifference": 0.0000035810105798450564,
+      "inputTargetsNull": true
+    },
+    {
+      "name": "trial-02",
+      "fixture": "practice-2",
+      "gzipCrc32": "68a8d181",
+      "uncompressedBytes": 25544,
+      "allSpansConsumed": 385,
+      "combat": 6535,
+      "display": 0,
+      "pauses": 0,
+      "resumes": 0,
+      "snapshot": {
+        "tick": 6535,
+        "score": 484368,
+        "hits": 1,
+        "eventCount": 1497,
+        "hash": "f52144b8",
+        "reason": "practice-clear",
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ]
+      },
+      "metrics": {
+        "weapons": {
+          "F3": 450,
+          "R3": 76,
+          "V3": 8
+        },
+        "firstFires": {
+          "F3": 44,
+          "R3": 303,
+          "V3": 1982
+        },
+        "wall": {
+          "seen": true,
+          "overlap": 338,
+          "lower": 338,
+          "upper": 0,
+          "inside": 0,
+          "first": 3734,
+          "last": 4071,
+          "minLowerClearance": 21.791015625,
+          "entryObserved": true,
+          "exitObserved": true,
+          "wallHits": 0,
+          "bombOverlap": 0,
+          "hurtOverlap": 0
+        },
+        "hits": [
+          {
+            "tick": 3470,
+            "stage": 2,
+            "stageTick": 3470,
+            "source": "laser",
+            "objectId": 1088
+          }
+        ],
+        "wallObjectIds": [
+          1145
+        ]
+      },
+      "snapshotMatchesBrowser": true,
+      "snapshotMatchesNode": true,
+      "metricsMatch": true,
+      "timingCountMatch": true,
+      "speedRatioRecalculated": 0.9990521616828717,
+      "speedRatioReported": 0.9990477080304582,
+      "speedDifference": 0.000004453652413527465,
+      "inputTargetsNull": true
+    }
+  ],
+  "files": [
+    {
+      "name": "R4 wrapper",
+      "bytes": 87710,
+      "sha256": "20141a98ad45ed611eb538e00ed02479023e370d639c0a6315f9c290937d770c",
+      "blob": "ab5ec62812cdd1f39e1c7388a2afd1f58f8bc7b1"
+    },
+    {
+      "name": "R4 preflight JSON",
+      "bytes": 17783,
+      "sha256": "134477b79fc85793296967b0f297350b7578dcc8906aa11d58afe019179ee1f1",
+      "blob": "b05d95ffa3dddcaefd1a6acc615a331b3ade7856"
+    },
+    {
+      "name": "R4 wrapper diff",
+      "bytes": 29757,
+      "sha256": "5d5fe570fd604ff2318140587a8b8e485b921cb2b380af8e0f094ea3d55a3a5a",
+      "blob": "ee674d293f6fdf37b556bc6034ff07680d24cf60"
+    },
+    {
+      "name": "R4 preflight MD",
+      "bytes": 3422,
+      "sha256": "176c0ed0ac81d52018808cff99c376fd44ae931eccbd2028c588f0c36ae307d6",
+      "blob": "82ff9a7c5e0a3cb4cd52ca4e68612d732a88db8d"
+    },
+    {
+      "name": "R4 recovery report",
+      "bytes": 16004,
+      "sha256": "f606311f0aebf6396dded15ca1a565b9b30a7f0dff6933ae34fb9e0ebf9d4d85",
+      "blob": "1e2dab44accb3ce50671891760c79abfd12655e8"
+    },
+    {
+      "name": "R4 launch receipt",
+      "bytes": 2194,
+      "sha256": "891a1452fe0da87a7428beaee799759dbe54816084ffb6773840f4e01c86760c",
+      "blob": "2c13ff0c7b86f89667aa4439caa68ae59d63bda0"
+    },
+    {
+      "name": "QA RESULT",
+      "bytes": 3451,
+      "sha256": "7a618bd441f1be917b5aa2e3503023193419f1cd85e76ef001282b7ed4dd36b6",
+      "blob": "c7eb979ac33f7139d22870a3b2ade7042d85d913"
+    },
+    {
+      "name": "QA manifest",
+      "bytes": 3773,
+      "sha256": "e2105be4b169d79ffc16f24d7897bf65d599ad5ac18a3f4d9692fe490ba8cb83",
+      "blob": "867db20177d9bf593731bad560f34bbce62e989d"
+    },
+    {
+      "name": "browser-summary.json",
+      "bytes": 7667,
+      "sha256": "dd69b2326a08170f3bb81c587a808e09de9957ef0a4c6bd1951953ac90539acc",
+      "blob": "2c3c3755296ae3e3345362cba55664216c283fb0"
+    },
+    {
+      "name": "runner",
+      "bytes": 22724,
+      "sha256": "a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84",
+      "blob": "729ec37eaa6f57d7af1c73ba8b1521c3e5b03bbc"
+    },
+    {
+      "name": "trial-01-input.json.gz",
+      "bytes": 2975,
+      "sha256": "ef73a28834c8276325d5e99ed90624bb1edc791fa0f96a25aff728effce20192",
+      "blob": "875955a8ba6cc51efd2f2184e9f7fb9b2b28196c"
+    },
+    {
+      "name": "trial-01-metrics.json",
+      "bytes": 3182,
+      "sha256": "3ad6cf62fe2c45d3d46ca9e4ae393584c78581640e954735f0f6a2ee7c55c4fc",
+      "blob": "c2fe8b2f85bc35653d66fc399c811b785278704f"
+    },
+    {
+      "name": "trial-01-terminal.png",
+      "bytes": 104451,
+      "sha256": "959ab7c3a4352b6623fdca6dd20af66ee5aed165ca79993c4fa0e3d45effee78",
+      "blob": "73d1fd52d820c1ad2b78bba29eb411269d631eb0"
+    },
+    {
+      "name": "trial-02-input.json.gz",
+      "bytes": 2369,
+      "sha256": "d33a642a4f440b9c9b36d87650b444addb5f29c58cc0b973832775b9d1eeef2a",
+      "blob": "23c8134f38931279137888482a62904f25fdbf3c"
+    },
+    {
+      "name": "trial-02-lower-wall.png",
+      "bytes": 40771,
+      "sha256": "b935e82b796ec019267c9705a2f7400a69f9db7e012f6773a157920b418e3f8f",
+      "blob": "5b6d5b21e3d9de3540117ddd5ee1db78e6e780d1"
+    },
+    {
+      "name": "trial-02-metrics.json",
+      "bytes": 2667,
+      "sha256": "a7562d3594769d8d998c9ce58cc63f0317bf9d45c3bb0bd063c46445eb9f3360",
+      "blob": "faddf3818754dd681bc5754e2e6aa79958b37bd1"
+    },
+    {
+      "name": "trial-02-terminal.png",
+      "bytes": 90279,
+      "sha256": "c2a0f05c517f1648408600b05b7d205dd68a66dcd0930ee77ab6d251bcb159c5",
+      "blob": "bcf28a8f5690823c786b0b884c0d4355517a3772"
+    }
+  ]
+}
