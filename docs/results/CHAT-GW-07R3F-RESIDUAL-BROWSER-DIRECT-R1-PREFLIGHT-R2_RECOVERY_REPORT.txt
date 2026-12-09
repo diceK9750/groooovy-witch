@@ -1,0 +1,94 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2
+同期版：v1.2.39
+送信元→先：Codex→ChatGPT Chat（[ゲーム制作]STG3）
+対象Step：Step07R3F COMBAT-2 起動前限定復旧・初回実ブラウザQA
+Chat：v1.2.39起動前復旧指示・R01/R02照合確認済み
+Codex：R03/R04完了・復旧wrapper登録済み・R05初回起動はISOLATED_WORKTREE_DIRTYでBLOCKED停止
+Antigravity：旧v1.2.37停止・再実行なし
+状態：BLOCKED（R05実ブラウザQAはNode未起動のまま停止、Step07全体PARTIAL）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、復旧handoff 141a35b8076775804cc5aaf613a1749ba19688bb、launcher 681f0eb3c5611f6466616d2bb7ea1f5db9d27bcc、feature未作成（404）。旧ref・製品無変更
+最先行AI：ChatGPT Chat（独立監査・次判断）
+次担当・作業：ChatGPT Chatによるv1.2.39復旧報告・起動診断の監査および.git/info/attributes2行出力修正方針の判断
+同期判定：一致。無断修正・再実行なし。旧claim・旧証拠・main不変
+
+【RECOVERY REPORT】BLOCKED
+1. 実行判定・全体位置づけ
+- 本報告は v1.2.39 起動前復旧（CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2）の復旧報告であり、実QAの正式RESULTではない。
+- 復旧結果：BLOCKED（停止工程：ISOLATED_CHECKOUT / 理由分類：ISOLATED_WORKTREE_DIRTY / Remote claim：False / 直接QA起動フラグ：False / Node終了コード：NOT_RUN）。
+- Step07全体：PARTIAL（未確認事項・人間検収保留を維持）。
+
+2. 実機原因（R02）および旧試行 _2c72779a の pre-claim/pre-run 停止証明
+- 旧試行ディレクトリ：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_103037_2c72779a
+- LAUNCH_STATUS.txt：診断ID 2c72779a / BLOCKED / ISOLATED_CHECKOUT / ISOLATED_REPO_MISMATCH / Remote claim False / 直接QA起動フラグ False / Node NOT_RUN。
+- DIRECT_RUN_LOCAL_ONLY.log・runner・RESULT・evidence ディレクトリいずれも不存在。feature/step-07r3f-residual-browser-direct-r1-v1.2.38 も未作成（404）。
+- origin URL（raw / fetch / push）はいずれも https://github.com/diceK9750/groooovy-witch.git に一致。
+- 唯一の dirty パスは tests/evidence/step07r3f-residual-browser-launch/20261209_092836_GROOOOVY-WITCH-20261204_AGY-GW-07R3F-RESIDUAL-BROWSER_v1.2.37_03b541a5_LAUNCH_DIAGNOSTIC.txt（index blob 5a28a8d414fbd776135d0439736fcbccb8f99325 / 1168 bytes / SHA256 d76a1b372ecbb67f7cb87d62ee1809319c7b37fabd45785ebc4e44a9a6c3b20d / i/crlf w/crlf attr/text eol=lf）。CRLF/属性衝突のみが原因であることを実機確認済み。
+
+3. R03最小差分とR04ネイティブ事前監査・対照試験結果
+- 復旧wrapper：tools/qa-launchers/20261209_120636_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_v1.2.39_START.cmd
+  - サイズ：72542 bytes / SHA-256：ed99353b64c99d33e0165a370d029ed35cc5035ad37211b48a6a2e0436ffbc28 / Git blob：7b6a084680256556b82b13b0e6176c88c78deba0
+- 埋込runner：tests/step07r3f-residual-direct-browser.mjs（原本とBase64/原バイト完全一致）
+  - サイズ：22724 bytes / SHA-256：a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84
+- diff パッチ：tests/evidence/step07r3f-residual-browser-direct-r1-recovery/wrapper-diff-v1.2.38-to-v1.2.39.patch（20305 bytes / SHA-256：5c208da47b1695053e43f42491341ff52787daa3bcfdfb301df74bc3a9088cc7 / blob：0e7f257934f6f31dfdf2067abb263ba47d010490）
+- 事前監査JSON：tests/evidence/step07r3f-residual-browser-direct-r1-recovery/preflight-audit.json（2387 bytes / SHA-256：ea3eb605d7af3bc2edb50b4ccc4c573ac7e44dd6bf3c58ffa82d4515a92b09fc / blob：8c7a50c79fd6c472ce27304b65d1516886a465f0）
+- 事前監査MD：docs/STEP07R3F_DIRECT_QA_RECOVERY_PREFLIGHT_AUDIT.md（4816 bytes / SHA-256：1fcb3dd253b63a9828c0e1c1c01cd9fb7a43235b7fc1f3f800df7c500a33da81 / blob：13593cdc0f0772e5ad9ee4f36ef0ce111eb2e3fb）
+- R04 全項目 PASS：Windows PowerShell 5.1 AST、PowerShell 7 AST、node --check（v26.14.0）、Ctrl-1（--no-checkout + 2パス限定 -text + 通常checkout clean）、Ctrl-2（診断/製品/未追跡の実改変検出）、Ctrl-3（偽host/token URL/別pushURL拒否）、Ctrl-4（_2c72779a許容・余剰dir/log混入拒否）。
+
+4. R05 初回実行結果・停止詳細（実行回数：1回のみ、再実行なし）
+- 起動：CMD_PID=12156 / 終了コード：1 / 実行隔離フォルダ：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_121131_725b93fd
+- 状態：BLOCKED / 停止工程：ISOLATED_CHECKOUT / 理由分類：ISOLATED_WORKTREE_DIRTY
+- 停止原因の特定（読み取り専用検証）：
+  - 復旧wrapper内 ISOLATED_CHECKOUT の式 $attrLines=@('/' +  + ' -text','/' +  + ' -text') において、PowerShell の演算子優先順位（配列コンマ , が文字列結合 + より先に評価される）により ' -text','/' が配列化され文字列結合でスペース連結された結果、.git/info/attributes が改行区切り2行ではなくスペース区切り1行で書き出された。
+  - そのため git checkout 時に2番目の診断パスが -text 属性値として誤解釈され、2件の診断ファイル双方に .gitattributes の *.txt text eol=lf が適用されたままとなり、checkout 直後の status --porcelain=v1 が dirty（M 2件）を返して ISOLATED_WORKTREE_DIRTY で安全停止した。
+  - なお、R04 Ctrl-1 が通過したのは、対照試験スクリプト側がラッパー文字列式ではなく独自展開文字列 "/ -text
+/ -text
+" を書き出していたため。
+  - ルール「実行が始まった後は自動再起動禁止」「無断修正・再実行禁止」に従い、再修正・再実行は行わず停止状態を保全した。
+
+5. 開始・終了 HEAD および参照一覧
+- main：671a34d972d14ea8893252c8caaf5fcb6a4fba56（不変）
+- 製品監査基準（v1.2.35）：23c0941a1c9d0d577fb74a0d71ed1bcaa51986e0（不変）
+- COMBAT-2候補（agy-combat-qa）：69b273f8fe2c894eedef30755368ca039f5831ff（不変）
+- 旧AGY feature / handoff（v1.2.37）：d510ba82610b9d5ef5c8efa3153c746e94cb92d5 / 8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e（不変）
+- 旧R1 handoff（v1.2.38）：9cca74babc0c54037cc9afad4024d21e5c549af7（不変）
+- 旧R1 原本CMD handoff（v1.2.38）：1cd646d4ebed99b3808d14a3f59ff60d07c0e073（不変）
+- 復旧handoff（handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.39）：開始 da7147e835745da8cbdc39f3d8a888d95f09fbba → 終了 141a35b8076775804cc5aaf613a1749ba19688bb（新起動診断 1件追加、push CI=0）
+- 復旧launcher（handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.39）：新規作成 681f0eb3c5611f6466616d2bb7ea1f5db9d27bcc + 本復旧報告コミット追加
+- 実QA結果branch（feature/step-07r3f-residual-browser-direct-r1-v1.2.38）：未作成（404）
+
+6. 新起動診断（正式RESULTとは別）
+- リモートパス：tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_121147_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_725b93fd_LAUNCH_DIAGNOSTIC.txt
+- コミット：141a35b8076775804cc5aaf613a1749ba19688bb / blob：1f6c3ad3baebc18f73738bb5481e42d2bb93c643 / 1509 bytes / SHA-256：a3d0168e0524635cd2bd02386b49c037a65e21353d6375cbc8bf07640e55a75a（UTF-8 LF）
+- Windows Downloads控え：20261209_121135_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_725b93fd_LAUNCH_DIAGNOSTIC.txt（1509 bytes）
+
+7. C01〜C08 監査
+- C01（基準・Private・固定ref照合）：PASS（ただし claim 前に停止のため feature branch 未作成）
+- C02（通常速度実UIでの第2面中央壁下側通過）：NOT_RUN
+- C03（通常速度実UIでのV1/V2実発射）：NOT_RUN
+- C04（新規実走入力再生・通常速度比・エラー監査）：NOT_RUN
+- C05（製品ソース・SPEC・旧証拠・固定ref保全）：PASS（ローカル作業ツリーおよび全固定ref不変）
+- C06（費用・権限・公開・重複・CI禁止遵守）：PASS（push CI 0件、権限緩和・追加課金・外部公開・再委任・重複再実行なし）
+- C07（原作・物理端末・主観の未確認事項分離）：PASS（原作完全再現・物理端末・聴感・主観・人間最終検収は未確認維持）
+- C08（RESULT・全新規証拠・SHA-256・進行同期）：PARTIAL（正式RESULT 404・実QA証拠未生成。起動診断および復旧報告は Private GitHub / Windows Downloads へ保存・読み戻し済み）
+
+8. 次工程
+- ChatGPT Chat（[ゲーム制作]STG3）にて、復旧wrapperの .git/info/attributes 2行出力箇所（配列要素を明示括弧 @(('/' + ...), ('/' + ...)) とし、R04 Ctrl-1 で実CMD関数・出力を直接検証する）および新停止ディレクトリ _725b93fd の pre-claim/pre-run 停止許容を含めた次期復旧版（または対応方針）を判断してください。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2
+同期版：v1.2.39
+送信元→先：Codex→ChatGPT Chat（[ゲーム制作]STG3）
+対象Step：Step07R3F COMBAT-2 起動前限定復旧・初回実ブラウザQA
+Chat：v1.2.39起動前復旧指示・R01/R02照合確認済み
+Codex：R03/R04完了・復旧wrapper登録済み・R05初回起動はISOLATED_WORKTREE_DIRTYでBLOCKED停止
+Antigravity：旧v1.2.37停止・再実行なし
+状態：BLOCKED（R05実ブラウザQAはNode未起動のまま停止、Step07全体PARTIAL）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、復旧handoff 141a35b8076775804cc5aaf613a1749ba19688bb、launcher 681f0eb3c5611f6466616d2bb7ea1f5db9d27bcc、feature未作成（404）。旧ref・製品無変更
+最先行AI：ChatGPT Chat（独立監査・次判断）
+次担当・作業：ChatGPT Chatによるv1.2.39復旧報告・起動診断の監査および.git/info/attributes2行出力修正方針の判断
+同期判定：一致。無断修正・再実行なし。旧claim・旧証拠・main不変
