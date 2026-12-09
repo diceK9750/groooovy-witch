@@ -1,0 +1,57 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-RESIDUAL-BROWSER
+同期版：v1.2.37
+送信元→先：ChatGPT Chat（[ゲーム制作]STG3）→Antigravity CLI
+対象Step：07R3F COMBAT-2 残課題の通常速度ブラウザ限定QA
+Chat：main統合済みv1.2.36、旧証拠再利用、2未達を統合した論理試験完了、原作値の新根拠なし
+Antigravity：新規限定QA未着手。旧v1.2.34依頼は完了・再実行禁止
+状態：PARTIAL（実ブラウザの下側通過・V1/V2使用のみ新規実行待ち）
+成果版：step07-fidelity-r3f-combat-2、step07-visual-1、step07-ui-1、SPEC v1.2
+検証：既存195試験・26ブラウザ報告、旧72入力、追加3入力証拠を再利用。新規統合対照の論理target試験は全9武器・中央壁下側337tick・941334点・0被弾。キーボード模擬2条件中1条件で両ゲート成立、1条件で第1面得点不足。実ブラウザ未実施
+最先行AI：ChatGPT Chat（統合済み成果・追加計画）
+次担当・作業：Antigravity CLI（下記の実ブラウザ限定試験。結果はPrivate GitHub）
+同期判定：基準main 671a34d972d14ea8893252c8caaf5fcb6a4fba56／製品監査基準23c0941a1c9d0d577fb74a0d71ed1bcaa51986e0／候補69b273f8fe2c894eedef30755368ca039f5831ff。D024/D029/D030/D031維持。実行時に固定handoff・Private・依頼blob・未実行状態を再照合
+
+# AGY-GW-07R3F-RESIDUAL-BROWSER v1.2.37
+2026-12-09 JST。ユーザーの今回指示に基づく承認済みStep07残課題の限定QA。既存COMBAT-2を変更せず、実ブラウザで未証明の中央壁下側とV1/V2発射を補完する。PS原作の固有ステージ再制作・素材流用・内部値推定の確定は行わない。追加課金なし。サービスの権限や制約の回避は禁止。
+
+## A. 固定参照・開始条件
+Private diceK9750/groooovy-witch、main=671a34d972d14ea8893252c8caaf5fcb6a4fba56、製品基準23c0941a1c9d0d577fb74a0d71ed1bcaa51986e0、候補69b273f8fe2c894eedef30755368ca039f5831ff。起動側で確認済み専用handoff handoff/step-07r3f-residual-browser-v1.2.37 の今回依頼だけを実行。作業branch feature/step-07r3f-residual-browser-v1.2.37（起動側のclaimがあればその先端を確認し、他の実行痕跡があれば停止）。J:\AI\Temp\GROOOOVY-WITCH-20261204\AGY-GW-07R3F-RESIDUAL-BROWSER_... の隔離repo/TEMP/TMP/profile/証拠だけを使用。既存 J:\Codex\groooovy-witch、実ユーザーのChrome/Edge profile、保存記録、別repoは変更禁止。新規インストール・権限緩和・グローバル設定変更なし。GitHub Actionsは固定workflow_dispatchのみ。ホストCI起動なし。認証済み既存経路だけ利用。旧依頼を再実行しない。
+必読：docs/STEP07R3F_COMBAT_QA_INTEGRATION_AUDIT.md、docs/STEP07R3F_COMBAT_QA_CHAT_AUDIT.md、docs/STEP07R3F_RESIDUAL_BROWSER_PLAN.md、本依頼。v1.2.36のlogical-route-and-weapon-probes.json（blob 9c09e12e7a04ef262fb2c94d0cb1662dd4ecd45b）3試行を再利用。旧72入力・195試験・26ブラウザ・既存実走・全旧証拠は変えず、再実行しない。ファイルの存在だけで合格にしない。
+
+## B. 残課題と検証方法
+B01：実ブラウザ通常速度で第2面中央壁の下側通過（本編優先、必要時は既存UIの第2面練習）。壁scheduledId 2-S2-18-wall、箒rx10/ry6。水平重複はx+10>=wallLeft && x-10<=wallRight、下側はy-6>wallBottom、上側はy+6<wallTop、それ以外帯内。正の重複tickがすべて下側、上側0・帯内0・壁被弾0・重複中ボム無敵0・被弾無敵0を必須とする。最小余白、最初/最後tick、全重複、壁ID、実際のイベント、通過と終端PNGを記録。通過以外の被弾は隠さず、全クリアの有無とは分離。安全な下側経路での本編または練習クリアを目指す。
+B02：実ブラウザの本編で未証明だったV1/V2発射を実イベントで確認。旧報告のF1/F2/F3/R1/R2/R3/V3は再利用可。可能ならB01と同じ本編で全9種発射・両面クリアを達成。入力ボタンの押下だけで発射合格にしない。fireイベントの武器名/初回tick/回数を実ブラウザreplayで独立再構成。V1/V2を使う必要があるLv1/2だけ、実発射まで短く優先。旧実走7武器+今回V1/V2で9武器累積実証が成立した場合と単一9武器走は別記する。
+B03：既存 tests/browser.js / tests/stage-strategies.js のCDPキーボード実走を活用。既存試験や製品ソースの編集なし。専用試験ハーネス・入力戦略が必要なら新規ファイル tests/step07r3f-residual-browser.mjs 等の今回QA専用ファイルに限る。実Chrome優先（既存Edge代替可）。通常UI・通常rAF/60Hzクロック、実CDP入力、専用一時profile、loopbackのみ。模擬論理tick・高速replay・synthetic clock・診断用直接advanceを実UI走として数えない。ゲーム状態書換え、進出条件緩和、ボム無敵強制、製品コード変更、ユーザー保存記録利用は不可。第2面練習が必要なら実走解放の隔離記録を利用し、解放検証済み事実は再利用、別の解放fixtureを使う場合は通常解放実証と区別する。外部ページ通信・エラー・stall・入力欠落・実経過時間/論理tick/一時停止/clock統計を記録。実行環境・ブラウザ版を明示。試行ごとにgwDiagnostics.replay()と結果画面を保存、途中失敗も取得可能な入力・終端を保存。新規実走replayだけNode実コードで全入力再生し、tick/score/hits/eventCount/hash/reason、display/pauseを照合。全tick再構成によりB01/B02集計。旧84等の全保存入力の繰返しなし。
+B04：統合戦略の初回候補は既存plan reaction=8、V1/V2の実発射まで優先（30tick程度の上限は入力間隔を考慮した試案）、Stage2 road phaseTick 3500〜4159で target (220,407)、前方攻撃、ボムなし。前回の実コード統合target対照は941334点/0被弾/hash23d0ecf7/全9武器/下側337tick。キーボード模擬rx8・3tick間隔で758434点/3被弾（第1面2）/下側338tick・全9種・無敵0、rx6・2tick間隔は得点173530で未進出。これらは実ブラウザ証明ではない。既存実走とこの試案を活用して、通常速度のCDP入力だけで適応。初回統合走1回を優先。未達なら記録を解析し、達成済みゲートを繰り返さない別条件・別対象の限定補完を最大2回（合計最大3実走）だけ実施。既知成功を理由なく再走しない。全ゲート合格後終了。明確な製品欠陥を発見した場合、原因・再現・最小修正案を報告し、製品変更はこの依頼では行わない。必要な別工程をChatが判断する。
+B05：実機は物理スマホ／標準Gamepadが現在利用可能か、既存の読み取り専用経路で確認できる場合のみ種類別の有無（機器固有ID・個人情報なし）を確認。勝手な接続、ペアリング、ネットワーク/ファイアウォール変更・外部公開・アプリ導入・物理機器操作、ユーザーの主観の代行は禁止。存在確認だけを操作実測合格にしない。物理端末・聴感・人間の操作感はNOT_RUN/PARTIALとして別工程に残す。
+B06：原作未確認19イベント・厳密V3/距離/RATE値・弱体化の適用対象・ボーナス計算式・ボス詳細・特殊壁遮蔽は現状維持。既存資料の反復調査をしない。新たな独立根拠が実際に得られた場合だけ出典・版・観測・不確実性を報告。値を確定/変更しない。
+
+## C. 完了ゲートと報告
+C01 基準・Private・専用branch・workflow手動のみ・既存参照確認。
+C02 実UI下側通過のB01必須条件すべて、終端/実走PNG/replay。
+C03 実UI本編V1/V2実発射・既存7種保全、全9累積/単走区分。
+C04 新規replayのみ全入力再生一致、壁/武器集計・通常速度/エラー/通信の証拠。
+C05 製品ソース・SPEC・旧証拠・既存固定ref・main非変更。差分許可は新QAハーネス・新証拠・新結果文書のみ。
+C06 費用・権限・公開・ホストCI・旧依頼重複禁止、失敗を隠さない。
+C07 原作・物理端末・主観の未確認を明確に分離。
+C08 RESULT・証拠・SHA256・同期・Private読み戻し（Chatが再監査）。
+全対象ゲートの成功とStep07全体の成功を区別。SUCCESS=今回限定B01/B02/C01〜C08の証拠完備、PARTIAL=一部未達、BLOCKED/FAILED=原因・取得できた証拠明示。失敗しても報告を作成し終了。
+登録先：docs/results/AGY-GW-07R3F-RESIDUAL-BROWSER_RESULT.txt、docs/STEP07R3F_RESIDUAL_BROWSER_VERIFICATION.md、tests/evidence/step07r3f-residual-browser/（manifest、試行別input.json.gz、必要なPNG、集計JSON、必要な新規テストsource。既存証拠の複製不要）。manifestは原バイトSHA-256/bytes、開始/終了HEAD、全試行の理由と成否、結果検証環境、ゲート別実測と未実測。既存mainにpush/mergeしない。専用feature/step-07r3f-residual-browser-v1.2.37のみ普通のfast-forward push。追加費用なし。ホストCIをdispatchしない。生CLIログ、認証情報、利用者の個別データや個人のプレイ記録を同期しない。
+ChatGPT Chatへのフィードバック：冒頭/末尾の同期欄は最新結果に更新し完全一致。依頼ID・同期版・案件IDは上記固定。成功/部分完了/停止/失敗すべてRESULTと証拠を作成、許可されたPrivate branchに直接登録し読み戻し、Windows実DownloadsにUTF-8控えを作成（J:\Downloadは候補、実際のKnown Folderを自動検出）。手入力・コピー・貼付・添付要求なし。結果確認先「[ゲーム制作]STG3」の「最新RESULTを取得して監査する」。終了画面はユーザー操作まで維持。Step08以降・外部公開/配布・追加課金・ホストCI・Grok Bot/AI Relay・旧依頼再実行禁止。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：AGY-GW-07R3F-RESIDUAL-BROWSER
+同期版：v1.2.37
+送信元→先：ChatGPT Chat（[ゲーム制作]STG3）→Antigravity CLI
+対象Step：07R3F COMBAT-2 残課題の通常速度ブラウザ限定QA
+Chat：main統合済みv1.2.36、旧証拠再利用、2未達を統合した論理試験完了、原作値の新根拠なし
+Antigravity：新規限定QA未着手。旧v1.2.34依頼は完了・再実行禁止
+状態：PARTIAL（実ブラウザの下側通過・V1/V2使用のみ新規実行待ち）
+成果版：step07-fidelity-r3f-combat-2、step07-visual-1、step07-ui-1、SPEC v1.2
+検証：既存195試験・26ブラウザ報告、旧72入力、追加3入力証拠を再利用。新規統合対照の論理target試験は全9武器・中央壁下側337tick・941334点・0被弾。キーボード模擬2条件中1条件で両ゲート成立、1条件で第1面得点不足。実ブラウザ未実施
+最先行AI：ChatGPT Chat（統合済み成果・追加計画）
+次担当・作業：Antigravity CLI（下記の実ブラウザ限定試験。結果はPrivate GitHub）
+同期判定：基準main 671a34d972d14ea8893252c8caaf5fcb6a4fba56／製品監査基準23c0941a1c9d0d577fb74a0d71ed1bcaa51986e0／候補69b273f8fe2c894eedef30755368ca039f5831ff。D024/D029/D030/D031維持。実行時に固定handoff・Private・依頼blob・未実行状態を再照合

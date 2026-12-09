@@ -199,3 +199,6 @@ COMBAT-1 606b370066b45904aa02cc47a9b74e49a8396ca1。新証拠13件取得、掲�
 
 ## 最新状態：COMBAT-2限定統合完了・残課題の論理tick追加検証（v1.2.36／D031、2026-12-09 JST）
 ユーザー承認済み。mainをff808ef3から23c0941aへ非force fast-forward（11コミット）、候補69b273f8と監査文書1件の組合せ。読み戻し時点で監査正本一致、旧mainとの差分56ファイル（追加39・変更17・削除0）、旧証拠変更0、Private・固定ref保全、pushイベントのホストCI実行0件。戦闘版step07-fidelity-r3f-combat-2を正式採用。旧5版72入力・得点90/90・既存監査、報告Windows195/195・ブラウザ26/26を再利用。追加論理tick試験：第2面練習の初回は458,912点・レーザー1被弾、改善後562,052点・0被弾・337tick全下側・余白18px・壁接触0・通過中無敵0。本編9武器発射（V1 tick1、V2 tick1277）・928,854点・0被弾・全クリア。3試行のリプレイ保存。ゲームコード追加変更なし。現main製品基準23c0941a、同期用文書・証拠のみ後続。全体PARTIAL。実ブラウザ通常速度の下側通過／V1・V2使用、物理端末、音質・操作感、原作未確認19イベント・厳密内部値等は未確認。次担当ChatGPT Chat、未達のみ。新規外部AI依頼未発行、旧依頼の再実行禁止。結果確認先：[ゲーム制作]STG3。ユーザー検収保留、添付要求・Grok Bot・重複実行・Step08以降・公開・追加課金・ホストCI禁止。[統合監査](STEP07R3F_COMBAT_QA_INTEGRATION_AUDIT.md)。
+
+## 限定QA handoff（v1.2.37、2026-12-09 JST）
+main 671a34d972d14ea8893252c8caaf5fcb6a4fba56 のCOMBAT-2採用を維持。Chatの追加統合論理対照はtargetで941334点・無被弾・全9武器・下側337tick、keys rx8 poll3で758434点・下側338tick・全9武器、keys rx6は第1面得点不足。実UIとは区別、元3試行を再利用。原作の新規厳密値なし、物理端末未確認。新規実行は AGY-GW-07R3F-RESIDUAL-BROWSER の残課題限定ブラウザQAだけ、実行待ち。主観・原作完全再現・Step07全体PARTIAL。旧依頼は再実行しない。次担当Antigravity、結果はPrivate feature/step-07r3f-residual-browser-v1.2.37 へ。mainは未変更、[正式依頼](requests/AGY-GW-07R3F-RESIDUAL-BROWSER_REQUEST.txt)。
