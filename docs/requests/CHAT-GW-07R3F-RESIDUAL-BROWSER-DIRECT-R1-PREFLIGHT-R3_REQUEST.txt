@@ -1,0 +1,49 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3
+同期版：v1.2.40（起動前復旧のみ、実QA v1.2.38維持）
+送信元→先：ChatGPT Chat→Codex
+対象Step：Step07R3F COMBAT-2 初回実ブラウザQAの起動前復旧
+Chat：R2全登録成果取得・CMD/runner原バイト照合・属性式欠陥発見・Git対照6条件・到着した復旧報告の同期照合
+Codex：R2ネイティブ事前監査報告、実行は再停止725b93fd、停止原因は属性式の1行連結と実機確認報告。R3未着手
+Antigravity：旧依頼停止、再実行禁止
+状態：PARTIAL／R2 BLOCKED、実QA未開始
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R2依頼 da7147e835745da8cbdc39f3d8a888d95f09fbba、R2 launcher 681f0eb3c5611f6466616d2bb7ea1f5db9d27bcc、R2停止 141a35b8076775804cc5aaf613a1749ba19688bb、R2正式復旧報告 a7304dd8b7e3bd7f07b93da129334cbf6f27d454、runner SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84 一致。報告冒頭末尾一致。原本保全、実ブラウザ未実施
+最先行AI：ChatGPT Chat（R2独立監査・限定復旧設計）
+次担当・作業：Codex、既存原因確認を再利用しR3実wrapper属性生成修正・実際のコードを使うnative対照・必須条件成立後の初回実QA
+同期判定：旧ref/main/証拠保全。実QA branchなし。旧CMD再実行・重複実行禁止
+
+# CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3 v1.2.40
+R2の復旧報告を取得済み。既存R01/R02、R2の正常なAST・Node・保全・origin等の証拠を再利用する。新たな実ゲーム機能・原作調査・旧試験再走は不要。失敗した属性生成と二つの既知pre-run停止だけを限定復旧する。
+固定Private diceK9750/groooovy-witch、main=671a34d972d14ea8893252c8caaf5fcb6a4fba56、R2正式依頼=da7147e835745da8cbdc39f3d8a888d95f09fbba / blob51fef45db70d7561087c5dac59bd91d90a5cf224、R2停止=141a35b8076775804cc5aaf613a1749ba19688bb/blob1f6c3ad3baebc18f73738bb5481e42d2bb93c643、R2 launcher=681f0eb3c5611f6466616d2bb7ea1f5db9d27bcc/blob7b6a084680256556b82b13b0e6176c88c78deba0、R2復旧報告=a7304dd8b7e3bd7f07b93da129334cbf6f27d454/blobff12af9e964fc21dd779ce37aa327856ebd712f4、旧停止9cca74ba、原CMD1cd646d4、製品23c0941a、候補69b273f8、その他旧ref維持。新handoff handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.40、R3 launcher handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.40、正式実QA feature/step-07r3f-residual-browser-direct-r1-v1.2.38。実QAの依頼ID/版v1.2.38、runner22724 bytes/SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84 を維持。
+## P01 実行済み確認・旧停止保全
+R2報告の実機原因を再利用し、開始直前の変化・実行痕跡だけ確認する。旧run-dirの許容は正確な CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_103037_2c72779a と CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_121131_725b93fd の2件のみ。local LAUNCH_STATUS.txtのID/版/診断ID/基準/理由/claim False/started False/NOT_RUNをそれぞれ固定remoteと照合。最新診断1509 bytes、SHA256 a3d0168e0524635cd2bd02386b49c037a65e21353d6375cbc8bf07640e55a75a。古い診断1231 bytes SHA256 f481aca503483cf0c06f76c91df6512240410ef172c0889d052aa2955310f328。旧repo/原バイト/旧dirty分類、実行ログ・runner・RESULT・実走証拠不存在、追加試行なし、関連プロセスと両既存Mutex・remote workRef未claimを確認。旧試行は一切変更しない。既存成果、不明な停止、競合、別試行、実変更、追加未追跡があれば停止して回収。旧CMD再実行しない。
+## P02 直接修正
+R2固定wrapper tools/qa-launchers/20261209_120636_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_v1.2.39_START.cmd を原バイトで取得、72542 bytes/SHA256 ed99353b64c99d33e0165a370d029ed35cc5035ad37211b48a6a2e0436ffbc28 照合。705行目の配列式を次の独立2要素に修正する。
+$attrLines = @(
+    "/${oldDiagnostic} -text"
+    "/${origR1Diag} -text"
+)
+生成処理を専用helperに集約し、実wrapperから呼ぶ。実際に生成したUTF-8 LF原バイト・2行・各path完全一致を読み戻し確認、両pathのgit check-attr textの結果がunset、raw blob/hash/bytes、.gitattributes保全、通常checkout後status --porcelain=v1 --untracked-files=all cleanを必須にする。新規隔離repoだけ。元R2のorigin raw/fetch/push厳密一致、両Mutex、create-only claim、固定refs/手動CI、原runner/RESULT/証拠allowlist/読み戻し維持。新handoffの固定HEAD・R3依頼blobに更新し、旧R2停止・報告・launcherも固定照合。旧run-dirガードは上記2件の既知停止だけを許容。今後の診断LF維持。診断に属性行数、両unset判定、dirty件数と既知path/未知pathの分類、実行したwrapperのSHA256等の非機密項目を追加（生ログ/秘密/PC固有情報なし）。旧CRLF証拠を正規化/書換えない。全text属性無効化、dirty無視、skip-worktree/assume-unchanged、強制checkout/reset、グローバルGit設定変更は禁止。
+## P03 実wrapperの試験・初回QA
+Native PowerShell5.1/7 ASTと、実配布wrapperからASTで抽出した同一helper/実式をそのまま評価する。手書き正常fixtureで代用しない。R2式→不正1行/dirty、修正式→2行/unset2/clean、原バイト一致、診断/製品/未追跡の変更検出、origin拒否、既存claim/成果/余剰dir拒否。小規模隔離repoのネガティブ対照。全必須合格までpreflight限定PDCA（実QA起動禁止）。実wrapperの完全なpre-claim処理を、副作用なしのnative preflightとして実際の固定repoを使い検証するか、同一helperと実run内の追加gateで保証する。新しいpreflight-onlyモードを設ける場合はclaim/runner/実QA branch/正式run-dir作成禁止、試験領域を別名で分離。旧実試行の重複防止を壊さない。修正版を専用branch handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.40 に追加登録し原バイトSHA/bytes/差分/事前監査を読み戻す。実QAのwrapper起動は一度だけ、実際のcheckout/全gate合格後に初めてclaimして同一runnerで実行。上限3実走、合格済みゲート再走なし、実QA開始後は再起動禁止。元C01〜C08/B01〜B06維持。全195/26/72や合格済み論理試験を再試験しない。
+## P04 結果・禁止事項
+全状態で復旧報告（handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.40）・事前監査・実wrapper SHA/bytes/差分、起動診断（handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.40）、正式実QA RESULT/manifest/全新規実走証拠（feature/step-07r3f-residual-browser-direct-r1-v1.2.38）を区別して同期、読み戻し。全新規入力再生・下側通過・V1/V2実発射・通常速度・失敗証拠・C01〜C08を報告。未開始/未同期を明示し、実QA未達のみ継続。旧成果/main/製品/SPEC/素材/旧ref維持。Step07全体PARTIAL。原作・物理端末・聴感・主観・人間検収は未確認。権限緩和、追加インストール、追加課金、外部公開/配布、ホストCI、Step08以降、Antigravity/Grok Bot/他AI再委任、旧CMD再実行、ユーザー手入力/添付禁止。実DownloadsへUTF-8控え、終了画面維持、結果確認先[ゲーム制作]STG3。
+ChatGPT Chatへのフィードバック：全状態でP01〜P04、R03〜R06、C01〜C08、実機/推定/未確認、証拠・固定HEAD・SHA・実QA回数・進行同期を報告。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3
+同期版：v1.2.40（起動前復旧のみ、実QA v1.2.38維持）
+送信元→先：ChatGPT Chat→Codex
+対象Step：Step07R3F COMBAT-2 初回実ブラウザQAの起動前復旧
+Chat：R2全登録成果取得・CMD/runner原バイト照合・属性式欠陥発見・Git対照6条件・到着した復旧報告の同期照合
+Codex：R2ネイティブ事前監査報告、実行は再停止725b93fd、停止原因は属性式の1行連結と実機確認報告。R3未着手
+Antigravity：旧依頼停止、再実行禁止
+状態：PARTIAL／R2 BLOCKED、実QA未開始
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R2依頼 da7147e835745da8cbdc39f3d8a888d95f09fbba、R2 launcher 681f0eb3c5611f6466616d2bb7ea1f5db9d27bcc、R2停止 141a35b8076775804cc5aaf613a1749ba19688bb、R2正式復旧報告 a7304dd8b7e3bd7f07b93da129334cbf6f27d454、runner SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84 一致。報告冒頭末尾一致。原本保全、実ブラウザ未実施
+最先行AI：ChatGPT Chat（R2独立監査・限定復旧設計）
+次担当・作業：Codex、既存原因確認を再利用しR3実wrapper属性生成修正・実際のコードを使うnative対照・必須条件成立後の初回実QA
+同期判定：旧ref/main/証拠保全。実QA branchなし。旧CMD再実行・重複実行禁止
