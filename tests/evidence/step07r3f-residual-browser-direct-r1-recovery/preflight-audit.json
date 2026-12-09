@@ -1,0 +1,45 @@
+{
+    "schema":  1,
+    "projectId":  "GROOOOVY-WITCH-20261204",
+    "recoveryRequestId":  "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2",
+    "recoverySyncVersion":  "v1.2.39",
+    "targetQaRequestId":  "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1",
+    "targetQaSyncVersion":  "v1.2.38",
+    "gitVersion":  "git version 2.56.1.windows.1",
+    "nodeVersion":  "v26.14.0",
+    "wrapper":  {
+                    "fileName":  "20261209_120636_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_v1.2.39_START.cmd",
+                    "bytes":  72542,
+                    "sha256":  "ed99353b64c99d33e0165a370d029ed35cc5035ad37211b48a6a2e0436ffbc28",
+                    "gitBlob":  "7b6a084680256556b82b13b0e6176c88c78deba0",
+                    "origBytes":  64903,
+                    "origSha256":  "654c8729966afe87248e4a5822f0c45cc6c1981b8e670eafae03cf75c2f9501a"
+                },
+    "embeddedRunner":  {
+                           "bytes":  22724,
+                           "sha256":  "a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84",
+                           "identicalBase64ToOriginal":  true,
+                           "nodeSyntaxCheck":  true
+                       },
+    "checks":  {
+                   "powershellWindowsAst":  true,
+                   "powershellCoreAst":  true,
+                   "preservedChecks":  {
+                                           "requestId":  true,
+                                           "revision":  true,
+                                           "workRef":  true,
+                                           "resultPath":  true,
+                                           "evRel":  true,
+                                           "oldMutex":  true,
+                                           "newMutex":  true,
+                                           "existingRemoteWorkCheck":  true,
+                                           "noSkipWorktree":  true,
+                                           "cmdIsCrlf":  true
+                                       },
+                   "ctrl1_isolatedNoCheckoutExactAttributesClean":  true,
+                   "ctrl2_realEditDetectionDiagnosticProductUntracked":  true,
+                   "ctrl3_strictOriginRejectHostTokenPush":  true,
+                   "ctrl4_runDirGuardAllow2c72779aRejectExtraAndLog":  true
+               },
+    "overall":  "PASS"
+}

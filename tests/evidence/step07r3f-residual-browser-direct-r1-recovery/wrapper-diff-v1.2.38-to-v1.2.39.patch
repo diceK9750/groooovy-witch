@@ -1,0 +1,219 @@
+diff --git "a/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\LAUNCHER_DIRECT_R1_v1.2.38_20261209_102609\\20261209_095023_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_START.cmd" "b/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\RECOVERY_PREFLIGHT_R2_v1.2.39_20261209_120636\\20261209_120636_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_v1.2.39_START.cmd"
+index f1f0e75..0905554 100644
+--- "a/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\LAUNCHER_DIRECT_R1_v1.2.38_20261209_102609\\20261209_095023_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_START.cmd"
++++ "b/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\RECOVERY_PREFLIGHT_R2_v1.2.39_20261209_120636\\20261209_120636_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_v1.2.39_START.cmd"
+@@ -2,7 +2,7 @@
+ setlocal DisableDelayedExpansion
+ chcp 65001 >nul
+ set "GW_LAUNCHER=%~f0"
+-title GW DIRECT RESIDUAL QA v1.2.38 - [ゲーム制作]STG3
++title GW DIRECT RESIDUAL QA v1.2.38 (RECOVERY v1.2.39) - [ゲーム制作]STG3
+ where pwsh.exe >nul 2>&1
+ if errorlevel 1 goto winps
+ set "GW_PS=pwsh.exe"
+@@ -16,6 +16,7 @@ echo.
+ echo ======================================================================
+ echo 結果確認先：ChatGPT「[ゲーム制作]STG3」
+ echo 依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1 / v1.2.38
++echo 復旧ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2 / v1.2.39
+ echo このチャット末尾の「直接QAの最新RESULTを取得・監査する」を押してください。
+ echo 終了コード：%GW_RC% （合格はChat独立監査で判定）
+ echo ファイル添付・手入力・再実行不要。旧v1.2.37 CMDは再実行しないでください。
+@@ -38,7 +39,16 @@ $oldFeature='feature/step-07r3f-residual-browser-v1.2.37';$oldFeatureHead='d510b
+ $oldHandoff='handoff/step-07r3f-residual-browser-v1.2.37';$oldHandoffHead='8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e'
+ $oldDiagnostic='tests/evidence/step07r3f-residual-browser-launch/20261209_092836_GROOOOVY-WITCH-20261204_AGY-GW-07R3F-RESIDUAL-BROWSER_v1.2.37_03b541a5_LAUNCH_DIAGNOSTIC.txt'
+ $oldDiagnosticBlob='5a28a8d414fbd776135d0439736fcbccb8f99325'
+-$handoffRef='handoff/step-07r3f-residual-browser-direct-r1-v1.2.38';$handoffHead='ca0be811e2852131da85ab89f09268cee7910b69'
++$recoveryRequestId='CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2';$recoveryRevision='v1.2.39'
++$origR1RequestHead='ca0be811e2852131da85ab89f09268cee7910b69'
++$origR1Handoff='handoff/step-07r3f-residual-browser-direct-r1-v1.2.38';$origR1HandoffHead='9cca74babc0c54037cc9afad4024d21e5c549af7'
++$origR1Diag='tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_103050_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_2c72779a_LAUNCH_DIAGNOSTIC.txt';$origR1DiagBlob='a1400809a55037a97746ab80e71952be5c11e1ad';$origR1DiagBytes=1231;$origR1DiagSha='f481aca503483cf0c06f76c91df6512240410ef172c0889d052aa2955310f328'
++$oldDiagnosticBytes=1168;$oldDiagnosticSha='d76a1b372ecbb67f7cb87d62ee1809319c7b37fabd45785ebc4e44a9a6c3b20d'
++$origLauncherRef='handoff/step-07r3f-residual-browser-direct-r1-prompt-v1.2.38';$origLauncherHead='1cd646d4ebed99b3808d14a3f59ff60d07c0e073'
++$recoveryRequestPath='docs/requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_REQUEST.txt';$recoveryRequestBlob='51fef45db70d7561087c5dac59bd91d90a5cf224'
++$knownStoppedDirName='CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_103037_2c72779a'
++$knownGitAttributesBlob='c8462b76548ba1057f43649fe429a170ea87df79'
++$handoffRef='handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.39';$handoffHead='da7147e835745da8cbdc39f3d8a888d95f09fbba'
+ $workRef='feature/step-07r3f-residual-browser-direct-r1-v1.2.38';$diagBranch=$handoffRef
+ $requestPath='docs/requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_REQUEST.txt';$requestBlob='15f991ef69fd6d1f07e8a55cd733dc29240a1847'
+ $resultPath='docs/results/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_RESULT.txt'
+@@ -190,6 +200,7 @@ function Assert-Bases([bool]$requireFreshHandoff=$true) {
+     Assert-Private
+     if((Get-RemoteHead 'main') -cne $mainHead -or (Get-RemoteHead $oldFeature) -cne $oldFeatureHead -or (Get-RemoteHead $oldHandoff) -cne $oldHandoffHead){throw 'FIXED_REMOTE_CHANGED'}
+     if((Get-RemoteHead 'handoff/step-07r3f-combat-qa-chat-audit-v1.2.35') -cne $productHead -or (Get-RemoteHead 'feature/step-07r3f-agy-combat-qa') -cne $qaHead){throw 'PRODUCT_OR_QA_CHANGED'}
++    if((Get-RemoteHead $origR1Handoff) -cne $origR1HandoffHead -or (Get-RemoteHead $origLauncherRef) -cne $origLauncherHead){throw 'ORIG_R1_REF_CHANGED'}
+     if($requireFreshHandoff -and (Get-RemoteHead $handoffRef) -cne $handoffHead){throw 'NEW_HANDOFF_CHANGED_NO_RESTART'}
+     if(-not((Test-ManualOnlyWorkflow $mainHead) -and (Test-ManualOnlyWorkflow $handoffHead))){throw 'CI_SAFETY_UNCONFIRMED'}
+ }
+@@ -223,13 +234,14 @@ function Read-ExistingResult([string]$head) {
+ }
+ function Sync-LaunchDiagnostic([string]$text) {
+     Assert-Bases $true
++    $lfText=($text -replace "`r`n","`n").TrimEnd("`n")+"`n"
+     $name="$(JSTStamp)_${caseId}_${requestId}_${revision}_${attemptId}_LAUNCH_DIAGNOSTIC.txt"
+     $remotePath="$launchRel/$name"
+-    $body=@{message='docs: direct QA sanitized launch receipt [skip ci]';content=[Convert]::ToBase64String($utf8.GetBytes($text));branch=$diagBranch}
++    $body=@{message='docs: direct QA recovery v1.2.39 sanitized launch receipt [skip ci]';content=[Convert]::ToBase64String($utf8.GetBytes($lfText));branch=$diagBranch}
+     $c=GH-Json 'PUT' "repos/$repo/contents/$remotePath" $body '.commit.sha'
+     if($c -cnotmatch '^[0-9a-f]{40}$'){throw 'DIAGNOSTIC_COMMIT_UNCONFIRMED'}
+     $rr=GH-Capture @("repos/$repo/contents/${remotePath}?ref=$c",'--jq','.content')
+-    if(-not $rr.Ok -or $utf8.GetString([Convert]::FromBase64String(($rr.Text -replace '\s',''))) -cne $text){throw 'DIAGNOSTIC_READBACK_FAILED'}
++    if(-not $rr.Ok -or $utf8.GetString([Convert]::FromBase64String(($rr.Text -replace '\s',''))) -cne $lfText){throw 'DIAGNOSTIC_READBACK_FAILED'}
+     return "https://github.com/$repo/blob/$c/$remotePath"
+ }
+ function Assert-AllowedFile([string]$rel) {
+@@ -242,6 +254,55 @@ function Test-TrackedClean {
+     if((Capture-Native $git @('rev-parse','HEAD') 'local HEAD') -cne $handoffHead){throw 'LOCAL_HEAD_CHANGED'}
+ }
+ 
++function Read-GitBlobBytes([string]$repoPath,[string]$spec) {
++    $psi=[Diagnostics.ProcessStartInfo]::new($git)
++    $psi.Arguments="-C `"$repoPath`" --no-optional-locks cat-file blob `"$spec`""
++    $psi.UseShellExecute=$false;$psi.RedirectStandardOutput=$true;$psi.RedirectStandardError=$true;$psi.CreateNoWindow=$true
++    $p=[Diagnostics.Process]::Start($psi)
++    $ms=[IO.MemoryStream]::new()
++    try {
++        $p.StandardOutput.BaseStream.CopyTo($ms)
++        $err=$p.StandardError.ReadToEnd()
++        $p.WaitForExit()
++        if($p.ExitCode -ne 0){throw "GIT_BLOB_READ_FAILED:$err"}
++        return $ms.ToArray()
++    } finally {
++        $ms.Dispose();$p.Dispose()
++    }
++}
++function Test-ExactDiagnosticFile([string]$repoPath,[string]$relPath,[string]$expectedBlob,[int]$expectedBytes,[string]$expectedSha,[bool]$checkWorktree) {
++    $treeBlob=Capture-Native $git @('-C',$repoPath,'--no-optional-locks','rev-parse',('HEAD:' + $relPath)) 'diagnostic tree blob'
++    if($treeBlob -cne $expectedBlob){throw 'DIAGNOSTIC_TREE_BLOB_MISMATCH'}
++    $blobBytes=Read-GitBlobBytes $repoPath $expectedBlob
++    if($blobBytes.Length -ne $expectedBytes -or (Sha256-Bytes $blobBytes) -cne $expectedSha){throw 'DIAGNOSTIC_TREE_RAW_MISMATCH'}
++    if($checkWorktree){
++        $full=Join-Path $repoPath $relPath
++        if(-not(Test-Path -LiteralPath $full -PathType Leaf)){throw 'DIAGNOSTIC_WORKTREE_MISSING'}
++        $wtBytes=[IO.File]::ReadAllBytes($full)
++        if($wtBytes.Length -ne $expectedBytes -or (Sha256-Bytes $wtBytes) -cne $expectedSha){throw 'DIAGNOSTIC_WORKTREE_RAW_MISMATCH'}
++        $wtBlob=Capture-Native $git @('-C',$repoPath,'--no-optional-locks','hash-object','--no-filters',$full) 'diagnostic worktree blob'
++        if($wtBlob -cne $expectedBlob){throw 'DIAGNOSTIC_WORKTREE_BLOB_MISMATCH'}
++    }
++}
++function Assert-StrictOrigin([string]$repoPath,[string]$expectedUrl) {
++    $rawOrigin=Capture-Native $git @('-C',$repoPath,'--no-optional-locks','config','--get','remote.origin.url') 'raw origin'
++    $effFetch=Capture-Native $git @('-C',$repoPath,'--no-optional-locks','remote','get-url','origin') 'effective fetch'
++    $effPush=Capture-Native $git @('-C',$repoPath,'--no-optional-locks','remote','get-url','--push','origin') 'effective push'
++    if($rawOrigin -cne $expectedUrl -or $effFetch -cne $expectedUrl -or $effPush -cne $expectedUrl){throw 'ISOLATED_ORIGIN_MISMATCH'}
++}
++function Test-AllowedKnownStoppedDir([string]$dirPath) {
++    if((Split-Path -Leaf $dirPath) -cne $knownStoppedDirName){return $false}
++    try{Safe-Directory $dirPath}catch{return $false}
++    $statusFile=Join-Path $dirPath 'LAUNCH_STATUS.txt'
++    if(-not(Test-Path -LiteralPath $statusFile -PathType Leaf)){return $false}
++    $txt=[IO.File]::ReadAllText($statusFile,$utf8)
++    $req=@('(?m)^案件ID：GROOOOVY-WITCH-20261204\r?$','(?m)^依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1\r?$','(?m)^同期版：v1\.2\.38\r?$','(?m)^診断ID：2c72779a\r?$','(?m)^状態：BLOCKED\r?$','(?m)^停止/終了工程：ISOLATED_CHECKOUT\r?$','(?m)^理由分類：ISOLATED_REPO_MISMATCH\r?$','(?m)^Remote claim：False\r?$','(?m)^直接QA起動フラグ：False\r?$','(?m)^Node終了コード：NOT_RUN\r?$')
++    foreach($rx in $req){if($txt -cnotmatch $rx){return $false}}
++    $forbidden=@('DIRECT_RUN_LOCAL_ONLY.log','repo\tests\step07r3f-residual-direct-browser.mjs','repo\docs\results\CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_RESULT.txt','repo\tests\evidence\step07r3f-residual-browser-direct-r1')
++    foreach($rel in $forbidden){if(Test-Path -LiteralPath (Join-Path $dirPath $rel)){return $false}}
++    return $true
++}
++
+ $runnerB64=@'
+ Ly8gRGVkaWNhdGVkIHJlc2lkdWFsIFFBLCB2MS4yLjM4LiBObyBwcm9kdWN0IGVkaXRzLCBhZ2VudCwgYWNjZWxlcmF0ZWQgY2xv
+ Y2ssIG9yIHVzZXIgcHJvZmlsZS4KaW1wb3J0IGFzc2VydCBmcm9tICdub2RlOmFzc2VydC9zdHJpY3QnOwppbXBvcnQgeyBzcGF3
+@@ -578,8 +639,12 @@ try {
+     }
+     Assert-Bases $true
+     Assert-Blob $requestPath $handoffHead $requestBlob
++    Assert-Blob $recoveryRequestPath $handoffHead $recoveryRequestBlob
+     Assert-Blob $proofPath $mainHead $proofBlob
+     Assert-Blob $oldDiagnostic $oldHandoffHead $oldDiagnosticBlob
++    Assert-Blob $oldDiagnostic $handoffHead $oldDiagnosticBlob
++    Assert-Blob $origR1Diag $origR1HandoffHead $origR1DiagBlob
++    Assert-Blob $origR1Diag $handoffHead $origR1DiagBlob
+     Assert-Blob 'docs/requests/AGY-GW-07R3F-RESIDUAL-BROWSER_REQUEST.txt' $oldFeatureHead 'c68f57a1b1aeaf7c0c7980c2c79adb261e3734cd'
+     $c01=$true
+     $phase='NATIVE_PREFLIGHT';$reasonCode='NATIVE_PREFLIGHT_FAILED'
+@@ -600,7 +665,7 @@ try {
+     $caseDir=Join-Path $root $caseId
+     if(Test-Path -LiteralPath $caseDir){
+       Safe-Directory $caseDir
+-      if(@(Get-ChildItem -LiteralPath $caseDir -Directory -Force -Filter ($requestId+'_'+$revision+'_*')).Count -gt 0){$noDuplicateReport=$true;throw 'EXISTING_RUN_DIRECTORY_NO_RESTART'}
++      foreach($existingDir in @(Get-ChildItem -LiteralPath $caseDir -Directory -Force -Filter ($requestId+'_'+$revision+'_*'))){if(-not(Test-AllowedKnownStoppedDir $existingDir.FullName)){$noDuplicateReport=$true;throw 'EXISTING_RUN_DIRECTORY_NO_RESTART'}}
+       # Read only the exact previous task's isolated repo. No raw AGY logs or unrelated directories.
+       $oldLocalCheck='NO_LOCAL_OLD_RESULT_FOUND'
+       $oldDirs=@(Get-ChildItem -LiteralPath $caseDir -Directory -Force -Filter 'AGY-GW-07R3F-RESIDUAL-BROWSER_v1.2.37_*')
+@@ -628,11 +693,25 @@ try {
+     New-Item -ItemType Directory -Path $runDir|Out-Null;Safe-Directory $runDir
+     $workDir=Join-Path $runDir 'repo';$tempDir=Join-Path $runDir 'tmp';New-Item -ItemType Directory -Path $tempDir|Out-Null
+     $env:TEMP=$tempDir;$env:TMP=$tempDir
+-    Run-Native $git @('clone','--no-tags','--single-branch','--branch',$handoffRef,$repoUrl,$workDir) 'isolated clone'
++    Run-Native $git @('clone','--no-checkout','--no-tags','--single-branch','--branch',$handoffRef,$repoUrl,$workDir) 'isolated clone'
+     Safe-Directory $workDir
+     Push-Location -LiteralPath $workDir;$enteredWorkDir=$true
+-    if((Capture-Native $git @('rev-parse','HEAD') 'HEAD') -cne $handoffHead -or (Capture-Native $git @('rev-parse',('HEAD:'+$requestPath)) 'request blob') -cne $requestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$proofPath)) 'proof blob') -cne $proofBlob){throw 'LOCAL_BASE_MISMATCH'}
+-    if((Capture-Native $git @('remote','get-url','origin') 'origin') -cne $repoUrl -or (Capture-Native $git @('status','--porcelain') 'worktree')){throw 'ISOLATED_REPO_MISMATCH'}
++    if((Capture-Native $git @('rev-parse','HEAD') 'HEAD') -cne $handoffHead -or (Capture-Native $git @('rev-parse',('HEAD:'+$requestPath)) 'request blob') -cne $requestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$recoveryRequestPath)) 'recovery request blob') -cne $recoveryRequestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$proofPath)) 'proof blob') -cne $proofBlob){throw 'LOCAL_BASE_MISMATCH'}
++    Assert-StrictOrigin $workDir $repoUrl
++    Test-ExactDiagnosticFile $workDir $oldDiagnostic $oldDiagnosticBlob $oldDiagnosticBytes $oldDiagnosticSha $false
++    Test-ExactDiagnosticFile $workDir $origR1Diag $origR1DiagBlob $origR1DiagBytes $origR1DiagSha $false
++    $infoDir=Join-Path $workDir '.git\info';if(-not(Test-Path -LiteralPath $infoDir -PathType Container)){New-Item -ItemType Directory -Path $infoDir|Out-Null}
++    $attrPath=Join-Path $infoDir 'attributes'
++    $attrLines=@('/' + $oldDiagnostic + ' -text','/' + $origR1Diag + ' -text')
++    [IO.File]::WriteAllBytes($attrPath, $utf8.GetBytes(($attrLines -join "`n")+"`n"))
++    Run-Native $git @('checkout',$handoffRef) 'isolated normal checkout'
++    if((Capture-Native $git @('rev-parse','HEAD') 'HEAD') -cne $handoffHead){throw 'LOCAL_BASE_MISMATCH'}
++    Assert-StrictOrigin $workDir $repoUrl
++    $trackedAttrBlob=Capture-Native $git @('--no-optional-locks','hash-object','--no-filters',(Join-Path $workDir '.gitattributes')) 'tracked gitattributes blob'
++    if($trackedAttrBlob -cne $knownGitAttributesBlob){throw 'TRACKED_GITATTRIBUTES_MISMATCH'}
++    Test-ExactDiagnosticFile $workDir $oldDiagnostic $oldDiagnosticBlob $oldDiagnosticBytes $oldDiagnosticSha $true
++    Test-ExactDiagnosticFile $workDir $origR1Diag $origR1DiagBlob $origR1DiagBytes $origR1DiagSha $true
++    if((Capture-Native $git @('--no-optional-locks','status','--porcelain=v1') 'worktree status')){throw 'ISOLATED_WORKTREE_DIRTY'}
+     $runnerFull=Join-Path $workDir $runnerRel;$evFull=Join-Path $workDir $evRel;$resultFull=Join-Path $workDir $resultPath
+     if((Test-Path -LiteralPath $runnerFull) -or (Test-Path -LiteralPath $evFull) -or (Test-Path -LiteralPath $resultFull)){throw 'OUTPUT_ALREADY_EXISTS'}
+     Write-NewBytes $runnerFull $runnerBytes
+@@ -686,9 +765,9 @@ try {
+     }
+     if($totalBytes -gt 25165824){throw 'EVIDENCE_TOTAL_TOO_LARGE'}
+     $hashes[$runnerRel]=@{bytes=$runnerBytes.Length;sha256=$runnerSha}
+-    $manifest=[ordered]@{projectId=$caseId;requestId=$requestId;syncVersion=$revision;status=$status;productVersion='step07-fidelity-r3f-combat-2';sourceRefs=@{main=$mainHead;handoff=$handoffHead;oldFeature=$oldFeatureHead;oldDiagnostic=$oldHandoffHead;requestBlob=$requestBlob;proofBlob=$proofBlob};environment=@{node=$nodeVersion;browser=$browserKind;runnerExit=$nodeExit;execution='direct native QA; no AI; no installation'};gates=@{C01=$c01;C02=$g02;C03=$g03;C04=$g04;C05='TRACKED_CLEAN_BEFORE_REMOTE_SYNC';C06='NO_AI_OR_CI_DISPATCH';C07='ORIGINAL_DEVICE_SUBJECTIVE_UNCHANGED';C08='REMOTE_READBACK_PENDING'};evidenceFilesSha256=$hashes}
++    $manifest=[ordered]@{projectId=$caseId;requestId=$requestId;syncVersion=$revision;recoveryRequestId=$recoveryRequestId;recoverySyncVersion=$recoveryRevision;status=$status;productVersion='step07-fidelity-r3f-combat-2';sourceRefs=@{main=$mainHead;handoff=$handoffHead;origR1Request=$origR1RequestHead;origR1Handoff=$origR1HandoffHead;origLauncher=$origLauncherHead;oldFeature=$oldFeatureHead;oldDiagnostic=$oldHandoffHead;requestBlob=$requestBlob;recoveryRequestBlob=$recoveryRequestBlob;proofBlob=$proofBlob};environment=@{node=$nodeVersion;browser=$browserKind;runnerExit=$nodeExit;execution='direct native QA; no AI; no installation'};gates=@{C01=$c01;C02=$g02;C03=$g03;C04=$g04;C05='TRACKED_CLEAN_BEFORE_REMOTE_SYNC';C06='NO_AI_OR_CI_DISPATCH';C07='ORIGINAL_DEVICE_SUBJECTIVE_UNCHANGED';C08='REMOTE_READBACK_PENDING'};evidenceFilesSha256=$hashes}
+     $manifestRel="$evRel/verification.json";$manifestFull=Join-Path $workDir $manifestRel
+-    Write-NewBytes $manifestFull ($utf8.GetBytes(($manifest|ConvertTo-Json -Depth 20)+"`n"));$expectedFiles+=$manifestRel
++    $manifestJson=(($manifest|ConvertTo-Json -Depth 20) -replace "`r`n","`n").TrimEnd("`n")+"`n";Write-NewBytes $manifestFull ($utf8.GetBytes($manifestJson));$expectedFiles+=$manifestRel
+     $sync=@"
+ 案件ID：$caseId
+ 依頼ID：$requestId
+@@ -702,10 +781,10 @@ Antigravity：旧依頼停止・再実行なし
+ 検証：C01=$c01 C02=$g02 C03=$g03 C04=$g04。旧195/26/72再試験なし。原作未確定・物理端末・主観未確認
+ 最先行AI：ChatGPT Chat（固定依頼・直接QA設計）
+ 次担当・作業：ChatGPT ChatがPrivate GitHubの最新RESULT・全証拠・起動診断を取得し独立監査
+-同期判定：main $mainHead、handoff $handoffHead、専用branch $workRef。実行済み結果の登録・読み戻しは別診断で確認。旧claim保持、重複禁止
++同期判定：main $mainHead、復旧handoff $handoffHead（元依頼 $origR1RequestHead / 元診断 $origR1HandoffHead）、専用branch $workRef。実行済み結果の登録・読み戻しは別診断で確認。旧claim保持、重複禁止
+ "@
+     $reportBody="【進行同期／冒頭】`n$sync`n`n【RESULT】$status`nNode：$nodeVersion`nBrowser：$browserKind`nNode終了コード：$nodeExit`n基準・旧ref照合：$c01`nC02 下側実UI：$g02`nC03 V1/V2実発射：$g03`nC04 新規入力再生・通常速度・エラー監査：$g04`n"+($trialLines -join "`n")+"`nC05：既存追跡ファイル無変更、Private同期差分確認を行う。`nC06：AI再実行・追加課金・ホストCI・公開なし（実行範囲）。`nC07：原作内部値、物理端末、主観は未確認。`nC08：manifestと実行証拠を作成。同期成否は起動診断で確認。`n証拠：$manifestRel`nStep07全体PARTIAL。人間検収保留。`n`n【進行同期／末尾】`n$sync`n"
+-    Write-NewBytes $resultFull ($utf8.GetBytes($reportBody));$expectedFiles+=$resultPath
++    $reportBody=($reportBody -replace "`r`n","`n").TrimEnd("`n")+"`n";Write-NewBytes $resultFull ($utf8.GetBytes($reportBody));$expectedFiles+=$resultPath
+     if($downloads){try{Write-Host ('RESULT控え：'+(Write-NewUtf8 $downloads 'RESULT' $reportBody))}catch{Write-Host 'RESULT控え保存未確認。隔離repoに保存済み。'}}
+     Test-TrackedClean
+     $porcelain=Capture-Native $git @('status','--porcelain','--untracked-files=all') 'allowlist status'
+@@ -765,7 +844,13 @@ Antigravity：旧依頼停止・再実行なし
+ 診断日時JST：$(JSTStamp)
+ 診断ID：$attemptId
+ 基準main：$mainHead
++復旧ID：$recoveryRequestId
++復旧版：$recoveryRevision
+ 新handoff：$handoffHead
++復旧依頼blob：$recoveryRequestBlob
++元R1依頼：$origR1RequestHead
++元R1診断：$origR1HandoffHead
++元CMD：$origLauncherHead
+ 依頼blob：$requestBlob
+ 旧feature：$oldFeatureHead
+ 旧診断：$oldHandoffHead
+@@ -787,7 +872,7 @@ push起因CI：$ciRuns
+ 共有範囲：固定診断情報のみ。生ログ・認証情報・PC固有IDは同期しない。
+ 結果確認先：$chat
+ "@
+-    $diag=$diag.TrimEnd()+"`r`n"
++    $diag=($diag -replace "`r`n","`n").TrimEnd("`n")+"`n"
+     if($locked -and $downloads -and -not $noDuplicateReport){try{Write-Host ('診断控え：'+(Write-NewUtf8 $downloads 'LAUNCH_DIAGNOSTIC' $diag))}catch{Write-Host '診断控え保存未確認。'}}
+     if($runDir){try{[IO.File]::WriteAllText((Join-Path $runDir 'LAUNCH_STATUS.txt'),$diag,$utf8)}catch{}}
+     Write-Host $diag
