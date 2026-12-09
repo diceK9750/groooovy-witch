@@ -1,0 +1,55 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2
+同期版：v1.2.39（搬送・起動前復旧のみ。実QAの依頼ID/版はCHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1 v1.2.38を維持）
+送信元→先：ChatGPT Chat→Codex（既存Windows通常権限）
+対象Step：Step07R3F COMBAT-2 残課題の初回実UI QAに向けた起動前復旧
+Chat：v1.2.38起動診断取得、CMD/runner原バイトSHA-256一致、CRLF属性衝突を実Gitで独立再現、限定回復方針
+Codex：Windowsの旧隔離repo原因照合・新規隔離cloneのみ修正・ネイティブ事前監査・条件成立時の初回QA
+Antigravity：v1.2.37停止、再実行禁止
+状態：PARTIAL／v1.2.38はBLOCKED、実QA未開始（claim false、started false、NOT_RUN）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、旧正式依頼ca0be811e2852131da85ab89f09268cee7910b69、v1.2.38診断9cca74babc0c54037cc9afad4024d21e5c549af7、配布原本1cd646d4ebed99b3808d14a3f59ff60d07c0e073、CMD 64903 bytes/SHA256一致、runner 22724 bytes/SHA256一致。原本のCRLF/属性衝突を隔離Git2.47.3で再現。Windowsの直接原因は未確定
+最先行AI：ChatGPT Chat（独立監査・再現）
+次担当・作業：Codex、停止原因の実機読み取り照合と限定復旧。既存実走結果の再実行禁止
+同期判定：旧refとmain固定、work branch未作成。製品/runner/旧証拠を変更せず、復旧専用handoffのみ追加
+
+# CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2 v1.2.39
+2026-12-09 JST。ユーザー指示に従う起動前復旧。ゲームの変更・新規機能・新規試験戦略の実装なし。旧v1.2.38の実QAは一度も開始していないことをremote診断・未claim・ローカル確認で証明できる場合のみ初回実QAへ進む。原本CMDを再実行しない。新規runner作成禁止、埋込runnerの同一性を保持。既存全回帰の再実行なし。
+## R01 固定参照・実行済み確認
+main=671a34d972d14ea8893252c8caaf5fcb6a4fba56、Private。旧R1依頼=ca0be811e2852131da85ab89f09268cee7910b69、依頼blob15f991ef69fd6d1f07e8a55cd733dc29240a1847、旧R1 handoff=9cca74babc0c54037cc9afad4024d21e5c549af7、診断blob a1400809a55037a97746ab80e71952be5c11e1ad、旧AGY feature d510ba82610b9d5ef5c8efa3153c746e94cb92d5、handoff 8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e。原CMD=1cd646d4ebed99b3808d14a3f59ff60d07c0e073、blob b48bc64ac47ed30f3622337ef6fc5a76ecf1c5a6、64903 bytes、SHA256 654c8729966afe87248e4a5822f0c45cc6c1981b8e670eafae03cf75c2f9501a、runner22724 bytes SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84。main/旧ref/Private/手動workflowの完全照合を維持。実QA結果branch feature/step-07r3f-residual-browser-direct-r1-v1.2.38 が存在する場合、結果回収のみ、再実行禁止。既存mutex名を維持。
+## R02 Windowsで直接原因を照合
+J:\AI\Temp\GROOOOVY-WITCH-20261204 の当該依頼ディレクトリ（末尾 _2c72779a の一意の旧隔離試行）だけを読み取り専用で調べる。LAUNCH_STATUS.txtの案件/ID/版/診断ID/基準/状態/工程/理由/claim False/started False/NOT_RUN をremoteと照合。旧試行repoのHEAD、request/proof blob、raw config origin URLと有効fetch/push URL（トークン等は非表示、許可済み同一repoの一致/不一致だけ報告）、git --no-optional-locks status --porcelain=v1、dirty pathのindex blob/raw worktree blob/SHA256/bytes、属性とEOLを分離確認する。実行ログ/runner/RESULT/実走証拠が存在・実行痕跡不明・別の旧試行・競合mutex・予期しない実変更/未追跡ファイルがあれば新規実走せず保全して報告。古いディレクトリを削除・移動・修正しない。秘密・生ログ・個人情報はGitHubに送信しない。Windows上の原因を確定できなければ、原因候補のまま報告し安全停止。
+## R03 最小復旧（CRLF属性衝突が確認された場合）
+元CMDの原バイト取得・SHA照合後、別の新規隔離作業領域でwrapperだけ最小修正する。旧R1の実QA依頼ID/同期版 v1.2.38、runner bytes、既存workRef、旧mutex・新mutex、RESULT・manifest、C01〜C08、全制約を維持。今回の復旧識別はv1.2.39として別途記録。新handoffは handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.39 の登録済み固定HEAD。原R1 handoffの9cca74babc0c54037cc9afad4024d21e5c549af7、原CMDの1cd646d4ebed99b3808d14a3f59ff60d07c0e073、復旧依頼blobを追加固定参照とする。
+通常のcloneでstatus dirtyとなる問題は、旧診断のraw bytesが期待blob/bytes/SHA256と全一致することを確認したうえで、fresh clone --no-checkout の隔離repoの.git/info/attributesへ、次の正確な2パスだけを追加してからpinned HEADへ通常checkoutする（tracked .gitattributesは不変）。
+/tests/evidence/step07r3f-residual-browser-launch/20261209_092836_GROOOOVY-WITCH-20261204_AGY-GW-07R3F-RESIDUAL-BROWSER_v1.2.37_03b541a5_LAUNCH_DIAGNOSTIC.txt -text
+/tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_103050_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_2c72779a_LAUNCH_DIAGNOSTIC.txt -text
+旧診断: 5a28a8d414fbd776135d0439736fcbccb8f99325 / 1168 bytes / SHA256 d76a1b372ecbb67f7cb87d62ee1809319c7b37fabd45785ebc4e44a9a6c3b20d
+新診断: a1400809a55037a97746ab80e71952be5c11e1ad / 1231 bytes / SHA256 f481aca503483cf0c06f76c91df6512240410ef172c0889d052aa2955310f328
+各pathのGit tree raw blobを確認し、checkout後もhash/bytes一致、全追跡status clean、予期せぬ未追跡0を確認する。属性指定で実改変検出が消えないことをnative Gitの小規模対照で検証。その他のdirty pathがあれば無視せず停止。すべてのtext変換無効化、status無視、skip-worktree、assume-unchanged、強制checkout/reset、旧証拠のLF正規化、既存/グローバル設定変更は禁止。
+originは許可済み同一GitHub repoのraw/effective fetch/push確認を継続。旧文字列比較の誤判定を証明した場合だけ厳格な同一repo URLの判定を修正する（任意ホスト/リポジトリ/認証情報埋込/redirect/URL書換えを無条件許容しない）。実際のorigin不一致は停止。
+旧run-directoryガードは、R02でremote/localが一致した既知のpre-claim/pre-run停止試行だけを厳密に許容する。既存成果を無視する修正は禁止。新規runDirを作成、旧試行保全。新wrapperはorigin不一致/dirty不一致を別理由コードにし、今後追加するremote診断テキストはUTF-8 LFで登録、既存CRLF原本は変更しない。
+## R04 実行前必須監査
+PowerShell native AST構文検査、Node --check、埋込runner原バイトhash一致、wrapper差分許可リスト、実Gitでraw一致/clean/実変更検出/誤origin拒否/既存結果・claim・別試行拒否の対照。新規隔離checkoutで全gate確認。原本のclaim/同期/費用/禁止事項を維持し、main/旧ref/製品変更なし。失敗なら実QAを開始せず報告。検証済みwrapperと事前監査・限定差分・SHA256/bytesを専用のPrivate launcher branch handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.39 に追加のみで登録し、原バイトを読み戻す。旧launcher/旧handoff/旧結果branchを変更しない。
+## R05 初回QAとRESULT
+R01〜R04全必須合格後、修正版を一度だけ通常権限で実行。初回実ゲーム起動までの復旧であり既存実走の再試験ではない。元正式依頼v1.2.38のC01〜C08/B01〜B06を維持。最大3実走、合格済みゲート再走なし。原本runnerのみ。新規入力・PNG・失敗記録・全tick再生・通常速度・通信/エラー・manifestを保存。実QAの正式RESULTは元のID/版v1.2.38、feature/step-07r3f-residual-browser-direct-r1-v1.2.38 に追加のみ。実行が始まった後は自動再起動禁止。復旧の実施状況/patch/旧停止確認/新launcher refを別の復旧報告と診断で明示。新handoffの診断追記はUTF-8 LF、旧ref不変。C02/C03/C04未確認を合格扱いしない。Step07全体PARTIAL。
+## R06 回収・停止
+SUCCESS/PARTIAL/BLOCKED/FAILED全状態で非機密の復旧報告を新launcher branch（未作成なら復旧handoffに安全な追加のみ）へ保存。元実QAの正式RESULTと区別し、全成果とSHA256/bytes/コミットを読み戻す。実Windows Downloadsへ控え、ユーザー添付・コマンド入力・再実行要求なし。終了画面はユーザー操作まで維持、確認先「[ゲーム制作]STG3」。新規インストール、追加課金、権限緩和、Grok Bot、Antigravity再実行、その他AI再委任、外部公開・配布、ホストCI、Step08以降禁止。
+ChatGPT Chatへのフィードバック：冒頭末尾同期を一致させ、実機原因、旧pre-run停止証明、変更差分、対照試験、wrapper/runner SHA、実行回数、C01〜C08、RESULT/失敗/証拠ref、未確認、次担当を報告。原作完全再現・物理端末・主観は未確認を維持。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2
+同期版：v1.2.39（搬送・起動前復旧のみ。実QAの依頼ID/版はCHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1 v1.2.38を維持）
+送信元→先：ChatGPT Chat→Codex（既存Windows通常権限）
+対象Step：Step07R3F COMBAT-2 残課題の初回実UI QAに向けた起動前復旧
+Chat：v1.2.38起動診断取得、CMD/runner原バイトSHA-256一致、CRLF属性衝突を実Gitで独立再現、限定回復方針
+Codex：Windowsの旧隔離repo原因照合・新規隔離cloneのみ修正・ネイティブ事前監査・条件成立時の初回QA
+Antigravity：v1.2.37停止、再実行禁止
+状態：PARTIAL／v1.2.38はBLOCKED、実QA未開始（claim false、started false、NOT_RUN）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、旧正式依頼ca0be811e2852131da85ab89f09268cee7910b69、v1.2.38診断9cca74babc0c54037cc9afad4024d21e5c549af7、配布原本1cd646d4ebed99b3808d14a3f59ff60d07c0e073、CMD 64903 bytes/SHA256一致、runner 22724 bytes/SHA256一致。原本のCRLF/属性衝突を隔離Git2.47.3で再現。Windowsの直接原因は未確定
+最先行AI：ChatGPT Chat（独立監査・再現）
+次担当・作業：Codex、停止原因の実機読み取り照合と限定復旧。既存実走結果の再実行禁止
+同期判定：旧refとmain固定、work branch未作成。製品/runner/旧証拠を変更せず、復旧専用handoffのみ追加
