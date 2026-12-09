@@ -1,0 +1,34 @@
+【起動・同期診断（正式RESULTとは別）】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1
+同期版：v1.2.38
+診断日時JST：20261209_121135
+診断ID：725b93fd
+基準main：671a34d972d14ea8893252c8caaf5fcb6a4fba56
+復旧ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2
+復旧版：v1.2.39
+新handoff：da7147e835745da8cbdc39f3d8a888d95f09fbba
+復旧依頼blob：51fef45db70d7561087c5dac59bd91d90a5cf224
+元R1依頼：ca0be811e2852131da85ab89f09268cee7910b69
+元R1診断：9cca74babc0c54037cc9afad4024d21e5c549af7
+元CMD：1cd646d4ebed99b3808d14a3f59ff60d07c0e073
+依頼blob：15f991ef69fd6d1f07e8a55cd733dc29240a1847
+旧feature：d510ba82610b9d5ef5c8efa3153c746e94cb92d5
+旧診断：8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e
+旧ローカル証拠確認：NO_LOCAL_OLD_RESULT_FOUND
+runner SHA256：a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84
+状態：BLOCKED
+停止/終了工程：ISOLATED_CHECKOUT
+理由分類：ISOLATED_WORKTREE_DIRTY
+Node版：v26.14.0
+Browser種：CHROME
+Remote claim：False
+直接QA起動フラグ：False
+Node終了コード：NOT_RUN
+GitHub成果HEAD：UNCONFIRMED
+原バイト・登録読み戻し：NOT_RUN
+push起因CI：UNCONFIRMED
+既存AI再起動：なし
+権限緩和・公開・追加課金・Step08：なし（本ランチャーの操作範囲）
+共有範囲：固定診断情報のみ。生ログ・認証情報・PC固有IDは同期しない。
+結果確認先：[ゲーム制作]STG3
