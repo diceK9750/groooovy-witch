@@ -1,0 +1,185 @@
+{
+    "schema":  3,
+    "projectId":  "GROOOOVY-WITCH-20261204",
+    "recoveryRequestId":  "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4",
+    "recoverySyncVersion":  "v1.2.41",
+    "targetQaRequestId":  "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1",
+    "targetQaSyncVersion":  "v1.2.38",
+    "gitVersion":  "git version 2.56.1.windows.1",
+    "nodeVersion":  "v26.14.0",
+    "wrapper":  {
+                    "fileName":  "20261209_174600_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4_v1.2.41_START.cmd",
+                    "bytes":  87710,
+                    "sha256":  "20141a98ad45ed611eb538e00ed02479023e370d639c0a6315f9c290937d770c",
+                    "gitBlob":  "ab5ec62812cdd1f39e1c7388a2afd1f58f8bc7b1",
+                    "r3BaseBytes":  80378,
+                    "r3BaseSha256":  "96de6dbf584abd7dd4195ae757a8c150ffc4d5bc5f62e5853e7053a20d33f27e",
+                    "r3BaseBlob":  "54c1a09b0792eb420dd78f7b71c25230dcc588cb"
+                },
+    "diffPatch":  {
+                      "fileName":  "wrapper-diff-v1.2.40-to-v1.2.41.patch",
+                      "bytes":  29757,
+                      "sha256":  "5d5fe570fd604ff2318140587a8b8e485b921cb2b380af8e0f094ea3d55a3a5a"
+                  },
+    "embeddedRunner":  {
+                           "bytes":  22724,
+                           "sha256":  "a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84",
+                           "identicalBase64ToR3AndOriginal":  true,
+                           "nodeSyntaxCheck":  true
+                       },
+    "checks":  {
+                   "powershellWindowsAst":  true,
+                   "powershellCoreAst":  true,
+                   "noNegativeSplitAnywhere":  true,
+                   "r4AttrLinesAstStatementCount":  2,
+                   "preservedChecks":  {
+                                           "requestId":  true,
+                                           "revision":  true,
+                                           "workRef":  true,
+                                           "handoffHead":  true,
+                                           "recoveryRequestBlob":  true,
+                                           "noNegativeSplit":  true,
+                                           "noSkipWorktreeOrForce":  true,
+                                           "cmdIsCrlf":  true
+                                       },
+                   "dualShellRealHelpers":  {
+                                                "windowsPowerShell51":  {
+                                                                            "shellEdition":  "Desktop",
+                                                                            "shellVersion":  "5.1.26100.10248",
+                                                                            "r3NegativeSplitCount":  2,
+                                                                            "r4AttrBytes":  351,
+                                                                            "r4AttrSha256":  "c28786898b4786b8dfadd700548be53c53d6bab6c64e01bf2536eebbe21ed136",
+                                                                            "r4AttrLines":  2,
+                                                                            "r4AttrFullTextMatch":  true,
+                                                                            "r4BothUnsetPre":  true,
+                                                                            "r4BothUnsetPost":  true,
+                                                                            "r4CheckoutClean":  true,
+                                                                            "strictAnomalyRejections":  {
+                                                                                                            "extraTrailingBlankLine":  true,
+                                                                                                            "duplicateLine":  true,
+                                                                                                            "reversedOrder":  true,
+                                                                                                            "extraThirdLine":  true,
+                                                                                                            "checkAttrSetRejected":  true,
+                                                                                                            "checkAttrUnspecifiedRejected":  true,
+                                                                                                            "checkAttrWarningRejected":  true,
+                                                                                                            "checkAttrNonZeroExitRejected":  true
+                                                                                                        },
+                                                                            "editAndOriginChecks":  {
+                                                                                                        "productEditDetected":  true,
+                                                                                                        "r3DiagEditDetected":  true,
+                                                                                                        "originRejectHost":  true,
+                                                                                                        "untrackedDetected":  true,
+                                                                                                        "originRejectPush":  true
+                                                                                                    },
+                                                                            "stoppedDirGuard":  {
+                                                                                                    "rejectExtra":  true,
+                                                                                                    "allow725b93fd":  true,
+                                                                                                    "allowcd9e655a":  true,
+                                                                                                    "allow2c72779a":  true,
+                                                                                                    "rejectcd9e655aTampered":  true,
+                                                                                                    "rejectcd9e655aRunner":  true
+                                                                                                }
+                                                                        },
+                                                "powerShell7":  {
+                                                                    "shellEdition":  "Core",
+                                                                    "shellVersion":  "7.7.1",
+                                                                    "r3NegativeSplitCount":  1,
+                                                                    "r4AttrBytes":  351,
+                                                                    "r4AttrSha256":  "c28786898b4786b8dfadd700548be53c53d6bab6c64e01bf2536eebbe21ed136",
+                                                                    "r4AttrLines":  2,
+                                                                    "r4AttrFullTextMatch":  true,
+                                                                    "r4BothUnsetPre":  true,
+                                                                    "r4BothUnsetPost":  true,
+                                                                    "r4CheckoutClean":  true,
+                                                                    "strictAnomalyRejections":  {
+                                                                                                    "extraTrailingBlankLine":  true,
+                                                                                                    "duplicateLine":  true,
+                                                                                                    "reversedOrder":  true,
+                                                                                                    "extraThirdLine":  true,
+                                                                                                    "checkAttrSetRejected":  true,
+                                                                                                    "checkAttrUnspecifiedRejected":  true,
+                                                                                                    "checkAttrWarningRejected":  true,
+                                                                                                    "checkAttrNonZeroExitRejected":  true
+                                                                                                },
+                                                                    "editAndOriginChecks":  {
+                                                                                                "originRejectHost":  true,
+                                                                                                "productEditDetected":  true,
+                                                                                                "r3DiagEditDetected":  true,
+                                                                                                "untrackedDetected":  true,
+                                                                                                "originRejectPush":  true
+                                                                                            },
+                                                                    "stoppedDirGuard":  {
+                                                                                            "allow2c72779a":  true,
+                                                                                            "rejectcd9e655aTampered":  true,
+                                                                                            "rejectExtra":  true,
+                                                                                            "rejectcd9e655aRunner":  true,
+                                                                                            "allowcd9e655a":  true,
+                                                                                            "allow725b93fd":  true
+                                                                                        }
+                                                                }
+                                            },
+                   "realCmdPreflightOnly":  {
+                                                "routes":  {
+                                                               "default_selected_pwsh":  {
+                                                                                             "exitCode":  0,
+                                                                                             "status":  "PREFLIGHT_PASS",
+                                                                                             "phase":  "PREFLIGHT_ONLY_COMPLETE",
+                                                                                             "shellEdition":  "Core",
+                                                                                             "shellExeName":  "pwsh.exe",
+                                                                                             "shellVersion":  "7.7.1",
+                                                                                             "wrapperSha256":  "20141a98ad45ed611eb538e00ed02479023e370d639c0a6315f9c290937d770c",
+                                                                                             "attrWriteStage":  "WRITTEN_2_LINES_UTF8_LF",
+                                                                                             "attrReadbackStage":  "FULLTEXT_AND_2_LINES_MATCH",
+                                                                                             "attrLineCount":  "2",
+                                                                                             "attrBothUnset":  "BOTH_UNSET_2_NO_WARN",
+                                                                                             "dirtyCount":  "0",
+                                                                                             "claimed":  false,
+                                                                                             "started":  false,
+                                                                                             "nodeExit":  "NOT_RUN"
+                                                                                         },
+                                                               "explicit_pwsh":  {
+                                                                                     "exitCode":  0,
+                                                                                     "status":  "PREFLIGHT_PASS",
+                                                                                     "phase":  "PREFLIGHT_ONLY_COMPLETE",
+                                                                                     "shellEdition":  "Core",
+                                                                                     "shellExeName":  "pwsh.exe",
+                                                                                     "shellVersion":  "7.7.1",
+                                                                                     "wrapperSha256":  "20141a98ad45ed611eb538e00ed02479023e370d639c0a6315f9c290937d770c",
+                                                                                     "attrWriteStage":  "WRITTEN_2_LINES_UTF8_LF",
+                                                                                     "attrReadbackStage":  "FULLTEXT_AND_2_LINES_MATCH",
+                                                                                     "attrLineCount":  "2",
+                                                                                     "attrBothUnset":  "BOTH_UNSET_2_NO_WARN",
+                                                                                     "dirtyCount":  "0",
+                                                                                     "claimed":  false,
+                                                                                     "started":  false,
+                                                                                     "nodeExit":  "NOT_RUN"
+                                                                                 },
+                                                               "explicit_winps":  {
+                                                                                      "exitCode":  0,
+                                                                                      "status":  "PREFLIGHT_PASS",
+                                                                                      "phase":  "PREFLIGHT_ONLY_COMPLETE",
+                                                                                      "shellEdition":  "Desktop",
+                                                                                      "shellExeName":  "powershell.exe",
+                                                                                      "shellVersion":  "5.1.26100.10248",
+                                                                                      "wrapperSha256":  "20141a98ad45ed611eb538e00ed02479023e370d639c0a6315f9c290937d770c",
+                                                                                      "attrWriteStage":  "WRITTEN_2_LINES_UTF8_LF",
+                                                                                      "attrReadbackStage":  "FULLTEXT_AND_2_LINES_MATCH",
+                                                                                      "attrLineCount":  "2",
+                                                                                      "attrBothUnset":  "BOTH_UNSET_2_NO_WARN",
+                                                                                      "dirtyCount":  "0",
+                                                                                      "claimed":  false,
+                                                                                      "started":  false,
+                                                                                      "nodeExit":  "NOT_RUN"
+                                                                                  }
+                                                           },
+                                                "negativeGuards":  {
+                                                                       "invalidLaunchModeExitCode":  1,
+                                                                       "invalidPreflightShellExitCode":  1,
+                                                                       "preflightShellForbiddenInRealRunExitCode":  1
+                                                                   },
+                                                "zeroRemoteMutation":  true,
+                                                "zeroFormalRunDirAdded":  true
+                                            }
+               },
+    "overall":  "PASS"
+}

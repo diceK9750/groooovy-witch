@@ -1,0 +1,333 @@
+diff --git "a/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\RECOVERY_PREFLIGHT_R4_v1.2.41_20261209_174600\\r3_base_wrapper.cmd" "b/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\RECOVERY_PREFLIGHT_R4_v1.2.41_20261209_174600\\20261209_174600_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4_v1.2.41_START.cmd"
+index 6d48734..b257d9c 100644
+--- "a/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\RECOVERY_PREFLIGHT_R4_v1.2.41_20261209_174600\\r3_base_wrapper.cmd"
++++ "b/J:\\AI\\Temp\\GROOOOVY-WITCH-20261204\\RECOVERY_PREFLIGHT_R4_v1.2.41_20261209_174600\\20261209_174600_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4_v1.2.41_START.cmd"
+@@ -2,21 +2,43 @@
+ setlocal DisableDelayedExpansion
+ chcp 65001 >nul
+ set "GW_LAUNCHER=%~f0"
+-title GW DIRECT RESIDUAL QA v1.2.38 (RECOVERY v1.2.40) - [ゲーム制作]STG3
++title GW DIRECT RESIDUAL QA v1.2.38 (RECOVERY v1.2.41) - [ゲーム制作]STG3
++set "GW_MODE=real-run"
++if defined GW_LAUNCH_MODE set "GW_MODE=%GW_LAUNCH_MODE%"
++if /I "%~1"=="--preflight-only" set "GW_MODE=preflight-only"
++if /I not "%GW_MODE%"=="real-run" if /I not "%GW_MODE%"=="preflight-only" goto err_mode
++set "GW_LAUNCH_MODE=%GW_MODE%"
++if /I "%GW_MODE%"=="real-run" goto check_real_run
++if not defined GW_PREFLIGHT_SHELL goto select_default_shell
++if /I "%GW_PREFLIGHT_SHELL%"=="default" goto select_default_shell
++if /I "%GW_PREFLIGHT_SHELL%"=="pwsh" goto select_pwsh
++if /I "%GW_PREFLIGHT_SHELL%"=="winps" goto select_winps
++echo INVALID_PREFLIGHT_SHELL: %GW_PREFLIGHT_SHELL%
++exit /b 1
++:err_mode
++echo INVALID_LAUNCH_MODE: %GW_MODE%
++exit /b 1
++:check_real_run
++if not defined GW_PREFLIGHT_SHELL goto select_default_shell
++echo PREFLIGHT_SHELL_FORBIDDEN_IN_REAL_RUN
++exit /b 1
++:select_default_shell
+ where pwsh.exe >nul 2>&1
+-if errorlevel 1 goto winps
++if errorlevel 1 goto select_winps
++:select_pwsh
+ set "GW_PS=pwsh.exe"
+ goto run
+-:winps
++:select_winps
+ set "GW_PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+ :run
+ "%GW_PS%" -NoLogo -NoProfile -Command "$s=[IO.File]::ReadAllText($env:GW_LAUNCHER,[Text.Encoding]::UTF8); $m=[regex]::Match($s,'(?m)^# --- PS PAYLOAD ---\r?$'); if(-not $m.Success){throw 'Launcher payload not found'}; & ([scriptblock]::Create($s.Substring($m.Index+$m.Length)))"
+ set "GW_RC=%ERRORLEVEL%"
++if /I "%GW_MODE%"=="preflight-only" exit /b %GW_RC%
+ echo.
+ echo ======================================================================
+ echo 結果確認先：ChatGPT「[ゲーム制作]STG3」
+ echo 依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1 / v1.2.38
+-echo 復旧ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3 / v1.2.40
++echo 復旧ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4 / v1.2.41
+ echo このチャット末尾の「直接QAの最新RESULTを取得・監査する」を押してください。
+ echo 終了コード：%GW_RC% （合格はChat独立監査で判定）
+ echo ファイル添付・手入力・再実行不要。旧v1.2.37 CMDは再実行しないでください。
+@@ -39,7 +61,7 @@ $oldFeature='feature/step-07r3f-residual-browser-v1.2.37';$oldFeatureHead='d510b
+ $oldHandoff='handoff/step-07r3f-residual-browser-v1.2.37';$oldHandoffHead='8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e'
+ $oldDiagnostic='tests/evidence/step07r3f-residual-browser-launch/20261209_092836_GROOOOVY-WITCH-20261204_AGY-GW-07R3F-RESIDUAL-BROWSER_v1.2.37_03b541a5_LAUNCH_DIAGNOSTIC.txt'
+ $oldDiagnosticBlob='5a28a8d414fbd776135d0439736fcbccb8f99325'
+-$recoveryRequestId='CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3';$recoveryRevision='v1.2.40'
++$recoveryRequestId='CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4';$recoveryRevision='v1.2.41'
+ $origR1RequestHead='ca0be811e2852131da85ab89f09268cee7910b69'
+ $origR1Handoff='handoff/step-07r3f-residual-browser-direct-r1-v1.2.38';$origR1HandoffHead='9cca74babc0c54037cc9afad4024d21e5c549af7'
+ $origR1Diag='tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_103050_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_2c72779a_LAUNCH_DIAGNOSTIC.txt';$origR1DiagBlob='a1400809a55037a97746ab80e71952be5c11e1ad';$origR1DiagBytes=1231;$origR1DiagSha='f481aca503483cf0c06f76c91df6512240410ef172c0889d052aa2955310f328'
+@@ -52,11 +74,19 @@ $r2LauncherRef='handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-
+ $r2WrapperPath='tools/qa-launchers/20261209_120636_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_v1.2.39_START.cmd';$r2WrapperBlob='7b6a084680256556b82b13b0e6176c88c78deba0'
+ $r2ReportPath='docs/results/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R2_RECOVERY_REPORT.txt';$r2ReportBlob='ff12af9e964fc21dd779ce37aa327856ebd712f4'
+ $r2DiagPath='tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_121147_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_725b93fd_LAUNCH_DIAGNOSTIC.txt';$r2DiagBlob='1f6c3ad3baebc18f73738bb5481e42d2bb93c643';$r2DiagBytes=1509;$r2DiagSha='a3d0168e0524635cd2bd02386b49c037a65e21353d6375cbc8bf07640e55a75a'
++$r3RequestHead='4066916773bc94f0b9657ea01d1b9bde00756ef5'
++$r3RequestPath='docs/requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3_REQUEST.txt';$r3RequestBlob='181adfda83d116013b7109747e79e5b6c31116f8'
++$r3HandoffRef='handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.40';$r3HandoffHead='f9cc30d0678bd662f31c29d9bdfe1d788902541c'
++$r3LauncherRef='handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.40';$r3LauncherHead='d8118c91b75a38cc8b12cae405c2ca56ae79f7f7';$r3LauncherCommit='957d4b20d3e83666021615fb9f1d60a039833d32'
++$r3WrapperPath='tools/qa-launchers/20261209_133325_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3_v1.2.40_START.cmd';$r3WrapperBlob='54c1a09b0792eb420dd78f7b71c25230dcc588cb'
++$r3ReportPath='docs/results/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3_RECOVERY_REPORT.txt';$r3ReportBlob='c49f42a21177c647c401c743664d1e13c64d1236'
++$r3DiagPath='tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_134009_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_cd9e655a_LAUNCH_DIAGNOSTIC.txt';$r3DiagBlob='93ad520d7d6034e0fff168a48c5dababd9bed1a8';$r3DiagBytes=1859;$r3DiagSha='83e583becb000df022c3e28a043492fa501e287605f5aab37266ad069b935808'
+ $knownStoppedDirName='CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_103037_2c72779a'
+ $knownStoppedDirNameR2='CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_121131_725b93fd'
+-$recoveryRequestPath='docs/requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R3_REQUEST.txt';$recoveryRequestBlob='181adfda83d116013b7109747e79e5b6c31116f8'
++$knownStoppedDirNameR3='CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_133952_cd9e655a'
++$recoveryRequestPath='docs/requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4_REQUEST.txt';$recoveryRequestBlob='5766f17ae2c3861dd5ed3ef031e6ed822326c400'
+ $knownGitAttributesBlob='c8462b76548ba1057f43649fe429a170ea87df79'
+-$handoffRef='handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.40';$handoffHead='4066916773bc94f0b9657ea01d1b9bde00756ef5'
++$handoffRef='handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.41';$handoffHead='19ee05471b4af55daf25b548530bcdda92fb24bc'
+ $workRef='feature/step-07r3f-residual-browser-direct-r1-v1.2.38';$diagBranch=$handoffRef
+ $requestPath='docs/requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_REQUEST.txt';$requestBlob='15f991ef69fd6d1f07e8a55cd733dc29240a1847'
+ $resultPath='docs/results/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_RESULT.txt'
+@@ -68,7 +98,7 @@ $root='J:\AI\Temp';$attemptId=[Guid]::NewGuid().ToString('N').Substring(0,8)
+ $git=$null;$gh=$null;$node=$null;$browserExe=$null;$downloads=$null;$runDir=$null;$workDir=$null
+ $oldMutex=$null;$mutex=$null;$oldLocked=$false;$locked=$false;$enteredWorkDir=$false
+ $phase='INITIALIZATION';$reasonCode='PRECHECK_INCOMPLETE';$status='BLOCKED';$claimed=$false;$started=$false;$noDuplicateReport=$false;$oldLocalCheck='NOT_RUN'
+-$nodeExit='NOT_RUN';$nodeVersion='UNCONFIRMED';$browserKind='UNCONFIRMED';$remoteCommit='UNCONFIRMED';$readback='NOT_RUN';$ciRuns='UNCONFIRMED';$c01=$false;$finalCode=1;$reportBody=$null;$wrapperSha='UNCONFIRMED';$attrLineCount='NOT_RUN';$attrBothUnset='NOT_RUN';$dirtyCount='NOT_RUN';$dirtyKnownCount='NOT_RUN';$dirtyUnknownCount='NOT_RUN'
++$launchMode=if($env:GW_LAUNCH_MODE){$env:GW_LAUNCH_MODE}else{'real-run'};$isPreflightOnly=($launchMode -ceq 'preflight-only');$shellEdition=[string]$PSVersionTable.PSEdition;$shellVersion=[string]$PSVersionTable.PSVersion;$shellExeName=[IO.Path]::GetFileName([Diagnostics.Process]::GetCurrentProcess().MainModule.FileName);$nodeExit='NOT_RUN';$nodeVersion='UNCONFIRMED';$browserKind='UNCONFIRMED';$remoteCommit='UNCONFIRMED';$readback='NOT_RUN';$ciRuns='UNCONFIRMED';$c01=$false;$finalCode=1;$reportBody=$null;$wrapperSha='UNCONFIRMED';$attrWriteStage='NOT_RUN';$attrReadbackStage='NOT_RUN';$attrLineCount='NOT_RUN';$attrBothUnset='NOT_RUN';$dirtyCount='NOT_RUN';$dirtyKnownCount='NOT_RUN';$dirtyUnknownCount='NOT_RUN'
+ $env:GIT_TERMINAL_PROMPT='0';$env:GCM_INTERACTIVE='Never';$env:GH_PROMPT_DISABLED='1'
+ 
+ function Show-Destination {
+@@ -210,6 +240,7 @@ function Assert-Bases([bool]$requireFreshHandoff=$true) {
+     if((Get-RemoteHead 'handoff/step-07r3f-combat-qa-chat-audit-v1.2.35') -cne $productHead -or (Get-RemoteHead 'feature/step-07r3f-agy-combat-qa') -cne $qaHead){throw 'PRODUCT_OR_QA_CHANGED'}
+     if((Get-RemoteHead $origR1Handoff) -cne $origR1HandoffHead -or (Get-RemoteHead $origLauncherRef) -cne $origLauncherHead){throw 'ORIG_R1_REF_CHANGED'}
+     if((Get-RemoteHead $r2HandoffRef) -cne $r2HandoffHead -or (Get-RemoteHead $r2LauncherRef) -cne $r2LauncherHead){throw 'OLD_R2_REF_CHANGED'}
++    if((Get-RemoteHead $r3HandoffRef) -cne $r3HandoffHead -or (Get-RemoteHead $r3LauncherRef) -cne $r3LauncherHead){throw 'OLD_R3_REF_CHANGED'}
+     if($requireFreshHandoff -and (Get-RemoteHead $handoffRef) -cne $handoffHead){throw 'NEW_HANDOFF_CHANGED_NO_RESTART'}
+     if(-not((Test-ManualOnlyWorkflow $mainHead) -and (Test-ManualOnlyWorkflow $handoffHead))){throw 'CI_SAFETY_UNCONFIRMED'}
+ }
+@@ -242,11 +273,12 @@ function Read-ExistingResult([string]$head) {
+     }catch{return $false}
+ }
+ function Sync-LaunchDiagnostic([string]$text) {
++    if($isPreflightOnly){throw 'REMOTE_SYNC_FORBIDDEN_IN_PREFLIGHT'}
+     Assert-Bases $true
+     $lfText=($text -replace "`r`n","`n").TrimEnd("`n")+"`n"
+     $name="$(JSTStamp)_${caseId}_${requestId}_${revision}_${attemptId}_LAUNCH_DIAGNOSTIC.txt"
+     $remotePath="$launchRel/$name"
+-    $body=@{message='docs: direct QA recovery v1.2.40 sanitized launch receipt [skip ci]';content=[Convert]::ToBase64String($utf8.GetBytes($lfText));branch=$diagBranch}
++    $body=@{message='docs: direct QA recovery v1.2.41 sanitized launch receipt [skip ci]';content=[Convert]::ToBase64String($utf8.GetBytes($lfText));branch=$diagBranch}
+     $c=GH-Json 'PUT' "repos/$repo/contents/$remotePath" $body '.commit.sha'
+     if($c -cnotmatch '^[0-9a-f]{40}$'){throw 'DIAGNOSTIC_COMMIT_UNCONFIRMED'}
+     $rr=GH-Capture @("repos/$repo/contents/${remotePath}?ref=$c",'--jq','.content')
+@@ -315,9 +347,11 @@ function Write-IsolatedDiagnosticAttributes([string]$repoPath,[string]$oldDiagno
+     if($actualBytes.Length -ne $expectedBytes.Length -or (Sha256-Bytes $actualBytes) -cne (Sha256-Bytes $expectedBytes)){throw 'ATTR_WRITE_READBACK_MISMATCH'}
+     $actualText=$utf8.GetString($actualBytes)
+     if($actualText.Contains("`r") -or -not $actualText.EndsWith("`n")){throw 'ATTR_FORMAT_NOT_LF'}
+-    $actualLines=@($actualText.TrimEnd("`n") -split "`n",-1)
++    if($actualText -cne $expectedText){throw 'ATTR_FULLTEXT_MISMATCH'}
++    $actualBody=$actualText.Substring(0,$actualText.Length-1)
++    $actualLines=$actualBody.Split([char[]]@([char]"`n"),[StringSplitOptions]::None)
+     if($actualLines.Count -ne 2 -or $actualLines[0] -cne "/${oldDiagnostic} -text" -or $actualLines[1] -cne "/${origR1Diag} -text"){throw 'ATTR_LINES_MISMATCH'}
+-    return [pscustomobject]@{Path=$attrPath;LineCount=$actualLines.Count;Bytes=$actualBytes.Length;Sha256=(Sha256-Bytes $actualBytes);Lines=$actualLines}
++    return [pscustomobject]@{Path=$attrPath;LineCount=$actualLines.Count;Bytes=$actualBytes.Length;Sha256=(Sha256-Bytes $actualBytes);Lines=$actualLines;FullTextMatch=$true}
+ }
+ function Test-DiagnosticTextUnset([string]$repoPath,[string]$oldDiagnostic,[string]$origR1Diag) {
+     $psi=[Diagnostics.ProcessStartInfo]::new($git)
+@@ -331,10 +365,15 @@ function Test-DiagnosticTextUnset([string]$repoPath,[string]$oldDiagnostic,[stri
+         $p.WaitForExit()
+         if($p.ExitCode -ne 0){throw "CHECK_ATTR_FAILED:$($p.ExitCode)"}
+         if($stderr.Trim().Length -gt 0){throw "CHECK_ATTR_STDERR:$($stderr.Trim())"}
+-        $lines=@(($stdout -replace "`r`n","`n").TrimEnd("`n") -split "`n",-1)
++        $normOut=$stdout -replace "`r`n","`n"
++        if($normOut.Contains("`r") -or -not $normOut.EndsWith("`n")){throw 'CHECK_ATTR_FORMAT_INVALID'}
++        $expectedOut="${oldDiagnostic}: text: unset`n${origR1Diag}: text: unset`n"
++        if($normOut -cne $expectedOut){throw 'CHECK_ATTR_TEXT_NOT_UNSET'}
++        $normBody=$normOut.Substring(0,$normOut.Length-1)
++        $lines=$normBody.Split([char[]]@([char]"`n"),[StringSplitOptions]::None)
+         if($lines.Count -ne 2){throw "CHECK_ATTR_LINE_COUNT:$($lines.Count)"}
+         if($lines[0] -cne "${oldDiagnostic}: text: unset" -or $lines[1] -cne "${origR1Diag}: text: unset"){throw 'CHECK_ATTR_TEXT_NOT_UNSET'}
+-        return [pscustomobject]@{BothUnset=$true;UnsetCount=2;StderrEmpty=$true}
++        return [pscustomobject]@{BothUnset=$true;UnsetCount=2;StderrEmpty=$true;FullTextMatch=$true}
+     } finally {
+         $p.Dispose()
+     }
+@@ -350,7 +389,8 @@ function Get-ClassifiedWorktreeStatus([string]$repoPath,[string[]]$knownPaths) {
+         $stderr=$p.StandardError.ReadToEnd()
+         $p.WaitForExit()
+         if($p.ExitCode -ne 0){throw "STATUS_FAILED:$stderr"}
+-        $rawLines=@(($stdout -replace "`r`n","`n") -split "`n") | Where-Object { $_.Length -gt 0 }
++        $normStatus=$stdout -replace "`r`n","`n"
++        $rawLines=@($normStatus.Split([char[]]@([char]"`n"),[StringSplitOptions]::RemoveEmptyEntries))
+         $known=0;$unknown=0
+         foreach($l in $rawLines){
+             if($l.Length -lt 4){$unknown++;continue}
+@@ -385,6 +425,12 @@ function Test-AllowedKnownStoppedDir([string]$dirPath) {
+         foreach($rx in $req){if($txt -cnotmatch $rx){return $false}}
+         return $true
+     }
++    if($leaf -ceq $knownStoppedDirNameR3){
++        if($b.Length -ne 1859 -or $sha -cne '83e583becb000df022c3e28a043492fa501e287605f5aab37266ad069b935808'){return $false}
++        $req=@('(?m)^案件ID：GROOOOVY-WITCH-20261204\r?$','(?m)^依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1\r?$','(?m)^同期版：v1\.2\.38\r?$','(?m)^診断ID：cd9e655a\r?$','(?m)^状態：BLOCKED\r?$','(?m)^停止/終了工程：ISOLATED_CHECKOUT\r?$','(?m)^理由分類：ATTR_LINES_MISMATCH\r?$','(?m)^Remote claim：False\r?$','(?m)^直接QA起動フラグ：False\r?$','(?m)^Node終了コード：NOT_RUN\r?$')
++        foreach($rx in $req){if($txt -cnotmatch $rx){return $false}}
++        return $true
++    }
+     return $false
+ }
+ 
+@@ -695,7 +741,9 @@ Y2F0Y2goZT0+e2NvbnNvbGUuZXJyb3IoJ0xvY2FsIHJ1bm5lciBmYWlsdXJlOicsZSk7cHJvY2Vzcy5l
+ '@
+ 
+ try {
+-    Show-Destination
++    if($launchMode -cne 'real-run' -and $launchMode -cne 'preflight-only'){throw 'INVALID_LAUNCH_MODE'}
++    if(-not $isPreflightOnly -and $env:GW_PREFLIGHT_SHELL){throw 'PREFLIGHT_SHELL_FORBIDDEN_IN_REAL_RUN'}
++    if(-not $isPreflightOnly){Show-Destination}else{Write-Host "PREFLIGHT_ONLY: $caseId / $recoveryRequestId / $recoveryRevision (Shell: $shellEdition $shellVersion / $shellExeName)" -ForegroundColor Cyan}
+     if($env:GW_LAUNCHER -and (Test-Path -LiteralPath $env:GW_LAUNCHER -PathType Leaf)){$wrapperSha=Sha256-Bytes ([IO.File]::ReadAllBytes($env:GW_LAUNCHER))}
+     $phase='LOCK';$reasonCode='LOCK_FAILED'
+     $oldMutex=[Threading.Mutex]::new($false,'Local\AGY-GW-07R3F-RESIDUAL-BROWSER-v1.2.37')
+@@ -736,13 +784,18 @@ try {
+     Assert-Blob $r2DiagPath $handoffHead $r2DiagBlob
+     Assert-Blob $r2WrapperPath $r2LauncherCommit $r2WrapperBlob
+     Assert-Blob $r2ReportPath $r2LauncherHead $r2ReportBlob
++    Assert-Blob $r3RequestPath $handoffHead $r3RequestBlob
++    Assert-Blob $r3DiagPath $r3HandoffHead $r3DiagBlob
++    Assert-Blob $r3DiagPath $handoffHead $r3DiagBlob
++    Assert-Blob $r3WrapperPath $r3LauncherCommit $r3WrapperBlob
++    Assert-Blob $r3ReportPath $r3LauncherHead $r3ReportBlob
+     Assert-Blob 'docs/requests/AGY-GW-07R3F-RESIDUAL-BROWSER_REQUEST.txt' $oldFeatureHead 'c68f57a1b1aeaf7c0c7980c2c79adb261e3734cd'
+     $c01=$true
+     $phase='NATIVE_PREFLIGHT';$reasonCode='NATIVE_PREFLIGHT_FAILED'
+     try{$node=Find-App 'node.exe'}catch{if($env:ProgramFiles){$node=Join-Path $env:ProgramFiles 'nodejs\node.exe'};if(-not $node -or -not(Test-Path -LiteralPath $node -PathType Leaf)){throw 'NODE_NOT_FOUND'}}
+     $nodeVersion=Capture-Native $node @('--version') 'Node version'
+     if($nodeVersion -cnotmatch '^v(\d+)\.\d+\.\d+$' -or [int]$Matches[1] -lt 22){throw 'NODE_VERSION_UNSUPPORTED'}
+-    Run-Native $node @('-e','if(typeof WebSocket!=="function")process.exit(1)') 'WebSocket preflight'
++    Run-Native $node @('-e',"if(typeof WebSocket!=='function')process.exit(1)") 'WebSocket preflight'
+     $chromeCandidates=@();$edgeCandidates=@()
+     foreach($b in @($env:ProgramFiles,${env:ProgramFiles(x86)},$env:LOCALAPPDATA)){
+       if($b){$chromeCandidates+=(Join-Path $b 'Google\Chrome\Application\chrome.exe');$edgeCandidates+=(Join-Path $b 'Microsoft\Edge\Application\msedge.exe')}
+@@ -780,19 +833,24 @@ try {
+     else{New-Item -ItemType Directory -Path $caseDir|Out-Null;Safe-Directory $caseDir;$oldLocalCheck='NO_OLD_TASK_DIRECTORY'}
+     $phase='ISOLATED_CHECKOUT';$reasonCode='CHECKOUT_FAILED'
+     Step 3 '隔離cloneと埋込QAハーネスを固定SHAで照合'
+-    $runDir=Join-Path $caseDir ("${requestId}_${revision}_$(JSTStamp)_$attemptId")
++    $runDirName=if($isPreflightOnly){"PREFLIGHT_ONLY_${recoveryRevision}_$(JSTStamp)_$attemptId"}else{"${requestId}_${revision}_$(JSTStamp)_$attemptId"}
++    $runDir=Join-Path $caseDir $runDirName
+     New-Item -ItemType Directory -Path $runDir|Out-Null;Safe-Directory $runDir
+     $workDir=Join-Path $runDir 'repo';$tempDir=Join-Path $runDir 'tmp';New-Item -ItemType Directory -Path $tempDir|Out-Null
+     $env:TEMP=$tempDir;$env:TMP=$tempDir
+     Run-Native $git @('clone','--no-checkout','--no-tags','--single-branch','--branch',$handoffRef,$repoUrl,$workDir) 'isolated clone'
+     Safe-Directory $workDir
+     Push-Location -LiteralPath $workDir;$enteredWorkDir=$true
+-    if((Capture-Native $git @('rev-parse','HEAD') 'HEAD') -cne $handoffHead -or (Capture-Native $git @('rev-parse',('HEAD:'+$requestPath)) 'request blob') -cne $requestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$recoveryRequestPath)) 'recovery request blob') -cne $recoveryRequestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$r2RequestPath)) 'r2 request blob') -cne $r2RequestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$proofPath)) 'proof blob') -cne $proofBlob){throw 'LOCAL_BASE_MISMATCH'}
++    if((Capture-Native $git @('rev-parse','HEAD') 'HEAD') -cne $handoffHead -or (Capture-Native $git @('rev-parse',('HEAD:'+$requestPath)) 'request blob') -cne $requestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$recoveryRequestPath)) 'recovery request blob') -cne $recoveryRequestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$r2RequestPath)) 'r2 request blob') -cne $r2RequestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$r3RequestPath)) 'r3 request blob') -cne $r3RequestBlob -or (Capture-Native $git @('rev-parse',('HEAD:'+$proofPath)) 'proof blob') -cne $proofBlob){throw 'LOCAL_BASE_MISMATCH'}
+     Assert-StrictOrigin $workDir $repoUrl
+     Test-ExactDiagnosticFile $workDir $oldDiagnostic $oldDiagnosticBlob $oldDiagnosticBytes $oldDiagnosticSha $false
+     Test-ExactDiagnosticFile $workDir $origR1Diag $origR1DiagBlob $origR1DiagBytes $origR1DiagSha $false
+     Test-ExactDiagnosticFile $workDir $r2DiagPath $r2DiagBlob $r2DiagBytes $r2DiagSha $false
++    Test-ExactDiagnosticFile $workDir $r3DiagPath $r3DiagBlob $r3DiagBytes $r3DiagSha $false
++    $attrWriteStage='WRITING'
+     $attrRes=Write-IsolatedDiagnosticAttributes $workDir $oldDiagnostic $origR1Diag
++    $attrWriteStage='WRITTEN_2_LINES_UTF8_LF'
++    $attrReadbackStage='FULLTEXT_AND_2_LINES_MATCH'
+     $attrLineCount=[string]$attrRes.LineCount
+     $null=Test-DiagnosticTextUnset $workDir $oldDiagnostic $origR1Diag
+     $attrBothUnset='PRE_UNSET_2'
+@@ -804,13 +862,19 @@ try {
+     Test-ExactDiagnosticFile $workDir $oldDiagnostic $oldDiagnosticBlob $oldDiagnosticBytes $oldDiagnosticSha $true
+     Test-ExactDiagnosticFile $workDir $origR1Diag $origR1DiagBlob $origR1DiagBytes $origR1DiagSha $true
+     Test-ExactDiagnosticFile $workDir $r2DiagPath $r2DiagBlob $r2DiagBytes $r2DiagSha $true
++    Test-ExactDiagnosticFile $workDir $r3DiagPath $r3DiagBlob $r3DiagBytes $r3DiagSha $true
+     $null=Test-DiagnosticTextUnset $workDir $oldDiagnostic $origR1Diag
+     $attrBothUnset='BOTH_UNSET_2_NO_WARN'
+-    $wtStatus=Get-ClassifiedWorktreeStatus $workDir @($oldDiagnostic,$origR1Diag,$r2DiagPath)
++    $wtStatus=Get-ClassifiedWorktreeStatus $workDir @($oldDiagnostic,$origR1Diag,$r2DiagPath,$r3DiagPath)
+     $dirtyCount=[string]$wtStatus.DirtyCount;$dirtyKnownCount=[string]$wtStatus.KnownCount;$dirtyUnknownCount=[string]$wtStatus.UnknownCount
+     if(-not $wtStatus.Clean){throw 'ISOLATED_WORKTREE_DIRTY'}
+     $runnerFull=Join-Path $workDir $runnerRel;$evFull=Join-Path $workDir $evRel;$resultFull=Join-Path $workDir $resultPath
+     if((Test-Path -LiteralPath $runnerFull) -or (Test-Path -LiteralPath $evFull) -or (Test-Path -LiteralPath $resultFull)){throw 'OUTPUT_ALREADY_EXISTS'}
++    Test-TrackedClean
++    if($isPreflightOnly){
++        $phase='PREFLIGHT_ONLY_COMPLETE';$reasonCode='PREFLIGHT_ONLY_PASS';$status='PREFLIGHT_PASS';$finalCode=0
++        Write-Host 'PREFLIGHT_ONLY_COMPLETE: all pre-claim checks passed (no claim, no runner, no remote mutation)' -ForegroundColor Green
++    } else {
+     Write-NewBytes $runnerFull $runnerBytes
+     if((Sha256-Bytes ([IO.File]::ReadAllBytes($runnerFull))) -cne $runnerSha){throw 'RUNNER_WRITE_MISMATCH'}
+     Run-Native $node @('--check',$runnerFull) 'runner syntax'
+@@ -862,7 +926,7 @@ try {
+     }
+     if($totalBytes -gt 25165824){throw 'EVIDENCE_TOTAL_TOO_LARGE'}
+     $hashes[$runnerRel]=@{bytes=$runnerBytes.Length;sha256=$runnerSha}
+-    $manifest=[ordered]@{projectId=$caseId;requestId=$requestId;syncVersion=$revision;recoveryRequestId=$recoveryRequestId;recoverySyncVersion=$recoveryRevision;status=$status;productVersion='step07-fidelity-r3f-combat-2';sourceRefs=@{main=$mainHead;handoff=$handoffHead;origR1Request=$origR1RequestHead;origR1Handoff=$origR1HandoffHead;origLauncher=$origLauncherHead;r2Request=$r2RequestHead;r2Handoff=$r2HandoffHead;r2Launcher=$r2LauncherHead;r2LauncherCommit=$r2LauncherCommit;r2ReportBlob=$r2ReportBlob;oldFeature=$oldFeatureHead;oldDiagnostic=$oldHandoffHead;requestBlob=$requestBlob;recoveryRequestBlob=$recoveryRequestBlob;proofBlob=$proofBlob};environment=@{node=$nodeVersion;browser=$browserKind;runnerExit=$nodeExit;execution='direct native QA; no AI; no installation'};gates=@{C01=$c01;C02=$g02;C03=$g03;C04=$g04;C05='TRACKED_CLEAN_BEFORE_REMOTE_SYNC';C06='NO_AI_OR_CI_DISPATCH';C07='ORIGINAL_DEVICE_SUBJECTIVE_UNCHANGED';C08='REMOTE_READBACK_PENDING'};evidenceFilesSha256=$hashes}
++    $manifest=[ordered]@{projectId=$caseId;requestId=$requestId;syncVersion=$revision;recoveryRequestId=$recoveryRequestId;recoverySyncVersion=$recoveryRevision;status=$status;productVersion='step07-fidelity-r3f-combat-2';sourceRefs=@{main=$mainHead;handoff=$handoffHead;origR1Request=$origR1RequestHead;origR1Handoff=$origR1HandoffHead;origLauncher=$origLauncherHead;r2Request=$r2RequestHead;r2Handoff=$r2HandoffHead;r2Launcher=$r2LauncherHead;r2LauncherCommit=$r2LauncherCommit;r2ReportBlob=$r2ReportBlob;r3Request=$r3RequestHead;r3Handoff=$r3HandoffHead;r3Launcher=$r3LauncherHead;r3LauncherCommit=$r3LauncherCommit;r3ReportBlob=$r3ReportBlob;oldFeature=$oldFeatureHead;oldDiagnostic=$oldHandoffHead;requestBlob=$requestBlob;recoveryRequestBlob=$recoveryRequestBlob;proofBlob=$proofBlob};environment=@{node=$nodeVersion;browser=$browserKind;runnerExit=$nodeExit;execution='direct native QA; no AI; no installation'};gates=@{C01=$c01;C02=$g02;C03=$g03;C04=$g04;C05='TRACKED_CLEAN_BEFORE_REMOTE_SYNC';C06='NO_AI_OR_CI_DISPATCH';C07='ORIGINAL_DEVICE_SUBJECTIVE_UNCHANGED';C08='REMOTE_READBACK_PENDING'};evidenceFilesSha256=$hashes}
+     $manifestRel="$evRel/verification.json";$manifestFull=Join-Path $workDir $manifestRel
+     $manifestJson=(($manifest|ConvertTo-Json -Depth 20) -replace "`r`n","`n").TrimEnd("`n")+"`n";Write-NewBytes $manifestFull ($utf8.GetBytes($manifestJson));$expectedFiles+=$manifestRel
+     $sync=@"
+@@ -923,10 +987,15 @@ Antigravity：旧依頼停止・再実行なし
+     if($ci.Ok -and $ci.Text -cmatch '^\d+$'){$ciRuns=$ci.Text}
+     if($ciRuns -ne '0'){$status='PARTIAL';$reasonCode='CI_STATUS_UNCONFIRMED_OR_NONZERO';$finalCode=2}else{$reasonCode='RESULT_SYNCED_AUDIT_REQUIRED';$finalCode=if($status -eq 'SUCCESS'){0}else{2}}
+     Write-Host "RESULT正本：https://github.com/$repo/blob/$remoteCommit/$resultPath" -ForegroundColor Cyan
++    }
+ } catch {
+     $reasonCode=Safe-Status $_.Exception.Message
+-    if($started -and $status -ne 'RESULT_RECEIVED'){$status='PARTIAL'}
+-    if($status -eq 'SUCCESS'){$status='PARTIAL'}
++    if($isPreflightOnly){
++        $status='PREFLIGHT_FAILED';$finalCode=1
++    } else {
++        if($started -and $status -ne 'RESULT_RECEIVED'){$status='PARTIAL'}
++        if($status -eq 'SUCCESS'){$status='PARTIAL'}
++    }
+     Write-Host "停止工程：$phase / $reasonCode" -ForegroundColor Yellow
+     Write-Host '権限緩和・再実行・旧claim解除は行いません。'
+ } finally {
+@@ -940,6 +1009,10 @@ Antigravity：旧依頼停止・再実行なし
+ 同期版：$revision
+ 診断日時JST：$(JSTStamp)
+ 診断ID：$attemptId
++起動モード：$launchMode
++使用Shell種：$shellEdition
++使用Shell実行名：$shellExeName
++使用Shell版：$shellVersion
+ 基準main：$mainHead
+ 復旧ID：$recoveryRequestId
+ 復旧版：$recoveryRevision
+@@ -953,7 +1026,11 @@ Antigravity：旧依頼停止・再実行なし
+ 旧診断：$oldHandoffHead
+ 旧R2停止：$r2HandoffHead
+ 旧R2報告：$r2LauncherHead
++旧R3停止：$r3HandoffHead
++旧R3報告：$r3LauncherHead
+ 実行wrapper SHA256：$wrapperSha
++属性生成段階：$attrWriteStage
++属性読み戻し段階：$attrReadbackStage
+ 属性ファイル行数：$attrLineCount
+ 属性text unset判定：$attrBothUnset
+ checkout後dirty件数：$dirtyCount（既知診断path：$dirtyKnownCount / 未知path：$dirtyUnknownCount）
+@@ -976,16 +1053,28 @@ push起因CI：$ciRuns
+ 結果確認先：$chat
+ "@
+     $diag=($diag -replace "`r`n","`n").TrimEnd("`n")+"`n"
+-    if($locked -and $downloads -and -not $noDuplicateReport){try{Write-Host ('診断控え：'+(Write-NewUtf8 $downloads 'LAUNCH_DIAGNOSTIC' $diag))}catch{Write-Host '診断控え保存未確認。'}}
+-    if($runDir){try{[IO.File]::WriteAllText((Join-Path $runDir 'LAUNCH_STATUS.txt'),$diag,$utf8)}catch{}}
+-    Write-Host $diag
+-    if($locked -and $gh -and $git -and -not $noDuplicateReport -and $status -ne 'RESULT_RECEIVED'){
+-      try{$u=Sync-LaunchDiagnostic $diag;Write-Host "GitHub診断同期：$u" -ForegroundColor Cyan}catch{Write-Host 'GitHub診断同期は未確認または安全停止。' -ForegroundColor Yellow}
++    if($isPreflightOnly){
++        if($runDir){
++            try{[IO.File]::WriteAllBytes((Join-Path $runDir 'PREFLIGHT_STATUS.txt'),$utf8.GetBytes($diag))}catch{}
++            try{
++                $pfObj=[ordered]@{launchMode=$launchMode;shellEdition=$shellEdition;shellExeName=$shellExeName;shellVersion=$shellVersion;wrapperSha256=$wrapperSha;handoffHead=$handoffHead;status=$status;phase=$phase;reasonCode=$reasonCode;attrWriteStage=$attrWriteStage;attrReadbackStage=$attrReadbackStage;attrLineCount=$attrLineCount;attrBothUnset=$attrBothUnset;dirtyCount=$dirtyCount;dirtyKnownCount=$dirtyKnownCount;dirtyUnknownCount=$dirtyUnknownCount;claimed=$claimed;started=$started;nodeExit=$nodeExit;runDir=$runDir}
++                $pfJson=(($pfObj|ConvertTo-Json -Depth 10) -replace "`r`n","`n").TrimEnd("`n")+"`n"
++                [IO.File]::WriteAllBytes((Join-Path $runDir 'PREFLIGHT_RESULT.json'),$utf8.GetBytes($pfJson))
++            }catch{}
++        }
++        Write-Host $diag
++    } else {
++        if($locked -and $downloads -and -not $noDuplicateReport){try{Write-Host ('診断控え：'+(Write-NewUtf8 $downloads 'LAUNCH_DIAGNOSTIC' $diag))}catch{Write-Host '診断控え保存未確認。'}}
++        if($runDir){try{[IO.File]::WriteAllText((Join-Path $runDir 'LAUNCH_STATUS.txt'),$diag,$utf8)}catch{}}
++        Write-Host $diag
++        if($locked -and $gh -and $git -and -not $noDuplicateReport -and $status -ne 'RESULT_RECEIVED'){
++          try{$u=Sync-LaunchDiagnostic $diag;Write-Host "GitHub診断同期：$u" -ForegroundColor Cyan}catch{Write-Host 'GitHub診断同期は未確認または安全停止。' -ForegroundColor Yellow}
++        }
+     }
+     if($locked -and $mutex){try{$mutex.ReleaseMutex()}catch{}}
+     if($mutex){$mutex.Dispose()}
+     if($oldLocked -and $oldMutex){try{$oldMutex.ReleaseMutex()}catch{}}
+     if($oldMutex){$oldMutex.Dispose()}
+-    Show-Destination
++    if(-not $isPreflightOnly){Show-Destination}
+ }
+ exit $finalCode
