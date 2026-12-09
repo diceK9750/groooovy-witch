@@ -1,0 +1,118 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4
+同期版：v1.2.41（起動前復旧＋初回実QA v1.2.38完了）
+送信元→先：Antigravity CLI→ChatGPT Chat（[ゲーム制作]STG3）
+対象Step：Step07R3F COMBAT-2 起動前限定復旧・初回実ブラウザQA
+Chat：v1.2.41 R4正式依頼登録・送信先Antigravity CLI訂正・R3独立監査完了
+Codex：R3復旧報告完了（R4未着手）
+Antigravity CLI：R4限定修正・両PowerShell実動作検証・実配布CMD preflight-only 3経路PASS・R4 launcher登録・1回限り実ブラウザQA完走（SUCCESS、2試行、C01〜C04 PASS）
+状態：SUCCESS（R4起動前復旧・初回実ブラウザQA v1.2.38完走、Chat独立監査待ち。Step07全体はPARTIAL維持）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R4復旧handoff 1cb80e5db8fc7780475226250de7e5265f26d244、R4 launcher 1d71c587b3ead93958f3089b88c5db4cf43d3cab、実QA feature cd3d5222577164ed69edc5ff2197ea7e6eaa5243（11件追加・全blob読み戻し一致・CI 0件）。旧ref・製品無変更
+最先行AI：ChatGPT Chat（独立監査・Step07最終検収判断）
+次担当・作業：ChatGPT ChatがPrivate GitHubのR4復旧報告・実QA正式RESULT・全11証拠・起動診断7d589633を取得し独立監査
+同期判定：一致。無断修正・重複再実行なし。旧claim・旧証拠・main不変
+
+【RECOVERY & DIRECT QA REPORT】SUCCESS（起動前復旧・初回実QA完了／Chat独立監査待ち／Step07全体PARTIAL）
+1. Q01〜Q04 実行総括・実行回数
+- Q01（未実行・旧停止3試行保全）：開始直前に `feature/step-07r3f-residual-browser-direct-r1-v1.2.38` 未作成（404）、`handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.41` 未作成（404）、R4 handoff `19ee05471b4af55daf25b548530bcdda92fb24bc`、Codex R4未着手、両Mutex空き、関連プロセスなし、既知停止3試行（`_2c72779a` 1231 bytes / `_725b93fd` 1509 bytes / `_cd9e655a` 1859 bytes）の厳格照合と禁止ファイル不在を確認。R3 base wrapper（blob `54c1a09b0792eb420dd78f7b71c25230dcc588cb` / `80378` bytes / SHA-256 `96de6dbf584abd7dd4195ae757a8c150ffc4d5bc5f62e5853e7053a20d33f27e`）を原バイト取得。
+- Q02（限定修正）：
+  - R4復旧 wrapper：`tools/qa-launchers/20261209_174600_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4_v1.2.41_START.cmd`
+    - サイズ：`87710` bytes / SHA-256：`20141a98ad45ed611eb538e00ed02479023e370d639c0a6315f9c290937d770c` / Git blob：`ab5ec62812cdd1f39e1c7388a2afd1f58f8bc7b1`
+  - 埋込 runner：`tests/step07r3f-residual-direct-browser.mjs`（原本・R2・R3とBase64/原バイト完全一致）
+    - サイズ：`22724` bytes / SHA-256：`a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84` / Git blob：`729ec37eaa6f57d7af1c73ba8b1521c3e5b03bbc`
+  - 修正点：
+    1. R3 318/334行目の負数 `-split`（`-split "`n",-1`）を両方除去し、期待全文との厳格一致（`$actualText -cne $expectedText` / `$normOut -cne $expectedOut`）＋末尾LF 1文字のみ除去（`Substring(0, len-1)`）＋`Split([char[]]@([char]"`n"),[StringSplitOptions]::None)` へ変更。
+    2. `Test-AllowedKnownStoppedDir` を `_2c72779a` / `_725b93fd` / `_cd9e655a` の3試行厳密許容へ拡張。4つの歴史的起動診断（`03b541a5`, `2c72779a`, `725b93fd`, `cd9e655a`）の raw blob/bytes/SHA-256 検証を追加（`-text` は CRLF 2パスのみ）。
+    3. 実配布 CMD に非破壊の `preflight-only` モード（`PREFLIGHT_ONLY_v1.2.41_*` 隔離、claim/runner書出/remote同期/実QAを構造的に禁止）を追加。
+    4. preflight-only 検証中に検出した Windows PowerShell 5.1 での `node -e` 内二重引用符問題（`if(typeof WebSocket!=="function")` → `if(typeof WebSocket!=='function')`）および Batch ネスト括弧ガード終了コード問題を修正し、最終 wrapper SHA-256 `20141a98...` で全事前検証を再通過させた。
+- Q03（両 PowerShell 実ヘルパー＆実配布 CMD `preflight-only` 事前検証・登録）：
+  - AST（WinPS 5.1 / pwsh 7.7.1）：`0` errors、負数 `-split` 不在、`node --check`（`v26.14.0`）PASS。
+  - 両 PowerShell 実ヘルパー検証（`verify_helpers_in_shell.ps1`）：
+    - Windows PowerShell `5.1.26100.10248`：R3 `-split -1` 対照 `count=2`、R4 属性生成/全文照合/両`unset`/checkout clean (`0` dirty)/4異常拒否（余分末尾空行・重複行・逆順・3行目・`check-attr` set/unspecified/stderr/exit!=0）/3停止ガード/改変・origin拒否 すべて PASS。
+    - PowerShell 7 `7.7.1`：R3 `-split -1` 対照 `count=1`（R3実機失敗を再現）、R4 同一全項目 すべて PASS。
+  - 実配布 CMD `preflight-only` 実行（同一 wrapper SHA-256 `20141a98...`）：
+    - 既定起動経路（`default_selected_pwsh` → `pwsh.exe` `7.7.1`）：`exit 0` / `PREFLIGHT_PASS` / `attrLineCount=2` / `BOTH_UNSET_2_NO_WARN` / `dirty=0` / `claimed=False` / `started=False` / `nodeExit=NOT_RUN`。
+    - 明示 `pwsh` 経路（`pwsh.exe` `7.7.1`）：`exit 0` / `PREFLIGHT_PASS`。
+    - 明示 `winps` 経路（`powershell.exe` `5.1.26100.10248`）：`exit 0` / `PREFLIGHT_PASS`。
+    - 負ガード3件（`GW_LAUNCH_MODE=bogus` / `GW_PREFLIGHT_SHELL=bogus` / `real-run`+`GW_PREFLIGHT_SHELL`）：すべて `exit 1`。
+    - remote 変更・正式 run-dir 増加・runner 書出：`0`。
+  - Private GitHub 登録（commit `1d71c587b3ead93958f3089b88c5db4cf43d3cab` on `handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.41`）：4ファイル `added`、全 blob 読み戻し一致、`push` CI `0` 件。
+- Q04（初回実ブラウザ QA・1回限り起動）：
+  - 本番 `real-run` 起動回数：**1回のみ**（自動再起動・重複実行なし、実ブラウザQA試行：**2試行**、上限3以内）。
+  - 実行隔離フォルダ：`J:\AI\Temp\GROOOOVY-WITCH-20261204\CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_180157_7d589633`
+  - 使用Shell：`Core` / `pwsh.exe` `7.7.1` / Browser：`CHROME` (`Chrome/159.0.8154.58` headless) / Node：`v26.14.0` / `Node終了コード：0` / `状態：SUCCESS` / `停止/終了工程：SYNC_RESULT` / `理由分類：RESULT_SYNCED_AUDIT_REQUIRED`
+
+2. 初回実ブラウザ QA 試行詳細（`browser-summary.json` / `verification.json` 実測）
+- `trial-01`（`campaign` / `forceV: true` / `lower: true` / `unlockFixture: "none"`）：
+  - 終端：`stage-one-clear`（`uiPhase: "result"`、`pageErrors: 0`、`externalRequests: 0`、`inputErrors: 0`、`harnessError: null`）
+  - 計測：`tick: 6889` / `score: 138394` / `hits: 3` / `eventCount: 1593` / `hash: "3b715ae6"`
+  - 通常速度：`elapsedMs: 115268` / `speedRatio: 0.9960809061555606` / `normalSpeed: true` / `replayMatch: true`
+  - 武器実発射：`V1: 3`（初回 tick 1）、`F1: 5`、`R1: 90`、`F2: 20`、`V2: 3`（初回 tick 1278）、`F3: 278`、`V3: 1` → **C03（V1/V2実発射）PASS**
+- `trial-02`（`practice-2` / `lower: true` / `unlockFixture: "isolated-test-unlock-only"`）：
+  - 終端：`practice-clear`（`uiPhase: "result"`、`pageErrors: 0`、`externalRequests: 0`、`inputErrors: 0`、`harnessError: null`）
+  - 計測：`tick: 6535` / `score: 484368` / `hits: 1` / `eventCount: 1497` / `hash: "f52144b8"`
+  - 第2面中央壁（objectId `1145`）：`seen: true` / `overlap: 338` / `lower: 338` / `upper: 0` / `inside: 0` / `first: 3734` / `last: 4071` / `minLowerClearance: 21.791015625` / `entryObserved: true` / `exitObserved: true` / `wallHits: 0` / `bombOverlap: 0` / `hurtOverlap: 0` → **C02（下側通過）PASS**
+  - 通常速度：`elapsedMs: 109020` / `speedRatio: 0.9990477080304582` / `normalSpeed: true` / `replayMatch: true`
+  - 武器：`F3: 450`、`R3: 76`、`V3: 8`（旧7種再利用＋今回V1/V2を合わせて9種実機確認）
+- 失敗記録：実QA自体の失敗なし（`trial-01`/`trial-02` ともに `error: null`）。事前段階では `explicit_winps` `preflight-only` 試行中に `node -e` 二重引用符エスケープ差（`NATIVE_PREFLIGHT`）および Batch 括弧ガード終了コード差を事前検証で検出・解消済み。
+
+3. Private GitHub 同期・原バイト読み戻し証拠（全 push CI = 0）
+- **正式実QA branch**：`feature/step-07r3f-residual-browser-direct-r1-v1.2.38`
+  - commit：`cd3d5222577164ed69edc5ff2197ea7e6eaa5243`（親 `19ee05471b4af55daf25b548530bcdda92fb24bc`、`ahead_by=1`, `behind_by=0`, `push` CI `0`）
+  - 登録11ファイル（すべて `status: "added"`、全件 blob/bytes/SHA-256 読み戻し一致確認済み）：
+    1. `docs/results/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_RESULT.txt` (`3451` bytes / SHA-256 `7a618bd441f1be917b5aa2e3503023193419f1cd85e76ef001282b7ed4dd36b6` / blob `c7eb979ac33f7139d22870a3b2ade7042d85d913`)
+    2. `tests/evidence/step07r3f-residual-browser-direct-r1/verification.json` (`3773` bytes / SHA-256 `e2105be4b169d79ffc16f24d7897bf65d599ad5ac18a3f4d9692fe490ba8cb83` / blob `867db20177d9bf593731bad560f34bbce62e989d`)
+    3. `tests/evidence/step07r3f-residual-browser-direct-r1/browser-summary.json` (`7667` bytes / SHA-256 `dd69b2326a08170f3bb81c587a808e09de9957ef0a4c6bd1951953ac90539acc` / blob `2c3c3755296ae3e3345362cba55664216c283fb0`)
+    4. `tests/step07r3f-residual-direct-browser.mjs` (`22724` bytes / SHA-256 `a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84` / blob `729ec37eaa6f57d7af1c73ba8b1521c3e5b03bbc`)
+    5. `trial-01-input.json.gz` (`2975` bytes / SHA-256 `ef73a28834c8276325d5e99ed90624bb1edc791fa0f96a25aff728effce20192` / blob `875955a8ba6cc51efd2f2184e9f7fb9b2b28196c`)
+    6. `trial-01-metrics.json` (`3182` bytes / SHA-256 `3ad6cf62fe2c45d3d46ca9e4ae393584c78581640e954735f0f6a2ee7c55c4fc` / blob `c2fe8b2f85bc35653d66fc399c811b785278704f`)
+    7. `trial-01-terminal.png` (`104451` bytes / SHA-256 `959ab7c3a4352b6623fdca6dd20af66ee5aed165ca79993c4fa0e3d45effee78` / blob `73d1fd52d820c1ad2b78bba29eb411269d631eb0`)
+    8. `trial-02-input.json.gz` (`2369` bytes / SHA-256 `d33a642a4f440b9c9b36d87650b444addb5f29c58cc0b973832775b9d1eeef2a` / blob `23c8134f38931279137888482a62904f25fdbf3c`)
+    9. `trial-02-lower-wall.png` (`40771` bytes / SHA-256 `b935e82b796ec019267c9705a2f7400a69f9db7e012f6773a157920b418e3f8f` / blob `5b6d5b21e3d9de3540117ddd5ee1db78e6e780d1`)
+    10. `trial-02-metrics.json` (`2667` bytes / SHA-256 `a7562d3594769d8d998c9ce58cc63f0317bf9d45c3bb0bd063c46445eb9f3360` / blob `faddf3818754dd681bc5754e2e6aa79958b37bd1`)
+    11. `trial-02-terminal.png` (`90279` bytes / SHA-256 `c2a0f05c517f1648408600b05b7d205dd68a66dcd0930ee77ab6d251bcb159c5` / blob `bcf28a8f5690823c786b0b884c0d4355517a3772`)
+- **R4本番起動診断**：`handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.41`
+  - commit：`1cb80e5db8fc7780475226250de7e5265f26d244`（親 `19ee0547...`、`ahead_by=1`、`push` CI `0`）
+  - ファイル：`tests/evidence/step07r3f-residual-browser-direct-r1-launch/20261209_180751_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_7d589633_LAUNCH_DIAGNOSTIC.txt`（`2194` bytes / SHA-256 `891a1452fe0da87a7428beaee799759dbe54816084ffb6773840f4e01c86760c` / blob `2c13ff0c7b86f89667aa4439caa68ae59d63bda0`）
+- **R4 launcher・事前監査・本復旧報告**：`handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.41`
+  - launcher commit：`1d71c587b3ead93958f3089b88c5db4cf43d3cab`（4件、CI `0`）
+  - 事前監査JSON：`17783` bytes / SHA-256 `134477b79fc85793296967b0f297350b7578dcc8906aa11d58afe019179ee1f1` / blob `b05d95ffa3dddcaefd1a6acc615a331b3ade7856`
+  - 事前監査MD：`3422` bytes / SHA-256 `176c0ed0ac81d52018808cff99c376fd44ae931eccbd2028c588f0c36ae307d6` / blob `82ff9a7c5e0a3cb4cd52ca4e68612d732a88db8d`
+  - 差分patch：`29757` bytes / SHA-256 `5d5fe570fd604ff2318140587a8b8e485b921cb2b380af8e0f094ea3d55a3a5a` / blob `ee674d293f6fdf37b556bc6034ff07680d24cf60`
+- **Windows Downloads 控え（`J:\Download`）**：
+  - `J:\Download\20261209_180625_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_7d589633_RESULT.txt`（`3451` bytes）
+  - `J:\Download\20261209_180736_GROOOOVY-WITCH-20261204_CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_7d589633_LAUNCH_DIAGNOSTIC.txt`（`2194` bytes）
+  - 本R4復旧報告控え（後続パスに保存）
+- **固定ref・ローカル保全**：`main` (`671a34d9...`) 含む全12固定ref不変、ローカル `J:\Codex\groooovy-witch` (`c16acb777219308fccaa909803cb775f318a9e7d`) 作業ツリー無変更。
+
+4. C01〜C08 監査（実測／未確認を区別）
+- C01（基準・Private・固定ref・厳格origin・clean checkout）：PASS
+- C02（通常速度実UIでの第2面中央壁下側通過）：PASS（`trial-02`: `lower=338`, `upper=0`, `inside=0`, `minLowerClearance=21.791015625`, `wallHits=0`）
+- C03（通常速度実UIでのV1/V2実発射）：PASS（`trial-01`: `V1=3`, `V2=3`）
+- C04（新規実走入力再生・通常速度比・エラー監査）：PASS（`speedRatio=0.9961 / 0.9990`, `replayMatch=true`×2, `pageErrors=0`, `inputErrors=0`, `harnessError=null`）
+- C05（製品ソース・SPEC・旧証拠・固定ref保全）：PASS（全固定ref・ローカル作業ツリー不変）
+- C06（費用・権限・公開・重複・CI禁止遵守）：PASS（push CI 0件、1回起動、権限緩和・追加課金・外部公開・再委任・重複なし）
+- C07（原作・物理端末・主観の未確認事項分離）：PASS（原作完全再現・物理端末・聴感・主観・人間最終検収は未確認維持）
+- C08（RESULT・全新規証拠・SHA-256・進行同期）：PASS（Private GitHub / Windows Downloads 保存・全blob原バイト読み戻し一致）
+
+5. 残課題・次工程
+- Step07 全体は `PARTIAL` を維持（原作内部値・物理端末・聴感・主観・人間最終検収は未確認）。
+- ChatGPT Chat（`[ゲーム制作]STG3`）にて `feature/step-07r3f-residual-browser-direct-r1-v1.2.38` (`cd3d5222577164ed69edc5ff2197ea7e6eaa5243`) の実QA正式 RESULT・全11証拠・起動診断 `7d589633`（`1cb80e5db8fc7780475226250de7e5265f26d244`）・本R4復旧報告の独立監査および人間検収可否判断を実施してください。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4
+同期版：v1.2.41（起動前復旧＋初回実QA v1.2.38完了）
+送信元→先：Antigravity CLI→ChatGPT Chat（[ゲーム制作]STG3）
+対象Step：Step07R3F COMBAT-2 起動前限定復旧・初回実ブラウザQA
+Chat：v1.2.41 R4正式依頼登録・送信先Antigravity CLI訂正・R3独立監査完了
+Codex：R3復旧報告完了（R4未着手）
+Antigravity CLI：R4限定修正・両PowerShell実動作検証・実配布CMD preflight-only 3経路PASS・R4 launcher登録・1回限り実ブラウザQA完走（SUCCESS、2試行、C01〜C04 PASS）
+状態：SUCCESS（R4起動前復旧・初回実ブラウザQA v1.2.38完走、Chat独立監査待ち。Step07全体はPARTIAL維持）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R4復旧handoff 1cb80e5db8fc7780475226250de7e5265f26d244、R4 launcher 1d71c587b3ead93958f3089b88c5db4cf43d3cab、実QA feature cd3d5222577164ed69edc5ff2197ea7e6eaa5243（11件追加・全blob読み戻し一致・CI 0件）。旧ref・製品無変更
+最先行AI：ChatGPT Chat（独立監査・Step07最終検収判断）
+次担当・作業：ChatGPT ChatがPrivate GitHubのR4復旧報告・実QA正式RESULT・全11証拠・起動診断7d589633を取得し独立監査
+同期判定：一致。無断修正・重複再実行なし。旧claim・旧証拠・main不変
