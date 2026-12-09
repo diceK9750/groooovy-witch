@@ -52,3 +52,6 @@ AGY-GW-07R3F-COMBAT v1.2.33は監査済み、再実行しない。COMBAT-1はV3�
 
 ## 限定QA handoff（v1.2.37／2026-12-09 JST）
 このhandoffの最新依頼は docs/requests/AGY-GW-07R3F-RESIDUAL-BROWSER_REQUEST.txt のみ。D031のmain製品統合を維持し、今回ユーザー指示の通常速度ブラウザ残課題だけ実行。既存合格証拠を再利用し旧v1.2.34等の実行禁止。製品・main変更禁止、今回専用featureに新QA証拠のみ登録。旧条件・Step08・公開・追加課金・ホストCI・Grok Bot・添付要求禁止。正式結果確認先：[ゲーム制作]STG3。
+
+## 最新限定QA停止・直接方式（v1.2.38）
+旧AGY-GW-07R3F-RESIDUAL-BROWSER v1.2.37は権限制限分類・正式RESULTなしで停止。再実行禁止、旧claim維持。今回の新規正式依頼は docs/requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_REQUEST.txt。AI委任なし、通常権限で直接QA、権限緩和禁止。製品main旧証拠保全、残課題限定。Step08/公開/追加課金/ホストCI/Grok Bot/添付要求禁止。

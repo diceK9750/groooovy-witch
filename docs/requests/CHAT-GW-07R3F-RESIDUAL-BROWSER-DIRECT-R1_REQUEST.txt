@@ -1,0 +1,38 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1
+同期版：v1.2.38
+送信元→先：ChatGPT Chat → Windows専用直接QA（AI委任なし）
+対象Step：Step07R3F COMBAT-2 残課題・実ブラウザC02/C03/C04
+Chat：旧v1.2.37診断・正本・固定ref監査済み。新規直接QAハーネス作成・模擬31検査合格。実ゲーム未実行
+Antigravity：旧v1.2.37 CLI終了0・ログ分類PERMISSION_RESTRICTED・RESULTなし。再実行禁止
+状態：PARTIAL／旧依頼停止、新方式は実機未実行
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、旧依頼d510ba82610b9d5ef5c8efa3153c746e94cb92d5、診断8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e、依頼blob c68f57a1b1aeaf7c0c7980c2c79adb261e3734cd。既存合格証拠を維持
+最先行AI：ChatGPT Chat（独立監査・限定QAの直接実行設計）
+次担当・作業：ユーザーの1回のCMD起動→直接QA・Private自動回収→Chat独立監査
+同期判定：一致。旧claimを保持。新専用branchのみcreate-only、旧refとmainは変更しない。権限緩和・再委任・追加課金・Step08・外部公開・ホストCI禁止
+
+# CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1 v1.2.38
+2026-12-09 JST。旧AGY v1.2.37は権限制限分類で正式RESULTなし。サービスの拒否/制約の回避や設定緩和は行わない。AI起動を廃止し、既承認の通常のゲームQAのみChat作成の決定的Nodeテストをユーザーの通常権限で実行する。新規の実装や特定原作の再制作は行わない。旧依頼の再発行・再実行ではない。
+固定main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、旧feature feature/step-07r3f-residual-browser-v1.2.37=d510ba82610b9d5ef5c8efa3153c746e94cb92d5、旧handoff handoff/step-07r3f-residual-browser-v1.2.37=8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e、旧診断blob 5a28a8d414fbd776135d0439736fcbccb8f99325。監査製品23c0941a1c9d0d577fb74a0d71ed1bcaa51986e0、候補69b273f8fe2c894eedef30755368ca039f5831ff、元3入力証拠blob 9c09e12e7a04ef262fb2c94d0cb1662dd4ecd45b。Privateのみ、固定workflow blob4d5a517f017375727eed4007f1f250d117078911はworkflow_dispatchのみ。元依頼のC01〜C08/B01〜B06を維持。製品/main/旧記録・素材・SPEC・旧証拠変更禁止。
+専用handoff handoff/step-07r3f-residual-browser-direct-r1-v1.2.38、専用作業branch feature/step-07r3f-residual-browser-direct-r1-v1.2.38。Chat作成のハーネス tests/step07r3f-residual-direct-browser.mjs のUTF-8原バイトSHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84。CMDに埋込、起動時照合、既存Node/ChromeまたはEdgeを使用。J:\AI\Temp の一意の隔離clone、ブラウザprofile・TEMP、loopbackのみ。Node>=22かつWebSocketあり。ユーザー保存/実ブラウザprofileを使用しない。追加インストール・権限変更・ネットワーク設定・課金・AI起動なし。実行環境で許可されない場合はその工程を停止する。
+旧ランチャーmutexと新mutex・remote create-only claim・固定HEAD/Private/旧診断一致で重複防止。旧branchの削除やclaim解除、force push禁止。新branch既存なら結果回収のみ、再実行禁止。
+C02実UI通常速度：中央壁2-S2-18-wallの全水平重複に下側（箒rx10/ry6）、重複前後を観測、上側/帯内/壁被弾/ボム無敵/被弾無敵重複0、最小余白>0、下側PNG/終端PNG/実入力。C03実UI本編V1/V2のfire実イベント、旧7武器証拠再利用、累積と単一9種を分離。C04新規入力のみNode実コード版指定再生、tick/score/hits/eventCount/hash/reason/訪問・クリア、全入力とpause/display、速度比・クロック・外部通信/ページ/入力エラー。通常rAF/60Hz。実UI速度比0.80〜1.04を追加確認（加速・著しい停止を排除、クロック統計と併用）。既存CDPキーボード/マウス・既存plan戦略。通常UI入力のみ、fullscreenの既存テストshimは画面モードだけ。ゲーム時計/状態書換えなし。第2面練習fallbackのみ新規隔離profileのunlock fixtureを明示（通常解放の再検証とは扱わない）。初回統合走優先、最大3走。合格済みゲートのためだけに再走しない。既存論理入力・合格済み195/26/72を再走しない。残るV1/V2のみの場合は実UIの一時停止までの限定prefix証拠可、全クリアとは称さない。安全・通信・replay・速度の失敗では自動再試行なし。
+C05/06/07/08：QA新規ハーネス、専用証拠、RESULTのみ追加。原作未確定、物理端末・人間主観は未確認を維持。実際に生成された全試行（失敗も）を証拠化。manifest SHA256/bytes、実行環境、判定。通常権限でPrivate専用branchへ非force push・読み戻し。認証情報、生ログ、機器固有ID、ユーザー個人記録は送信しない。通信不能時はローカル保全し未同期と明示。全状態でRESULT/診断を保存、可能なとき専用branchかhandoff診断を直接同期。旧依頼も新規依頼も重複実行禁止。ユーザーのWindows実Downloadsに控え、終了画面維持。結果確認先：[ゲーム制作]STG3。ファイル添付・手入力なし。
+正式結果：docs/results/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_RESULT.txt。証拠：tests/evidence/step07r3f-residual-browser-direct-r1/。起動・同期診断：tests/evidence/step07r3f-residual-browser-direct-r1-launch/。Chatが結果を直接取得しC01〜C08を独立監査。Step07全体PARTIAL。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1
+同期版：v1.2.38
+送信元→先：ChatGPT Chat → Windows専用直接QA（AI委任なし）
+対象Step：Step07R3F COMBAT-2 残課題・実ブラウザC02/C03/C04
+Chat：旧v1.2.37診断・正本・固定ref監査済み。新規直接QAハーネス作成・模擬31検査合格。実ゲーム未実行
+Antigravity：旧v1.2.37 CLI終了0・ログ分類PERMISSION_RESTRICTED・RESULTなし。再実行禁止
+状態：PARTIAL／旧依頼停止、新方式は実機未実行
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、旧依頼d510ba82610b9d5ef5c8efa3153c746e94cb92d5、診断8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e、依頼blob c68f57a1b1aeaf7c0c7980c2c79adb261e3734cd。既存合格証拠を維持
+最先行AI：ChatGPT Chat（独立監査・限定QAの直接実行設計）
+次担当・作業：ユーザーの1回のCMD起動→直接QA・Private自動回収→Chat独立監査
+同期判定：一致。旧claimを保持。新専用branchのみcreate-only、旧refとmainは変更しない。権限緩和・再委任・追加課金・Step08・外部公開・ホストCI禁止

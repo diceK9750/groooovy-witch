@@ -202,3 +202,6 @@ COMBAT-1 606b370066b45904aa02cc47a9b74e49a8396ca1。新証拠13件取得、掲�
 
 ## 限定QA handoff（v1.2.37、2026-12-09 JST）
 main 671a34d972d14ea8893252c8caaf5fcb6a4fba56 のCOMBAT-2採用を維持。Chatの追加統合論理対照はtargetで941334点・無被弾・全9武器・下側337tick、keys rx8 poll3で758434点・下側338tick・全9武器、keys rx6は第1面得点不足。実UIとは区別、元3試行を再利用。原作の新規厳密値なし、物理端末未確認。新規実行は AGY-GW-07R3F-RESIDUAL-BROWSER の残課題限定ブラウザQAだけ、実行待ち。主観・原作完全再現・Step07全体PARTIAL。旧依頼は再実行しない。次担当Antigravity、結果はPrivate feature/step-07r3f-residual-browser-v1.2.37 へ。mainは未変更、[正式依頼](requests/AGY-GW-07R3F-RESIDUAL-BROWSER_REQUEST.txt)。
+
+## 最新限定QA（v1.2.38）
+旧v1.2.37の起動診断8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e取得。CLI終了0でもRESULTなし、PERMISSION_RESTRICTED。main671a34d972d14ea8893252c8caaf5fcb6a4fba56維持、旧featured510ba82610b9d5ef5c8efa3153c746e94cb92d5、製品変更0（remote）。[起動独立監査](STEP07R3F_RESIDUAL_BROWSER_LAUNCH_AUDIT.md)。旧依頼停止・再実行禁止。次はChat作成の直接QAのみ、実機未実行。新規依頼[CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1](requests/CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_REQUEST.txt)、feature/step-07r3f-residual-browser-direct-r1-v1.2.38。Step07全体PARTIAL。
