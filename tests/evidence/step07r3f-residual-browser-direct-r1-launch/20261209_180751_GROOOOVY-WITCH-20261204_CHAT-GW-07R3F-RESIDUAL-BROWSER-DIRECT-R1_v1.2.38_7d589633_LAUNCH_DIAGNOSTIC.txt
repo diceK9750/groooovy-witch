@@ -1,0 +1,48 @@
+【起動・同期診断（正式RESULTとは別）】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1
+同期版：v1.2.38
+診断日時JST：20261209_180736
+診断ID：7d589633
+起動モード：real-run
+使用Shell種：Core
+使用Shell実行名：pwsh.exe
+使用Shell版：7.7.1
+基準main：671a34d972d14ea8893252c8caaf5fcb6a4fba56
+復旧ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4
+復旧版：v1.2.41
+新handoff：19ee05471b4af55daf25b548530bcdda92fb24bc
+復旧依頼blob：5766f17ae2c3861dd5ed3ef031e6ed822326c400
+元R1依頼：ca0be811e2852131da85ab89f09268cee7910b69
+元R1診断：9cca74babc0c54037cc9afad4024d21e5c549af7
+元CMD：1cd646d4ebed99b3808d14a3f59ff60d07c0e073
+依頼blob：15f991ef69fd6d1f07e8a55cd733dc29240a1847
+旧feature：d510ba82610b9d5ef5c8efa3153c746e94cb92d5
+旧診断：8d51c0ffddb9ff7aa6f9235f4ab15b9df901c71e
+旧R2停止：141a35b8076775804cc5aaf613a1749ba19688bb
+旧R2報告：a7304dd8b7e3bd7f07b93da129334cbf6f27d454
+旧R3停止：f9cc30d0678bd662f31c29d9bdfe1d788902541c
+旧R3報告：d8118c91b75a38cc8b12cae405c2ca56ae79f7f7
+実行wrapper SHA256：20141a98ad45ed611eb538e00ed02479023e370d639c0a6315f9c290937d770c
+属性生成段階：WRITTEN_2_LINES_UTF8_LF
+属性読み戻し段階：FULLTEXT_AND_2_LINES_MATCH
+属性ファイル行数：2
+属性text unset判定：BOTH_UNSET_2_NO_WARN
+checkout後dirty件数：0（既知診断path：0 / 未知path：0）
+旧ローカル証拠確認：NO_LOCAL_OLD_RESULT_FOUND
+runner SHA256：a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84
+状態：SUCCESS
+停止/終了工程：SYNC_RESULT
+理由分類：RESULT_SYNCED_AUDIT_REQUIRED
+Node版：v26.14.0
+Browser種：CHROME
+Remote claim：True
+直接QA起動フラグ：True
+Node終了コード：0
+GitHub成果HEAD：cd3d5222577164ed69edc5ff2197ea7e6eaa5243
+原バイト・登録読み戻し：ALL_REGISTERED_BLOBS_MATCH
+push起因CI：0
+既存AI再起動：なし
+権限緩和・公開・追加課金・Step08：なし（本ランチャーの操作範囲）
+共有範囲：固定診断情報のみ。生ログ・認証情報・PC固有IDは同期しない。
+結果確認先：[ゲーム制作]STG3
