@@ -1,0 +1,51 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4
+同期版：v1.2.41（起動前復旧のみ。実QA v1.2.38維持）
+送信元→先：ChatGPT Chat→Codex
+対象Step：Step07R3F COMBAT-2 起動前復旧・初回実ブラウザQA
+Chat：R3登録成果6件を取得・原バイトSHA256・wrapper差分13 hunk完全照合・報告同期一致、PowerShell7負数split仕様を公式資料と照合、R4最小改善設計
+Codex：R3属性2行生成・両unset実機報告済み。pwsh7.7.1の読み戻しsplitで再停止、実QA未開始
+Antigravity：旧依頼停止、再実行禁止
+状態：PARTIAL／R3 BLOCKED、実QA0回、R4未着手
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3依頼 4066916773bc94f0b9657ea01d1b9bde00756ef5、事前監査 957d4b20d3e83666021615fb9f1d60a039833d32、R3停止 f9cc30d0678bd662f31c29d9bdfe1d788902541c、R3報告 d8118c91b75a38cc8b12cae405c2ca56ae79f7f7、runner22724 bytes SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84 一致。既存R01/R02・属性2行生成・改変検出を再利用
+最先行AI：ChatGPT Chat（独立監査・限定改善判断）
+次担当・作業：Codex、R4読み戻し検証の最小修正、実配布CMDの両PowerShell pre-claim実行検証、合格後のみ初回QA
+同期判定：固定refs/旧成果保全。新しい実QA branchなし。旧CMD再実行・重複禁止
+
+# CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4 v1.2.41
+R3の合格済み成果を採用し、失敗した読み戻し検証と事前監査の実行環境不一致だけを改善する。新規ゲーム開発・原作調査・旧195/26/72・合格済み論理試験再走なし。元C01〜C08/B01〜B06、R3正式依頼P01〜P04の保護制約維持。
+固定Private diceK9750/groooovy-witch、main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3依頼 4066916773bc94f0b9657ea01d1b9bde00756ef5/blob181adfda83d116013b7109747e79e5b6c31116f8、R3 launcher 957d4b20d3e83666021615fb9f1d60a039833d32/blob54c1a09b0792eb420dd78f7b71c25230dcc588cb、80378 bytes/SHA256 96de6dbf584abd7dd4195ae757a8c150ffc4d5bc5f62e5853e7053a20d33f27e、R3停止 f9cc30d0678bd662f31c29d9bdfe1d788902541c/blob93ad520d7d6034e0fff168a48c5dababd9bed1a8、R3報告 d8118c91b75a38cc8b12cae405c2ca56ae79f7f7/blobc49f42a21177c647c401c743664d1e13c64d1236。R2報告a7304dd8、停止141a35b8、R1停止9cca74ba、原CMD1cd646d4、製品23c0941a、候補69b273f8を含む旧固定refを維持。新handoff handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.41、R4 launcher handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.41、元実QA結果 feature/step-07r3f-residual-browser-direct-r1-v1.2.38。runner22724 bytes/SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84、元実QA依頼ID/v1.2.38を不変維持。
+## Q01 未実行・旧成果保全
+R3報告の旧2試行確認を再利用し、開始直前のdrift・Mutex・プロセス・workRef・未同期成果のみ確認。既知停止3件の正確な名前：
+CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_103037_2c72779a
+CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_121131_725b93fd
+CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1_v1.2.38_20261209_133952_cd9e655a
+新規許容はcd9e655aだけ追加。LAUNCH_STATUS.txtは1859 bytes/SHA256 83e583becb000df022c3e28a043492fa501e287605f5aab37266ad069b935808、ID/版/基準/ATTR_LINES_MISMATCH/ISOLATED_CHECKOUT/claim False/started False/NOT_RUNをremoteと完全一致確認。旧2件の厳格hash/状態照合維持。R3の未checkoutは失敗状態として保全。旧3試行のログ/runner/正式RESULT/実走証拠不存在、関連プロセス/Mutexなし、未claim確認。不明な試行・実行成果・実変更・競合は停止/結果回収のみ。旧試行を削除・移動・修正しない。
+## Q02 最小修正
+R3 wrapperを固定Git blob原バイト取得、80378 bytes/hash照合。318/334行の負数splitを両方除去する。属性生成の既存2行とraw bytes/hash照合を維持し、期待全文と実際のUTF-8 LF全文の厳格一致を追加する。例：expectedTextとactualTextのcase-sensitive完全比較、厳密な行検証は末尾LFを1文字だけ除いた文字列の [regex]::Split(text, LF) 又は明示char[]・StringSplitOptions.NoneのString.Splitを使用。TrimEndで余分な空行を隠さない。check-attr stdoutはCRLFをLFにだけ正規化し、期待される2pathの "text: unset" 2行・末尾LFと完全一致、exit0/stderr空を確認。負数splitを再使用しない。重複・余分・空行・逆順・set/unspecified・警告・異常exitは拒否。Git status/原バイト・.gitattributes/厳格origin/旧証拠/allowlist/両Mutex/claim/readbackを弱めない。
+R4固定handoff・新依頼blobへ更新し旧R3 launcher/報告/診断も追加固定。最新LF診断もraw blob/bytes/SHA照合に追加（4つの歴史的起動診断の原バイト検証、-text指定は既存CRLF2パスのみ、LF2パスの属性変更なし）。既存診断のLF保存を維持。新診断には実際に使ったshellの種類・版・実wrapper SHA・属性生成/読み戻し/両unset/dirtyの段階を分けて非機密分類として記録。旧3試行以外を無条件許容しない。
+## Q03 実CMD pre-claim完全事前監査（必須・今回の再発防止）
+R3で失敗した理由はPowerShell5.1のみの実helper試験と実起動7の不一致である。両ASTだけでは合格不可。Windows PowerShell5.1とpwsh7.7.1（実際に選択された既存版）それぞれで実wrapperから抽出した同一helper・実データを評価し、旧R3 -split -1 の実測差、修正版の両ランタイム成功、全異常対照拒否を証拠化。R3の正常な属性生成6条件・原本等は再利用し、改変検出・origin・停止ガードは今回変更した分と安全回帰の最小対照だけを追加。
+さらに、今回から実配布CMDそのもののpreflight-onlyモードを必須とする。実行と同じpayload/関数/厳密検証を通り、claim/runner起動/正式実走前に必ず停止する非破壊モード。preflight-onlyは新規隔離検証フォルダを専用prefixで作り、正式run-dirと区別。remote refの作成/更新、実QA結果/診断のremote同期、実QA起動、正式runner書出し、既存成果変更なし。両Mutexと未claim/未実行確認、実repo固定HEAD、clone --no-checkout、同じ2行生成、全歴史診断raw照合、両unset、通常checkout、全status clean、origin、予定出力不存在まで実際のCMD起動経路で通過して停止。実行時と同一wrapper SHA、固定repo、shellの実ファイル/実版を記録。通常のCMDが選ぶpwsh.exe経路と、明示的PS5.1/7の両経路を同一payloadのpreflight-onlyで検証する。通常起動と分岐するのはshell選択（テスト時のみ）、隔離prefix、pre-claimでの終了と報告だけ。モードは明示的な許可値のみ。preflight-onlyからreal-run/claimへのfallthrough禁止、例外でもremote mutation/実QA起動なし。試験用のモードで本番gateをスキップしない。実行前の原本Node --check合格を再利用し、本番では従来のrunner書出しhash/Node --check/追跡clean/claim直前照合を維持。
+R4候補を専用launcher branch handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.41 に追加登録し、原バイトSHA/bytes・差分・事前監査を読み戻す。最終配布wrapperのバイトが変われば関係する実CMD preflightを再検証。preflight-onlyの失敗は実QA0回と分離し、原因限定PDCAを行う。全必須条件が成立するまで本番実行禁止。native環境で許可されない場合は停止、制限回避・権限緩和禁止。
+## Q04 初回実QA・報告
+全必須preflight合格後、同一wrapper hash/同一検証済みshell/固定refs・既存成果・未claimを再確認し、本番CMDを一度だけ起動。preflightを再度通って初めてcreate-only claim。元v1.2.38 runner/実QA依頼/結果branch/最大3実走/C01〜C08を維持、実QA開始後の自動再起動なし。既存成果を再走しない。下側通過/V1/V2実発射/全新規入力再生/失敗も含む証拠を保存。正式RESULT/manifestは feature/step-07r3f-residual-browser-direct-r1-v1.2.38、R4復旧報告・事前監査・wrapper/差分は handoff/step-07r3f-residual-browser-direct-r1-recovery-launcher-v1.2.41、R4本番起動診断は handoff/step-07r3f-residual-browser-direct-r1-recovery-v1.2.41。全状態で直接同期・原バイト読み戻し・実Downloads控え。Step07全体PARTIAL、原作未確定・物理端末・主観は未確認。main/製品/旧証拠/旧ref変更、旧CMD再実行、全回帰再走、追加AI委任、Grok Bot、追加インストール/課金、権限緩和、ホストCI、外部公開/配布、Step08以降、手入力・添付要求禁止。終了画面維持、確認先[ゲーム制作]STG3。
+ChatGPT Chatへのフィードバック：SUCCESS/PARTIAL/BLOCKED/FAILEDすべてでQ01〜Q04、C01〜C08、両shell実動作・実CMD preflightの区別と結果、実際のwrapper SHA/runner SHA、実QA回数、全証拠、未達と進行同期を報告。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1-PREFLIGHT-R4
+同期版：v1.2.41（起動前復旧のみ。実QA v1.2.38維持）
+送信元→先：ChatGPT Chat→Codex
+対象Step：Step07R3F COMBAT-2 起動前復旧・初回実ブラウザQA
+Chat：R3登録成果6件を取得・原バイトSHA256・wrapper差分13 hunk完全照合・報告同期一致、PowerShell7負数split仕様を公式資料と照合、R4最小改善設計
+Codex：R3属性2行生成・両unset実機報告済み。pwsh7.7.1の読み戻しsplitで再停止、実QA未開始
+Antigravity：旧依頼停止、再実行禁止
+状態：PARTIAL／R3 BLOCKED、実QA0回、R4未着手
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、R3依頼 4066916773bc94f0b9657ea01d1b9bde00756ef5、事前監査 957d4b20d3e83666021615fb9f1d60a039833d32、R3停止 f9cc30d0678bd662f31c29d9bdfe1d788902541c、R3報告 d8118c91b75a38cc8b12cae405c2ca56ae79f7f7、runner22724 bytes SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84 一致。既存R01/R02・属性2行生成・改変検出を再利用
+最先行AI：ChatGPT Chat（独立監査・限定改善判断）
+次担当・作業：Codex、R4読み戻し検証の最小修正、実配布CMDの両PowerShell pre-claim実行検証、合格後のみ初回QA
+同期判定：固定refs/旧成果保全。新しい実QA branchなし。旧CMD再実行・重複禁止

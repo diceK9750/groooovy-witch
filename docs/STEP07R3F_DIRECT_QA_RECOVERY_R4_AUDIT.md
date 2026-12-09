@@ -1,0 +1,18 @@
+# R3 v1.2.40 独立監査・R4限定復旧判断
+2026-12-09 JST。Private diceK9750/groooovy-witch、main 671a34d972d14ea8893252c8caaf5fcb6a4fba56。R3依頼 4066916773bc94f0b9657ea01d1b9bde00756ef5/blob181adfda83d116013b7109747e79e5b6c31116f8。R3 launcher 957d4b20d3e83666021615fb9f1d60a039833d32（追加4ファイル）、報告 d8118c91b75a38cc8b12cae405c2ca56ae79f7f7（追加1ファイル）、停止 f9cc30d0678bd662f31c29d9bdfe1d788902541c（追加1ファイル）。R3依頼からの差分は追加のみ、旧ref/製品/main/既存論理3入力blob9c09e12e7a04ef262fb2c94d0cb1662dd4ecd45b保全。R3依頼・事前監査・報告・停止4コミットのpush CI0件、workflow blob4d5a517f017375727eed4007f1f250d117078911手動のみ。正式実QA feature未作成、実QA RESULTなし。
+## 全新規証拠の原バイト照合
+|ファイル|blob|bytes|SHA256|
+|---|---|---:|---|
+|R3 wrapper|54c1a09b0792eb420dd78f7b71c25230dcc588cb|80378|96de6dbf584abd7dd4195ae757a8c150ffc4d5bc5f62e5853e7053a20d33f27e|
+|事前監査JSON|60cb7affc73b1b178cb90d896d4998e61740f3ab|9246|4e58329adcc9e6be6edfe0c4931b8e4a2bc242762926f3bb7a6475bd81c0a700|
+|wrapper差分patch|bebeaa2b09a7af7053a1c4bb3e6854684aace7ff|23671|10978785ace908e7611e3216ef0a517ee3f11f6758e6e0472687ebdb8f4c03bd|
+|事前監査MD|28f0efc040018dd66bf7931ecb75078746322b08|4639|200a35d05e3aa530791b8ab95f78a3c72eaf133c958bd4a919d2a985c2054d0a|
+|復旧報告|c49f42a21177c647c401c743664d1e13c64d1236|14304|cf867a06bea4f2cef5cefbf53408d41e6f3430d8728129ee9d4d9ea99ea14df5|
+|起動診断cd9e655a|93ad520d7d6034e0fff168a48c5dababd9bed1a8|1859|83e583becb000df022c3e28a043492fa501e287605f5aab37266ad069b935808|
+報告掲載5証拠SHA256/bytes一致、診断内実行wrapper hashも一致。R2 wrapper72542 bytes/SHA256 ed99353b64c99d33e0165a370d029ed35cc5035ad37211b48a6a2e0436ffbc28 とR3のrunner原バイト22724 bytes完全一致、指定SHA256 a26640f26e873b53d4c2fac812560e04f875225aa9f68fe614b7b7497a5c9a84。R2→R3公開されていないPrivate差分patch13 hunkをLF比較用に正規化したコピーへ適用、context mismatch 0、R3全内容完全一致。原ファイル変更なし。固定依頼と復旧報告の冒頭末尾一致。
+## 根本原因と採用範囲
+R3 wrapper 302〜320行の独立2行生成は修正済み。CodexのネイティブPS5.1対照6条件・改変検出・厳格origin・既知停止2件ガードは既存合格報告として再利用。R3実行では属性ファイル2行351 bytes/SHA256 c28786898b4786b8dfadd700548be53c53d6bab6c64e01bf2536eebbe21ed136、事後check-attr両unset/exit0/stderr空と報告。起動時の診断では属性検証前のNOT_RUNになっているため、事後測定と区別する。旧停止3件はすべてpre-claim/pre-run。最新cd9e655a（20261209_133955 JST）BLOCKED/ISOLATED_CHECKOUT/ATTR_LINES_MISMATCH、claim false/started false/Node NOT_RUN、checkout未実施。
+実wrapperの318行と334行に `-split "`n",-1` が2箇所存在。Microsoft Learn https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-7.6 によるとPowerShell7で負の最大部分文字列数をサポート。-1は最大1部分文字列であり、PowerShell7.7.1実測count1、PS5.1実測count2というCodex報告に整合。単なる演算子優先順位の差ではなく負数パラメータのバージョン差。5.1/7の両ASTは合格したが、実helperの実行検証は5.1だけ、実CMDはpwsh.exeを優先した。前回の実装修正とテストの実行環境不一致が新しい失敗原因。Chat側はPowerShell実行環境なし。native実測はCodex報告、Chatはコード・公式仕様・バイト・差分・remoteの独立照合。
+## 判定
+P01 PASS報告/remote照合合格。P02 属性生成とガードは採用、読み戻しsplitはFAIL。P03 実helper試験は5.1のみPASS、実起動経路7の失敗で総合FAIL、実QA0回。P04 復旧報告・事前証拠・診断同期PASS、正式実QA未生成。C01 固定参照等PASS/checkout gate NG、C02〜04 NOT_RUN、C05 remote保全PASS、C06 Private/CI0確認（実請求未確認）、C07維持、C08復旧同期PASS/実QA未受領。Step07全体PARTIAL。
+R4は2箇所の負数splitを除去、厳格な期待文字列/行比較を維持。既存の属性2行生成を再制作しない。実際の配布CMDを両ネイティブシェルでpreflight-only実行し、共通のpre-claimコード・実固定repo・同一wrapper hashを通過させる。ASTや別fixtureのみで合格不可。既知停止cd9e655aだけを厳格に追加許容し、旧3試行を保全。実QA未実施の証明と全必須preflight合格後のみ初回実QA。製品/main/runner/旧証拠/既存条件不変。
