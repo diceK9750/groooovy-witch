@@ -1,0 +1,46 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1
+同期版：v1.2.38
+送信元→先：Windows専用直接QA→ChatGPT Chat（AI委任なし）
+対象Step：07R3F COMBAT-2 残課題限定実UI QA
+Chat：旧v1.2.37起動停止監査・直接方式作成済み
+Antigravity：旧依頼停止・再実行なし
+状態：SUCCESS（実行側判定、Chat独立監査待ち）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：C01=True C02=True C03=True C04=True。旧195/26/72再試験なし。原作未確定・物理端末・主観未確認
+最先行AI：ChatGPT Chat（固定依頼・直接QA設計）
+次担当・作業：ChatGPT ChatがPrivate GitHubの最新RESULT・全証拠・起動診断を取得し独立監査
+同期判定：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、復旧handoff 19ee05471b4af55daf25b548530bcdda92fb24bc（元依頼 ca0be811e2852131da85ab89f09268cee7910b69 / 元診断 9cca74babc0c54037cc9afad4024d21e5c549af7）、専用branch feature/step-07r3f-residual-browser-direct-r1-v1.2.38。実行済み結果の登録・読み戻しは別診断で確認。旧claim保持、重複禁止
+
+【RESULT】SUCCESS
+Node：v26.14.0
+Browser：CHROME
+Node終了コード：0
+基準・旧ref照合：True
+C02 下側実UI：True
+C03 V1/V2実発射：True
+C04 新規入力再生・通常速度・エラー監査：True
+試行 trial-01 / campaign / 終端=stage-one-clear / tick=6889 / score=138394 / hits=3 / hash=3b715ae6 / lower=0/0 / wallHits=0 / V1=3 / V2=3 / replayMatch=True / error=
+試行 trial-02 / practice-2 / 終端=practice-clear / tick=6535 / score=484368 / hits=1 / hash=f52144b8 / lower=338/338 / wallHits=0 / V1= / V2= / replayMatch=True / error=
+C05：既存追跡ファイル無変更、Private同期差分確認を行う。
+C06：AI再実行・追加課金・ホストCI・公開なし（実行範囲）。
+C07：原作内部値、物理端末、主観は未確認。
+C08：manifestと実行証拠を作成。同期成否は起動診断で確認。
+証拠：tests/evidence/step07r3f-residual-browser-direct-r1/verification.json
+Step07全体PARTIAL。人間検収保留。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1
+同期版：v1.2.38
+送信元→先：Windows専用直接QA→ChatGPT Chat（AI委任なし）
+対象Step：07R3F COMBAT-2 残課題限定実UI QA
+Chat：旧v1.2.37起動停止監査・直接方式作成済み
+Antigravity：旧依頼停止・再実行なし
+状態：SUCCESS（実行側判定、Chat独立監査待ち）
+成果版：step07-fidelity-r3f-combat-2、SPEC v1.2、素材step07-visual-1、UI step07-ui-1
+検証：C01=True C02=True C03=True C04=True。旧195/26/72再試験なし。原作未確定・物理端末・主観未確認
+最先行AI：ChatGPT Chat（固定依頼・直接QA設計）
+次担当・作業：ChatGPT ChatがPrivate GitHubの最新RESULT・全証拠・起動診断を取得し独立監査
+同期判定：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、復旧handoff 19ee05471b4af55daf25b548530bcdda92fb24bc（元依頼 ca0be811e2852131da85ab89f09268cee7910b69 / 元診断 9cca74babc0c54037cc9afad4024d21e5c549af7）、専用branch feature/step-07r3f-residual-browser-direct-r1-v1.2.38。実行済み結果の登録・読み戻しは別診断で確認。旧claim保持、重複禁止

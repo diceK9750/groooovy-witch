@@ -1,0 +1,128 @@
+{
+  "name": "trial-02",
+  "kind": "practice-2",
+  "reaction": 12,
+  "forceV": false,
+  "lower": true,
+  "onlyV": false,
+  "unlockFixture": "isolated-test-unlock-only",
+  "browser": "Chrome/159.0.8154.58",
+  "pageErrors": 0,
+  "externalRequests": 0,
+  "inputErrors": 0,
+  "harnessError": null,
+  "uiNormal": true,
+  "replayMatch": true,
+  "fullInputs": true,
+  "terminalImage": true,
+  "wallImage": true,
+  "metrics": {
+    "weapons": {
+      "F3": 450,
+      "R3": 76,
+      "V3": 8
+    },
+    "firstFires": {
+      "F3": 44,
+      "R3": 303,
+      "V3": 1982
+    },
+    "wall": {
+      "seen": true,
+      "overlap": 338,
+      "lower": 338,
+      "upper": 0,
+      "inside": 0,
+      "first": 3734,
+      "last": 4071,
+      "minLowerClearance": 21.791015625,
+      "entryObserved": true,
+      "exitObserved": true,
+      "wallHits": 0,
+      "bombOverlap": 0,
+      "hurtOverlap": 0
+    },
+    "hits": [
+      {
+        "tick": 3470,
+        "stage": 2,
+        "stageTick": 3470,
+        "source": "laser",
+        "objectId": 1088
+      }
+    ],
+    "wallObjectIds": [
+      1145
+    ]
+  },
+  "timing": {
+    "elapsedMs": 109020,
+    "pausedMs": 0,
+    "activeMs": 109020,
+    "actions": 6535,
+    "combatTicks": 6535,
+    "displayTicks": 0,
+    "pauses": 0,
+    "resumes": 0,
+    "stallResumes": 0,
+    "maxReadGapTicks": 9,
+    "clock": {
+      "droppedMs": 0,
+      "cappedFrames": 0,
+      "remainder": 0
+    },
+    "speedRatio": 0.9990477080304582
+  },
+  "liveSampled": {
+    "R3": true,
+    "F3": true,
+    "V3": true
+  },
+  "browserSnapshot": {
+    "tick": 6535,
+    "score": 484368,
+    "hits": 1,
+    "eventCount": 1497,
+    "hash": "f52144b8",
+    "reason": "practice-clear",
+    "visited": [
+      false,
+      true
+    ],
+    "cleared": [
+      false,
+      true
+    ]
+  },
+  "nodeSnapshot": {
+    "tick": 6535,
+    "score": 484368,
+    "hits": 1,
+    "eventCount": 1497,
+    "hash": "f52144b8",
+    "reason": "practice-clear",
+    "visited": [
+      false,
+      true
+    ],
+    "cleared": [
+      false,
+      true
+    ]
+  },
+  "stopReason": "TERMINAL",
+  "uiPhase": "result",
+  "resultText": "第2面練習　練習クリア\nSCORE 484,368　星冠の大魔女\n被弾 1　最大RATE 32.00　撃破 27　ボム 1\n到達 第2面　クリア 第2面\n練習結果・記録対象外\nstep07-fidelity-r3f-combat-2 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+  "input": {
+    "file": "trial-02-input.json.gz",
+    "bytes": 2369,
+    "sha256": "d33a642a4f440b9c9b36d87650b444addb5f29c58cc0b973832775b9d1eeef2a"
+  },
+  "gates": {
+    "valid": true,
+    "normalSpeed": true,
+    "C02": true,
+    "V1": false,
+    "V2": false
+  }
+}

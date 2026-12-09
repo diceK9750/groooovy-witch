@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "project": "GROOOOVY-WITCH-20261204",
+  "requestId": "CHAT-GW-07R3F-RESIDUAL-BROWSER-DIRECT-R1",
+  "syncVersion": "v1.2.38",
+  "productVersion": "step07-fidelity-r3f-combat-2",
+  "environment": {
+    "platform": "win32",
+    "node": "v26.14.0",
+    "clock": "ordinary browser rAF; production clock 60Hz; CDP keyboard/mouse",
+    "headless": true
+  },
+  "status": "SUCCESS",
+  "C02": true,
+  "C03": true,
+  "C04": true,
+  "V1": true,
+  "V2": true,
+  "oldSevenReuse": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "V3"
+  ],
+  "singleRunNine": false,
+  "physicalDevices": "NOT_RUN",
+  "subjective": "NOT_RUN",
+  "originalUnknowns": "UNCHANGED",
+  "trials": [
+    {
+      "name": "trial-01",
+      "kind": "campaign",
+      "reaction": 8,
+      "forceV": true,
+      "lower": true,
+      "onlyV": false,
+      "unlockFixture": "none",
+      "browser": "Chrome/159.0.8154.58",
+      "pageErrors": 0,
+      "externalRequests": 0,
+      "inputErrors": 0,
+      "harnessError": null,
+      "uiNormal": true,
+      "replayMatch": true,
+      "fullInputs": true,
+      "terminalImage": true,
+      "wallImage": false,
+      "metrics": {
+        "weapons": {
+          "V1": 3,
+          "F1": 5,
+          "R1": 90,
+          "F2": 20,
+          "V2": 3,
+          "F3": 278,
+          "V3": 1
+        },
+        "firstFires": {
+          "V1": 1,
+          "F1": 279,
+          "R1": 317,
+          "F2": 796,
+          "V2": 1278,
+          "F3": 2720,
+          "V3": 4987
+        },
+        "wall": {
+          "seen": false,
+          "overlap": 0,
+          "lower": 0,
+          "upper": 0,
+          "inside": 0,
+          "first": null,
+          "last": null,
+          "minLowerClearance": null,
+          "entryObserved": false,
+          "exitObserved": false,
+          "wallHits": 0,
+          "bombOverlap": 0,
+          "hurtOverlap": 0
+        },
+        "hits": [
+          {
+            "tick": 1826,
+            "stage": 1,
+            "stageTick": 1826,
+            "source": "rock",
+            "objectId": 555
+          },
+          {
+            "tick": 3895,
+            "stage": 1,
+            "stageTick": 3895,
+            "source": "fire",
+            "objectId": 1300
+          },
+          {
+            "tick": 4882,
+            "stage": 1,
+            "stageTick": 4882,
+            "source": "contact",
+            "objectId": 1744
+          }
+        ],
+        "wallObjectIds": []
+      },
+      "timing": {
+        "elapsedMs": 115268,
+        "pausedMs": 0,
+        "activeMs": 115268,
+        "actions": 6889,
+        "combatTicks": 6889,
+        "displayTicks": 0,
+        "pauses": 0,
+        "resumes": 0,
+        "stallResumes": 0,
+        "maxReadGapTicks": 7,
+        "clock": {
+          "droppedMs": 0,
+          "cappedFrames": 0,
+          "remainder": 0
+        },
+        "speedRatio": 0.9960809061555606
+      },
+      "liveSampled": {
+        "V1": true,
+        "F1": true,
+        "R1": true,
+        "F2": true,
+        "V2": true,
+        "F3": true
+      },
+      "browserSnapshot": {
+        "tick": 6889,
+        "score": 138394,
+        "hits": 3,
+        "eventCount": 1593,
+        "hash": "3b715ae6",
+        "reason": "stage-one-clear",
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ]
+      },
+      "nodeSnapshot": {
+        "tick": 6889,
+        "score": 138394,
+        "hits": 3,
+        "eventCount": 1593,
+        "hash": "3b715ae6",
+        "reason": "stage-one-clear",
+        "visited": [
+          true,
+          false
+        ],
+        "cleared": [
+          true,
+          false
+        ]
+      },
+      "stopReason": "TERMINAL",
+      "uiPhase": "result",
+      "resultText": "本編　第1面クリア・第2面未進出\nSCORE 138,394　星晶の使い手\n被弾 3　最大RATE 19.11　撃破 22　ボム 1\n到達 第1面　クリア 第1面　第1面評価　空庭の観測士\n第2面への進出条件未達　20万点未満・被弾3回以上\n記録を照合中…\nstep07-fidelity-r3f-combat-2 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+      "input": {
+        "file": "trial-01-input.json.gz",
+        "bytes": 2975,
+        "sha256": "ef73a28834c8276325d5e99ed90624bb1edc791fa0f96a25aff728effce20192"
+      },
+      "gates": {
+        "valid": true,
+        "normalSpeed": true,
+        "C02": false,
+        "V1": true,
+        "V2": true
+      }
+    },
+    {
+      "name": "trial-02",
+      "kind": "practice-2",
+      "reaction": 12,
+      "forceV": false,
+      "lower": true,
+      "onlyV": false,
+      "unlockFixture": "isolated-test-unlock-only",
+      "browser": "Chrome/159.0.8154.58",
+      "pageErrors": 0,
+      "externalRequests": 0,
+      "inputErrors": 0,
+      "harnessError": null,
+      "uiNormal": true,
+      "replayMatch": true,
+      "fullInputs": true,
+      "terminalImage": true,
+      "wallImage": true,
+      "metrics": {
+        "weapons": {
+          "F3": 450,
+          "R3": 76,
+          "V3": 8
+        },
+        "firstFires": {
+          "F3": 44,
+          "R3": 303,
+          "V3": 1982
+        },
+        "wall": {
+          "seen": true,
+          "overlap": 338,
+          "lower": 338,
+          "upper": 0,
+          "inside": 0,
+          "first": 3734,
+          "last": 4071,
+          "minLowerClearance": 21.791015625,
+          "entryObserved": true,
+          "exitObserved": true,
+          "wallHits": 0,
+          "bombOverlap": 0,
+          "hurtOverlap": 0
+        },
+        "hits": [
+          {
+            "tick": 3470,
+            "stage": 2,
+            "stageTick": 3470,
+            "source": "laser",
+            "objectId": 1088
+          }
+        ],
+        "wallObjectIds": [
+          1145
+        ]
+      },
+      "timing": {
+        "elapsedMs": 109020,
+        "pausedMs": 0,
+        "activeMs": 109020,
+        "actions": 6535,
+        "combatTicks": 6535,
+        "displayTicks": 0,
+        "pauses": 0,
+        "resumes": 0,
+        "stallResumes": 0,
+        "maxReadGapTicks": 9,
+        "clock": {
+          "droppedMs": 0,
+          "cappedFrames": 0,
+          "remainder": 0
+        },
+        "speedRatio": 0.9990477080304582
+      },
+      "liveSampled": {
+        "R3": true,
+        "F3": true,
+        "V3": true
+      },
+      "browserSnapshot": {
+        "tick": 6535,
+        "score": 484368,
+        "hits": 1,
+        "eventCount": 1497,
+        "hash": "f52144b8",
+        "reason": "practice-clear",
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ]
+      },
+      "nodeSnapshot": {
+        "tick": 6535,
+        "score": 484368,
+        "hits": 1,
+        "eventCount": 1497,
+        "hash": "f52144b8",
+        "reason": "practice-clear",
+        "visited": [
+          false,
+          true
+        ],
+        "cleared": [
+          false,
+          true
+        ]
+      },
+      "stopReason": "TERMINAL",
+      "uiPhase": "result",
+      "resultText": "第2面練習　練習クリア\nSCORE 484,368　星冠の大魔女\n被弾 1　最大RATE 32.00　撃破 27　ボム 1\n到達 第2面　クリア 第2面\n練習結果・記録対象外\nstep07-fidelity-r3f-combat-2 / step07-visual-1 / step07-ui-1\nローカル記録・未認証",
+      "input": {
+        "file": "trial-02-input.json.gz",
+        "bytes": 2369,
+        "sha256": "d33a642a4f440b9c9b36d87650b444addb5f29c58cc0b973832775b9d1eeef2a"
+      },
+      "gates": {
+        "valid": true,
+        "normalSpeed": true,
+        "C02": true,
+        "V1": false,
+        "V2": false
+      }
+    }
+  ]
+}
