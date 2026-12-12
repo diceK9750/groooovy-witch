@@ -8,6 +8,7 @@ import { startServer } from '../scripts/serve.js';
 import { attachBrowser } from './step07r4-cdp.mjs';
 
 const out = process.argv[2];
+const gameplay = process.argv[3] === '--gameplay-g1';
 await mkdir(out, { recursive: true });
 const put = (file, bytes) => writeFile(join(out,file), bytes, {flag:'wx'});
 const exe = process.env.GW_CHROMIUM ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -110,8 +111,8 @@ try {
     const row=await page('('+fixed.toString()+')('+[w,h,r].join(',')+')');
     report.scenes.push(row);
     await screenshot(join(out,'scene-'+w+'.png'));
-    assert.equal(row.hash,'73350e75');
-    assert.equal(row.contrast.length,12);
+    assert.equal(row.hash,gameplay ? '3101daad' : '73350e75');
+    assert.equal(row.contrast.length,gameplay ? 4 : 12);
   }
   assert.equal(report.externalRequests+report.inputErrors+report.pageErrors,0);
   console.log(report.browser,report.profile.callback,report.profile.intervals,report.profile.fps,report.profile.attributes,report.heap.usedSize,report.scenes.map(s=>s.contrast));

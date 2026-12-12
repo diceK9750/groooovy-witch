@@ -1,11 +1,11 @@
 import { stageSchedule } from '../data/stages.js';
 import { boundedTarget } from '../src/game/player.js';
 
-const schedules = [stageSchedule(0), stageSchedule(1)];
+const currentSchedules = [stageSchedule(0), stageSchedule(1)];
 const point = (x, y) => boundedTarget({ x, y });
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-function aimPlan(view, preplanned) {
+function aimPlan(view, preplanned, schedules) {
   const { position, stage, combat } = view;
   const boss = view.enemies.find(actor => actor.boss);
   if (boss) {
@@ -130,7 +130,8 @@ function avoidDanger(view, goal, wallLane = 'upper') {
   return best;
 }
 
-export function createStrategy(kind, reaction = 6) {
+export function createStrategy(kind, reaction = 6, rules) {
+  const schedules = rules ? [stageSchedule(0, rules), stageSchedule(1, rules)] : currentSchedules;
   let plan = {};
   let last = -Infinity;
   let bombAt = -Infinity;
@@ -140,7 +141,7 @@ export function createStrategy(kind, reaction = 6) {
     if (kind === 'idle') return {};
     if (kind === 'front') return { attack: 1 };
     if (view.tick - last >= reaction || phase !== view.stage.phase) {
-      let candidate = aimPlan(view, kind !== 'react');
+      let candidate = aimPlan(view, kind !== 'react', schedules);
       if (tacticB) {
         // Tactic B: use lower Stage 2 central wall lane, aggressive V/F point-blanking during bomb invulnerability,
         // and Stage 2 boss bomb cycling at ENE >= 200.

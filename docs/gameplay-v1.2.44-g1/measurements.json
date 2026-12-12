@@ -1,0 +1,309 @@
+{
+  "schedules": [
+    {
+      "stage": 1,
+      "before": {
+        "total": 164,
+        "byEdge": {
+          "L": 15,
+          "R": 136,
+          "T": 9,
+          "B": 4,
+          "fixed": 0
+        },
+        "dropCarriers": 13,
+        "actorsWithAttack": 35
+      },
+      "after": {
+        "total": 202,
+        "byEdge": {
+          "L": 30,
+          "R": 134,
+          "T": 21,
+          "B": 17,
+          "fixed": 0
+        },
+        "dropCarriers": 13,
+        "actorsWithAttack": 23
+      }
+    },
+    {
+      "stage": 2,
+      "before": {
+        "total": 90,
+        "byEdge": {
+          "L": 8,
+          "R": 53,
+          "T": 8,
+          "B": 7,
+          "fixed": 14
+        },
+        "dropCarriers": 12,
+        "actorsWithAttack": 10
+      },
+      "after": {
+        "total": 153,
+        "byEdge": {
+          "L": 40,
+          "R": 67,
+          "T": 16,
+          "B": 16,
+          "fixed": 14
+        },
+        "dropCarriers": 12,
+        "actorsWithAttack": 8
+      }
+    }
+  ],
+  "trials": {
+    "baseline-switch": {
+      "engine": "fixed ticks",
+      "version": "step07-fidelity-r3f-combat-2",
+      "score": 977067,
+      "result": "all-clear",
+      "hits": 1,
+      "bombs": 2,
+      "tick": 13218,
+      "hash": "c5ae0109",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 55,
+        "R": 37,
+        "V": 14,
+        "bomb": 0
+      },
+      "roadKills": 106,
+      "switches": 142,
+      "quickBonuses": 2,
+      "gapTicks": {
+        "p95": 336,
+        "max": 470,
+        "atLeast240": 11
+      },
+      "stageEnd": [
+        "2-result",
+        13218,
+        977067,
+        1
+      ]
+    },
+    "switch": {
+      "engine": "fixed ticks",
+      "version": "step07-r4-r1-gameplay-1",
+      "score": 885591,
+      "result": "all-clear",
+      "hits": 2,
+      "bombs": 2,
+      "tick": 13140,
+      "hash": "36007cd5",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 50,
+        "R": 76,
+        "V": 64,
+        "bomb": 0
+      },
+      "roadKills": 190,
+      "switches": 202,
+      "quickBonuses": 10,
+      "gapTicks": {
+        "p95": 190,
+        "max": 412,
+        "atLeast240": 5
+      },
+      "stageEnd": [
+        "2-result",
+        13140,
+        885591,
+        2
+      ]
+    },
+    "forward": {
+      "engine": "fixed ticks",
+      "version": "step07-r4-r1-gameplay-1",
+      "score": 145585,
+      "result": "stage-one-clear",
+      "hits": 2,
+      "bombs": 2,
+      "tick": 6657,
+      "hash": "842f76ce",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 60,
+        "R": 0,
+        "V": 0,
+        "bomb": 3
+      },
+      "roadKills": 63,
+      "switches": 0,
+      "quickBonuses": 2,
+      "gapTicks": {
+        "p95": 349,
+        "max": 654,
+        "atLeast240": 6
+      },
+      "stageEnd": [
+        "1-result",
+        6657,
+        145585,
+        2
+      ]
+    },
+    "plan": {
+      "engine": "fixed ticks",
+      "version": "step07-r4-r1-gameplay-1",
+      "score": 950006,
+      "result": "all-clear",
+      "hits": 0,
+      "bombs": 2,
+      "tick": 13316,
+      "hash": "df887c04",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 48,
+        "R": 41,
+        "V": 5,
+        "bomb": 0
+      },
+      "roadKills": 94,
+      "switches": 44,
+      "quickBonuses": 2,
+      "gapTicks": {
+        "p95": 319,
+        "max": 895,
+        "atLeast240": 14
+      },
+      "stageEnd": [
+        "2-result",
+        13316,
+        950006,
+        0
+      ]
+    },
+    "react": {
+      "engine": "fixed ticks",
+      "version": "step07-r4-r1-gameplay-1",
+      "score": 162821,
+      "result": "stage-one-clear",
+      "hits": 0,
+      "bombs": 2,
+      "tick": 7608,
+      "hash": "bbdbce7a",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 9,
+        "R": 20,
+        "V": 0,
+        "bomb": 0
+      },
+      "roadKills": 29,
+      "switches": 26,
+      "quickBonuses": 0,
+      "gapTicks": {
+        "p95": 488,
+        "max": 585,
+        "atLeast240": 11
+      },
+      "stageEnd": [
+        "1-result",
+        7608,
+        162821,
+        0
+      ]
+    },
+    "held": {
+      "engine": "fixed ticks",
+      "version": "step07-r4-r1-gameplay-1",
+      "score": 844256,
+      "result": "all-clear",
+      "hits": 1,
+      "bombs": 3,
+      "tick": 13217,
+      "hash": "41f68000",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 98,
+        "R": 34,
+        "V": 4,
+        "bomb": 2
+      },
+      "roadKills": 138,
+      "switches": 86,
+      "quickBonuses": 6,
+      "gapTicks": {
+        "p95": 259,
+        "max": 362,
+        "atLeast240": 10
+      },
+      "stageEnd": [
+        "2-result",
+        13217,
+        844256,
+        1
+      ]
+    },
+    "live-switch": {
+      "engine": "Chrome/159.0.8154.58",
+      "version": "step07-r4-r1-gameplay-1",
+      "score": 1206811,
+      "result": "all-clear",
+      "hits": 0,
+      "bombs": 2,
+      "tick": 13320,
+      "hash": "5629c14e",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 62,
+        "R": 71,
+        "V": 67,
+        "bomb": 0
+      },
+      "roadKills": 200,
+      "switches": 179,
+      "quickBonuses": 11,
+      "gapTicks": {
+        "p95": 185,
+        "max": 295,
+        "atLeast240": 3
+      },
+      "stageEnd": [
+        "2-result",
+        13320,
+        1206811,
+        0
+      ]
+    },
+    "live-held": {
+      "engine": "Edg/158.0.4370.61",
+      "version": "step07-r4-r1-gameplay-1",
+      "score": 178602,
+      "result": "stage-one-clear",
+      "hits": 3,
+      "bombs": 1,
+      "tick": 6657,
+      "hash": "f3b3734f",
+      "capSuppressed": 0,
+      "kills": {
+        "F": 54,
+        "R": 20,
+        "V": 1,
+        "bomb": 0
+      },
+      "roadKills": 75,
+      "switches": 42,
+      "quickBonuses": 2,
+      "gapTicks": {
+        "p95": 226,
+        "max": 335,
+        "atLeast240": 2
+      },
+      "stageEnd": [
+        "1-result",
+        6657,
+        178602,
+        3
+      ]
+    }
+  },
+  "definition": "Intervals on roads only, also from entry to first kill and from last kill to boss. Simultaneous kills give zero. Nearest rank P95, 60 ticks per second. Family from last damaging event. Automated trials only."
+}
