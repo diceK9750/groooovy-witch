@@ -1,4 +1,4 @@
-import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
+import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
 import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
@@ -151,6 +151,7 @@ export function createStageReplay(version) {
   if (version === r3eStageRules.balanceVersion) return createStageSimulation(r3eStageRules);
   if (version === r3fStageRules.balanceVersion) return createStageSimulation(r3fStageRules);
   if (version === r3fCombat1StageRules.balanceVersion) return createStageSimulation(r3fCombat1StageRules);
+  if (version === r3fCombat2StageRules.balanceVersion) return createStageSimulation(r3fCombat2StageRules);
   if (version === stageRules.balanceVersion) return createStageRun();
   throw new RangeError('Unsupported campaign replay version: ' + version);
 }
@@ -175,6 +176,7 @@ export function createPracticeReplay(stage, version) {
   if (version === r3eStageRules.balanceVersion) return createPracticeSimulation(stage, r3eStageRules);
   if (version === r3fStageRules.balanceVersion) return createPracticeSimulation(stage, r3fStageRules);
   if (version === r3fCombat1StageRules.balanceVersion) return createPracticeSimulation(stage, r3fCombat1StageRules);
+  if (version === r3fCombat2StageRules.balanceVersion) return createPracticeSimulation(stage, r3fCombat2StageRules);
   if (version === stageRules.balanceVersion) return createPracticeRun(stage);
   throw new RangeError('Unsupported practice replay version: ' + version);
 }

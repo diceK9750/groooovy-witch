@@ -276,11 +276,12 @@ export const r3fEventCatalog = [
     rationale: 'Pre-boss RATE carrier (~81.0s) before B02', uncertainty: 'provisional', oldWave: 'none' },
 ];
 
-export function buildR3fSchedule(index, rules) {
+export function buildR3fSchedule(index, rules, adjust = group => group) {
   const stageNumber = index + 1;
   const actors = [];
-  for (const group of r3fEventCatalog) {
-    if (group.stage !== stageNumber) continue;
+  for (const original of r3fEventCatalog) {
+    if (original.stage !== stageNumber) continue;
+    const group = adjust(original);
     if (group.lanes) {
       const config = enemies[group.kind];
       for (const [j, [y, drop]] of group.lanes.entries()) {

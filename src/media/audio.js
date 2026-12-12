@@ -32,6 +32,7 @@ export function createGameAudio({
   let session = 0;
   let loadingTrack = Promise.resolve();
   let latestEvent = 0;
+  let lastKill = -Infinity, run = 0, lastShot = -Infinity;
   let pendingCue;
   const voices = new Set();
   const samples = new Map();
@@ -134,7 +135,11 @@ export function createGameAudio({
     }
     const source = context.createBufferSource();
     const level = context.createGain();
-    level.gain.value = voiceLevel * (priority === 1 ? .65 : 1);
+    const firing = name === 'front' || name === 'rear' || name === 'vertical';
+    // Keep the first attack clear and leave space for melody and pickup cues.
+    const weight = firing ? (tick-lastShot <= 13 ? .43 : .68) : name === 'contact' ? .42 : 1;
+    if (firing) lastShot = tick;
+    level.gain.value = voiceLevel * weight;
     source.buffer = buffer;
     source.playbackRate.value = variant;
     source.connect(level).connect(soundBus);
@@ -200,6 +205,8 @@ export function createGameAudio({
 
   function hush(remember = false) {
     session++;
+    lastKill = lastShot = -Infinity;
+    run = 0;
     pendingCue = undefined;
     for (const voice of voices) stopVoice(voice);
     select(null, { remember });
@@ -243,8 +250,13 @@ export function createGameAudio({
             : (view.combat.levels[event.kind] > previous?.combat.levels[event.kind]) ? 'upgrade' : 'pickup';
         }
         if (name !== 'result') {
+          if (name === 'kill' && !bossKill) {
+            run = view.tick - lastKill <= 18 ? Math.min(3,run+1) : 0;
+            lastKill = view.tick;
+          }
           const variant = event.type === 'hit' && event.source === 'freeze' ? .76
             : bossKill ? .72 : victim?.radius >= 17 ? .83
+            : name === 'kill' ? [1, 1.12246, 1.25992, 1.49831][run]
             : event.type === 'fire' ? [1, 1, 1.12246, 1.33484][Number(event.weapon[1])] : 1;
           cue(name, view.tick, variant);
         }

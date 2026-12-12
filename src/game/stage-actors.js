@@ -52,6 +52,9 @@ export function updateEnemy(actor, context) {
 
   switch (actor.route) {
     case 'straight':
+      if (rules.roadFormations && (actor.direction === 'T' || actor.direction === 'B')) actor.y += vertical * stride;
+      else actor.x += rules.roadFormations && actor.direction === 'L' ? stride : -stride;
+      break;
     case 'carrier':
       actor.x -= stride;
       break;

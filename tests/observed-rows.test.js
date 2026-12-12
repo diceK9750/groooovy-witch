@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { r3fCombat2StageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { createStageReplay } from '../src/game/stage-run.js';
 import { drawOpeningDepth } from '../src/render/opening-depth.js';
 import { updateEnemy } from '../src/game/stage-actors.js';
@@ -38,9 +38,10 @@ test('the first forward-power carrier crosses during the fifth row and the later
     assert.ok(Math.abs(bee.y / 540 - .855) < .012);
     assert.ok(Math.abs(16 * bee.speed / 60 / 960 - .125) < .006);
   }
-  const oldNext = schedule.find(a => a.wave === 4);
-  assert.equal(oldNext.due, 1380);
-  assert.ok(returning.at(-1).due < oldNext.due);
+  assert.equal(stageSchedule(0,r3fCombat2StageRules).find(a => a.wave === 4).due, 1380);
+  const split = schedule.find(a => a.wave === 4);
+  assert.equal(split.due, 1470);
+  assert.ok(returning.at(-1).due < split.due);
 });
 
 test('two high and low straight formations precede the lower and upper oscillating groups', () => {

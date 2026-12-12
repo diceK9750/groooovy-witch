@@ -1,3 +1,4 @@
+import { flightTexture } from '../render/lumina-flight.js';
 import { artFiles, artPath, assetVersion } from '../../data/assets.js';
 
 export function createArtBank({
@@ -15,7 +16,7 @@ export function createArtBank({
       loading = Promise.allSettled(artFiles.map(async id => {
         const response = await read(artPath(id));
         if (!response.ok) throw new Error('Image unavailable');
-        const image = await decode(await response.blob());
+        const image = flightTexture(id, await decode(await response.blob()));
         return [id, image];
       })).then(entries => {
         if (entries.some(entry => entry.status === 'rejected')) {

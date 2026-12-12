@@ -1,6 +1,5 @@
 // Presentation only. Event IDs seed a bounded spray without consuming simulation randomness.
 const colors = { F: '#ffad47', R: '#73efff', V: '#f298ff', bomb: '#ffdf78' };
-const margin = (v, max) => Math.max(30, Math.min(max - 30, v));
 
 function gleam(ctx, x, y, r, color) {
   const px = Math.round(x), py = Math.round(y);
@@ -13,12 +12,13 @@ function gleam(ctx, x, y, r, color) {
 
 export function createSpellcraft(ctx) {
   let bursts = [];
+  let lastKill = null;
   function add(event, position, duration, radius, count, color, label = '') {
     if (bursts.length === 42) bursts.shift();
     bursts.push({ start: event.tick, seed: event.id, x: position.x, y: position.y, duration, radius, count, color, label });
   }
   function observe(event, view, previous) {
-    if (event.type === 'stage-phase') bursts = [];
+    if (event.type === 'stage-phase') { bursts = []; lastKill = null; }
     if (event.type === 'fire') {
       const family = event.weapon[0], power = Number(event.weapon[1]);
       const { x, y } = view.position;
@@ -36,8 +36,15 @@ export function createSpellcraft(ctx) {
         add(event, point, 8, 12, 4, colors[event.weapon[0]] ?? colors.bomb);
       } else if (!target.boss) {
         const mid = target.radius >= 17;
-        add(event, target, mid ? 30 : 21, mid ? 42 : 24, mid ? 13 : 7,
-          mid ? '#ff996e' : '#ffd978', '+' + event.points);
+        const hit = view.events.findLast(e => e.type === 'damage' && e.objectId === event.objectId);
+        const chained = lastKill && event.tick - lastKill.start <= 18;
+        // Combine close kills into one readable sum. This adds no score or multiplier.
+        const total = event.points + (chained ? lastKill.total : 0);
+        const count = chained ? lastKill.kills + 1 : 1;
+        if (chained) lastKill.label = '';
+        add(event, target, mid ? 30 : 24, mid ? 42 : 26, mid ? 13 : 8,
+          colors[hit?.weapon?.[0]] ?? '#ffd978', (count > 1 ? count + '連 ' : '') + '+' + total);
+        lastKill = Object.assign(bursts.at(-1), { total, kills: count });
       }
     }
     if (event.type === 'pickup') {
@@ -77,8 +84,8 @@ export function createSpellcraft(ctx) {
         labels++;
         ctx.font = 'bold 13px monospace';
         ctx.strokeStyle = '#221337';
-        ctx.fillStyle = '#fff0a8';
-        const x = margin(b.x,960), y = Math.max(70,b.y-26-19*t);
+        ctx.fillStyle = b.kills ? b.color : '#fff0a8';
+        const x = Math.min(900, Math.max(60, b.x)), y = Math.max(112,b.y-26-19*t);
         ctx.strokeText(b.label,x,y);
         ctx.fillText(b.label,x,y);
       }
@@ -86,7 +93,7 @@ export function createSpellcraft(ctx) {
     ctx.restore();
     return used;
   }
-  return { observe, draw, reset() { bursts = []; } };
+  return { observe, draw, reset() { bursts = []; lastKill = null; } };
 }
 
 export function drawTrail(ctx, shot, reduced) {

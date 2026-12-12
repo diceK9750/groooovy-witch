@@ -137,8 +137,12 @@ test('conservative overlapping actors, shot quotas and item windows stay below t
   function occupancy(actor) {
     if (actor.type === 'obstacle') return actor.route === 'translate' ? Math.ceil((actor.x + actor.width / 2 + 32) * 60 / Math.abs(actor.vx)) + 2 : 390;
     if (actor.direction === 'fixed') return 390;
-    // These routes move left on every simulation tick, even with no shooting.
-    // The center must cross x=-32; allow another tick at the exact boundary.
+    // From any entering edge the centre must cross the far margin.
+    if (actor.route === 'straight' && actor.direction !== 'R') {
+      const distance = actor.direction === 'L' ? 960-actor.x :
+        actor.direction === 'T' ? 540-actor.y : actor.y-56;
+      return Math.min(600, Math.ceil((distance+32)*60/actor.speed)+1);
+    }
     if (['straight','sine','carrier'].includes(actor.route)) {
       return Math.min(600, Math.ceil((actor.x + 32) * 60 / actor.speed) + 1);
     }

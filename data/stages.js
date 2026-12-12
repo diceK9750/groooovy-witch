@@ -1,3 +1,4 @@
+import { addFormations, adjustGroup } from './road-formations.js';
 import { combat } from './combat.js';
 import { buildR3fSchedule, r3fRoadTicks } from './stages-reconstruction.js';
 
@@ -155,11 +156,28 @@ export const r3fCombat1StageRules = {
   v3Attraction: { pullRadius: 112, eraseRadius: 42, pullSpeed: 340, pullRate: 24, minPullFactor: 0.45, duration: 10 },
 };
 
-export const stageRules = {
+export const r3fCombat2StageRules = {
   ...r3fCombat1StageRules,
   balanceVersion: 'step07-fidelity-r3f-combat-2',
   // Provisional (A01/A04 qualitative: capture-gated forward V3 gravity wave; prevents residual-velocity hits and rear-column pull).
   v3Attraction: { ...r3fCombat1StageRules.v3Attraction, rearOffset: 20, captureOnly: true },
+};
+
+// G1 is a new score board. Never patch the version used by v1.2.44 replays.
+const old = r3fCombat2StageRules.weapons;
+export const stageRules = {
+  ...r3fCombat2StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-1',
+  roadFormations: true,
+  weapons: {
+    ...old,
+    R1: { ...old.R1, speed: 520, period: 9 },
+    R2: { ...old.R2, speed: 545, period: 10, damage: 8 },
+    R3: { ...old.R3, speed: 610, damage: 8 },
+    V1: { ...old.V1, speed: 385, period: 10, damage: 6, cap: 6 },
+    V2: { ...old.V2, speed: 405, damage: 7, cap: 7 },
+    V3: { ...old.V3, speed: 450, period: 10, damage: 8, cap: 8 },
+  },
 };
 
 const hundredths = value => {
@@ -184,7 +202,8 @@ export function roadTicksFor(rules, index) {
 export function stageSchedule(index, rules = stageRules) {
   let actors;
   if (rules.r3fReconstruction) {
-    actors = buildR3fSchedule(index, rules);
+    actors = buildR3fSchedule(index, rules, rules.roadFormations ? adjustGroup : undefined);
+    if (rules.roadFormations) addFormations(actors, index, enemies.E01);
   } else {
     const stage = stages[index];
     actors = stage.waves.flatMap(wave => {

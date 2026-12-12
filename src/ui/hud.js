@@ -10,7 +10,16 @@ export const setText = (id, value) => {
 export function opportunity(view) {
   const { combat, stage, position, enemies = [], items = [] } = view;
   if (stage.phase !== 'road') return '';
-  if (items.some(item => item.kind === 'RATE')) return '前でRATE増';
+  if (view.balanceVersion === stageRules.balanceVersion) {
+    if (stage.stage === 2 && stage.phaseTick >= 3395 && stage.phaseTick < 3595) return '上ENE 下RATE';
+    const pair = stage.warnings?.find(w => w.kind === 'E01' && w.direction === 'T');
+    if (pair) {
+      const aim = pair.x - (combat.levels.V === 1 ? 68 : 0);
+      return Math.abs(position.x-aim) <= 28 ? '↕ 上下星' : (position.x < aim ? '星の列 →' : '← 星の列');
+    }
+    if (stage.warnings?.some(w => w.direction === 'L' && w.kind === 'E01')) return '← 後方氷';
+  }
+  if (items.some(item => item.kind === 'RATE') && combat.rate < stageRules.rate.maximum) return '前でRATE増';
   if (combat.quickChain >= 2) return '速攻 ' + combat.quickChain + '/5';
   if (stage.warnings?.some(w => w.direction === 'L')) return '← 後方氷';
   if (stage.warnings?.some(w => w.direction === 'T' || w.direction === 'B')) return '↕ 上下星';

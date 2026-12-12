@@ -147,8 +147,9 @@ for (const control of mediaControls) control.addEventListener('input', () => {
 applySettings(saves.settings());
 if (production()) artBank.load().then(loaded => {
   if (!loaded) return;
-  const portrait = byId('title-character');
-  portrait.getContext('2d').drawImage(artBank.get('lumina'), 0, 0);
+  for (const id of ['title-character', 'result-character']) {
+    byId(id).getContext('2d').drawImage(artBank.get('lumina'), 0, 0);
+  }
 });
 
 function titleAudio(event) {

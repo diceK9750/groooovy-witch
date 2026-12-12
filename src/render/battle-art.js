@@ -1,3 +1,4 @@
+import { createFlight, drawTerraces } from './lumina-flight.js';
 import { createSpellcraft, drawTrail } from './spellcraft.js';
 import { engine } from '../../data/engine.js';
 import { artFrames } from '../../data/asset-frames.js';
@@ -14,6 +15,7 @@ const pendingEffectLimit = 50;
 export function createBattleArt(ctx, bank) {
   const patterns = new Map();
   const spells = createSpellcraft(ctx);
+  const flight = createFlight();
   const scale = new DOMMatrix([2, 0, 0, 2, 0, 0]);
   let effects = [];
   let poses = new Map();
@@ -45,6 +47,7 @@ export function createBattleArt(ctx, bank) {
   }
 
   function effectsFrom(view, previous) {
+    flight.observe(view, previous);
     const tick = view.tick;
     effects = effects.filter(effect => effect.until > tick);
     for (const [id, pose] of poses) if (pose.until <= tick) poses.delete(id);
@@ -121,8 +124,13 @@ export function createBattleArt(ctx, bank) {
   function background(view, reduced) {
     const count = reduced ? 3 : 4;
     for (let i = 0; i < count; i++) {
-      const offset = Math.floor(view.tick * layerRates[i]) % (i === 0 ? 2 * width : width);
+      const travel = Math.floor(view.tick * layerRates[i]);
+      const offset = travel % (i === 0 ? 2 * width : width);
       const id = 'bg' + view.stage.stage + '-' + (i + 1);
+      if (i === 2) {
+        drawTerraces(ctx, bank.get(id), view.stage.stage, travel);
+        continue;
+      }
       if (!patterns.has(id)) patterns.set(id, ctx.createPattern(bank.get(id), 'repeat-x'));
       const pattern = patterns.get(id);
       scale.e = -offset;
@@ -278,7 +286,7 @@ export function createBattleArt(ctx, bank) {
     ctx.stroke();
   }
 
-  function actors(view) {
+  function actors(view, reduced) {
     for (const enemy of view.enemies) {
       const protectedBody = view.tick < enemy.dangerFrom;
       const invulnerable = view.tick < enemy.invulnerableUntil;
@@ -314,7 +322,9 @@ export function createBattleArt(ctx, bank) {
         ctx.restore();
       } else {
         const size = enemy.width ? undefined : [Math.round(enemy.radius * 2.8), Math.round(enemy.radius * 2.8)];
-        const angle = enemy.direction === 'B' && enemy.kind === 'E15' ? Math.PI : 0;
+        const angle = enemy.kind === 'E01' && enemy.direction === 'T' ? -Math.PI/2
+            : enemy.kind === 'E01' && enemy.direction === 'B' ? Math.PI/2
+            : enemy.direction === 'B' && enemy.kind === 'E15' ? Math.PI : 0;
         sprite(enemy.kind, state, age, enemy.x, enemy.y, size, angle, enemy.direction === 'L');
       }
       ctx.globalAlpha = 1;
@@ -330,7 +340,7 @@ export function createBattleArt(ctx, bank) {
     const family = attackFamily(view.bits);
     const pose = view.tick < freezeUntil ? 'freeze' : view.tick < bombUntil ? 'bomb'
       : view.tick < hurtUntil ? 'hit' : playerAttacks[family] ?? 'flight';
-    sprite('P001', pose, view.tick, x, y);
+    sprite('P001', pose, view.tick, x, y, undefined, flight.angle(view.tick, reduced));
     contour(x, y, engine.player.hit.rx, engine.player.hit.ry, '#92ffed');
   }
 
@@ -355,7 +365,7 @@ export function createBattleArt(ctx, bank) {
     observe: effectsFrom,
     drawDefeat,
     stopResultDefeat() { if (defeat?.phase === 'result') stopDefeat(); },
-    reset() { spells.reset(); effects = []; poses.clear(); defeat = undefined; mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
+    reset() { flight.reset(); spells.reset(); effects = []; poses.clear(); defeat = undefined; mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
     info: () => ({ particles: visibleParticles, peakParticles,
       defeat: defeat && { id: defeat.id, phase: defeat.phase, x: defeat.x, y: defeat.y, frame: defeat.frame } }),
     draw(view, { reduced = false, glow = true, now = performance.now() } = {}) {
@@ -374,7 +384,7 @@ export function createBattleArt(ctx, bank) {
       });
       drawEffects(view, reduced, glow);
       projectiles(view, reduced);
-      actors(view);
+      actors(view, reduced);
       danger(view);
       ctx.restore();
     },
