@@ -11,6 +11,7 @@ export function drawHud(snapshot, mode, fallback) {
   setText('flight-life', 'LIFE ' + stats.life);
   setText('flight-rate', 'RATE ' + stats.rateText);
   setText('flight-ene', 'ENE ' + stats.enePercent + '%');
+  setText('bomb-stock', 'ボム ×' + Math.floor(stats.ene / stageRules.ene.bombCost));
   const meter = document.getElementById('energy-meter');
   if (meter.value !== stats.ene) meter.value = stats.ene;
   setText('flight-score', 'SCORE ' + stats.score.toLocaleString('ja-JP'));
@@ -23,9 +24,11 @@ export function drawHud(snapshot, mode, fallback) {
   setText('flight-hits', '被弾 ' + stats.hits);
   const transferGrade = stage.phase === 'transition' &&
     stageOneAssessment(snapshot.balanceVersion, mode, stage.stage, stage.cleared[0], stats.score);
+  const deficit = Math.max(0, 200000 - stats.score);
   setText('flight-goal', mode === 'campaign' && stage.stage === 1
     ? (stage.phase === 'transition' ? ['第2面進出', transferGrade].filter(Boolean).join('　') :
-      '進出条件　20万点 ' + (stats.score >= 200000 ? '○' : '未達') + '／被弾2以下 ' + (stats.hits <= 2 ? '○' : '未達'))
+      (deficit ? '20万まで ' + deficit.toLocaleString('ja-JP') + '点' : '進出条件　20万点 ○') +
+      '／被弾2以下 ' + (stats.hits <= 2 ? '○' : '超過'))
     : mode === 'campaign' ? '' : modeNames[mode]);
   const timers = [['ボム',stats.bombUntil], ['無敵',stats.hurtUntil], ['凍結',stats.freezeUntil]]
     .filter(([,end]) => tick < end).map(([name]) => name);
