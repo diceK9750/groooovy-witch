@@ -1,14 +1,14 @@
 {
  "request": "CODEX-GW-07R4-OVERHAUL",
  "revision": "v1.2.42",
- "phase": "R4-00",
+ "phase": "R4-01",
  "status": "PASS",
  "execution": 1,
  "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
  "handoff": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
- "previousHead": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
- "time": "2026-12-13T05:19:41+09:00",
- "record": "A create-only remote reference is reserved from the handoff. Audit the unchanged baseline next.",
+ "previousHead": "6367ca5695d1ceb016ac247c1f98269a9f049607",
+ "time": "2026-12-13T05:23:42+09:00",
+ "record": "117/117 traced. P01–03, S01–23 (consolidated where no individual wording survives), A–G, D001–031, current approval and eight areas. Prior status is not new acceptance.",
  "next": "Codex / GPT-6.3 Astra",
  "resume": "On interruption, preserve the branch and resume only on explicit instruction from Chat. No automatic restart."
 }
