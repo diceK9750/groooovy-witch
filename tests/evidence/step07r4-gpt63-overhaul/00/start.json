@@ -1,0 +1,40 @@
+{
+ "request": "CODEX-GW-07R4-OVERHAUL",
+ "revision": "v1.2.42",
+ "time": "2026-12-13T05:19:41+09:00",
+ "model": "gpt-6.3-astra",
+ "modelEvidence": "current host thread metadata and usage limits; existing ChatGPT sign-in, Pro 100 browser plan source",
+ "billing": {
+  "allow": true,
+  "remaining": 100,
+  "window": 10080,
+  "balance": "0",
+  "resets": 2,
+  "autoReload": false,
+  "resetPermission": "OFF reported by user",
+  "action": "Included allowance only. No purchases, resets, paid credit use or paid API. Check at each checkpoint and stop early.",
+  "verified": "2026-12-13 05:17 JST",
+  "source": "https://help.openai.com/en/articles/12642688"
+ },
+ "reasoning": "Host thread ultra. No supported per-phase setting within this turn. Limit scope of repeated work and reuse prior checks.",
+ "platform": "Windows x64",
+ "node": "v26.14.0",
+ "git": "git version 2.56.1.windows.1",
+ "gh": "gh version 2.106.1 (2026-12-04)",
+ "python": "3.10.9",
+ "Chrome": "159.0.8154.58",
+ "Edge": "158.0.4370.61",
+ "freeSpaceBytesAtStart": 666578296832,
+ "repo": "diceK9750/groooovy-witch",
+ "branch": "feature/step-07r4-gpt63-overhaul-v1.2.42",
+ "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+ "requestCommit": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
+ "requestBlob": "69ea71e44a0315237d08edc14385708fd5087a59",
+ "requestSHA256": "ce154cae84349dfa10a105e7d3c5963e7e503b85de65c6268be888f5e1b51f21",
+ "facts": [
+  "Private and push permission, origin raw/fetch/push match; Pages disabled, dispatch-only workflow, no hosted runs",
+  "No prior R4 feature, claim, process, lock, output or unsynced R4 report observed. R5 handoff excluded from execution.",
+  "Isolated new clone under project temp, no reparse points; clone-local binary checkout override. All 522 working files match raw Git blobs.",
+  "519 baseline entries checked against inventory, fixed refs 18/18, supplemental blob IDs 6/6. Main is immediate parent of the 3-file handoff."
+ ]
+}
