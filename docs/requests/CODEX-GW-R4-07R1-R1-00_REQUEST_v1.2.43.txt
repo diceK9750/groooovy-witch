@@ -1,0 +1,49 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-R4-07R1-R1-00
+同期版：v1.2.43
+送信元→先：ChatGPT Chat→Codex
+対象Step：R4-07R1／R1-00開始条件確認のみ
+Chat：計画承認受領・固定正本照合・公開情報確認・正式依頼準備
+Codex：R1-00未実行、R1-01以降禁止
+Antigravity：旧工程終了、再実行禁止
+状態：R4-07 FAILED、Step07 PARTIAL、R1-00実可用性HOLD
+成果版：製品v1.2.42不変、計画v1.2.43
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、計画 0bef328e739f1949d82ddbb713caa92108412fdf、計画blob af1e798bef98670f6e716dbd0962999756b9f1c5、候補 afff7073721aff60d5369ab11628935d6aeb7703、監査 d0bcba76ad775cd6ea2720c7fb6f573fc9de44c6、失敗記録 f6d24bda45af2996c2b327918a2528c5d9e6d41f
+最先行AI：ChatGPT Chat（依頼準備）
+次担当・作業：Codexが承認済みR1-00だけを実行、Chatが結果監査
+同期判定：計画・main・Private一致、実契約・実機未確認
+
+# R1-00 正式実行依頼（開始条件確認のみ）
+2026-12-13 JST。ユーザーは計画v1.2.43およびR1-00準備、専門AI限定分担・非機密独自デザイン記述の送信を条件付き承認。今回は読み取り専用確認と結果記録に限定し、制作・生成・試験・製品変更を実施しない。R1-01以降は別承認。承認済み計画全文を固定commitから読め。既存不合格4・合格5・未確認2の判定不変。
+## 1. 固定範囲・重複防止
+Private diceK9750/groooovy-witch。main、候補、計画、監査、失敗記録は冒頭固定。依頼commit/blobは起動指示で指定し照合。旧57refの既存合格証拠を再利用し、現在の先端をread-onlyで照合、今回新規refを区別。既存record/handoff/feature/mainに変更禁止。新規結果専用branch records/step07r4-07r1-r1-00-result-v1.2.43 のみ、依頼commitを親にcreate-only、既存なら再実行せず結果を回収。競合や参照不一致時HOLD。workflowのpush起動なしを事前確認、ホストCI禁止。実機既存作業領域・profile・セーブ・画像資産・Eagle・設定・ACL不変。必要な作業はJ:\AI\Temp\GROOOOVY-WITCH-20261204配下新規一意領域だけ、正規path/容量/非リンク/通常権限を確認。新規インストール・更新・設定変更禁止。
+## 2. 開始条件の実測（読み取り専用）
+P01 Git/gh/Node/ブラウザ/PowerShell/FFmpeg/FFprobeの実バージョン・実行可否を既存コマンドのversion等で確認。秘密、環境変数値、認証ファイル、アカウント識別子を出力しない。Git認証は既存のもののみ。
+P02 Codex実モデル GPT-6.3 Astra、ChatGPT認証、現在の契約・利用枠・リセット時刻、購入済みクレジット残高、自動購入/有料消費の停止条件を公式UIまたは/status等で確認。CLI公式必要版0.177.1以上（https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex）。過去の版0.174.0やPro100残100→99%報告を現状と混同しない。更新・プラン変更・リセット使用・APIキー・Fast/persistentによる無制限消費禁止。現セッションでモデルが確認できなければHOLD、無断切替なし。確認タスク自身も安全な含有枠内でのみ起動。
+P03 Images 2.6：実クライアントの画像生成ツール/モデル表示、画像保存の既存サポート経路、出力形式/透過/GIF、利用制限、生成物利用条件を確認。生成リクエスト0回。利用できるという公式記載だけで実生成成功とはしない。Codex画像生成は含有枠消費が通常同等ターンの平均3〜5倍との公式説明 https://developers.openai.com/ja-JP/docs/pricing 。Chat画像生成との枠・受渡し経路を比較し、既存契約で安全な最小負担経路を推奨。自動受渡し未証明はHOLD。
+P04 Flow Music：既存ログイン済みUIのみ、Google AI Pro→Flow Music Plus特典の実適用、現在の専用残枠、Lyria 3.5の選択可否、追加購入なしの停止条件、出力ダウンロード形式/ゲーム同梱・将来配布権利/加工許可を確認。公式 https://support.google.com/googleone/answer/14534406?hl=ja-jp （月10000、商用利用権、別枠）、https://support.google.com/flow/answer/17083870?hl=en 。公式特典と本人実残量を区別。新規アカウント連携・OAuth許可・規約同意・購入・生成は禁止。未ログイン/新規同意必要ならHOLD。ユーザー必須操作候補を1件にまとめる。
+P05 ローカル：既存ComfyUI/Forge系の実path・バージョン・GPU/VRAM・容量、既存画像モデルのローカル台帳/ライセンス、透過/リサイズ/ドット絵/スプライト加工の可用性、既存ローカル音響合成・FFmpeg等の可用性を確認。生成0、サーバー新規起動0、モデルロード0、ダウンロード0、GPU負荷試験0。設定やモデル共有なし。実測と過去申告を区別。
+P06 自動連携：既存公式機能/既存認証/許可された入出力経路だけ確認。将来の新規素材は一意ID、隔離フォルダ、生成元/利用条件/hash/形式を記録しPrivate Gitへ許可範囲で同期。今回は外部AIへのプロンプト送信・生成物転送0。将来送信は非機密の独自デザイン記述のみ、既存画像/Private repo/個人情報/認証情報/ログは禁止。秘密を読む・転送・スクショ保存しない。ブラウザの非公式内部API、Cookie抽出、制限回避禁止。公式対応経路が不明ならHOLD。実際の転送成功を未実行で主張しない。
+P07 独立評価：画像/実ゲーム動画/実音声の受渡しと評価機能が許可内で利用可能か確認。波形解析を聴感評価と同一視しない。AIが音声を聞けない場合はE04評価NOT_RUN、代替は本人最終検収のみとするか別承認。制作AI自己評価だけで通過禁止。
+P08 経路選定：候補ごとに契約内費用、品質能力、手動負担、制約、権利、連携、評価の証拠を分類し、主経路/代替/不可を選定。推奨は現実の実可用性に基づく。画像/音楽生成の品質自体はR1-02で初めて評価。能力の存在と成果品質を区別。全必須条件が成立した場合のみR1-00 SUCCESS、ただしR1-01へ進まない。条件未達はHOLD/PARTIAL/BLOCKED、禁止操作は一切しない。
+## 3. 証拠・同期
+新規結果branchだけに docs/results/CODEX-GW-R4-07R1-R1-00_RESULT_v1.2.43.txt、docs/results/CODEX-GW-R4-07R1-R1-00_CAPABILITIES_v1.2.43.json、docs/results/CODEX-GW-R4-07R1-R1-00_SYNC_RECEIPT_v1.2.43.txt を保存。証拠は非機密の機能/版/残枠/有料停止確認/時点/公式URL/確認方法/判定のみ。P01〜08ごとにPASS/FAIL/NOT_RUN/BLOCKED、公式情報/実機観測/報告/未確認の分類、条件付き推奨、残作業と必須ユーザー操作、旧保全、生成/製品変更/試験/課金/送信0の実績を記録。RESULTとJSONの原バイトSHA256/bytes/blobを受領票へ固定、読戻し、main/旧refs/Private/diff/CI不変確認。SYNC_RECEIPTは別commit。全状態で結果作成、同期不能時はローカル保全・未同期明示。実Windows Downloads Known FolderへUTF-8控え、新規名、上書き禁止。結果確認先：[ゲーム制作]STG3。添付/転記/手入力要求禁止。終了画面維持。
+## ChatGPT Chatへのフィードバック
+SUCCESS/PARTIAL/BLOCKED/FAILED全状態。冒頭末尾同期一致、P01〜08、実際のモデル/認証/残枠/課金停止根拠、利用可能な画像/音楽/ローカル手段、実可用性と未確認、権利・連携・独立評価の限界、推奨経路、固定commit/blob/SHA256/bytes/readback、旧成果保全、次担当、必要最小操作を返す。R1-01以降の起動・制作・生成・既存変更・公開・追加課金・重複試験・Step08は禁止。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-R4-07R1-R1-00
+同期版：v1.2.43
+送信元→先：ChatGPT Chat→Codex
+対象Step：R4-07R1／R1-00開始条件確認のみ
+Chat：計画承認受領・固定正本照合・公開情報確認・正式依頼準備
+Codex：R1-00未実行、R1-01以降禁止
+Antigravity：旧工程終了、再実行禁止
+状態：R4-07 FAILED、Step07 PARTIAL、R1-00実可用性HOLD
+成果版：製品v1.2.42不変、計画v1.2.43
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、計画 0bef328e739f1949d82ddbb713caa92108412fdf、計画blob af1e798bef98670f6e716dbd0962999756b9f1c5、候補 afff7073721aff60d5369ab11628935d6aeb7703、監査 d0bcba76ad775cd6ea2720c7fb6f573fc9de44c6、失敗記録 f6d24bda45af2996c2b327918a2528c5d9e6d41f
+最先行AI：ChatGPT Chat（依頼準備）
+次担当・作業：Codexが承認済みR1-00だけを実行、Chatが結果監査
+同期判定：計画・main・Private一致、実契約・実機未確認
