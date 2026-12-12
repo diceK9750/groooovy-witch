@@ -313,8 +313,14 @@ const reasonNames = {
 };
 const clearable = ['manual', 'stall', 'fullscreen'];
 
+// Avoid notifying the DOM on every frame when the visible controls have not changed.
+function setHidden(element, value) {
+  const hidden = Boolean(value);
+  if (element.hidden !== hidden) element.hidden = hidden;
+}
+
 function showPadRecovery(visible) {
-  padRecovery.hidden = !visible;
+  setHidden(padRecovery, !visible);
   if (!visible) return;
   const choices = pad.choices.map(String);
   if (choices.join(',') !== [...padChoice.options].map(option => option.value).join(',')) {
@@ -385,46 +391,52 @@ function draw() {
   const animating = String(Boolean(side && defeat.frame !== null));
   if (menu.dataset.defeatActive !== animating) menu.dataset.defeatActive = animating;
   if (!formal) drawDiagnostics(snapshot, active, result, assetState);
-  byId('hud').hidden = formal;
-  byId('flight-hud').hidden = !formal || title;
+  setHidden(byId('hud'), formal);
+  const flight = byId('flight-hud');
+  setHidden(flight, !formal || title);
+  const lesson = String(Boolean(snapshot.tutorial));
+  if (flight.dataset.lesson !== lesson) flight.dataset.lesson = lesson;
   if (formal && stage && !title) drawHud(snapshot, runMode, assetState === 'fallback');
-  edition.hidden = formal;
+  setHidden(edition, formal);
   if (!formal && edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);
   setText('start', stage ? 'ゲームを開始' : '検証を開始');
-  attackElements.forEach((element, index) => { element.dataset.active = Boolean(attackHeld & layout.attacks[index].bit); });
+  attackElements.forEach((element, index) => {
+    const pressed = String(Boolean(attackHeld & layout.attacks[index].bit));
+    if (element.dataset.active !== pressed) element.dataset.active = pressed;
+  });
 
-  menu.hidden = active;
+  setHidden(menu, active);
   if (menu.dataset.phase !== state.phase) menu.dataset.phase = state.phase;
   if (menu.dataset.formal !== String(formal)) menu.dataset.formal = String(formal);
-  touches.hidden = !active || !useTouch();
-  pause.hidden = !active;
-  start.hidden = !title;
-  resume.hidden = title || result;
-  reset.hidden = title;
-  back.hidden = title;
-  confirm.hidden = !confirmation;
+  setHidden(touches, !active || !useTouch());
+  setHidden(pause, !active);
+  setHidden(start, !title);
+  setHidden(resume, title || result);
+  setHidden(reset, title);
+  setHidden(back, title);
+  setHidden(confirm, !confirmation);
   showPadRecovery(!active && !confirmation && Boolean(pad?.disconnected));
-  byId('fixture-setting').hidden = formal || !title;
-  byId('media-settings').hidden = !formal && !stage;
-  byId('touch-settings').hidden = !useTouch() && !formal;
+  setHidden(byId('fixture-setting'), formal || !title);
+  setHidden(byId('media-settings'), !formal && !stage);
+  setHidden(byId('touch-settings'), !useTouch() && !formal);
   mode.disabled = result;
   byId('reset-settings').disabled = result;
-  byId('pad-warning').hidden = useTouch() || !pad?.warning;
+  setHidden(byId('pad-warning'), useTouch() || !pad?.warning);
   const blocked = state.reasons.some(reason => !clearable.includes(reason));
   resume.disabled = blocked;
   start.disabled = blocked;
   screens.update(state.phase, !formal, blocked);
-  byId('hub-actions').hidden = !formal;
-  for (const id of ['open-tutorial','open-practice']) byId(id).hidden = !title;
-  byId('open-records').hidden = !title && !result;
-  byId('control-summary').hidden = !formal || !title;
-  byId('save-notice').hidden = !formal || !saves.notice();
+  setHidden(byId('hub-actions'), !formal);
+  for (const id of ['open-tutorial','open-practice']) setHidden(byId(id), !title);
+  setHidden(byId('open-records'), !title && !result);
+  setHidden(byId('control-summary'), !formal || !title);
+  setHidden(byId('save-notice'), !formal || !saves.notice());
   setText('save-notice', saves.notice());
-  byId('retry-records').hidden = !formal || !saves.retryNeeded() || Boolean(confirmation);
-  byId('tutorial-mode-note').hidden = state.phase !== 'paused' || runMode !== 'tutorial' || tutorialIndex !== 0;
-  byId('result-content').hidden = !result || !resultInfo;
-  byId('next-lesson').hidden = !result || !snapshot.tutorial?.complete || tutorialIndex >= lessons.length - 1;
-  byId('skip-lesson').hidden = !snapshot.tutorial || tutorialIndex >= lessons.length - 1 || active || result;
+  setHidden(byId('retry-records'), !formal || !saves.retryNeeded() || Boolean(confirmation));
+  setHidden(byId('tutorial-mode-note'), state.phase !== 'paused' || runMode !== 'tutorial' || tutorialIndex !== 0);
+  setHidden(byId('result-content'), !result || !resultInfo);
+  setHidden(byId('next-lesson'), !result || !snapshot.tutorial?.complete || tutorialIndex >= lessons.length - 1);
+  setHidden(byId('skip-lesson'), !snapshot.tutorial || tutorialIndex >= lessons.length - 1 || active || result);
   if (!active) {
     const messages = [...state.reasons.map(reason => reasonNames[reason]), fullscreenWarning].filter(Boolean);
     const message = result ? endingNames[snapshot.combat.result.reason]
@@ -438,7 +450,7 @@ function draw() {
     setText('control-summary', padLabel + '　BGM ' + (musicMute.checked ? 'ミュート' : musicVolume.value + '%') +
       '　SE ' + (soundMute.checked ? 'ミュート' : soundVolume.value + '%'));
     if (resultInfo) setText('result-lines', lines().join('\n'));
-    byId('details').hidden = title || formal;
+    setHidden(byId('details'), title || formal);
   }
   if (state.phase !== shownPhase) {
     shownPhase = state.phase;
