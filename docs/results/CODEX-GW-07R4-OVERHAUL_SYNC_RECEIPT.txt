@@ -1,0 +1,60 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R4-OVERHAUL
+同期版：v1.2.42
+送信元→先：Codex／GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07R4-00〜05連続実行
+Chat：現行承認・固定依頼受領、R4-06独立監査待ち
+Codex：R4-00〜05実施済み、専用Private feature登録
+Antigravity CLI：旧v1.2.41限定成果受理済み、再実行なし
+状態：Codex実行範囲SUCCESS（G10読戻し完了）／Step07全体PARTIAL
+成果版：step07-fidelity-r3f-combat-2、step07-visual-r4-1、step07-ui-r4-1、SPEC v1.2
+検証：製品afff7073721aff60d5369ab11628935d6aeb7703、証拠6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3、全185差分読戻し一致
+最先行AI：Codex／GPT-6.3 Astra（R4-05）
+次担当・作業：ChatGPT Chat [ゲーム制作]STG3 でR4-06独立監査、その後に本人のR4-07
+同期判定：Private featureのみ、RESULT・manifest・証拠固定済み、main統合・公開・Step08以降なし
+
+# SYNC_RECEIPT　2026-12-13T05:43:09+09:00
+Private diceK9750/groooovy-witch
+feature feature/step-07r4-gpt63-overhaul-v1.2.42
+固定main 671a34d972d14ea8893252c8caaf5fcb6a4fba56
+正式依頼 ba3c73db302fb7c28515e6fbe1d52fbc02a30576　blob 69ea71e44a0315237d08edc14385708fd5087a59
+製品終了HEAD afff7073721aff60d5369ab11628935d6aeb7703
+証拠HEAD 6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3
+RESULT・manifest固定HEAD 0bab68c7ad5143d78c45f0d09c1b567a7e5c452e
+
+docs/results/CODEX-GW-07R4-OVERHAUL_RESULT.txt
+blob 0d34dffb057b24e8ac0afdc900e959063f8870ac
+bytes 9875
+SHA-256 9db5085cc96e6e93c2550a3eef851b1164a641404e3fc3e035a3b9d385e54b33
+https://github.com/diceK9750/groooovy-witch/blob/0bab68c7ad5143d78c45f0d09c1b567a7e5c452e/docs/results/CODEX-GW-07R4-OVERHAUL_RESULT.txt
+
+tests/evidence/step07r4-gpt63-overhaul/manifest.json
+blob 9a0605bba141eedb2fc5aae86e04059aa73f46f9
+bytes 44265
+SHA-256 3074e1314c2a0e026200bb47b9d41abb258871d59b8997c570bd1d2fce027784
+https://github.com/diceK9750/groooovy-witch/blob/0bab68c7ad5143d78c45f0d09c1b567a7e5c452e/tests/evidence/step07r4-gpt63-overhaul/manifest.json
+
+G10 PASS。証拠とRESULTをGitHub Git APIで原バイト読戻し。treeの全blob IDをローカルと照合し、変更ファイルは個別のGit blobとSHA-256も照合した。
+・2026-12-13T05:41:10+09:00　証拠HEADの全698ファイル、正式依頼からの差分185件、9,257,897 bytes一致。
+・2026-12-13T05:42:34+09:00　RESULT固定HEADの全700ファイル、追加2件の原バイト一致。manifestの全185パスに対するblob・サイズ不変。合計187差分。候補固定後の製品差分なし。
+・mainを含む先行57参照は各照合時に固定値と一致。Private、Pages無効、対象pushによるホストCI 0。通常fast-forward。旧成果・旧証拠保全。
+・Windowsの実DownloadsにUTF-8無上書き控えを作成し、RESULTと全バイト一致を確認。20261213_054309_CODEX-GW-07R4-OVERHAUL_v1.2.42_Codex-to-Chat_RESULT.txt
+・checkpoint.json と verification.json の LOCAL_PASS_REQUIRE_RECEIPT は本書によって同期確認済み。G01〜10のCodex範囲SUCCESS。G11は引継ぎ。R4-06はChat独立監査、R4-07は本人。main統合なし、Step07全体PARTIAL。
+本書自身のSHAは自己参照を避けてCodexの終了報告に記載する。[ゲーム制作]STG3の閲覧や独立判定は代行していない。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R4-OVERHAUL
+同期版：v1.2.42
+送信元→先：Codex／GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07R4-00〜05連続実行
+Chat：現行承認・固定依頼受領、R4-06独立監査待ち
+Codex：R4-00〜05実施済み、専用Private feature登録
+Antigravity CLI：旧v1.2.41限定成果受理済み、再実行なし
+状態：Codex実行範囲SUCCESS（G10読戻し完了）／Step07全体PARTIAL
+成果版：step07-fidelity-r3f-combat-2、step07-visual-r4-1、step07-ui-r4-1、SPEC v1.2
+検証：製品afff7073721aff60d5369ab11628935d6aeb7703、証拠6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3、全185差分読戻し一致
+最先行AI：Codex／GPT-6.3 Astra（R4-05）
+次担当・作業：ChatGPT Chat [ゲーム制作]STG3 でR4-06独立監査、その後に本人のR4-07
+同期判定：Private featureのみ、RESULT・manifest・証拠固定済み、main統合・公開・Step08以降なし
