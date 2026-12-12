@@ -1,6 +1,5 @@
 import { engine } from '../data/engine.js';
 import { combatFixtures } from '../data/combat-fixtures.js';
-import { artFrames } from '../data/asset-frames.js';
 import { assetVersion } from '../data/assets.js';
 import { endingNames, evaluation, lessons, modeNames, uiVersion } from '../data/ui.js';
 import { createClock } from './core/clock.js';
@@ -149,8 +148,7 @@ applySettings(saves.settings());
 if (production()) artBank.load().then(loaded => {
   if (!loaded) return;
   const portrait = byId('title-character');
-  const { sheet, states } = artFrames.P001;
-  portrait.getContext('2d').drawImage(artBank.get(sheet), ...states.flight[2], 0, 0, portrait.width, portrait.height);
+  portrait.getContext('2d').drawImage(artBank.get('lumina'), 0, 0);
 });
 
 function titleAudio(event) {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readReplays } from './stage-replay.js';
 
-async function decodeSamples() {
+export async function decodeSamples() {
   const { musicFiles, soundFiles, trackPath, soundPath } = await import('/data/assets.js');
   const output = {};
   const offline = new OfflineAudioContext(2, 44100, 44100);
@@ -36,7 +36,7 @@ async function decodeSamples() {
   for (let i = 0; i < 8; i++) {
     const voice = offline.createBufferSource();
     const level = offline.createGain();
-    level.gain.value = .16;
+    level.gain.value = .19;
     level.connect(gain);
     voice.buffer = bomb;
     voice.connect(level);

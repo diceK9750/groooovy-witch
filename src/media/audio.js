@@ -6,7 +6,7 @@ const basicCue = {
 const families = { F: 'front', R: 'rear', V: 'vertical' };
 const voiceLimit = 8;
 const masterLevel = .63;
-const voiceLevel = .16;
+const voiceLevel = .19;
 const bytes = buffer => buffer.length * buffer.numberOfChannels * 4;
 
 export function musicFor(stage) {
@@ -113,7 +113,7 @@ export function createGameAudio({
 
   function cue(name, tick, variant = 1, wait = false, delay = 0) {
     if (!name || settings.muteEffects) return;
-    const [id, priority, gap] = soundFiles[name];
+    const [id, priority, gap] = name === 'contact' ? [soundFiles.kill[0], 1, 8] : soundFiles[name];
     if (tick < (cooldowns.get(name) ?? -1)) return;
     cooldowns.set(name, tick + gap);
     const buffer = samples.get(id);
@@ -145,7 +145,10 @@ export function createGameAudio({
       level.disconnect();
     };
     voices.add(voice);
-    source.start(context.currentTime + delay);
+    if (name === 'contact') {
+      level.gain.setTargetAtTime(0, context.currentTime + .019, .006);
+      source.start(context.currentTime, 0, .09);
+    } else source.start(context.currentTime + delay);
     metrics.started++;
     metrics.peakVoices = Math.max(metrics.peakVoices, voices.size);
   }
@@ -222,20 +225,27 @@ export function createGameAudio({
           continue;
         }
         latestEvent = event.id;
-        const bossKill = event.type === 'kill' && previous?.enemies.some(actor => actor.id === event.objectId && actor.boss);
+        const victim = event.type === 'kill' && previous?.enemies.find(actor => actor.id === event.objectId);
+        const bossKill = victim?.boss;
         if (boundary) {
           bossKilled ||= Boolean(bossKill && view.stage.cleared[view.stage.stage - 1]);
           continue;
         }
         let name = basicCue[event.type];
         if (event.type === 'fire') name = families[event.weapon[0]];
+        if (event.type === 'bonus' && event.kind === 'quick') name = 'rate';
+        if (event.type === 'damage' && event.weapon !== 'bomb' &&
+            !view.events.some(e => e.type === 'kill' && e.objectId === event.objectId)) {
+          cue('contact', view.tick, 1.68);
+        }
         if (event.type === 'pickup') {
           name = event.kind === 'RATE' ? 'rate'
             : (view.combat.levels[event.kind] > previous?.combat.levels[event.kind]) ? 'upgrade' : 'pickup';
         }
         if (name !== 'result') {
           const variant = event.type === 'hit' && event.source === 'freeze' ? .76
-            : bossKill ? .72 : 1;
+            : bossKill ? .72 : victim?.radius >= 17 ? .83
+            : event.type === 'fire' ? [1, 1, 1.12246, 1.33484][Number(event.weapon[1])] : 1;
           cue(name, view.tick, variant);
         }
       }

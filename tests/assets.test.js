@@ -31,9 +31,9 @@ test('all adopted sprites, IDs, frame counts, anchors and asset paths resolve', 
     const file = getFile('assets/art/' + id + '.png');
     return [id, [file.readUInt32BE(16),file.readUInt32BE(20)]];
   }));
-  assert.equal(artFiles.length, 11);
-  assert.equal(servedAssets.length, 27);
-  assert.equal(new Set(servedAssets).size, 27);
+  assert.equal(artFiles.length, 12);
+  assert.equal(servedAssets.length, 28);
+  assert.equal(new Set(servedAssets).size, 28);
   assert.equal(Object.keys(musicFiles).length, 4);
   assert.equal(Object.keys(soundFiles).length, 12);
   const warrior = artFrames.P001;
@@ -123,7 +123,7 @@ test('failed image decode opts into whole-art fallback and releases partial imag
   assert.equal(await bank.load(),false);
   assert.equal(bank.info().state,'fallback');
   assert.equal(bank.info().bytes,0);
-  assert.equal(released,10);
+  assert.equal(released,11);
 });
 
 function fakeAudio(state = 'running') {

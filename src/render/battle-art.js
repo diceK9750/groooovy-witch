@@ -1,3 +1,4 @@
+import { createSpellcraft, drawTrail } from './spellcraft.js';
 import { engine } from '../../data/engine.js';
 import { artFrames } from '../../data/asset-frames.js';
 import { attackFamily } from '../../data/combat.js';
@@ -12,6 +13,7 @@ const pendingEffectLimit = 50;
 
 export function createBattleArt(ctx, bank) {
   const patterns = new Map();
+  const spells = createSpellcraft(ctx);
   const scale = new DOMMatrix([2, 0, 0, 2, 0, 0]);
   let effects = [];
   let poses = new Map();
@@ -50,6 +52,7 @@ export function createBattleArt(ctx, bank) {
     for (const event of view.events) {
       if (event.id <= mostRecent) continue;
       mostRecent = event.id;
+      spells.observe(event, view, previous);
       if (event.type === 'enemy-fire' && event.source.startsWith('B')) {
         const burst = patterns.get(event.objectId) ?? { count: 0, kind: event.kind };
         burst.count++;
@@ -118,7 +121,7 @@ export function createBattleArt(ctx, bank) {
   function background(view, reduced) {
     const count = reduced ? 3 : 4;
     for (let i = 0; i < count; i++) {
-      const offset = Math.floor(view.tick * layerRates[i]) % width;
+      const offset = Math.floor(view.tick * layerRates[i]) % (i === 0 ? 2 * width : width);
       const id = 'bg' + view.stage.stage + '-' + (i + 1);
       if (!patterns.has(id)) patterns.set(id, ctx.createPattern(bank.get(id), 'repeat-x'));
       const pattern = patterns.get(id);
@@ -169,6 +172,10 @@ export function createBattleArt(ctx, bank) {
     ctx.clip();
     // Draw above transition dimming and keep the anchor at the defeated actor.
     const age = defeat.frame * engine.time.hz / artFrames[defeat.id].fps;
+    const radius = 14 + defeat.frame * 10;
+    ctx.lineWidth = 2;
+    ellipse(defeat.x, defeat.y, radius, radius * .77, '#ffda86a6');
+    ellipse(defeat.x, defeat.y, radius * 1.35, radius * .45, '#adf7f59a');
     sprite(defeat.id, 'death', age, defeat.x, defeat.y, undefined, 0, false, true);
     ctx.restore();
   }
@@ -186,10 +193,27 @@ export function createBattleArt(ctx, bank) {
       sprite(item.id, actor ? 'death' : 'flight', elapsed, item.x, item.y, size, 0, false, true);
       visibleParticles += clusters;
     }
+    visibleParticles += spells.draw(view.tick, cap - visibleParticles, reduced, glow);
     peakParticles = Math.max(peakParticles, visibleParticles);
     const bombAge = view.tick - view.combat.bombStart;
     if (view.tick < view.combat.bombUntil) {
       const radius = 24 + Math.min(42, bombAge / 3);
+      if (!reduced) {
+        ctx.save();
+        ctx.translate(view.position.x, view.position.y);
+        ctx.rotate(bombAge / 54);
+        ctx.strokeStyle = '#ffedaca6';
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 8; i++) {
+          ctx.rotate(Math.PI / 4);
+          ctx.beginPath();
+          ctx.moveTo(radius-3, -5);
+          ctx.lineTo(radius+5, 0);
+          ctx.lineTo(radius-3, 5);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
       ellipse(view.position.x, view.position.y, radius, radius, '#d7b58c90');
       if (glow && !reduced) {
         ellipse(view.position.x, view.position.y, radius + 5, radius + 5, '#e6a18154');
@@ -197,12 +221,19 @@ export function createBattleArt(ctx, bank) {
     }
   }
 
-  function projectiles(view) {
+  function projectiles(view, reduced) {
     for (const effect of view.effects) {
       if (effect.kind === 'beam') {
         const ends = [effect, { x: effect.endX, y: effect.y }];
-        line(ends, effect.width, '#50354bd9');
-        line(ends, effect.width * .65, '#f4b76b');
+        line(ends, effect.width, '#661f4cea');
+        line(ends, effect.width * .74, '#ff7435');
+        line(ends, effect.width * .45, '#ffca49');
+        if (!reduced) {
+          ctx.save();
+          ctx.lineDashOffset = -(view.tick * 4 % 13);
+          line(ends, effect.width * .56, '#fff5bd9a', true);
+          ctx.restore();
+        }
         line(ends, Math.min(4, effect.width), '#fff1d7');
       } else {
         if (effect.pullRadius) ellipse(effect.x, effect.y, effect.pullRadius, effect.pullRadius, '#90a6eb48');
@@ -210,6 +241,7 @@ export function createBattleArt(ctx, bank) {
       }
     }
     for (const shot of view.shots) {
+      drawTrail(ctx, shot, reduced);
       const size = shot.band ?? pointArtSize[shot.weapon] ?? [shot.radius * 2, shot.radius * 2];
       const angle = shot.band ? 0 : Math.atan2(shot.vy, shot.vx) + (shot.weapon[0] === 'R' ? Math.PI : 0);
       sprite(shot.weapon, 'flight', 0, shot.x, shot.y, size, angle);
@@ -220,7 +252,8 @@ export function createBattleArt(ctx, bank) {
       }
     }
     for (const item of view.items) {
-      ellipse(item.x, item.y, item.radius, item.radius, '#8cd6bc99');
+      ellipse(item.x, item.y, item.radius, item.radius, '#172343');
+      ellipse(item.x, item.y, item.radius - 1, item.radius - 1, '#95ffda');
       sprite(item.kind, 'flight', 0, item.x, item.y, [29, 29]);
     }
   }
@@ -322,7 +355,7 @@ export function createBattleArt(ctx, bank) {
     observe: effectsFrom,
     drawDefeat,
     stopResultDefeat() { if (defeat?.phase === 'result') stopDefeat(); },
-    reset() { effects = []; poses.clear(); defeat = undefined; mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
+    reset() { spells.reset(); effects = []; poses.clear(); defeat = undefined; mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
     info: () => ({ particles: visibleParticles, peakParticles,
       defeat: defeat && { id: defeat.id, phase: defeat.phase, x: defeat.x, y: defeat.y, frame: defeat.frame } }),
     draw(view, { reduced = false, glow = true, now = performance.now() } = {}) {
@@ -340,7 +373,7 @@ export function createBattleArt(ctx, bank) {
         sprite('E01', 'flight', view.tick, x, y, [size, size]);
       });
       drawEffects(view, reduced, glow);
-      projectiles(view);
+      projectiles(view, reduced);
       actors(view);
       danger(view);
       ctx.restore();

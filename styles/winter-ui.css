@@ -164,3 +164,80 @@
   }
   #menu[data-formal="true"] #result-lines { font-size: .76rem; }
 }
+
+/* Dawn over the terraces. Keep the original controls and in-flight hit targets. */
+:root { --gold: #ffdb88; --mint: #80f2dc; --line: #997ebc; --lilac: #f5e8ff; }
+#menu[data-formal="true"][data-phase="title"][data-screen="primary"] {
+  background: linear-gradient(90deg,#190f3cdd, #21103e55 56%, transparent 85%),
+    url("../assets/art/bg1-1.png") left center / 200% 100%;
+}
+#menu[data-formal="true"] .panel {
+  background: linear-gradient(130deg,#201639,#332058 72%,#212040);
+  box-shadow: inset 0 0 0 3px #21142e, inset 0 0 0 4px #624576, 0 12px 32px #11072881;
+  border-color: #ffe2a3;
+}
+#menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel {
+  isolation: isolate;
+  background: linear-gradient(100deg,#1b1238f5 12%,#321852de 44%,#511b6345 68%,#72427800);
+  border-color: #ffe2a3aa;
+  box-shadow: 0 12px 32px #11072860;
+}
+#menu[data-formal="true"][data-phase="title"][data-screen="primary"] #heading {
+  font: italic 900 clamp(2rem,min(6.45vw,11vh),4.9rem)/.98 Georgia,serif;
+  color: #fff2be;
+  width: 59%;
+  letter-spacing: -.028em;
+  text-shadow: 0 3px #ce5588, 2px 5px #7c2a73, 4px 7px #1c0f38;
+  margin-bottom: .18em;
+}
+#menu[data-formal="true"][data-phase="title"][data-screen="primary"] #title-art {
+  width: min(44%, 75vh);
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  filter: drop-shadow(0 0 12px #ffdfc889);
+}
+#menu[data-phase="title"][data-screen="primary"] :is(#control-summary,#instructions,#hub-actions) {
+  max-width: 55%;
+  color: #fff3ff;
+  text-shadow: 1px 1px #1c0c3a;
+}
+#menu[data-formal="true"] button { box-shadow: inset 0 -3px #13082780; }
+#menu[data-formal="true"] :is(#start,#resume) {
+  background: linear-gradient(#fff0af,#ffb061);
+  padding-inline: 1.6em;
+  box-shadow: inset 0 -3px #db6c50, 0 3px #271234;
+}
+#menu[data-formal="true"] :is(#start,#resume)::before { content: '✦'; margin-right: .65em; }
+#menu[data-formal="true"] :is(button,select,a):hover { border-color: var(--mint); filter: brightness(1.13); }
+#menu[data-formal="true"][data-phase="result"][data-screen="primary"] #result-content::before {
+  content: '';
+  background: url("../assets/art/lumina.png") center bottom / contain no-repeat;
+  width: min(19%,76px);
+  aspect-ratio: 224 / 232;
+  float: right;
+  image-rendering: pixelated;
+}
+#result-content .actions { clear: both; }
+#flight-hud { background: linear-gradient(103deg,#291742,#14132c 62%,#2d193f); border-color: #d59867; }
+#flight-status { font-size: .92em; color: #ffe397; }
+@media (max-height: 440px) and (min-width: 651px) {
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel { padding: 15px 22px; }
+  #menu[data-formal="true"] #control-summary { margin-block: .5em; font-size: .8rem; }
+  #menu[data-phase="title"] #hub-actions button { font-size: .8rem; padding-inline: .6em; }
+}
+@media (max-width: 650px), (orientation: portrait) {
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #heading { width: 100%; font-size: 1.6rem; }
+  #menu[data-phase="title"][data-screen="primary"] :is(#control-summary,#instructions,#hub-actions) { max-width: 100%; }
+  #result-content::before { display: none; }
+}
+#menu[data-formal="true"][data-phase="result"][data-screen="primary"] .panel {
+  padding: clamp(12px, 2vh, 20px);
+}
+#menu[data-phase="result"][data-screen="primary"] :is(#control-summary, #instructions) { display: none; }
+#menu[data-phase="result"] #result-lines { font-size: clamp(.8rem, 1.44vw, .9rem); line-height: 1.35; }
+@media (max-height: 440px) and (min-width: 651px) {
+  #menu[data-formal="true"][data-phase="result"][data-screen="primary"] { padding: 8px; }
+  #menu[data-phase="result"] :is(#result-lines, #hub-actions, #status, #run-actions) { margin-block: 5px; }
+  #menu[data-phase="result"] #export-notice:empty { display: none; }
+}

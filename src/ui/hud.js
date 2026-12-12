@@ -6,6 +6,24 @@ export const setText = (id, value) => {
   if (element.textContent !== value) element.textContent = value;
 };
 
+// Signals only use facts that are already visible in the playfield.
+export function opportunity(view) {
+  const { combat, stage, position, enemies = [], items = [] } = view;
+  if (stage.phase !== 'road') return '';
+  if (items.some(item => item.kind === 'RATE')) return '前でRATE増';
+  if (combat.quickChain >= 2) return '速攻 ' + combat.quickChain + '/5';
+  if (stage.warnings?.some(w => w.direction === 'L')) return '← 後方氷';
+  if (stage.warnings?.some(w => w.direction === 'T' || w.direction === 'B')) return '↕ 上下星';
+  const near = enemies.filter(e => !e.indestructible && e.hp > 0);
+  if (near.some(e => Math.abs(e.x-position.x) < 42 && Math.abs(e.y-position.y) > 45)) return '↕ 上下星';
+  if (near.some(e => e.x < position.x-50 && Math.abs(e.y-position.y) < 36)) return '← 後方氷';
+  if (stage.phaseTick < 260) return '→ 前方炎';
+  if (combat.ene >= stageRules.ene.bombCost && view.hostile?.length >= 12) return '★ ボム可';
+  if (combat.ene === stageRules.ene.maximum) return 'ENE満タン';
+  if (!near.length && !view.hostile?.length && !stage.warnings?.length && combat.rate < stageRules.rate.maximum) return '離してRATE増';
+  return '';
+}
+
 export function drawHud(snapshot, mode, fallback) {
   const { combat: stats, stage, tick, tutorial } = snapshot;
   setText('flight-life', 'LIFE ' + stats.life);
@@ -34,5 +52,6 @@ export function drawHud(snapshot, mode, fallback) {
     .filter(([,end]) => tick < end).map(([name]) => name);
   if (snapshot.notice) timers.push('ENE不足');
   if (fallback) timers.push('仮表示');
-  setText('flight-status', [...timers, tutorial?.hint].filter(Boolean).join('　'));
+  setText('flight-status', [...timers, tutorial?.hint].filter(Boolean).join('　') ||
+    (!tutorial ? opportunity(snapshot) : ''));
 }

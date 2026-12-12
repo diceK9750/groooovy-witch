@@ -10,13 +10,11 @@ const root = fileURLToPath(new URL('../',import.meta.url));
 const read = path => readFileSync(join(root,path));
 const ids = [...read('docs/SPEC.md').toString().matchAll(/^\| (\d{3}) \|/gm)].map(match=>match[1]);
 assert.deepEqual(ids,Array.from({length:117},(_,index)=>String(index+1).padStart(3,'0')));
-const assets = JSON.parse(read('tests/evidence/step05/asset-audit.json')).files;
-assert.equal(assetVersion, 'step07-visual-r4-1');
-const revisedAtlas = 'assets/art/actors.png';
-assert.equal(assets[revisedAtlas].sha256, 'c1987a78d8962b8b4113f51caf19ab9374b831e348a8241466d48290d9513fc2');
-// Step 07R2 changes only the P001 cells. The Step 05 audit stays as historical evidence.
-assets[revisedAtlas] = { bytes: 55207, sha256: 'd33f1cd9aa7c33cce4900462443b2bb49e8b7d811a3fcab198229029be9e325b' };
-assert.equal(servedAssets.length,27);
+const manifest = JSON.parse(read('docs/creative-v1.2.44/asset-manifest.json'));
+const assets = manifest.files;
+assert.equal(assetVersion, 'step07-visual-r4-r1-44');
+assert.equal(manifest.assetVersion, assetVersion);
+assert.equal(servedAssets.length, 28);
 assert.deepEqual([...servedAssets].sort(),Object.keys(assets).sort());
 for (const [path,expected] of Object.entries(assets)) {
   const bytes = read(path);
