@@ -148,6 +148,11 @@
   border-inline: 2px solid var(--ink);
   box-shadow: -1px 0 var(--gold), 1px 0 var(--gold);
 }
+@media (max-width: 900px) {
+  /* Reserve the full pause target even on short, narrow landscape screens. */
+  #flight-hud { padding-right: 86px; }
+  #flight-hud div { row-gap: .4em; }
+}
 @media (max-width: 650px), (orientation: portrait) {
   #menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel { min-height: 0; }
   #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #title-art { display: none; }
