@@ -105,6 +105,16 @@ export function createBattleArt(ctx, bank) {
     ctx.stroke();
   }
 
+  // Both strokes follow the actual boundary. Keep the core and the art visible.
+  function contour(x, y, rx, ry, color) {
+    ctx.lineWidth = 3;
+    ellipse(x, y, rx, ry, '#180e29');
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.lineWidth = 1;
+  }
+
   function background(view, reduced) {
     const count = reduced ? 3 : 4;
     for (let i = 0; i < count; i++) {
@@ -288,7 +298,7 @@ export function createBattleArt(ctx, bank) {
     const pose = view.tick < freezeUntil ? 'freeze' : view.tick < bombUntil ? 'bomb'
       : view.tick < hurtUntil ? 'hit' : playerAttacks[family] ?? 'flight';
     sprite('P001', pose, view.tick, x, y);
-    ellipse(x, y, engine.player.hit.rx, engine.player.hit.ry, '#d4fff3a4');
+    contour(x, y, engine.player.hit.rx, engine.player.hit.ry, '#92ffed');
   }
 
   function danger(view) {
@@ -301,9 +311,9 @@ export function createBattleArt(ctx, bank) {
         if (!warning) sprite('laser', 'flight', view.tick - shot.born, shot.x, shot.y, [shot.width, shot.width]);
       } else {
         const size = shot.radius * 2;
-        ellipse(shot.x, shot.y, shot.radius, shot.radius, '#d7868fb0');
         const angle = shot.kind === 'fire' ? Math.atan2(shot.vy, shot.vx) + Math.PI : 0;
         sprite(shot.kind, 'flight', 0, shot.x, shot.y, [size, size], angle);
+        contour(shot.x, shot.y, shot.radius, shot.radius, '#ffdfab');
       }
     }
   }

@@ -100,7 +100,9 @@ export function createRenderer(canvas, artBank) {
     ctx.strokeStyle = '#ffd59b';
     ctx.fillStyle = '#ffda99';
     ctx.lineWidth = 2;
-    for (const warning of snapshot.stage.warnings) {
+    const pending = snapshot.stage.warnings;
+    for (let i = 0; i < pending.length; i++) {
+      const warning = pending[i];
       const { x, y, width: w, height: h, direction } = warning;
       if (direction === 'fixed') {
         ctx.setLineDash([5, 4]);
@@ -110,13 +112,30 @@ export function createRenderer(canvas, artBank) {
         const dx = direction === 'R' ? -1 : direction === 'L' ? 1 : 0;
         const dy = direction === 'T' ? 1 : direction === 'B' ? -1 : 0;
         const half = Math.min((dx ? h : w) / 2, 36);
-        const wx = direction === 'R' && x > width ? width : x;
-        ctx.beginPath();
-        ctx.moveTo(wx + dx * 24, y + dy * 24);
-        ctx.lineTo(wx + dy * half, y + dx * half);
-        ctx.lineTo(wx - dy * half, y - dx * half);
-        ctx.closePath();
-        ctx.fill();
+        // A second chevron signals a queue at this exact entry, not a wider hitbox.
+        const sameEntry = other => other.direction === direction && other.x === x && other.y === y;
+        if (pending.findIndex(sameEntry) !== i) continue;
+        const queue = pending.findIndex((other, j) => j > i && sameEntry(other)) >= 0;
+        const wx = Math.max(0, Math.min(width, x));
+        const wy = Math.max(hudHeight, Math.min(height, y));
+        ctx.save();
+        ctx.translate(wx, wy);
+        ctx.transform(dx, dy, -dy, dx, 0, 0);
+        ctx.lineJoin = 'round';
+        for (const offset of queue ? [12, 1] : [1]) {
+          ctx.beginPath();
+          ctx.moveTo(offset, -half);
+          ctx.lineTo(offset + 13, 0);
+          ctx.lineTo(offset, half);
+          ctx.lineTo(offset + 5, 0);
+          ctx.closePath();
+          ctx.strokeStyle = '#211424';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.fillStyle = offset === 1 ? '#ff9969' : '#ffefac';
+          ctx.fill();
+        }
+        ctx.restore();
       }
     }
     for (const enemy of snapshot.enemies) {

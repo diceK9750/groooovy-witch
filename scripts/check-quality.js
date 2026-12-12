@@ -11,7 +11,7 @@ const read = path => readFileSync(join(root,path));
 const ids = [...read('docs/SPEC.md').toString().matchAll(/^\| (\d{3}) \|/gm)].map(match=>match[1]);
 assert.deepEqual(ids,Array.from({length:117},(_,index)=>String(index+1).padStart(3,'0')));
 const assets = JSON.parse(read('tests/evidence/step05/asset-audit.json')).files;
-assert.equal(assetVersion, 'step07-visual-1');
+assert.equal(assetVersion, 'step07-visual-r4-1');
 const revisedAtlas = 'assets/art/actors.png';
 assert.equal(assets[revisedAtlas].sha256, 'c1987a78d8962b8b4113f51caf19ab9374b831e348a8241466d48290d9513fc2');
 // Step 07R2 changes only the P001 cells. The Step 05 audit stays as historical evidence.
