@@ -1,0 +1,521 @@
+{
+  "at": "2026-12-12T20:26:16.716Z",
+  "mode": "fixed baseline",
+  "node": "v26.14.0",
+  "gates": [
+    {
+      "score": 199999,
+      "hits": 0,
+      "pass": false
+    },
+    {
+      "score": 199999,
+      "hits": 2,
+      "pass": false
+    },
+    {
+      "score": 199999,
+      "hits": 3,
+      "pass": false
+    },
+    {
+      "score": 200000,
+      "hits": 0,
+      "pass": true
+    },
+    {
+      "score": 200000,
+      "hits": 2,
+      "pass": true
+    },
+    {
+      "score": 200000,
+      "hits": 3,
+      "pass": false
+    }
+  ],
+  "rows": [
+    {
+      "name": "idle",
+      "reaction": 0,
+      "tick": 2249,
+      "score": 2300,
+      "hits": 4,
+      "hash": "953cff82",
+      "bonuses": {
+        "noMiss": 1000,
+        "noDamage": 300,
+        "rank": 1000,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "reason": "game-over",
+      "events": 384,
+      "hitCauses": [
+        [
+          1325,
+          "normal",
+          "E04/normal",
+          1
+        ],
+        [
+          2069,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2159,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2249,
+          "contact",
+          "E09",
+          1
+        ]
+      ],
+      "bombs": [],
+      "weapons": {},
+      "gate": null,
+      "phases": {},
+      "peaks": {
+        "enemies": 16,
+        "hostile": 15,
+        "shots": 0,
+        "items": 0
+      },
+      "warnings": {
+        "E01": 44,
+        "E03": 4,
+        "E02": 18,
+        "E04": 2,
+        "E06": 6,
+        "E05": 4,
+        "E07": 8,
+        "E08": 4,
+        "E09": 4
+      }
+    },
+    {
+      "name": "front",
+      "reaction": 0,
+      "tick": 2249,
+      "score": 3130,
+      "hits": 4,
+      "hash": "f6b14db0",
+      "bonuses": {
+        "noMiss": 1000,
+        "noDamage": 300,
+        "rank": 0,
+        "quick": 750,
+        "eneMax": 0
+      },
+      "reason": "game-over",
+      "events": 692,
+      "hitCauses": [
+        [
+          1325,
+          "normal",
+          "E04/normal",
+          1
+        ],
+        [
+          2069,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2159,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2249,
+          "contact",
+          "E09",
+          1
+        ]
+      ],
+      "bombs": [],
+      "weapons": {
+        "F1": {
+          "fires": 282,
+          "damageEvents": 32,
+          "hitVolleys": 32,
+          "damage": 168
+        }
+      },
+      "gate": null,
+      "phases": {},
+      "peaks": {
+        "enemies": 16,
+        "hostile": 15,
+        "shots": 13,
+        "items": 0
+      },
+      "warnings": {
+        "E01": 44,
+        "E03": 4,
+        "E02": 18,
+        "E04": 2,
+        "E06": 6,
+        "E05": 4,
+        "E07": 8,
+        "E08": 4,
+        "E09": 4
+      }
+    },
+    {
+      "name": "rear",
+      "reaction": 0,
+      "tick": 2249,
+      "score": 1476,
+      "hits": 4,
+      "hash": "27c88360",
+      "bonuses": {
+        "noMiss": 1000,
+        "noDamage": 300,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "reason": "game-over",
+      "events": 642,
+      "hitCauses": [
+        [
+          1325,
+          "normal",
+          "E04/normal",
+          1
+        ],
+        [
+          2069,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2159,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2249,
+          "contact",
+          "E09",
+          1
+        ]
+      ],
+      "bombs": [],
+      "weapons": {
+        "R1": {
+          "fires": 225,
+          "damageEvents": 35,
+          "hitVolleys": 31,
+          "damage": 114
+        }
+      },
+      "gate": null,
+      "phases": {},
+      "peaks": {
+        "enemies": 16,
+        "hostile": 15,
+        "shots": 14,
+        "items": 0
+      },
+      "warnings": {
+        "E01": 44,
+        "E03": 4,
+        "E02": 18,
+        "E04": 2,
+        "E06": 6,
+        "E05": 4,
+        "E07": 8,
+        "E08": 4,
+        "E09": 4
+      }
+    },
+    {
+      "name": "vertical",
+      "reaction": 0,
+      "tick": 2249,
+      "score": 2335,
+      "hits": 4,
+      "hash": "e1de5ca5",
+      "bonuses": {
+        "noMiss": 1000,
+        "noDamage": 300,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "reason": "game-over",
+      "events": 710,
+      "hitCauses": [
+        [
+          1325,
+          "normal",
+          "E04/normal",
+          1
+        ],
+        [
+          2069,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2159,
+          "rock",
+          "E05/rock",
+          1
+        ],
+        [
+          2249,
+          "contact",
+          "E09",
+          1
+        ]
+      ],
+      "bombs": [],
+      "weapons": {
+        "V1": {
+          "fires": 188,
+          "damageEvents": 146,
+          "hitVolleys": 123,
+          "damage": 715
+        }
+      },
+      "gate": null,
+      "phases": {},
+      "peaks": {
+        "enemies": 15,
+        "hostile": 15,
+        "shots": 22,
+        "items": 2
+      },
+      "warnings": {
+        "E01": 44,
+        "E03": 4,
+        "E02": 18,
+        "E04": 2,
+        "E06": 6,
+        "E05": 4,
+        "E07": 8,
+        "E08": 4,
+        "E09": 4
+      }
+    },
+    {
+      "name": "react",
+      "reaction": 19,
+      "tick": 10586,
+      "score": 107485,
+      "hits": 3,
+      "hash": "04ea8e4e",
+      "bonuses": {
+        "noMiss": 5500,
+        "noDamage": 0,
+        "rank": 6000,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "reason": "stage-one-clear",
+      "events": 2215,
+      "hitCauses": [
+        [
+          8502,
+          "contact",
+          "B01",
+          1
+        ],
+        [
+          8743,
+          "contact",
+          "B01",
+          1
+        ],
+        [
+          8916,
+          "contact",
+          "B01",
+          1
+        ]
+      ],
+      "bombs": [
+        4542
+      ],
+      "weapons": {
+        "R1": {
+          "fires": 74,
+          "damageEvents": 58,
+          "hitVolleys": 55,
+          "damage": 272
+        },
+        "F1": {
+          "fires": 718,
+          "damageEvents": 201,
+          "hitVolleys": 201,
+          "damage": 1196
+        },
+        "bomb": {
+          "fires": 0,
+          "damageEvents": 16,
+          "hitVolleys": 0,
+          "damage": 262
+        },
+        "V2": {
+          "fires": 8,
+          "damageEvents": 0,
+          "hitVolleys": 0,
+          "damage": 0
+        }
+      },
+      "gate": null,
+      "phases": {
+        "B01": [
+          [
+            1,
+            5542
+          ],
+          [
+            2,
+            8092
+          ],
+          [
+            3,
+            9035
+          ]
+        ]
+      },
+      "peaks": {
+        "enemies": 16,
+        "hostile": 47,
+        "shots": 14,
+        "items": 1
+      },
+      "warnings": {
+        "E01": 56,
+        "E03": 13,
+        "E02": 24,
+        "E04": 5,
+        "E06": 10,
+        "E05": 9,
+        "E07": 14,
+        "E08": 9,
+        "E09": 6,
+        "O01": 4,
+        "E10": 6,
+        "E10/fire": 6,
+        "E11": 8,
+        "B01/charge": 3
+      }
+    },
+    {
+      "name": "plan",
+      "reaction": 8,
+      "tick": 10128,
+      "score": 136228,
+      "hits": 1,
+      "hash": "34ae56f8",
+      "bonuses": {
+        "noMiss": 4500,
+        "noDamage": 600,
+        "rank": 5000,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "reason": "stage-one-clear",
+      "events": 2177,
+      "hitCauses": [
+        [
+          4350,
+          "contact",
+          "E09",
+          1
+        ]
+      ],
+      "bombs": [
+        8126,
+        8366
+      ],
+      "weapons": {
+        "F1": {
+          "fires": 630,
+          "damageEvents": 159,
+          "hitVolleys": 159,
+          "damage": 944
+        },
+        "R1": {
+          "fires": 86,
+          "damageEvents": 52,
+          "hitVolleys": 50,
+          "damage": 214
+        },
+        "R2": {
+          "fires": 16,
+          "damageEvents": 27,
+          "hitVolleys": 16,
+          "damage": 146
+        },
+        "V2": {
+          "fires": 3,
+          "damageEvents": 0,
+          "hitVolleys": 0,
+          "damage": 0
+        },
+        "bomb": {
+          "fires": 0,
+          "damageEvents": 9,
+          "hitVolleys": 0,
+          "damage": 130
+        }
+      },
+      "gate": null,
+      "phases": {
+        "B01": [
+          [
+            1,
+            5542
+          ],
+          [
+            2,
+            7716
+          ],
+          [
+            3,
+            8367
+          ]
+        ]
+      },
+      "peaks": {
+        "enemies": 16,
+        "hostile": 41,
+        "shots": 17,
+        "items": 1
+      },
+      "warnings": {
+        "E01": 56,
+        "E03": 13,
+        "E02": 24,
+        "E04": 5,
+        "E06": 10,
+        "E05": 9,
+        "E07": 14,
+        "E08": 9,
+        "E09": 6,
+        "O01": 4,
+        "E10": 6,
+        "E10/fire": 6,
+        "E11": 8,
+        "B01/charge": 2
+      }
+    }
+  ]
+}
