@@ -1,0 +1,68 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R4-OVERHAUL
+同期版：v1.2.42（新Step07R4全面改修。旧起動復旧PREFLIGHT-R4 v1.2.41とは別案件内工程）
+送信元→先：ChatGPT Chat→Codex／GPT-6.3 Astra
+対象Step：Step07R4-00〜05連続実行。06はChat独立監査、07はユーザー検収
+Chat：全面改修方針・A01〜A08・R4-00〜07承認受領、固定main/主要仕様/決定/資産ツリー確認、正式依頼準備
+Codex：新R4未着手（実機で重複とモデル・契約枠を開始前確認）
+Antigravity CLI：旧v1.2.41限定復旧・実QA完了、独立監査SUCCESSをユーザー正式受理。再実行しない
+状態：旧限定QA SUCCESS／Step07全体PARTIAL／新R4未着手
+成果版：基準step07-fidelity-r3f-combat-2、step07-visual-1、step07-ui-1、SPEC v1.2。新候補は独立版
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、旧実QA cd3d5222577164ed69edc5ff2197ea7e6eaa5243、独立監査 286299aec647d21942f43d14285a005693797d16、復旧報告 698477e5f509239bbd66622c1a9f9a45f87bf1d4、起動診断 1cb80e5db8fc7780475226250de7e5265f26d244。既存195 Windows/26ブラウザ（実行側報告）、72入力、13,424tick新規独立再生、限定C01〜C08合格を再利用。新候補の実測は未実施
+最先行AI：ChatGPT Chat（現行承認・新R4計画）
+次担当・作業：Codex／GPT-6.3 Astra、R4-00開始条件確認後R4-01〜05。Chatへ固定RESULT同期
+同期判定：基準main/旧成果固定。新規専用handoff/featureのみ。main統合・外部公開・Step08以降禁止
+
+# CODEX-GW-07R4-OVERHAUL v1.2.42 正式実行依頼
+2026-12-12 JST。ユーザー承認済み。今回の唯一の実行担当はCodex／GPT-6.3 Astra。既存の全仕様・決定・検証成果を再利用し、承認済みゲームの全8領域を監査・改修・自律プレイ・改善する。R4-00〜R4-05を一括実行、R4-06/07は行わずChatと本人へ引き継ぐ。旧復旧R4 v1.2.41とは独立した新Step07R4である。
+## 1. 固定正本・開始時照合
+Private diceK9750/groooovy-witch
+main 671a34d972d14ea8893252c8caaf5fcb6a4fba56
+監査 286299aec647d21942f43d14285a005693797d16
+正式旧QA cd3d5222577164ed69edc5ff2197ea7e6eaa5243
+旧診断 1cb80e5db8fc7780475226250de7e5265f26d244
+旧報告 698477e5f509239bbd66622c1a9f9a45f87bf1d4
+handoff handoff/step-07r4-gpt63-overhaul-v1.2.42
+feature feature/step-07r4-gpt63-overhaul-v1.2.42
+承認計画 docs/STEP07R4_OVERHAUL_PLAN.md
+固定資産台帳 docs/STEP07R4_BASELINE_INVENTORY.json
+正式依頼 docs/requests/CODEX-GW-07R4-OVERHAUL_REQUEST.txt
+この依頼の実commit/blobは起動指示の値を使い、固定コミットから原バイトで取得する。関連文書3件・同一commit・Private・main/旧ref・祖先関係・既存ブランチ/claim/成果を確認する。旧履歴の「唯一の実行依頼」「実行担当」の記載は旧工程として保持し、今回の新Step07R4に限り本依頼を優先する。過去の禁止事項やサービス制約を解除しない。既存main、旧証拠、旧feature/handoff、ユーザー実保存を保護する。最新実行正本が異なる場合は勝手に別版を実行せず停止。
+## 2. 開始ゲート R4-00（必須）
+実際のCodex CLI/アプリのセッションモデルを確認してGPT-6.3 Astraを使用する。CLIの公式 /model・/status 等または既存UIで利用可能な読み取り専用情報を利用。ChatGPTアカウント認証、現契約の含まれる枠、残量、課金経路・自動消費の安全を確認する。モデル名・認証種別・確認時点・枠状態・追加費用なしの根拠を非機密分類で記録。APIキー使用/従量課金/購入/有料枠消費/プラン変更/制限回避/設定の無断変更禁止。モデルが選べない、実際の利用モデルが不明、契約内で安全な実行が確認できない場合はBLOCKEDとして停止。別モデルへの無断切替禁止。必要なユーザー操作が残る場合だけ1件に集約。通常モードを優先、persistentは安全な費用管理と利用可能性が確認された場合に限る。追加クレジットが自動消費され得る場合は利用枠内で止めることを確認できない処理を開始しない。
+既存のNode/Git/gh/ブラウザ/必要ツールを通常権限で検出する。バージョンは実測、インストール・更新・グローバル設定変更なし。J:\AI\Temp\GROOOOVY-WITCH-20261204 配下の新規一意の隔離clone/Work/Tests/TEMP/TMP/profileを使用し、容量、正規パス、アクセス、リンク先、競合を確認。既存 J:\Codex\groooovy-witch その他フォルダ/認証情報/個人profile/ユーザー記録は変更禁止。Private・固定参照・workflow_dispatchのみ・origin raw/fetch/push一致・dirtyなし。既存全refを列挙し固定台帳の参照と現行追加参照を読み取り確認。固定履歴にCRLF衝突があるときは既存証拠を変更せず、検証済み方法を新規隔離repoだけに使うか安全停止。既存request/result/実行痕跡・プロセス・競合ロックを確認。feature既存なら新規claim/再実行せず、既存成果/チェックポイントを回収。再開はChatが明示した場合のみ。新規featureの確保はcreate-only、main変更なし。
+## 3. R4-01〜05連続実行
+docs/STEP07R4_OVERHAUL_PLAN.md を全文読み、A01〜A08の監査、G01〜G11の判定条件、R4-00〜07の担当境界、停止条件を適用する。R4-01で117仕様と全決定/操作/横断条件の対応表、全現行ファイルと関連旧証拠の台帳を完成させる。全領域を検査するが、すべてのソースを書き換えることは目的ではない。前段階の全必須条件を満たしてから依存工程へ進む。R4-02で計測基準と改善項目を固定、R4-03で実用成果を小刻みに実装、R4-04で新規候補の自律実プレイと対照、R4-05で未達限定PDCA/回帰/実配布候補の事前監査・同期。既存合格試験は版/環境/入力/依存性が一致している範囲で再利用。影響がある場合は必要な回帰だけ実施し、回帰を省略した根拠を残す。仕様の重大変更、未承認の新ステージ/新ルール、原作値の確定、旧版・素材削除は承認を求める項目として隔離し、他の承認内作業を継続する。人間検収は行わない。
+## 4. 実装の保護条件
+タイトル、独自リュミナ、全2面/15行動/2ボス、横16:9・960x540論理座標、前後上下×Lv1〜3、進出20万点以上/被弾2以下/生存・ボス撃破、承認済み操作、固定60Hz、保存版別・旧記録・オリジナル素材、広告課金なし、既存HTML/CSS/JS/Canvas2Dを維持。暫定値の調整は承認内で比較検証・根拠・版を記録。原作未確認19イベント・厳密V3/距離/RATE・弱体化範囲・ボーナス式・ボス詳細・特殊壁遮蔽は推測で確定しない。過去の原作固有再制作に関する拒否/権限停止を再発行・回避しない。権利を尊重し、既存独自ゲームの汎用的ゲーム性・視認性・設計品質改善を行う。既存データは別版として保存し、既存ファイルの無断削除、履歴書換え禁止。環境変更・権限緩和・追加AI再委任・外部アップロード・外部サービス有料利用禁止。既存の適法な素材と利用可能なローカル手段のみ。外部サービスが許可しない操作は停止、別手段で制限を回避しない。
+## 5. 納品・自動同期
+許可書込み先は今回のfeature feature/step-07r4-gpt63-overhaul-v1.2.42 のみ（開始時create-only、以降通常fast-forward・非force、他者更新があれば停止）。handoff・main・旧参照は変更禁止。製品候補・承認範囲の設計/素材/テスト/証拠を新規候補に固定する。各工程checkpointをGitに登録し読み戻す。製品の最終候補HEADと報告/証拠commitを分離して記録、循環hashを作らない。正式RESULT：docs/results/CODEX-GW-07R4-OVERHAUL_RESULT.txt。新規計画/監査/変更台帳：docs/STEP07R4_*（既存3正本を上書きしない）。証拠：tests/evidence/step07r4-gpt63-overhaul/（00〜05別、全新規入力、失敗も含む）。必須機械可読成果：
+- audit-matrix.json またはCSV：全117仕様・操作・横断・決定・8領域の判定と根拠、証拠ID、既存再利用/影響/未達
+- improvement-register.json：問題ID、優先度、根拠、前後値/比較条件、採否、影響、差分、試験、PDCA履歴
+- baseline-and-candidate.json：開始/終了HEAD・製品版・環境・モデル/費用状態・比較条件・性能・ゲーム性計測
+- verification.json：G01〜G11、R4-00〜05、全試験ID、既存再利用理由、旧保全、新規回帰、正常速度実UI、未確認
+- checkpoint.json：直近完了工程、未達、固定候補、再開条件、実行回数、次担当
+- manifest.json：新規証拠/変更ファイルの相対path、bytes、SHA-256、必要に応じblob、取得元固定ref。manifest自身の自己hashは別受領票。
+- 同一条件のBefore/After PNG・必要な音源計測・新規入力と再生集計・実配布候補preflight証拠・全新規失敗証拠。
+全状態SUCCESS/PARTIAL/BLOCKED/FAILEDで結果を生成し、同期可能なら許可されたPrivate featureへ直接登録、コミット固定で読み戻し、manifestとRESULTの原バイト・SHA/bytes・差分・main/旧refs・Private・対象push CI0を確認。最終受領票 docs/results/CODEX-GW-07R4-OVERHAUL_SYNC_RECEIPT.txt は直前のRESULT/証拠commit固定し、受領票のコミットを別途報告。ネットワーク/権限/利用枠の停止で同期できない場合はローカル保全・未同期明記、成功と称さない。Windows実Downloads Known FolderにUTF-8結果控え（実JST日時＋ID＋版、重複上書きなし）。ユーザーに添付・転記・検索・手入力を要求しない。終了画面はユーザー操作まで維持、結果確認先 [ゲーム制作]STG3。既存認証だけ使い秘密・個人情報・個人プレイ記録・生認証ログ・機器固有IDは共有しない。
+## 6. 禁止事項・終端
+main統合/変更、旧ref変更、force push/履歴改変、既存証拠改変/削除、Step08以降、完成版外部配布/公開/Pages/Release/tag、ホストCI、追加課金/有料API/追加インストール、権限緩和、他AI再委任、Grok Bot経由、グローバルOS/Git/ネットワーク/認証設定変更、手動添付要求、重複実行を禁止。利用枠不足時はcheckpointで停止し自動再起動しない。完了条件を満たしたら不要な改善を続けず終了。人間検収、物理端末、聴感、主観、原作完全再現の未確定事項を未確認として維持。R4-06独立監査とR4-07はChat/ユーザーの次工程。Step07全体のSUCCESSやmain統合を自己判断しない。
+## ChatGPT Chatへのフィードバック
+SUCCESS/PARTIAL/BLOCKED/FAILEDすべてで案件ID・依頼ID・同期版・送信元/先・R4各工程・A01〜08・G01〜11・実モデル/利用枠・開始/終了HEAD・候補版・変更/差分・新規試験/旧証拠再利用・性能/自律実走・PDCA・合否・残課題・登録先/固定commit/manifest/SHA256/readback・未確認・次担当を報告する。実行側の成果とChat独立判定を分離。冒頭末尾の進行同期を完全一致させる。ユーザーの操作は必要時だけ最小限に集約する。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R4-OVERHAUL
+同期版：v1.2.42（新Step07R4全面改修。旧起動復旧PREFLIGHT-R4 v1.2.41とは別案件内工程）
+送信元→先：ChatGPT Chat→Codex／GPT-6.3 Astra
+対象Step：Step07R4-00〜05連続実行。06はChat独立監査、07はユーザー検収
+Chat：全面改修方針・A01〜A08・R4-00〜07承認受領、固定main/主要仕様/決定/資産ツリー確認、正式依頼準備
+Codex：新R4未着手（実機で重複とモデル・契約枠を開始前確認）
+Antigravity CLI：旧v1.2.41限定復旧・実QA完了、独立監査SUCCESSをユーザー正式受理。再実行しない
+状態：旧限定QA SUCCESS／Step07全体PARTIAL／新R4未着手
+成果版：基準step07-fidelity-r3f-combat-2、step07-visual-1、step07-ui-1、SPEC v1.2。新候補は独立版
+検証：main 671a34d972d14ea8893252c8caaf5fcb6a4fba56、旧実QA cd3d5222577164ed69edc5ff2197ea7e6eaa5243、独立監査 286299aec647d21942f43d14285a005693797d16、復旧報告 698477e5f509239bbd66622c1a9f9a45f87bf1d4、起動診断 1cb80e5db8fc7780475226250de7e5265f26d244。既存195 Windows/26ブラウザ（実行側報告）、72入力、13,424tick新規独立再生、限定C01〜C08合格を再利用。新候補の実測は未実施
+最先行AI：ChatGPT Chat（現行承認・新R4計画）
+次担当・作業：Codex／GPT-6.3 Astra、R4-00開始条件確認後R4-01〜05。Chatへ固定RESULT同期
+同期判定：基準main/旧成果固定。新規専用handoff/featureのみ。main統合・外部公開・Step08以降禁止
