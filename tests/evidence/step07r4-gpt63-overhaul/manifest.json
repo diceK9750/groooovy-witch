@@ -1,0 +1,1123 @@
+{
+ "project": "GROOOOVY-WITCH-20261204",
+ "request": "CODEX-GW-07R4-OVERHAUL",
+ "revision": "v1.2.42",
+ "baseline": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+ "fromCommit": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
+ "sourceCommit": "6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3",
+ "product": "afff7073721aff60d5369ab11628935d6aeb7703",
+ "scope": "All changes from handoff to sourceCommit, including product and all evidence. This manifest and RESULT are sealed separately in SYNC_RECEIPT. The receipt commit is returned in chat.",
+ "count": 185,
+ "files": [
+  {
+   "path": "data/assets.js",
+   "bytes": 976,
+   "sha256": "852044725ea490d77e9d058c1b9d57659454440492b1f93ded7d7379d6d502d6",
+   "blob": "7db87e026e03f02b72e801dcf0096296a2b3748d"
+  },
+  {
+   "path": "data/ui.js",
+   "bytes": 2528,
+   "sha256": "7de5e904cdf86ce9d9ce33b24c5b6ab59b16f2c9d31c4348851a0abffa46af4e",
+   "blob": "d12f84bbbe63e20349a27a8453f8f37699d54358"
+  },
+  {
+   "path": "docs/STEP07R4_CANDIDATE_REVIEW.md",
+   "bytes": 6393,
+   "sha256": "306e767e8bd0bcfd5e8ad7b344c06e31ad9ccbdb76065ac53c2994e68e766479",
+   "blob": "e33cf3542afd836506886a90e93aef443015a0ae"
+  },
+  {
+   "path": "index.html",
+   "bytes": 8612,
+   "sha256": "ca3dfac87492f88ce24523b1a560175145117bdcf79ed88e44852003366532ec",
+   "blob": "c5b370fdeafc2582ef3f10ceff1a806b41a1607c"
+  },
+  {
+   "path": "scripts/check-quality.js",
+   "bytes": 2009,
+   "sha256": "940829bf0d20f0ef8e9781598074e023a2432ca84d0ca0a3ee1035cacb5d91ad",
+   "blob": "120d9c172cff8430741cd74407ad53a2ce218611"
+  },
+  {
+   "path": "src/main.js",
+   "bytes": 33876,
+   "sha256": "524f260c95de1f51ed2eaee07b48fefa0478488865aceb594ae38979cea1c349",
+   "blob": "14386f1272cdbd08a498a31de7d4e37f5e9f4195"
+  },
+  {
+   "path": "src/render/battle-art.js",
+   "bytes": 14053,
+   "sha256": "f0e5aa4ef28697961951cbcc59acf0c18660959d97791476531093f18c7bb755",
+   "blob": "f4e3fd174a0816c7cfd3d6f67102cac5f6353f27"
+  },
+  {
+   "path": "src/render/canvas.js",
+   "bytes": 10554,
+   "sha256": "9e703f33c228acdb12281c2a6c06fec6d49e6cc8edecc7540b1e199eb2fccbf6",
+   "blob": "200fad32bf2da7e30ea87b35748c3edd3a483267"
+  },
+  {
+   "path": "src/ui/hud.js",
+   "bytes": 2338,
+   "sha256": "da70b245d4096bc88c391f6cdbc469779a6de4d5ae84a779c302235f5cda1749",
+   "blob": "952d4bf71c19a3bde743e96e096c5959d4aeb36f"
+  },
+  {
+   "path": "styles/winter-ui.css",
+   "bytes": 6303,
+   "sha256": "769fa99051de78b41fc192c8e4e1aeb7d27399402a84f41c8cfec26c59b19eee",
+   "blob": "52276f26851d753196b9c737947138216f53cf35"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/00/refs.json",
+   "bytes": 4846,
+   "sha256": "1c0f0d697dbc1db3959fa47e60608491e85be7296837960be586fa9c52c976e3",
+   "blob": "3c90d76824f6a9aa517b402e72e6f0f610e3f652"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/00/start.json",
+   "bytes": 1939,
+   "sha256": "d9124c81c101423556dcb53596ff09b846f6bd6efd11677d2dbd50666a8629f4",
+   "blob": "64f567ffd50a36a05fbe7dfa97279f2ca3001005"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/01/inventory.json",
+   "bytes": 173489,
+   "sha256": "92ff589e13d6da82ca919d2ccf692257e826d58d49152396d2730d6b989581c4",
+   "blob": "f947d3a98cec6aa09916cd7df121db88fd4ae737"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/criteria.json",
+   "bytes": 3734,
+   "sha256": "30849128acf3646bf4208e78abeb3bcadabe19fb768a56eb411dee04196ee660",
+   "blob": "a4f78566d5deda9275f4922e80bd8081beb28b9b"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/idle.json.gz",
+   "bytes": 173,
+   "sha256": "562696a1abcd224c4bfd2d5d525bb936c63619b6bb73a9020d1607565dd109fb",
+   "blob": "a94ffb6aef7d7b4f234d4371b093ef5d3e383859"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/matched/idle.json.gz",
+   "bytes": 174,
+   "sha256": "0f3aee4136916d14c66d718d011226172d344b6236ba88fde2d2249b00ebfb0d",
+   "blob": "d5f048b8c52e46d425f845ddcf2e2f972cf58bdc"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/matched/profile.json",
+   "bytes": 13093,
+   "sha256": "323d6e07677c21e22ce5bfbc6d45610a5852ced7b412eced627c539c2c44d27f",
+   "blob": "7a27eb28f3f5853b135c0c2c23028d0c7de7aa38"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/matched/scene-844.png",
+   "bytes": 37209,
+   "sha256": "423cd0ad3b8f0d4d0e1e62d1379c21a7aafa5325e2769b6639b4dcbb857e58b4",
+   "blob": "e1faffe4bec235716bada5cd304571133f1fe386"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/matched/scene-960.png",
+   "bytes": 35796,
+   "sha256": "d87df60e988c1353588dfe511eb3b62139aa3c238d59e62c57f8f2db2b31cc00",
+   "blob": "62c5e13de649b2e29196d399250309d192dab7fa"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/profile.json",
+   "bytes": 13056,
+   "sha256": "dde153d3d26f9c01b8aed7c8d5cbc8c3343663ea8ee4792d65e159889ccf1280",
+   "blob": "9b8d645ebc3f4e9da4db94bc86654b1b89082d6d"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/routes.json",
+   "bytes": 9088,
+   "sha256": "471e47d843b75467a51f533b32288cc5e88e3b37bab5acb161348b20456c5536",
+   "blob": "6b906e488070a49acf4b4c57907f88b627858086"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/routes.json.gz",
+   "bytes": 9202,
+   "sha256": "7be688357be2efc0b4f07e703fffd327ca5f225d45f2a291ae925b7ed332517b",
+   "blob": "2b0c68732d68ffc56cf774677b5044b4933327fc"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/scene-844.png",
+   "bytes": 37209,
+   "sha256": "423cd0ad3b8f0d4d0e1e62d1379c21a7aafa5325e2769b6639b4dcbb857e58b4",
+   "blob": "e1faffe4bec235716bada5cd304571133f1fe386"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/02/scene-960.png",
+   "bytes": 13701,
+   "sha256": "bededb6d2f495efd774d70bd1ebe9a7baa7c464a21288e26b42eb10edca758f8",
+   "blob": "65c8257d60a98ae98fd3bd99269d20bcfcbe6e96"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/03/changes.json",
+   "bytes": 634,
+   "sha256": "194916e635c38eed6696d37f245db520d9b7173a9da7695d7597167e9f2c0d21",
+   "blob": "024763e0c6ff3e9d01513651c03f51b2042e5195"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/03/hud-first/fidelity-hud-after-1280.png",
+   "bytes": 52739,
+   "sha256": "6139b04e80310eea66a4c3e609595f2ef82a8e8bdbd84a716adc1c0cacc0e172",
+   "blob": "f49368d6ff393af26fbdb5226aeaf8f45d908131"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/03/hud-first/fidelity-hud-after-844.png",
+   "bytes": 24435,
+   "sha256": "af4f4969ef74f1da0838b7d560762e5c23cd7afef03ea42a980a2abf8be6ee33",
+   "blob": "6ad7df89e44709fdf03815fbc60e3e3ee3bebc02"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/03/hud-first/fidelity-hud-after-960.png",
+   "bytes": 36302,
+   "sha256": "cba4893ee9cc4d3fa666620d17d0cf213a201a8112a477991595ff7effc93566",
+   "blob": "364c6e01b888af177bb6042c7a1605ce0e29db97"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/03/hud-first/fidelity-hud-after.json",
+   "bytes": 14006,
+   "sha256": "04cd23abcb88b92cc5c7e21032b74a19989f161cc354b38faec213612802ecac",
+   "blob": "2c597e9f502a2e383a2221877ee346f28a9a29dc"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/03/hud-first/grade-hud-mobile.png",
+   "bytes": 24144,
+   "sha256": "ec3cc414bbf2840eff6690580b1d145571e1913df9b972d235b5fdb91adf99b7",
+   "blob": "5f3822bd5bd260d1474ce74164d26ba6e18527d0"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/comparison.json",
+   "bytes": 1224,
+   "sha256": "f1d041ca8f277f0f0ca5a468c582d86910def13212cfb004d4decf83516ccee1",
+   "blob": "d863d05f82c12e6bc7ed328e70ead27503375573"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/holdout.json.gz",
+   "bytes": 4265,
+   "sha256": "f1e207162771889aa06e1fe11a3cb36089f65a325081d8584198db820b707878",
+   "blob": "93e6a15c62427cd09d4318a68c23fddaf824a42e"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/idle.json.gz",
+   "bytes": 174,
+   "sha256": "4057ac85a636519da820e36903e1eadd5cf5401f8e4a8711c1a7fdbc94a91476",
+   "blob": "157e66bc23d940fd86b67b2b6ccdef7ef16c7653"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/keys-4-plan.json",
+   "bytes": 3747,
+   "sha256": "6223c6fd1ab30d419062befee55444c41f2db318f09116d8c45eb29057f0b655",
+   "blob": "2e544822ec5a3c02f76ed73851ca3286fd9109ac"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/keys-4-plan.json.gz",
+   "bytes": 8885,
+   "sha256": "3e6c8eaab889db3fa768472a1366b6611d29c4ae5f1fbd63f33b0a5c883a2711",
+   "blob": "9902b8c6ff8b4cdb036a1870867713d188ff0017"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/keys-6-plan.json",
+   "bytes": 3994,
+   "sha256": "64b295469eb547de4a2160235f2bf3f2c8f3ad378f9d42afa6d862ba7f000c86",
+   "blob": "2dcebe6359a37e52e8217b5b1ead7be7b2eee676"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/keys-6-plan.json.gz",
+   "bytes": 8624,
+   "sha256": "014bd5a8883fccb9f0f86d1e1491a3ddfb53f0b2651e4c415c29a3d8d3284bf0",
+   "blob": "36e15f316b910669f40880fcfd44755e6cd4cf68"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/keys-8-held.json",
+   "bytes": 3815,
+   "sha256": "dfe622fdc714a882fe0e9c63bb537076a555e3ef5dd364b1af284d814a38c11f",
+   "blob": "afca7e9b6ce3bbd48698dab61bbe2bb6080b3857"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/keys-8-held.json.gz",
+   "bytes": 6007,
+   "sha256": "804b1ddbc4179cf1f0a55c222cb0a028f6b4f78f06a236052763aea745bd2ead",
+   "blob": "32121a94ed19659ad16ec1595460fe74dce460cc"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/layout/bounds.json",
+   "bytes": 7557,
+   "sha256": "d8bdf160334693bef864853916b4385b3c1c025a131b87402528c16ad690bbb1",
+   "blob": "da167b9b489e27a34751993e899232808596a850"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/layout/lesson-568.png",
+   "bytes": 18917,
+   "sha256": "14200e486b0398b28b3d1d2e1805d5d97398ba1a50615fb1e2050083fc898a91",
+   "blob": "60f18872ab6e03fd6d5bc8e76615bfc5893877dc"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/layout/lesson-844.png",
+   "bytes": 26236,
+   "sha256": "0a9998c99aae2ba14e3b9056ce85b35fdc226ba0f6d4e04672c8f5f84a9159a9",
+   "blob": "bc346a8dc91df4a054c56eac870d48193cf1be25"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/profile.json",
+   "bytes": 13028,
+   "sha256": "d854f547e7d7f5d947478dd69bb270470f21616035f369b77e05bb3cdd6eb6da",
+   "blob": "7d0a59a5f6c34e8ebf1c09e1b8972a2a833bf1b7"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/routes.json",
+   "bytes": 10698,
+   "sha256": "9af80a506970cf52305b3c599a1fc6b9dd075fdcf641505169da00136b6c7b3d",
+   "blob": "7a5ce3a8b716190287b54206f435678b0e9e6fbd"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/scene-844.png",
+   "bytes": 52630,
+   "sha256": "bd2c413ddfac1215a044c2818fde562c3cee0d4d4ac16bf2d551aa05b348e360",
+   "blob": "c7e127dbe68e002bb828683d16c57b412846e5bf"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/scene-960.png",
+   "bytes": 59007,
+   "sha256": "e61b14598648b996fa15e3b4f069e4d801f70e6d40f22bda656626a26df3192e",
+   "blob": "9b32394fbce1e9f66732adf0a1970718064bcba8"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/trial-01-input.json.gz",
+   "bytes": 7892,
+   "sha256": "89f88c1f669ead63a42013e0bd2da684eda1dd7289e250d82317f23b701e7466",
+   "blob": "ff815d2d9d57736fd0c6e7f33fc2ed36ea334661"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/trial-01-lower-wall.png",
+   "bytes": 71580,
+   "sha256": "fdfee8836f885f541e9068c8fc18a398528a403735ef595211edfc4976918c02",
+   "blob": "62bebe8d1cead137d607c6be0520e869c2e9608e"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/trial-01-metrics.json",
+   "bytes": 9565,
+   "sha256": "035b4a61c9c9e101aff2c3f30fcc8d3ee443911c96ad8813f73ccb3c99e37aaf",
+   "blob": "2d6e3e34357f00a6920c6a9227d8fef913993a86"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/trial-01-stage1-boss.png",
+   "bytes": 77205,
+   "sha256": "d150cda4bfd265ed215b81a0cb1fac8115ce0139c799789371551ec1fe332777",
+   "blob": "14dd2026bfaf16351ed6ead6ad0c4d4e12d42a6b"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/trial-01-stage1-transition.png",
+   "bytes": 69159,
+   "sha256": "21080036c004bcae2f2e5146f9ac26fa269b9c916394884ab5c75149d84003e3",
+   "blob": "4cf534aa7e3df52e67716863d26fa188f5ea290c"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/trial-01-stage2-boss.png",
+   "bytes": 69236,
+   "sha256": "2daba85b9e626ec28e4d61d2aaab7880c6a58e9d176c1d534df03e00bc44dbbd",
+   "blob": "e3366864ee8e23549301b02e73052c2dee1fe79b"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/04/trial-01-terminal.png",
+   "bytes": 118204,
+   "sha256": "1322626bef3489b6f538ff5ebbf9be3937b10be33ea2696d6a08ae8975d2bba7",
+   "blob": "9d97e3dab9d5fd34fc83365a0a595bc107635e66"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/01-title.png",
+   "bytes": 49459,
+   "sha256": "8b91b16281f5e0cdcf30ad3a862042eb00e5ba23a509c3e7186f823604a8d280",
+   "blob": "1d323986565fe998effe6f48f41f6015c19d7432"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/02-pc-running.png",
+   "bytes": 24209,
+   "sha256": "19118a1f9ccf21f2e347e65877aa342bfbdba52c53b839cb02ead27d68b34399",
+   "blob": "8342d8e1b12bc1c88952b1cbe7ca1397d4dd63bb"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/03-safety-pause.png",
+   "bytes": 70022,
+   "sha256": "bf16b8b4258941263c93e9fbfbe5988f043de658120737f44034b5e134d84661",
+   "blob": "eb190c9a12262f9ed4963fa276220d408a29c234"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/04-touch-running.png",
+   "bytes": 72342,
+   "sha256": "c980ca756d48172dab237c5dcab29896caf56253f9ffa0632d527fb68e5cff5c",
+   "blob": "20dee2aaded1dea4f6c5cc3e836a33c6b72e50ab"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/05-portrait.png",
+   "bytes": 123232,
+   "sha256": "3b4096d3dfe66c7dbb4cb44a6f697cd6f272bab015a8090b35d74b079f665e15",
+   "blob": "ac53ec5becab67b28262a0b191cc4c995fcff2e3"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/06-touch-gutters.png",
+   "bytes": 29131,
+   "sha256": "a94b41d8a162d3eecaf1b7cc5aae4aab42b080dfc6e1d6ab4679cce44d8aa273",
+   "blob": "118030537c977760c33736cf8cd7c6acdb864161"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/07-pad-recovery.png",
+   "bytes": 81743,
+   "sha256": "51088539253442837a2e52792d3ec9e90665c9a9f87561728716a63cc1f80c7b",
+   "blob": "2745f50a6e758390ef7f68999e2415acdb14a361"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/08-combat-trial.png",
+   "bytes": 34535,
+   "sha256": "8c35b76394e84b4d8e65edabfdfefb971c78c481506a9a68b7162030896a2c81",
+   "blob": "1bec82341613f628e6fb3bfcb7acdc92b539f967"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/09-combat-freeze.png",
+   "bytes": 85038,
+   "sha256": "8aeea6019d4f91cc4fbf43aace47088a91f165a3834849848686d15944076bc1",
+   "blob": "6df4af71532e8c48f1e2351896a2e57c9523ea95"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/10-combat-result.png",
+   "bytes": 76756,
+   "sha256": "9860169a023c0986dc321a86a5a8b49fee36b8e2602448dddebf7da9a4d62525",
+   "blob": "07f140e027e9ab8449da28c71a92dd7c09339d21"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/11-combat-touch.png",
+   "bytes": 94721,
+   "sha256": "9582c76e54a1d88500f83c828804c1313245ffa99eb8f8ade863a107db8ff672",
+   "blob": "77f18651e6ee7b62690d56d7b46655a54f05fc33"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/11-stages-title.png",
+   "bytes": 473811,
+   "sha256": "9dc2d381aee7238a68ad4351b3192cf6eab073b67560d488ab5733243992975d",
+   "blob": "bffc2032ac2d691a3f21131e460b18a46a09985a"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/12-stages-warning.png",
+   "bytes": 69272,
+   "sha256": "ca06324b529f7694cd3f88f0ca5773679224d2baf3fcfcf0174d762a8ce27c09",
+   "blob": "a5fd4ad5cbf91d7e2df4b558b987454b8b4836a0"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/13-stages-touch.png",
+   "bytes": 89534,
+   "sha256": "9d1a1c643631467e1204342230d51af251ecbaa679a513cb0fb02f15a8897c96",
+   "blob": "39fd46dafbe33e15adb36213e44f6f384a241ae0"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/execution.json",
+   "bytes": 1625,
+   "sha256": "e71a5e04200c7dd453ed3c74845ed6feba89448ff2ce7be5c1f939915a32e6e6",
+   "blob": "30aba8781afb15217ec0ef4d5ba64d969cf3e1d1"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BASE/run.log",
+   "bytes": 1758,
+   "sha256": "e58886f6e4750e51159b004959fe05a44be1570617c78a76766fbdef792b1a72",
+   "blob": "f4d50b55eae51298d0387edf3aeeaef3c48d5ac1"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BOOT/execution.json",
+   "bytes": 245,
+   "sha256": "9d4e58cbca5b6b4181c18071966a22edaba61ae25013b28439a680cd39a6c6eb",
+   "blob": "c5fe0888e9a06b79c74c61fb4360799c5f66ec9d"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/BOOT/run.log",
+   "bytes": 13112,
+   "sha256": "4d7b972ea0579bbb3d7f8a3d1e8050597fc35c58edb8f5f2fe68381423c69d30",
+   "blob": "3352927d8dc705333baf0c51412c6a116328e998"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/COMPAT/execution.json",
+   "bytes": 414,
+   "sha256": "e0fe6f06b8a1c3200138881616125d443b56d2fd864a8139aabe7ddb4e80e327",
+   "blob": "c6bdef26b8f99f046923bf77ab7516a7b9786863"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/COMPAT/limited-context.json",
+   "bytes": 906,
+   "sha256": "0ffa2c5e58ab88c4c58664aed2d9d44a91f0e24b5ff03238732d0f631a832ae0",
+   "blob": "a64bd916753f777b9c142ae4b2af25f3110d2579"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/COMPAT/limited-context.png",
+   "bytes": 70020,
+   "sha256": "cdde6f51d8737e990f89fb29e9ff881bf0c82525017686f09fa311b1542918cf",
+   "blob": "d94768147cda0abf9d561144f0a8d0f77734dc75"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/COMPAT/run.log",
+   "bytes": 434,
+   "sha256": "68406721752cbb79ba55fbc7ac3825b03060d9def80ce2a652591aefac228806",
+   "blob": "5dd9744313bfc339a128cb152571d6e44fa94ded"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/clear-reduced.png",
+   "bytes": 74274,
+   "sha256": "30e89db2cf6e50e12f5d094400211e7ca813d0a040aea570269be565047f2c0d",
+   "blob": "1f645b510d8bbf1424be3af23a19c6d7876a6c13"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/clear.png",
+   "bytes": 80311,
+   "sha256": "77df34972b4b4bb2dd7c9b877a6ccd969530363204b6630f306e6975f652ff49",
+   "blob": "293e28da15cdc79a132886bc1a82eb17daee4f8e"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/execution.json",
+   "bytes": 529,
+   "sha256": "44134fca721e3bd9c37a957f69fac0b731691a2f9eabe025e8dda4f2ccbe60ee",
+   "blob": "bab9c11a8780257d312476699cbe99e6499a3ab3"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/gate.png",
+   "bytes": 52060,
+   "sha256": "c4c9230bb262f88e18d74f51378989d83bcfea91765ccc656ff50781b5aba849",
+   "blob": "9b44d88b3f45c2797a0766348ec665881b07ee9c"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/no-gate.png",
+   "bytes": 84962,
+   "sha256": "547727fbd904103a93fd636ac10f34a47eaff9bd55e004f689a37c64c7b0b748",
+   "blob": "b932d660a83eb1904def4dedb2f88ea061e8cbe6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/pad-title.png",
+   "bytes": 57973,
+   "sha256": "c93d828aab84e0507f5bef8854bd8d793147efb3eb6068104941cdb055750710",
+   "blob": "c8b3a84893aba8095d14daaa8f706dd82ad3b8e3"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/r1-browser.json",
+   "bytes": 34053,
+   "sha256": "5764dd499e647bf923f5735f0b1fea162b4f054d734a650d2f5e3bc38106ad0d",
+   "blob": "dfa28402d300b61b2da66154e0db95124cdac86c"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/DEFEAT/run.log",
+   "bytes": 554,
+   "sha256": "2826828e0838dcafb393f103b9e3f2353681f02cde788ebab6eda6a484984e4b",
+   "blob": "e6bd612feb91cdbe8bcb5e327ea7fca9b8547bb6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD-EDGE/execution.json",
+   "bytes": 392,
+   "sha256": "0e9f0cd5e7d93bfe01a0c688d542fc1bd2d8c8a0a5c5b6ce54a4a1bd573d5608",
+   "blob": "08d4d2c09c104b5145eb268bc12bf2fc774864b9"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD-EDGE/fidelity-hud-after-1280.png",
+   "bytes": 52770,
+   "sha256": "8b58d290c7f79dfbc44b590d67115bad1de235dff7a5ae51c30a029263965990",
+   "blob": "588440e69b712e458a80606b5962d8ce7ad2d5c8"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD-EDGE/fidelity-hud-after-844.png",
+   "bytes": 24698,
+   "sha256": "491b252d39868894da002a6c22b66f6fbd0ed6e472bc99965fc840575a3824bd",
+   "blob": "8c211b504e875beda33daa05ace89689416f6aa4"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD-EDGE/fidelity-hud-after-960.png",
+   "bytes": 36335,
+   "sha256": "0e95b7dfd3628be14a0992cf0d63a35cd673fc23bcfb05b006cae1b8d591cf57",
+   "blob": "dd0b26328a66c3e6dee6a039536dd22f09499d49"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD-EDGE/fidelity-hud-after.json",
+   "bytes": 14051,
+   "sha256": "0a73b43c5b6f06c9865c92849146ade01b9294b61a6df73e309bb1f9808017ff",
+   "blob": "0cca95f98474292b87265ae9d2a1f259ced87288"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD-EDGE/grade-hud-mobile.png",
+   "bytes": 24102,
+   "sha256": "3688e646acfb9f26c20fd8e15893ed4338957f0b5f9f195cb927028f9b05797f",
+   "blob": "f19f9b62b629e063a9246a5111015d6684025ef6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD-EDGE/run.log",
+   "bytes": 414,
+   "sha256": "46913263df1d1fbfc632d0410cea263f1ececd9098eb702ab417be313a5545aa",
+   "blob": "698ff05043a9d9f51f59758e3f4043a0f88d7ec4"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD/execution.json",
+   "bytes": 383,
+   "sha256": "2089a0612fac7374a0755c15e3f5eead6e3a3a32f3d4529c9d733f99d6e36b67",
+   "blob": "398a071632b3a3a85d408af05fdc7833b8962029"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD/fidelity-hud-after-1280.png",
+   "bytes": 52770,
+   "sha256": "8b58d290c7f79dfbc44b590d67115bad1de235dff7a5ae51c30a029263965990",
+   "blob": "588440e69b712e458a80606b5962d8ce7ad2d5c8"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD/fidelity-hud-after-844.png",
+   "bytes": 24698,
+   "sha256": "491b252d39868894da002a6c22b66f6fbd0ed6e472bc99965fc840575a3824bd",
+   "blob": "8c211b504e875beda33daa05ace89689416f6aa4"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD/fidelity-hud-after-960.png",
+   "bytes": 36335,
+   "sha256": "0e95b7dfd3628be14a0992cf0d63a35cd673fc23bcfb05b006cae1b8d591cf57",
+   "blob": "dd0b26328a66c3e6dee6a039536dd22f09499d49"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD/fidelity-hud-after.json",
+   "bytes": 14035,
+   "sha256": "67b662d1d5778924792b08f3408cb1d070ae126cd0e473e20fb7cfa4a7289b82",
+   "blob": "7596bcb5b1bce632e7c26985e24470f9cf5befea"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD/grade-hud-mobile.png",
+   "bytes": 24102,
+   "sha256": "3688e646acfb9f26c20fd8e15893ed4338957f0b5f9f195cb927028f9b05797f",
+   "blob": "f19f9b62b629e063a9246a5111015d6684025ef6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/HUD/run.log",
+   "bytes": 403,
+   "sha256": "2c4b8ee6581e43c8e1e7c7b6e9b54f9e5da33459f8c7bc39c3707afcfc4c4455",
+   "blob": "33a1a432b0b276d3b0ea00e15944bfdb558411f5"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT-EDGE/execution.json",
+   "bytes": 451,
+   "sha256": "2f343c669a02582341ca2f135d31d6aa9bdbf21e0f107c4765e7991701d0f1bb",
+   "blob": "f4a2c44c472c644f633ff391c7510e9296273e70"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT-EDGE/fidelity-bomb-keyboard.png",
+   "bytes": 70514,
+   "sha256": "3b3aef23054912554bf847e66d57932497178b16b03187ab2efa8c05d3196fba",
+   "blob": "0c90bf5d30af7575610778c41fa5418defcddcc2"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT-EDGE/fidelity-bomb-pad.png",
+   "bytes": 83368,
+   "sha256": "cc485a274161848ec99f1ff9a3c75866e3840448fd9380690f8d873ed8a3620d",
+   "blob": "d1de354cdd385a8b7f8c2f15d7efa8c89d0d94b7"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT-EDGE/fidelity-bomb-touch.png",
+   "bytes": 53162,
+   "sha256": "0109c26af5e03bdb2c99f2b73ee5686db8a2779a1e98c955c7fe79acd443d27c",
+   "blob": "1713d381af7894c294cd72f5a0ed30ff4dcfc2d4"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT-EDGE/fidelity-input.json",
+   "bytes": 3325,
+   "sha256": "364bb7d84fa0eae32973660f974aa3f2543773eb17b36fff002e5fee45f268e6",
+   "blob": "d278ebb22239be8c51e2a77836f1315719913e05"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT-EDGE/run.log",
+   "bytes": 473,
+   "sha256": "f9251cf4bebb9e21cf52b85d92eb88865665c1bb925439d0ced80b9dbcb80c88",
+   "blob": "eec873e634ac6834e576b910ab5db0661a4479d3"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT/execution.json",
+   "bytes": 442,
+   "sha256": "d5ffed7b45ba731466761bcba2a99e3db06dda9bbe2936c93dae7a4e7d28990d",
+   "blob": "7e563d59d6b11520665462733cea875d6dce7ff6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT/fidelity-bomb-keyboard.png",
+   "bytes": 70622,
+   "sha256": "657005b30e3c4c3424a99462b8f768accd159cdb30ea0df5551a5b0ee1ee8ec0",
+   "blob": "18e501d62dca501d11f3bba5e21ccbd5d0182ea3"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT/fidelity-bomb-pad.png",
+   "bytes": 83425,
+   "sha256": "cdef532101e7ba2193c4d8c3d4be8a5e6dabcf24ab42cd8ebada3f07e4a69ac4",
+   "blob": "4812db2a77a32e57bf6b549b9681337439616c59"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT/fidelity-bomb-touch.png",
+   "bytes": 53162,
+   "sha256": "0109c26af5e03bdb2c99f2b73ee5686db8a2779a1e98c955c7fe79acd443d27c",
+   "blob": "1713d381af7894c294cd72f5a0ed30ff4dcfc2d4"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT/fidelity-input.json",
+   "bytes": 3318,
+   "sha256": "fe2f5d2259e5a42e9f46d88ecab3ff905863e21c2de57d948d9693e6c2c614ea",
+   "blob": "272abcc26dfa1425c9d957fcef5faa85e0145220"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/INPUT/run.log",
+   "bytes": 462,
+   "sha256": "b9a1bde53febf114f5ed7601cec84f2e7f8728f196e587cedbb185f332671ba1",
+   "blob": "8ca7f68af4b39acb7c4c8f5152bc71dbe3d6a104"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-bomb-full.png",
+   "bytes": 32919,
+   "sha256": "ee60fb7bd798d7dcf28f49016e42b21ad9675c3f8aff7af6080c6e118d67cd94",
+   "blob": "73db320f42c0d38bdba30c56abe146bc12828a85"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-boss1-full.png",
+   "bytes": 49276,
+   "sha256": "6449a9ac60ee7437d8b4f1a461cc76418b697782f2c4b070b30a4a7052161e00",
+   "blob": "d6e0bee129ffe20f1f66a5f7928b0d3af0c3284f"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-boss2-full.png",
+   "bytes": 42406,
+   "sha256": "44b2ddb0cc2578764f1b6512d5e89a59c04732620238abec7ac4884e41bf7af1",
+   "blob": "c8e4e357a6ec17116de9d227c99c25c016cf44ab"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-boss2-reduced.png",
+   "bytes": 41068,
+   "sha256": "cb73b385a02d6ecb1fabd2a55ca4db891065cbb8c9f032309eb88f9065afbbd1",
+   "blob": "6422fda2072e2180cc6e944829bb80614276f6be"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-road1-full.png",
+   "bytes": 78008,
+   "sha256": "1ac12b18d5ba13993e859fb9aa44fd7014837168f21c2cffbff76a2a206fafd8",
+   "blob": "e3989d3d4c067226f01570dbdcc4c061d8f19672"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-road2-full.png",
+   "bytes": 32507,
+   "sha256": "d5e5a89876475698eba73e715f09880b4b2e2cd1666f661ae82689e91d07aa62",
+   "blob": "b0fb1f51afd8b691b28963dc9c000086aca10daa"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-small-reduced.png",
+   "bytes": 91728,
+   "sha256": "859ff1d521d74aa7fcb7ab754c89ef3ac8a00674b99c1d5bb74ae5b8b1082b1c",
+   "blob": "406d02de887333630d7f86b69b72661d312bc96d"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/asset-title.png",
+   "bytes": 473811,
+   "sha256": "9dc2d381aee7238a68ad4351b3192cf6eab073b67560d488ab5733243992975d",
+   "blob": "bffc2032ac2d691a3f21131e460b18a46a09985a"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/execution.json",
+   "bytes": 651,
+   "sha256": "61dcc8317d4cdb3bd3e24f258a4e1c133e651819c074f52b36599bb00362aa71",
+   "blob": "ad9ba913046a7cf9907548b4fbb0ee6498f16527"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/MEDIA/run.log",
+   "bytes": 3519,
+   "sha256": "d8aa5714818b8828df0e6b4c324321b1fb0142df772a0c0dc21c1167157b2ada",
+   "blob": "5b9b3c3d33dd927862870683f53f1f1db686d470"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/QUALITY/execution.json",
+   "bytes": 213,
+   "sha256": "08d1345ceaa568330cab5ea9ca78ce3a75863110e1efd04fde6c9652d93b3d01",
+   "blob": "4a0e0585f90c20592aadb8dc837a6efe5b69f12f"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/QUALITY/run.log",
+   "bytes": 50,
+   "sha256": "e7ce81e2709317196700be90830b71a9e09b98432119b5fd189c7bb4c1c4ab5f",
+   "blob": "6d70c0d077bf8c4b7c5f6bffd9cc404b7acc16b5"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/RULE/execution.json",
+   "bytes": 222,
+   "sha256": "c59160538fac568ba25a80ec32a460fae59166e11198294c1dbbda0f685f05d7",
+   "blob": "fb68bec167b43ef516a6f52ebbe72d8f94e3c357"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/RULE/run.log",
+   "bytes": 19262,
+   "sha256": "c48f10f056a7805ae08904d8f6cb0712b26c17cc1290b9cfbff389471e29eef1",
+   "blob": "b117bfe0671adf1f6c9074fe9883baeff7709961"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/SAVE/execution.json",
+   "bytes": 652,
+   "sha256": "ccb1856151f68e8f7cdcb5ed6068eba3dbceaacaa2f89bcc34cbe0e305262990",
+   "blob": "52698bba77211d99c27f37741077867fa98e199e"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/SAVE/fixed-origin.json",
+   "bytes": 11933,
+   "sha256": "a75b93c1477be2ef569defb7d20a0c127befbad8273affcba75c93f0726d4888",
+   "blob": "daf8a48e52470ece22d59af0f8976739ed8e7672"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/SAVE/fixed-restored.png",
+   "bytes": 41385,
+   "sha256": "8258f96b4944bca055ec50b7e352ba55fc95ee80840968611f23a4307cf1e472",
+   "blob": "0a13aed998702dcca2a8d3aae1fed6dd6de01fd4"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/SAVE/recovery-paused.png",
+   "bytes": 204232,
+   "sha256": "4af41100a5433ebd7446ed904c3cdf2fcbf397b7308023d20a8b2f7a0492b86a",
+   "blob": "464feab0b207576d72d3b40c4e1e5e885ceeb0a9"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/SAVE/recovery-restored.png",
+   "bytes": 61617,
+   "sha256": "a5fb0702ffa2c86b9510ef3c709b0ae721447892958d5b33bdfe4465bb68d17b",
+   "blob": "4dc8e2bdc21558928a97f8a6fe3df7c6b4f3e483"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/SAVE/run.log",
+   "bytes": 675,
+   "sha256": "162cd7c9b036567c33d5d04b7998a8b0a3882f2838a34d0d8f2cc0643cfeda89",
+   "blob": "b9f6e2570d17cebd179edfbccc017be07563d2aa"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/SAVE/storage-warning.png",
+   "bytes": 212054,
+   "sha256": "4cfa5fe2527b3d2adf159e68f92fb49eaa1aaff6c539808c13c15a131bb84e18",
+   "blob": "0b2f0f2c65b022437e6d9bb1f08fe47a0834014c"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/execution.json",
+   "bytes": 880,
+   "sha256": "ead513c90d7cef1d2ed3e26b34a814ffcb990746b8681beb6359af5bd47ae099",
+   "blob": "b495d5b34a0940d8fc5af11ed4f73c775705e44c"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/export-result.png",
+   "bytes": 152906,
+   "sha256": "6b54654ffbadc553eddbf50de1a3f27ec18c72b2aa0e8173bf3afcb4250219b2",
+   "blob": "0e72eada90b507bf42527edbdc9271f3d817e23a"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/pause.png",
+   "bytes": 66347,
+   "sha256": "0681fb5f0b877a37e153e5e2eccd1e3458fa0b5263dcadbb449869db5528af77",
+   "blob": "1fae72feba236749be3ff41e059ae174d990ccb2"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/practice-locked.png",
+   "bytes": 59627,
+   "sha256": "f59062b3414a10a03ad88f8dad5992c728679137a666d01297146ac8f2b64630",
+   "blob": "4674c42f08e3359faf2c143e24fa035c61de6270"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/record-failure.png",
+   "bytes": 122413,
+   "sha256": "ccb306dae4b663e9e46a5618567621754a811bae2ed34a02e8ca4490feee95f3",
+   "blob": "6f599fae030b218e7190ed63874ea4c057399504"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/records.png",
+   "bytes": 99691,
+   "sha256": "6f16b626f281fe747e1e7cfddcd36fb41343fad1940a52f252aa57648c1fd19c",
+   "blob": "cb49a0426a6e44588c26101df80d0f6f32ca4f0e"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/result-card.png",
+   "bytes": 85607,
+   "sha256": "f8a881a2ef266955c56eed167513591fa917b3348f90dd723fcbf39b737118a2",
+   "blob": "2f32aedb70bcc9557baaf3c1aa1b14e551348af6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/run.log",
+   "bytes": 913,
+   "sha256": "49860d740205c8fcfdf7d030569675e5b643f9095cd6efd42d91e79df64921c8",
+   "blob": "450922de2baf5ba44b8a3514e03e7e82b8a2c0f2"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/small-settings.png",
+   "bytes": 58901,
+   "sha256": "f4d8ae1e7b3b7b573b1b2e0ead1e2ded77e677f2a554ccfca37d8669005bd3c7",
+   "blob": "09034fe50ad98a48d4cf1a3dbf20b21850536c2d"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/step06-ui.json",
+   "bytes": 10769,
+   "sha256": "e1bb63b58c9a69acf0e324117321412a26fa8b13ce8bf40eb4b344a8cb6690ba",
+   "blob": "16da6c83de7094c23d475948e34348ae178fcc5d"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/title-pad-recovery.png",
+   "bytes": 487510,
+   "sha256": "c8eeab396b3d6fa3a47f99b9edeb00114bed708036bc85dcc0801ba319943ca8",
+   "blob": "d6314f6a06f38a93a48ffb9d4064545ebb5288e3"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/title.png",
+   "bytes": 473275,
+   "sha256": "572994810e44fceb91844740cf6890dd287807b7a01df9051605f9661ba5335d",
+   "blob": "840d9a186155e202667ce6d81ff0e9ad7b76768d"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/tutorial-mode-change.png",
+   "bytes": 93439,
+   "sha256": "cb0fe101ccbccd6b6b655f2b5c7c2a4961e07bf484ed4ad4a29b0ef9aa131ace",
+   "blob": "265f8481bb6461951d7f40b82f4e15fd53f29a2b"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI-EDGE/tutorial.png",
+   "bytes": 68660,
+   "sha256": "6b7a25b33abac2c62c0551cd451551c8a35bbd627fb0dd6b0bd17d8c07fa5cd2",
+   "blob": "e7fe7d408119a9971ddf5a735ec1ada9e298ee43"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/execution.json",
+   "bytes": 871,
+   "sha256": "3e30f080bff0af184aed9353a232359dde4b54a15a1e5205797738b679d3c6ec",
+   "blob": "4b1a3b562e6144cfcced5bcd24c3ea4609bc38da"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/export-result.png",
+   "bytes": 152732,
+   "sha256": "9ecee77a7a3a71acb788b0df8ac421cbf03eb69ae3164125a181c53649077578",
+   "blob": "acbb044b6ae7f26d833c3a54be4392d948947181"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/groooovy-witch-result.png",
+   "bytes": 85607,
+   "sha256": "f8a881a2ef266955c56eed167513591fa917b3348f90dd723fcbf39b737118a2",
+   "blob": "2f32aedb70bcc9557baaf3c1aa1b14e551348af6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/pause.png",
+   "bytes": 66347,
+   "sha256": "0681fb5f0b877a37e153e5e2eccd1e3458fa0b5263dcadbb449869db5528af77",
+   "blob": "1fae72feba236749be3ff41e059ae174d990ccb2"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/practice-locked.png",
+   "bytes": 59627,
+   "sha256": "f59062b3414a10a03ad88f8dad5992c728679137a666d01297146ac8f2b64630",
+   "blob": "4674c42f08e3359faf2c143e24fa035c61de6270"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/record-failure.png",
+   "bytes": 122413,
+   "sha256": "ccb306dae4b663e9e46a5618567621754a811bae2ed34a02e8ca4490feee95f3",
+   "blob": "6f599fae030b218e7190ed63874ea4c057399504"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/records.png",
+   "bytes": 99765,
+   "sha256": "53f4211428457cb0e6d943b527cb067b31fa51aec4b3ea8094751270389d470e",
+   "blob": "b7bd51522fb17fc68eae8b5a60088104c30d5844"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/result-card.png",
+   "bytes": 85607,
+   "sha256": "f8a881a2ef266955c56eed167513591fa917b3348f90dd723fcbf39b737118a2",
+   "blob": "2f32aedb70bcc9557baaf3c1aa1b14e551348af6"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/run.log",
+   "bytes": 902,
+   "sha256": "e0d5a8b74c44754f7e2b8ee6f7fcd502dd008f0fbcd3e5c6594f09fd69174f3a",
+   "blob": "7a2aaa821e4a1e78998b0bbbe229e0587538ee7f"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/small-settings.png",
+   "bytes": 58901,
+   "sha256": "f4d8ae1e7b3b7b573b1b2e0ead1e2ded77e677f2a554ccfca37d8669005bd3c7",
+   "blob": "09034fe50ad98a48d4cf1a3dbf20b21850536c2d"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/step06-ui.json",
+   "bytes": 10772,
+   "sha256": "c892351a1e0998698750ff7c46f5ba73e6a057f8f5008d09cd3d56ad1b511586",
+   "blob": "4743e65d0cb85b92ea53e1c98962151889f503ff"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/title-pad-recovery.png",
+   "bytes": 487558,
+   "sha256": "d61821eb9427d84a08c3164e231d0e14da5b49a5f309b3206bd9eef8e5507ae8",
+   "blob": "5d63aa8a1cb14fdcaec93e51282a5230d9883ed9"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/title.png",
+   "bytes": 473329,
+   "sha256": "b6dbf11397ea701a1134b922e5fd74137a47e8748bfac33ae26638b1bce938ec",
+   "blob": "4731742f566ced35775f74d0203ea6bf95326fb0"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/tutorial-mode-change.png",
+   "bytes": 94400,
+   "sha256": "d33d47347c45e584113df89fd973c808e4653f7acb31c1c7e9081db35c9ea8a9",
+   "blob": "9f5ca1dfd6558a2de83b3e7455a831312118dcc5"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/UI/tutorial.png",
+   "bytes": 68358,
+   "sha256": "1e2abd16b3f8ba10db686e90b958a41df2adc9b1ac9df3448b9a39d813e6f985",
+   "blob": "b8dcad0570fdb74c510f1302d4f44ff994a69ffa"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/audio.json",
+   "bytes": 2036,
+   "sha256": "809f248cae143e15cc25273ca2a7356c27d4b665e6acb3626f3af0c92ecea9c5",
+   "blob": "56d971b6e5e6b616c94b1fa23165d47b818e9348"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/checkpoints.json",
+   "bytes": 1176,
+   "sha256": "ab7c07ca572d6e84cafabfb1f39d596e6ab80135e00b5b5c691466ed5dbfac8a",
+   "blob": "56a81a74b0d2b8878b8494f1bf874a52fa466c25"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/css1/bounds.json",
+   "bytes": 710,
+   "sha256": "059e470fa121f3b5d22d7902d84a333f17984bb9d87b33510f2a1463b247b07a",
+   "blob": "9d8e1acf56f868ac8fb12aae024513c00cfc2284"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/css1/lesson-844.png",
+   "bytes": 26492,
+   "sha256": "fd625a7020acc8791a3fb59f477dbad09ea1d3d69c5dd659054bc69afeee7844",
+   "blob": "d414737168fad96bd84f58fc322e4a86f30622af"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/edge-replay.json",
+   "bytes": 5440,
+   "sha256": "7538f6542d422736fb3f447241af9f47c9c544b69adcacb26365cba49d90f775",
+   "blob": "28865bb085f76f227297f4cc4abf5dad701afcea"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/holdout1/bounds.json",
+   "bytes": 705,
+   "sha256": "6a372e377438c27bc346758d77d42c4cd5918e73a470f8e03c97d7f647e4dc75",
+   "blob": "e14b4b775280b8d4d8471cf46ee6639f3dffe178"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/matched/idle.json.gz",
+   "bytes": 174,
+   "sha256": "0f3aee4136916d14c66d718d011226172d344b6236ba88fde2d2249b00ebfb0d",
+   "blob": "d5f048b8c52e46d425f845ddcf2e2f972cf58bdc"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/matched/profile.json",
+   "bytes": 12886,
+   "sha256": "6ffec51ba82f3524914a256702bb2c0b2feeecb85310846515a07ec6f133526d",
+   "blob": "c6beea60f7fd8b7e845f132a743983ea05e89db2"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/matched/scene-844.png",
+   "bytes": 52658,
+   "sha256": "eeaf04484a4523437d5457f5f6f85b999f7dc374497f28cd99df19790d6e2dfd",
+   "blob": "ebaf8d6c140d64e31b55116062b8f8acb4a56155"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/matched/scene-960.png",
+   "bytes": 59007,
+   "sha256": "e61b14598648b996fa15e3b4f069e4d801f70e6d40f22bda656626a26df3192e",
+   "blob": "9b32394fbce1e9f66732adf0a1970718064bcba8"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/product.json",
+   "bytes": 22866,
+   "sha256": "43105806f7c342b1436b251f5106b3d740f6048ffcc821226e3b6c4e8be9f63e",
+   "blob": "f689c87d03357e5ad852a4fa1b2842a410b907e4"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/05/review-check.json",
+   "bytes": 501,
+   "sha256": "59b00fe1895720f282966ef5499eabc21f142d2befda7cb3a4520ecb7f2ba9a7",
+   "blob": "f30c4570bc5248114f51bede8fdefbf0cbd1c1f7"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/audit-matrix.json",
+   "bytes": 139005,
+   "sha256": "1a68a958faac7fafc4cb2d1094a4b83227fde16b38cdba5e47a3af6f8a1997e7",
+   "blob": "4930003d9757f9f97cbdbf0d9b4c1c3e45df6005"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/baseline-and-candidate.json",
+   "bytes": 7006,
+   "sha256": "20f56e9c3a81aa43f0095e52025f64200e721a5a59cfd8b605ccd366c85fb73c",
+   "blob": "e632dd25057f834ab58a651bbf2161ac81c3dbfc"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/checkpoint.json",
+   "bytes": 1040,
+   "sha256": "f5cbb1be674930da4b240a1822f86d0dcc9d28b26b008ccca2f193b72b05b8d8",
+   "blob": "c7894b163f4b95fe1834b19ff12baf92a887d22b"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/improvement-register.json",
+   "bytes": 4882,
+   "sha256": "68deae25d000bb2a3d812289dd0896fd084255b79d811b67227b35c04630e6cc",
+   "blob": "fd81a455121393563a7393383b3dcb1e13b14938"
+  },
+  {
+   "path": "tests/evidence/step07r4-gpt63-overhaul/verification.json",
+   "bytes": 11156,
+   "sha256": "49000162691ae8f981c95770b9aa5c3593ba6a33835c19edf3969d671f40f1ae",
+   "blob": "c9a70b07aa0831db5bec39cdb351a87b03b847c5"
+  },
+  {
+   "path": "tests/step07r4-bounds.mjs",
+   "bytes": 4091,
+   "sha256": "fa926b8afa0fa104fd3dcfaec096d252680b0b5a62c2f48a76e2c179b64f1736",
+   "blob": "4f9099e4c9a4e5fb0d9fdc4833efb829de736183"
+  },
+  {
+   "path": "tests/step07r4-cdp.mjs",
+   "bytes": 5810,
+   "sha256": "9294d46cf8554a8bdd81c3a307bcad68e13f43cf2a6a218e04845e6bd88e9a5c",
+   "blob": "7f4fcfad5c0187d1bc3a5327b9733d428b99d620"
+  },
+  {
+   "path": "tests/step07r4-compare.mjs",
+   "bytes": 6473,
+   "sha256": "c44b79061a53e099536cc7a776ee4b690db9e027aa2ee06aec91cc73fdf84508",
+   "blob": "1b8e28170dba69ddb3e47ee9a571b081469f0399"
+  },
+  {
+   "path": "tests/step07r4-flight.mjs",
+   "bytes": 13410,
+   "sha256": "8e7a412c5fa8c45415e0f0a39311fed160bc5d29c2739bbec960d2ef04be5553",
+   "blob": "2ecfa2a6f7f4d9df33825611feb321da98156763"
+  },
+  {
+   "path": "tests/step07r4-hud.test.js",
+   "bytes": 1336,
+   "sha256": "39ba4ef52357fe79b29fda90596e2c68e05c54842be7ca124ffc1afcf086a9f2",
+   "blob": "52fdd3731bd2344f591c062d6ceac948cf969b3e"
+  },
+  {
+   "path": "tests/step07r4-logic.mjs",
+   "bytes": 2589,
+   "sha256": "d4e117b0e8f61734867b5f7d6409e5fb2126178e5430285be95baf2580cce00d",
+   "blob": "23cedb1174b7555bf65648bcad61774243a07f49"
+  },
+  {
+   "path": "tests/step07r4-pilot.mjs",
+   "bytes": 2742,
+   "sha256": "95c3eb08cc256743a8f780e5ae21f23de9499e782ae9c6264f7de1d76dd982a6",
+   "blob": "4a97c5fbd6398f2c595358cadb01f1fd25d0652b"
+  },
+  {
+   "path": "tests/step07r4-preflight.py",
+   "bytes": 4195,
+   "sha256": "2a3a7b4d2a2a7b324b70741e959958d1e65421f9c06ac710da095475b5e16bf4",
+   "blob": "c0d3adfb867b663b621be1d4b79a396c1f7aee1d"
+  },
+  {
+   "path": "tests/step07r4-recheck.mjs",
+   "bytes": 3689,
+   "sha256": "9780ec755bf10981fc699cdb4435ebd9b59ba0d5c3b33182d4403c7ca13f1a57",
+   "blob": "7a448d63d4371f21277695dea18734d2f7f545f5"
+  }
+ ]
+}

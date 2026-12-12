@@ -1,0 +1,65 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R4-OVERHAUL
+同期版：v1.2.42
+送信元→先：Codex／GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07R4-00〜05連続実行
+Chat：現行承認・固定依頼受領、R4-06独立監査待ち
+Codex：R4-00〜05実施済み、専用Private feature登録
+Antigravity CLI：旧v1.2.41限定成果受理済み、再実行なし
+状態：Codex実行範囲SUCCESS（最終同期は別紙SYNC_RECEIPTと一対で判定）／Step07全体PARTIAL
+成果版：step07-fidelity-r3f-combat-2、step07-visual-r4-1、step07-ui-r4-1、SPEC v1.2
+検証：製品afff7073721aff60d5369ab11628935d6aeb7703、証拠6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3、全185差分読戻し一致
+最先行AI：Codex／GPT-6.3 Astra（R4-05）
+次担当・作業：ChatGPT Chat [ゲーム制作]STG3 でR4-06独立監査、その後に本人のR4-07
+同期判定：Private featureのみ、受領票で最終固定、main統合・公開・Step08以降なし
+
+# R4 候補と検証の報告
+2026-12-13T05:42:20+09:00　Private diceK9750/groooovy-witch
+ブランチ feature/step-07r4-gpt63-overhaul-v1.2.42
+開始main 671a34d972d14ea8893252c8caaf5fcb6a4fba56
+開始handoff ba3c73db302fb7c28515e6fbe1d52fbc02a30576
+依頼 docs/requests/CODEX-GW-07R4-OVERHAUL_REQUEST.txt（blob 69ea71e44a0315237d08edc14385708fd5087a59）
+通常速度実走 f3f7ceb457ca86d00c06ae6d38a385ffd30f9faa
+製品終了HEAD afff7073721aff60d5369ab11628935d6aeb7703
+検証終了HEAD 6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3
+正本 https://github.com/diceK9750/groooovy-witch/tree/6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3/tests/evidence/step07r4-gpt63-overhaul
+監査・変更台帳 docs/STEP07R4_CANDIDATE_REVIEW.md
+マニフェスト tests/evidence/step07r4-gpt63-overhaul/manifest.json　44265 bytes　SHA-256 3074e1314c2a0e026200bb47b9d41abb258871d59b8997c570bd1d2fce027784
+185ファイル計9,257,897 bytes。うち証拠フォルダ166件。依頼以後の全製品・検証差分を対象にした。manifestと本書の原バイト、SHA-256、blob、固定commitは後続docs/results/CODEX-GW-07R4-OVERHAUL_SYNC_RECEIPT.txtに記録する。受領票自身のcommitはCodex終了報告で示す。
+
+## 範囲と実行条件
+R4-00　G01 PASS。既存ChatGPT認証、Pro 100、実セッションgpt-6.3-astra。開始時週間残100%、報告準備時99%、有料クレジット残高0、自動チャージOFF。リセット残2回、使用許可OFFは本人確認。各登録前に枠を再確認した。有料クレジット消費、リセット、購入、課金API、設定変更、追加AI委任なし。推論強度はホストのultra固定で工程別の設定変更手段なし。既存証拠の再利用、対象限定、不要な再走の省略で利用量を抑えた。
+Windows上の隔離cloneと新規テストプロファイルを使用。元作業ツリー c16acb777219308fccaa909803cb775f318a9e7d を維持。既存公開設定、ユーザー記録、権限不変。専用featureを新規確保し通常のfast-forwardのみで登録。main・handoffなど旧57参照不変、Pages無効、対象CI 0。旧依頼、R5、ホストCI、PR、merge、Release、外部公開、Step08、再起動予約なし。
+R4-01　G02 PASS。基準519件と依頼追加後522件の全バイト照合。audit-matrix.jsonでSPEC 001〜117を重複なしで追跡、S01〜23とP01〜03、上位7群、横断A〜G、D001〜031、後続承認、全8領域を対応付けた。統合記載の操作は統合単位。追跡率100%から全仕様合格を推定しない。旧195件・26群、72入力と限定13,424 tickは既存範囲の根拠として維持。
+R4-02　G03 PASS。02/criteria.jsonでP0〜P3、固定seed・戦略・比較条件と閾値を実装前に固定。未解決のP0/P1は確認されず。判断材料が不足するバランス再設計を保留。旧仕様を維持した。
+R4-03　製品・検査関連9ファイル。data/assets.js、data/ui.js、index.html、scripts/check-quality.js、src/main.js、src/render/battle-art.js、src/render/canvas.js、src/ui/hud.js、styles/winter-ui.css。新規ゲーム素材なし。05/product.json参照。
+R4-04　同条件の論理試験、独立保持、適応戦略、通常速度の実UI、失敗入力と修正前画像を保全。
+R4-05　狭幅表示に限定した修正、再発確認と別サイズ・別ブラウザの検証、実配布候補の起動経路、全関連回帰、固定commitでの読戻し。改善と採否はimprovement-register.json、測定はbaseline-and-candidate.json、ゲートはverification.jsonと受領票。
+
+## 実測と判断
+A01・A02・A03　G04 PASS。無攻撃・前固定・後固定・上下固定は各2,249 tickで終了。反応型107,485点3被弾、計画型136,228点1被弾。6入力の変更前後で得点、被弾、イベント、ハッシュ等一致。未使用だった保持条件tactic-bは165,915点0被弾で第1面のみ。新規キーボード論理3戦略はいずれも両面クリア。進出の199,999/200,000点と0/2/3被弾、ボス・生存の境界、V3既存反例、同tick、5ボーナス等を確認した。AI試験を人間の難度判定には使わない。
+Chrome 159、1280×800、空の記録から本編を1回実行。通常rAFとCDPキー操作、練習解放fixtureなし。224.386秒、速度比0.999246、戦闘13,273 tick＋移行180、3,246イベント、停止0、時計の破棄0ms。第1面350,107点0被弾で進出。第2面で接触1回、最終943,183点、全クリア、記録・練習解放。全9武器の発射数はF 9/51/731、R 10/29/125、V 3/1/12。移動壁の横重複338/338 tickは下側、最小余白11.26953125px、無敵・ボム・壁被弾0。全1,708入力区間をNodeと最終候補のEdge 158で再生し1676aed2一致。04/trial-01-input.json.gzのSHA-256は89f88c1f669ead63a42013e0bd2da684eda1dd7289e250d82317f23b701e7466。
+A04　G05 PASS。自機判定と敵弾の輪郭を明暗で分け、同一地点の連続進入を二重予兆で示した。02/matched・05/matchedの同一tick 1889、73350e75のPNGを比較。12弾の局所輝度比中央値は960幅で12.63→15.165、844幅の軽減表示で12.63→14.91。可読性の補助指標。撮影初回のリサイズで消えた画像も保存し、比較は固定Canvasで統一した。
+A05　G06 PASS（機械検査）。既存27資産のハッシュ一致、BGM4曲・SE12音をWeb Audioで実デコード、44.1kHz、最大ピーク0.63437、最大ループ境界差0.006121、8声混音ピーク−9.22dBFS。音量、無音、停止、再開、入力操作を確認した。聴感は未判定。
+A06・A07　G07 PASS（自動範囲）。HUDにボム回数、2本の消費境界、進出までの残り点数を追加。キー・模擬標準pad・複数タッチ・回転停止・手動復帰・フォーカス・練習・設定・復旧・旧ボードとリプレイ版選択を検証。844pxで文字範囲の交差、568pxで一部案内のポーズ領域重なりを検出。幅900px以下の余白と行間だけを修正し、同条件72件とEdge独立保持72件で交差0。実走から最終製品までの差は実走幅で適用されないCSS 5行のみ。実走を重複せず最終版で再生と画面を確認した。
+A08　G08 PASS。Chrome同条件1280×720、冒頭240フレーム、約59.95fpsを維持。画面属性変更5,280→0回。フレーム間隔p50/p95/p99は16.7/16.8/16.9→16.7/16.8/16.8ms。コールバックは0.3/0.4/0.6→0.3/0.5/0.6ms。GC後の使用ヒープ1,661,412→1,683,628 bytes。事前許容内で速度向上は断定しない。
+G09 PASS。Windows Node v26.14.0で196/196、スキップなし、Chrome 40群・Edge 12群（各試験のエラー・通信検査を含む）、構文80ファイル、旧成果不変。残るP0/P1なし。
+G10 実起動PASS。Windows PowerShellとPowerShell 7から既定npm.cmd startを実行。各65資源のHTTP原バイト一致、ポート競合時は重複起動を拒否し先行サーバーを維持。不正経路・方式各7件と事前試験の引数3条件を拒否。preflight単体のゲーム操作・claim・リモート書込みなし。証拠HEADの185件読戻しは2026-12-13T05:41:10+09:00に一致。最終同期の成立は直後のSYNC_RECEIPTを照合すること。
+G11 引継ぎ。Chatの独立監査、実スマホ・物理pad・聴感・操作感・楽しさは未実施。原作未確認19イベント、V3・距離・RATE厳密値、弱体化範囲、ボーナス式、ボス詳細、特殊壁遮蔽は引き続き未確認。Step07全体PARTIAL。Chat [ゲーム制作]STG3 がPrivate GitHubの受領票とRESULTを直接取得し、候補と入力・旧成果を独立照合する。添付・転記不要。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-07R4-OVERHAUL
+同期版：v1.2.42
+送信元→先：Codex／GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07R4-00〜05連続実行
+Chat：現行承認・固定依頼受領、R4-06独立監査待ち
+Codex：R4-00〜05実施済み、専用Private feature登録
+Antigravity CLI：旧v1.2.41限定成果受理済み、再実行なし
+状態：Codex実行範囲SUCCESS（最終同期は別紙SYNC_RECEIPTと一対で判定）／Step07全体PARTIAL
+成果版：step07-fidelity-r3f-combat-2、step07-visual-r4-1、step07-ui-r4-1、SPEC v1.2
+検証：製品afff7073721aff60d5369ab11628935d6aeb7703、証拠6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3、全185差分読戻し一致
+最先行AI：Codex／GPT-6.3 Astra（R4-05）
+次担当・作業：ChatGPT Chat [ゲーム制作]STG3 でR4-06独立監査、その後に本人のR4-07
+同期判定：Private featureのみ、受領票で最終固定、main統合・公開・Step08以降なし
