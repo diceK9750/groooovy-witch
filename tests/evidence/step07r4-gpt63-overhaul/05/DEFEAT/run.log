@@ -1,0 +1,6 @@
+Screenshots: [isolated]\TMP\[screenshots]
+Chrome/159.0.8154.58 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+PASS R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode
+PASS R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume
+PASS No console/page errors or external page network requests
+3 browser groups passed; screenshots: [isolated]\TMP\[screenshots]

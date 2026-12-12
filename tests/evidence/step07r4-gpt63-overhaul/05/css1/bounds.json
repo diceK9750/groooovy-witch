@@ -1,0 +1,44 @@
+{
+  "pageErrors": 0,
+  "externalRequests": 0,
+  "inputErrors": 0,
+  "rows": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scenarios": 12,
+      "problems": []
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "scenarios": 12,
+      "problems": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scenarios": 12,
+      "problems": []
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "scenarios": 12,
+      "problems": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scenarios": 12,
+      "problems": []
+    },
+    {
+      "width": 1024,
+      "height": 480,
+      "scenarios": 12,
+      "problems": []
+    }
+  ],
+  "browser": "Chrome/159.0.8154.58"
+}

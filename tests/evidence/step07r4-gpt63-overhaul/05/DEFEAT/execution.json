@@ -1,0 +1,19 @@
+{
+ "id": "DEFEAT",
+ "at": "2026-12-13T05:37:38+09:00",
+ "end": "2026-12-13T05:37:47+09:00",
+ "engine": "Chrome",
+ "command": [
+  "node",
+  "tests/browser.js"
+ ],
+ "options": [
+  "GW_ASSET_R1=1"
+ ],
+ "exit": 0,
+ "checks": [
+  "R1 Canvas death cells, ordered RAF/display timeline, settled endings, reset, interrupted presentation and reduced mode",
+  "R1 Mock Gamepad volume input and live AudioParam buses, mutes, bounds, pointer/touch/keyboard and pause/resume",
+  "No console/page errors or external page network requests"
+ ]
+}

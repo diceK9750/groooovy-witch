@@ -1,0 +1,16 @@
+{
+ "id": "RULE",
+ "at": "2026-12-13T05:36:14+09:00",
+ "end": "2026-12-13T05:36:35+09:00",
+ "engine": "Node",
+ "command": [
+  "cmd.exe",
+  "/d",
+  "/c",
+  "npm.cmd",
+  "test"
+ ],
+ "options": [],
+ "exit": 0,
+ "checks": []
+}

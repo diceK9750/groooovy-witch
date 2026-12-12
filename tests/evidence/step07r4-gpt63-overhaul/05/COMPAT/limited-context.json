@@ -1,0 +1,33 @@
+{
+  "browser": "Chrome/159.0.8154.58",
+  "features": {
+    "secure": false,
+    "uuid": "undefined",
+    "random": "function",
+    "locks": "undefined",
+    "indexedDB": "object",
+    "clipboard": "undefined",
+    "audio": "function",
+    "fullscreen": "function"
+  },
+  "startingErrors": [],
+  "ending": {
+    "tick": 2249,
+    "reason": "game-over",
+    "score": 2300,
+    "stage": 1,
+    "visited": [
+      true,
+      false
+    ],
+    "cleared": [
+      false,
+      false
+    ],
+    "maxRate": 36452
+  },
+  "notice": "本編　ゲームオーバー\nSCORE 2,300　星の見習い\n被弾 4　最大RATE 6.07　撃破 0　ボム 0\n到達 第1面　クリア なし\nTOP10 第1位／記録の保存を確認できません\nstep07-fidelity-r3f-combat-2 / step07-visual-r4-1 / step07-ui-r4-1\nローカル記録・未認証",
+  "recordsPersisted": false,
+  "sessionRecords": 1,
+  "copyFallback": true
+}

@@ -1,0 +1,82 @@
+{
+ "frozen": "2026-12-13T05:27:21+09:00",
+ "source": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+ "codeAt": "7612dff0564bd435eb2aab34015a24757e5efb58",
+ "scope": "D031 unchanged. No P0 (data/start/safety) or P1 (progression/regression) established at audit. A failed control is a stop for that gate.",
+ "priorityOrder": [
+  "C1",
+  "C2",
+  "C3"
+ ],
+ "items": [
+  {
+   "id": "C1",
+   "priority": "P2",
+   "evidence": "02/matched/scene-960.png, same R edge x960 y295 twice, due 1890 and 1906. Small player ring and muted shots.",
+   "change": "Keep art; distinguish a queued warning with a second chevron, inner and outer luminance edges for threats and player.",
+   "cost": "small Canvas paths",
+   "risk": "obscuring silhouettes or enlarging implied collision zone",
+   "passCriteria": "Fixed tick 1889 zero input stage one, hash 73350e75, same 12 visible bullets, ring on physical radius, separate queued cue, median local range no lower in either PNG. 960×540 default and 844×390 reduced at DPR1. No new flashing.",
+   "decision": "adopt",
+   "before": [
+    12.63,
+    12.63
+   ],
+   "after": [
+    15.165,
+    14.91
+   ],
+   "tests": "SCENE, PLAY",
+   "commits": "adcbd0d",
+   "pdca": "Fixed capture resize race corrected in fixture. Both paired scenes inspected; no art replacement."
+  },
+  {
+   "id": "C2",
+   "priority": "P2",
+   "evidence": "02/matched/profile.json HUD shows 未達, ENE percent and only one third mark. Fixed actions fail the gate.",
+   "change": "stock and remaining gap; keep thresholds, grades and required fields.",
+   "cost": "DOM/CSS only",
+   "risk": "clipping with status and pause",
+   "passCriteria": "Exact stock at 0/99/100/199/200/299/300, missing point at 199999, 200000 plus hits2/3. Browser geometry 844,960,1280 with status/transfer.",
+   "decision": "adopt",
+   "before": "one division, incomplete label",
+   "after": "two divisions, stock, exact deficit; 144/144 layouts",
+   "tests": "HUD, INPUT, UI, RULE, BOUNDS",
+   "commits": "cca1789, f3f7ceb, afff707",
+   "pdca": "37 text rectangles intersected in 04/layout. Narrow right padding and row gap fixed, 0 on same 72 + 0 on 72 Edge holdout."
+  },
+  {
+   "id": "C3",
+   "priority": "P2",
+   "evidence": "02/matched/profile.json, 5280 attribute mutations per 240 frames",
+   "change": "guard identical writes in running UI.",
+   "cost": "small",
+   "risk": "stale hidden/pressed, recovery focus",
+   "passCriteria": "At least 90% fewer attribute writes. Same Chrome idle 1280×720 240 callbacks from tick≥120. Goal 60fps, >=58, p95 callback ≤baseline+0.5ms p99≤baseline+1ms, p95 interval≤18ms, no stalls, after forced GC used heap ≤base +1MiB. No physical speed claims.",
+   "decision": "adopt",
+   "before": 5280,
+   "after": 0,
+   "tests": "PROFILE, SAVE, BASE, UI, COMPAT",
+   "commits": "f3f7ceb",
+   "pdca": "Guard hidden and active writes; 05/matched passes."
+  },
+  {
+   "id": "C4",
+   "priority": "P3",
+   "evidence": "D031 and previous QA",
+   "change": "defer balance, alternate stages, assets, audio or control redesign",
+   "cost": "high",
+   "risk": "unfounded changes in difficulty or preservation",
+   "passCriteria": "No changes to core, stage, input, media, sprites, saves or old evidence. Retain uncertainty including 19 events.",
+   "decision": "preserve",
+   "before": "COMBAT-2",
+   "after": "COMBAT-2",
+   "tests": "LOGIC, PLAY, RULE, MEDIA",
+   "commits": "unchanged",
+   "pdca": "Four single-input controls lost; scoring gate excluded three otherwise successful first stages. Adaptive tests demonstrated attainability. No basis to rebalance."
+  }
+ ],
+ "game": "Fixed product seeds. idle, front/rear/vertical only, ordinary reactive 19 ticks, skilled plan 8 in routes.json.gz. Exact result and telemetry parity mandatory. Independent tactic-b 11 withheld until candidate. AI controls are not people. Adaptive keyboard strategy with pickups, active direction switching and risk control. May refine offline via full keyboard timelines. Retain all trials. Real rAF campaign from new title, no unlock, clear via 200000 and <=2 hits, both bosses, 9 weapons (combined fresh trials), wall avoidance. Native replay must match, elapsed speed 0.80–1.04. No clock change or state injection.",
+ "verification": "Logical and ordinary browser separate. Native rules, save recovery, simulated inputs, UI, actual audio and launch incl wrong paths/duplicate. Stop on new P0/P1, repeated same root cause without new evidence, cost or reference drift. G01–10 per approval; R4-06/07 excluded.",
+ "baselineException": "Old 13424 ticks include practice and first-stage only. No matched 240-frame mutation trace or fixed render. Only missing comparisons run on base. 02 first static capture at 960 was blank after layout reset, superseded by 02/matched using dedicated canvas, all samples retained. Scene search: idle up to 2700 or game over (same prefix in routes)."
+}

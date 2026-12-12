@@ -1,0 +1,326 @@
+{
+ "task": "CODEX-GW-07R4-OVERHAUL",
+ "revision": "v1.2.42",
+ "base": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+ "start": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
+ "endProduct": "afff7073721aff60d5369ab11628935d6aeb7703",
+ "liveProduct": "f3f7ceb457ca86d00c06ae6d38a385ffd30f9faa",
+ "environment": {
+  "request": "CODEX-GW-07R4-OVERHAUL",
+  "revision": "v1.2.42",
+  "time": "2026-12-13T05:19:41+09:00",
+  "model": "gpt-6.3-astra",
+  "modelEvidence": "current host thread metadata and usage limits; existing ChatGPT sign-in, Pro 100 browser plan source",
+  "billing": {
+   "allow": true,
+   "remaining": 100,
+   "window": 10080,
+   "balance": "0",
+   "resets": 2,
+   "autoReload": false,
+   "resetPermission": "OFF reported by user",
+   "action": "Included allowance only. No purchases, resets, paid credit use or paid API. Check at each checkpoint and stop early.",
+   "verified": "2026-12-13 05:17 JST",
+   "source": "https://help.openai.com/en/articles/12642688"
+  },
+  "reasoning": "Host thread ultra. No supported per-phase setting within this turn. Limit scope of repeated work and reuse prior checks.",
+  "platform": "Windows x64",
+  "node": "v26.14.0",
+  "git": "git version 2.56.1.windows.1",
+  "gh": "gh version 2.106.1 (2026-12-04)",
+  "python": "3.10.9",
+  "Chrome": "159.0.8154.58",
+  "Edge": "158.0.4370.61",
+  "freeSpaceBytesAtStart": 666578296832,
+  "repo": "diceK9750/groooovy-witch",
+  "branch": "feature/step-07r4-gpt63-overhaul-v1.2.42",
+  "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+  "requestCommit": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
+  "requestBlob": "69ea71e44a0315237d08edc14385708fd5087a59",
+  "requestSHA256": "ce154cae84349dfa10a105e7d3c5963e7e503b85de65c6268be888f5e1b51f21",
+  "facts": [
+   "Private and push permission, origin raw/fetch/push match; Pages disabled, dispatch-only workflow, no hosted runs",
+   "No prior R4 feature, claim, process, lock, output or unsynced R4 report observed. R5 handoff excluded from execution.",
+   "Isolated new clone under project temp, no reparse points; clone-local binary checkout override. All 522 working files match raw Git blobs.",
+   "519 baseline entries checked against inventory, fixed refs 18/18, supplemental blob IDs 6/6. Main is immediate parent of the 3-file handoff."
+  ]
+ },
+ "allowanceBeforeReport": {
+  "allow": true,
+  "remaining": 99,
+  "window": 10080,
+  "balance": "0",
+  "resets": 2
+ },
+ "versions": {
+  "before": [
+   "step07-fidelity-r3f-combat-2",
+   "step07-visual-1",
+   "step07-ui-1"
+  ],
+  "after": [
+   "step07-visual-r4-1",
+   "step07-ui-r4-1",
+   "step07-fidelity-r3f-combat-2"
+  ]
+ },
+ "fixedCriteria": "02/criteria.json",
+ "samples": "Chrome 159, 1280x720 DPR 1, idle opening 240 callbacks. Frontend CPU wall time in ms, not process CPU utilization. Heap after explicit GC, not RSS.",
+ "before": {
+  "tick": 122,
+  "attributes": {
+   "hidden": 4560,
+   "data-active": 720
+  },
+  "end": 362,
+  "clock": {
+   "droppedMs": 0,
+   "cappedFrames": 0,
+   "remainder": 5.3666666666666245
+  },
+  "callback": {
+   "n": 240,
+   "p50": 0.3,
+   "p95": 0.4,
+   "p99": 0.6,
+   "max": 0.7000000029802322,
+   "over50": 0
+  },
+  "intervals": {
+   "n": 239,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.9,
+   "max": 16.900000000000546,
+   "over50": 0
+  },
+  "fps": 59.946324211793616,
+  "mutations": 5280,
+  "heap": {
+   "usedSize": 1661412,
+   "totalSize": 2359296,
+   "embedderHeapUsedSize": 1665024,
+   "backingStorageSize": 240900
+  },
+  "medianLocalRange": [
+   12.63,
+   12.63
+  ]
+ },
+ "after": {
+  "tick": 121,
+  "attributes": {},
+  "end": 362,
+  "clock": {
+   "droppedMs": 0,
+   "cappedFrames": 0,
+   "remainder": 5.2666666666663815
+  },
+  "callback": {
+   "n": 240,
+   "p50": 0.3,
+   "p95": 0.5,
+   "p99": 0.6,
+   "max": 0.8000000044703484,
+   "over50": 0
+  },
+  "intervals": {
+   "n": 239,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "max": 16.800000000000182,
+   "over50": 0
+  },
+  "fps": 59.94782783184509,
+  "mutations": 0,
+  "heap": {
+   "usedSize": 1683628,
+   "totalSize": 2621440,
+   "embedderHeapUsedSize": 1664864,
+   "backingStorageSize": 242752
+  },
+  "medianLocalRange": [
+   15.165,
+   14.91
+  ]
+ },
+ "fixedControls": 6,
+ "controls": [
+  {
+   "name": "idle",
+   "reaction": 0,
+   "tick": 2249,
+   "score": 2300,
+   "hits": 4,
+   "reason": "game-over",
+   "hash": "953cff82",
+   "events": 384
+  },
+  {
+   "name": "front",
+   "reaction": 0,
+   "tick": 2249,
+   "score": 3130,
+   "hits": 4,
+   "reason": "game-over",
+   "hash": "f6b14db0",
+   "events": 692
+  },
+  {
+   "name": "rear",
+   "reaction": 0,
+   "tick": 2249,
+   "score": 1476,
+   "hits": 4,
+   "reason": "game-over",
+   "hash": "27c88360",
+   "events": 642
+  },
+  {
+   "name": "vertical",
+   "reaction": 0,
+   "tick": 2249,
+   "score": 2335,
+   "hits": 4,
+   "reason": "game-over",
+   "hash": "e1de5ca5",
+   "events": 710
+  },
+  {
+   "name": "react",
+   "reaction": 19,
+   "tick": 10586,
+   "score": 107485,
+   "hits": 3,
+   "reason": "stage-one-clear",
+   "hash": "04ea8e4e",
+   "events": 2215
+  },
+  {
+   "name": "plan",
+   "reaction": 8,
+   "tick": 10128,
+   "score": 136228,
+   "hits": 1,
+   "reason": "stage-one-clear",
+   "hash": "34ae56f8",
+   "events": 2177
+  },
+  {
+   "name": "tactic-b",
+   "reaction": 11,
+   "tick": 8471,
+   "score": 165915,
+   "hits": 0,
+   "reason": "stage-one-clear",
+   "hash": "551f80e1",
+   "events": 1795
+  }
+ ],
+ "normalCampaign": {
+  "tick": 13273,
+  "score": 943183,
+  "hits": 1,
+  "eventCount": 3246,
+  "hash": "1676aed2",
+  "reason": "all-clear",
+  "visited": [
+   true,
+   true
+  ],
+  "cleared": [
+   true,
+   true
+  ]
+ },
+ "timing": {
+  "elapsedMs": 224386,
+  "pausedMs": 0,
+  "activeMs": 224386,
+  "actions": 13453,
+  "combatTicks": 13273,
+  "displayTicks": 180,
+  "pauses": 0,
+  "resumes": 0,
+  "stallResumes": 0,
+  "maxReadGapTicks": 8,
+  "clock": {
+   "droppedMs": 0,
+   "cappedFrames": 0,
+   "remainder": 0
+  },
+  "speedRatio": 0.9992462769933954
+ },
+ "edgeReplay": {
+  "count": 13273,
+  "index": 1708,
+  "fires": {
+   "V1": 3,
+   "R1": 10,
+   "F1": 9,
+   "F2": 51,
+   "V2": 1,
+   "R2": 29,
+   "F3": 731,
+   "V3": 12,
+   "R3": 125
+  },
+  "hits": [
+   [
+    8433,
+    "contact"
+   ]
+  ],
+  "milestones": [
+   {
+    "stage": "1-road",
+    "tick": 1,
+    "score": 0,
+    "hits": 0
+   },
+   {
+    "stage": "1-boss",
+    "tick": 5541,
+    "score": 222107,
+    "hits": 0
+   },
+   {
+    "stage": "1-transition",
+    "tick": 6691,
+    "score": 350107,
+    "hits": 0
+   },
+   {
+    "stage": "2-road",
+    "tick": 6692,
+    "score": 350107,
+    "hits": 0
+   },
+   {
+    "stage": "2-boss",
+    "tick": 11806,
+    "score": 623183,
+    "hits": 1
+   },
+   {
+    "stage": "2-result",
+    "tick": 13273,
+    "score": 943183,
+    "hits": 1
+   }
+  ],
+  "bonuses": {
+   "noMiss": 7500,
+   "noDamage": 2100,
+   "rank": 7000,
+   "quick": 0,
+   "eneMax": 2400
+  },
+  "hash": "1676aed2",
+  "score": 943183,
+  "events": 3246,
+  "reason": "all-clear"
+ },
+ "interpretation": "Fewer mutations; p95 callback increased 0.1ms, p99 unchanged, within registered tolerances. No speedup claim."
+}

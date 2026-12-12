@@ -1,0 +1,283 @@
+{
+  "at": "2026-12-12T20:36:01.707Z",
+  "pageErrors": 0,
+  "inputErrors": 0,
+  "externalRequests": 0,
+  "trials": {
+    "trial-01": {
+      "count": 13273,
+      "index": 1708,
+      "fires": {
+        "V1": 3,
+        "R1": 10,
+        "F1": 9,
+        "F2": 51,
+        "V2": 1,
+        "R2": 29,
+        "F3": 731,
+        "V3": 12,
+        "R3": 125
+      },
+      "hits": [
+        [
+          8433,
+          "contact"
+        ]
+      ],
+      "milestones": [
+        {
+          "stage": "1-road",
+          "tick": 1,
+          "score": 0,
+          "hits": 0
+        },
+        {
+          "stage": "1-boss",
+          "tick": 5541,
+          "score": 222107,
+          "hits": 0
+        },
+        {
+          "stage": "1-transition",
+          "tick": 6691,
+          "score": 350107,
+          "hits": 0
+        },
+        {
+          "stage": "2-road",
+          "tick": 6692,
+          "score": 350107,
+          "hits": 0
+        },
+        {
+          "stage": "2-boss",
+          "tick": 11806,
+          "score": 623183,
+          "hits": 1
+        },
+        {
+          "stage": "2-result",
+          "tick": 13273,
+          "score": 943183,
+          "hits": 1
+        }
+      ],
+      "bonuses": {
+        "noMiss": 7500,
+        "noDamage": 2100,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 2400
+      },
+      "hash": "1676aed2",
+      "score": 943183,
+      "events": 3246,
+      "reason": "all-clear"
+    },
+    "keys-4-plan": {
+      "count": 13228,
+      "index": 1762,
+      "fires": {
+        "V1": 1,
+        "R1": 11,
+        "F1": 11,
+        "F2": 56,
+        "V2": 1,
+        "R2": 27,
+        "F3": 686,
+        "V3": 15,
+        "R3": 124
+      },
+      "hits": [],
+      "milestones": [
+        {
+          "stage": "1-road",
+          "tick": 1,
+          "score": 0,
+          "hits": 0
+        },
+        {
+          "stage": "1-boss",
+          "tick": 5541,
+          "score": 187960,
+          "hits": 0
+        },
+        {
+          "stage": "1-transition",
+          "tick": 6668,
+          "score": 315960,
+          "hits": 0
+        },
+        {
+          "stage": "2-road",
+          "tick": 6669,
+          "score": 315960,
+          "hits": 0
+        },
+        {
+          "stage": "2-boss",
+          "tick": 11783,
+          "score": 692220,
+          "hits": 0
+        },
+        {
+          "stage": "2-result",
+          "tick": 13228,
+          "score": 1012220,
+          "hits": 0
+        }
+      ],
+      "bonuses": {
+        "noMiss": 11000,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 1800
+      },
+      "hash": "52636986",
+      "score": 1012220,
+      "events": 3158,
+      "reason": "all-clear"
+    },
+    "keys-6-plan": {
+      "count": 14562,
+      "index": 1612,
+      "fires": {
+        "V1": 1,
+        "R1": 9,
+        "F1": 10,
+        "F2": 382,
+        "V2": 1,
+        "R2": 35,
+        "V3": 9,
+        "R3": 130,
+        "F3": 400
+      },
+      "hits": [],
+      "milestones": [
+        {
+          "stage": "1-road",
+          "tick": 1,
+          "score": 0,
+          "hits": 0
+        },
+        {
+          "stage": "1-boss",
+          "tick": 5541,
+          "score": 210545,
+          "hits": 0
+        },
+        {
+          "stage": "1-transition",
+          "tick": 8000,
+          "score": 338545,
+          "hits": 0
+        },
+        {
+          "stage": "2-road",
+          "tick": 8001,
+          "score": 338545,
+          "hits": 0
+        },
+        {
+          "stage": "2-boss",
+          "tick": 13115,
+          "score": 685365,
+          "hits": 0
+        },
+        {
+          "stage": "2-result",
+          "tick": 14562,
+          "score": 1005365,
+          "hits": 0
+        }
+      ],
+      "bonuses": {
+        "noMiss": 11000,
+        "noDamage": 0,
+        "rank": 7000,
+        "quick": 750,
+        "eneMax": 1800
+      },
+      "hash": "cedb3ea6",
+      "score": 1005365,
+      "events": 3337,
+      "reason": "all-clear"
+    },
+    "keys-8-held": {
+      "count": 13212,
+      "index": 1058,
+      "fires": {
+        "V1": 1,
+        "R1": 7,
+        "F1": 78,
+        "F2": 170,
+        "V2": 1,
+        "R2": 35,
+        "F3": 1552,
+        "V3": 13,
+        "R3": 114
+      },
+      "hits": [
+        [
+          4152,
+          "rock"
+        ],
+        [
+          4830,
+          "contact"
+        ]
+      ],
+      "milestones": [
+        {
+          "stage": "1-road",
+          "tick": 1,
+          "score": 0,
+          "hits": 0
+        },
+        {
+          "stage": "1-boss",
+          "tick": 5541,
+          "score": 181661,
+          "hits": 2
+        },
+        {
+          "stage": "1-transition",
+          "tick": 6690,
+          "score": 226169,
+          "hits": 2
+        },
+        {
+          "stage": "2-road",
+          "tick": 6691,
+          "score": 226169,
+          "hits": 2
+        },
+        {
+          "stage": "2-boss",
+          "tick": 11805,
+          "score": 404629,
+          "hits": 2
+        },
+        {
+          "stage": "2-result",
+          "tick": 13212,
+          "score": 691497,
+          "hits": 2
+        }
+      ],
+      "bonuses": {
+        "noMiss": 4000,
+        "noDamage": 3900,
+        "rank": 7000,
+        "quick": 2250,
+        "eneMax": 1800
+      },
+      "hash": "0222b7b5",
+      "score": 691497,
+      "events": 4235,
+      "reason": "all-clear"
+    }
+  },
+  "browser": "Edg/158.0.4370.61"
+}

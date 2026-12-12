@@ -1,0 +1,151 @@
+{
+  "browser": "Chrome/159.0.8154.58",
+  "checks": {
+    "fixture": "synthetic unlock only, no score rows",
+    "balanceVersion": "step07-fidelity-r3f-combat-2",
+    "stageTwo": true,
+    "rows": 0,
+    "checks": [
+      {
+        "route": "keyboard",
+        "start": {
+          "tick": 8,
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          }
+        },
+        "resumedStartupStall": true,
+        "tick": 24,
+        "fire": [
+          {
+            "tick": 9,
+            "weapon": "F3",
+            "bombStart": 9,
+            "bombUntil": 159
+          },
+          {
+            "tick": 15,
+            "weapon": "F3",
+            "bombStart": 9,
+            "bombUntil": 159
+          },
+          {
+            "tick": 21,
+            "weapon": "F3",
+            "bombStart": 9,
+            "bombUntil": 159
+          }
+        ],
+        "ene": 0,
+        "bombs": 1,
+        "kills": 0,
+        "items": [],
+        "hits": 0,
+        "mode": "pc",
+        "runMode": "practice-2",
+        "balanceVersion": "step07-fidelity-r3f-combat-2",
+        "released": null,
+        "screenshot": "fidelity-bomb-keyboard.png"
+      },
+      {
+        "route": "touch",
+        "start": {
+          "tick": 8,
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          }
+        },
+        "resumedStartupStall": false,
+        "tick": 51,
+        "fire": [
+          {
+            "tick": 11,
+            "weapon": "R3",
+            "bombStart": 11,
+            "bombUntil": 161
+          },
+          {
+            "tick": 19,
+            "weapon": "R3",
+            "bombStart": 11,
+            "bombUntil": 161
+          },
+          {
+            "tick": 27,
+            "weapon": "R3",
+            "bombStart": 11,
+            "bombUntil": 161
+          },
+          {
+            "tick": 47,
+            "weapon": "R3",
+            "bombStart": 11,
+            "bombUntil": 161
+          }
+        ],
+        "ene": 24,
+        "bombs": 1,
+        "kills": 3,
+        "items": [
+          "F",
+          "R",
+          "V"
+        ],
+        "hits": 0,
+        "mode": "touch",
+        "runMode": "practice-2",
+        "balanceVersion": "step07-fidelity-r3f-combat-2",
+        "released": {
+          "tick": 31,
+          "nextFire": 35,
+          "repressedAfter": 44
+        },
+        "screenshot": "fidelity-bomb-touch.png"
+      },
+      {
+        "route": "pad",
+        "start": {
+          "tick": 8,
+          "ene": 100,
+          "levels": {
+            "F": 3,
+            "R": 3,
+            "V": 3
+          }
+        },
+        "resumedStartupStall": false,
+        "tick": 30,
+        "fire": [
+          {
+            "tick": 9,
+            "weapon": "V3",
+            "bombStart": 9,
+            "bombUntil": 159
+          },
+          {
+            "tick": 21,
+            "weapon": "V3",
+            "bombStart": 9,
+            "bombUntil": 159
+          }
+        ],
+        "ene": 0,
+        "bombs": 1,
+        "kills": 0,
+        "items": [],
+        "hits": 0,
+        "mode": "pc",
+        "runMode": "practice-2",
+        "balanceVersion": "step07-fidelity-r3f-combat-2",
+        "released": null,
+        "screenshot": "fidelity-bomb-pad.png"
+      }
+    ]
+  }
+}

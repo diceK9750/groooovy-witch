@@ -1,0 +1,19 @@
+Screenshots: [isolated]\TMP\[screenshots]
+Chrome/159.0.8154.58 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+PASS Windows Chromium boot, correct title, menu focus, real click, handled fullscreen rejection
+PASS Real keyboard input, attack hold, bomb repeat guard, disabled battle mouse, manual pause/resume
+PASS Simulated lifecycle events, actual >250 ms stall, simultaneous reasons and explicit resume
+PASS Browser integration with mocked Gamepad API including same-index reconnect and neutral release
+PASS Changed-index reconnect, held input/START suppression, explicit START resume and fresh attack
+PASS Explicit selection among other pads, same-id peer isolation and keyboard continuation
+PASS Browser-generated multitouch, pointer capture, pad priority, slide gap, reentry, cancel and bomb guard
+PASS Portrait safety/no autoresume, 16:9 layout, wide gutters, DPR and fixed world position
+PASS Step 03 touch combat uses the F3 beam and an independent bomb tap
+PASS Production emulated landscape touch, simultaneous attack and movement, portrait stop and complete retry
+rAF diagnostics (ms): {"n":120,"median":16.699999999999818,"p95":16.800000000000182}
+PASS Reset/title confirmation, fullscreen exit (native), 120 frame intervals sampled
+PASS Step 03 combat start, F2 upgrade and fire, ENE pickup and bomb, pause and manual resume
+PASS Combat insufficient ENE, freeze and four hits, terminal tick freeze, one result and reset
+PASS Production default, keyboard movement and attack, visible warning and real kill, denied fullscreen, pause and resume
+PASS No console/page errors or external page network requests
+15 browser groups passed; screenshots: [isolated]\TMP\[screenshots]

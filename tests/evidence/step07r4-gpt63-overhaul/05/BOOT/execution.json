@@ -1,0 +1,15 @@
+{
+ "id": "BOOT",
+ "at": "2026-12-13T05:36:05+09:00",
+ "end": "2026-12-13T05:36:10+09:00",
+ "engine": "Node",
+ "command": [
+  "python",
+  "-B",
+  "tests/step07r4-preflight.py",
+  "--preflight-only"
+ ],
+ "options": [],
+ "exit": 0,
+ "checks": []
+}

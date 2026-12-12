@@ -1,0 +1,47 @@
+[
+ {
+  "head": "6367ca5695d1ceb016ac247c1f98269a9f049607",
+  "fromHead": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
+  "readback": "2026-12-13T05:19:59+09:00",
+  "treeBlobs": 525,
+  "preservedRefs": 57,
+  "ci": 0,
+  "rawMatched": 3
+ },
+ {
+  "head": "7612dff0564bd435eb2aab34015a24757e5efb58",
+  "fromHead": "6367ca5695d1ceb016ac247c1f98269a9f049607",
+  "readback": "2026-12-13T05:23:55+09:00",
+  "treeBlobs": 527,
+  "preservedRefs": 57,
+  "ci": 0,
+  "rawMatched": 3
+ },
+ {
+  "head": "452a759f12d1beaf363774e792e2a0e8f4d7fc0a",
+  "fromHead": "7612dff0564bd435eb2aab34015a24757e5efb58",
+  "readback": "2026-12-13T05:27:35+09:00",
+  "treeBlobs": 541,
+  "preservedRefs": 57,
+  "ci": 0,
+  "rawMatched": 15
+ },
+ {
+  "head": "f3f7ceb457ca86d00c06ae6d38a385ffd30f9faa",
+  "fromHead": "452a759f12d1beaf363774e792e2a0e8f4d7fc0a",
+  "readback": "2026-12-13T05:29:43+09:00",
+  "treeBlobs": 548,
+  "preservedRefs": 57,
+  "ci": 0,
+  "rawMatched": 17
+ },
+ {
+  "head": "f97a4acca69e8b6e603dabd34a031e87cae15e14",
+  "fromHead": "f3f7ceb457ca86d00c06ae6d38a385ffd30f9faa",
+  "readback": "2026-12-13T05:35:13+09:00",
+  "treeBlobs": 576,
+  "preservedRefs": 57,
+  "ci": 0,
+  "rawMatched": 29
+ }
+]

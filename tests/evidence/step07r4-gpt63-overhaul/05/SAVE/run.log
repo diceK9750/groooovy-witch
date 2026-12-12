@@ -1,0 +1,7 @@
+Screenshots: [isolated]\TMP\[screenshots]
+Chrome/159.0.8154.58 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+PASS Actual IndexedDB/Web Locks/Storage recover across four interrupted page transactions and CLI restart; one retry is interrupted by quota
+PASS npm start fixed origin, busy-port rejection, same-profile restore after restart, separate-port isolation and recovery notice
+PASS Both historical score boards survive new scores, reopen and reset in browser storage
+PASS No console/page errors or external page network requests
+4 browser groups passed; screenshots: [isolated]\TMP\[screenshots]

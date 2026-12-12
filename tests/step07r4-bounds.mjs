@@ -63,7 +63,10 @@ try {
   await cdp.send('Page.addScriptToEvaluateOnNewDocument',{source:'window.requestAnimationFrame=()=>0'});
   await cdp.send('Page.navigate',{url:origin+'/'});
   await cdp.until(()=>cdp.page("typeof gwDiagnostics!=='undefined'"));
-  for(const [width,height] of [[1280,720],[960,540],[844,390],[667,375],[568,320],[1024,480]]){
+  const sizes=process.argv[3]==='holdout'
+    ? [[740,360],[915,412],[812,375],[896,414],[926,428],[640,360]]
+    : [[1280,720],[960,540],[844,390],[667,375],[568,320],[1024,480]];
+  for(const [width,height] of sizes){
     await cdp.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
     const row=await cdp.page('('+exercise.toString()+')()');
     result.rows.push(row);

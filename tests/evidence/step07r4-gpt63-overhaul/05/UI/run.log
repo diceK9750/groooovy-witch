@@ -1,0 +1,9 @@
+Screenshots: [isolated]\TMP\[screenshots]
+Chrome/159.0.8154.58 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+PASS Formal title, separate diagnostics, locked practice, title pad recovery, mobile settings and correct modal focus
+PASS Tutorial mode changes and settings reset start movement afresh; foreign inputs, neutral pad and cancellation never count
+PASS Tutorial resolves all keyboard mechanics and both native touch movement roles without writing campaign records
+PASS Two real same-origin Chromium tabs merge synthetic records under Web Locks, update UI and preserve unlock on reset
+PASS Real engine terminal result with accelerated RAF, Clipboard denial fallback and byte-valid PNG preview
+PASS No console/page errors or external page network requests
+6 browser groups passed; screenshots: [isolated]\TMP\[screenshots]

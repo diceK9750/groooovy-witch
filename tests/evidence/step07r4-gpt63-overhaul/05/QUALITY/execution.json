@@ -1,0 +1,13 @@
+{
+ "id": "QUALITY",
+ "at": "2026-12-13T05:36:10+09:00",
+ "end": "2026-12-13T05:36:14+09:00",
+ "engine": "Node",
+ "command": [
+  "node",
+  "scripts/check-quality.js"
+ ],
+ "options": [],
+ "exit": 0,
+ "checks": []
+}

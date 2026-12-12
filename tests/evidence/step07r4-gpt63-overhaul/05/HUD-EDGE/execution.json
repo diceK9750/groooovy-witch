@@ -1,0 +1,18 @@
+{
+ "id": "HUD-EDGE",
+ "at": "2026-12-13T05:37:47+09:00",
+ "end": "2026-12-13T05:37:50+09:00",
+ "engine": "msedge.exe",
+ "command": [
+  "node",
+  "tests/browser.js"
+ ],
+ "options": [
+  "GW_FIDELITY_HUD=after"
+ ],
+ "exit": 0,
+ "checks": [
+  "First boss bomb HUD text bounds and Pause clearance at three viewport sizes (after)",
+  "No console/page errors or external page network requests"
+ ]
+}

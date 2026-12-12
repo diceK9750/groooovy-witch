@@ -1,0 +1,20 @@
+{
+ "id": "INPUT-EDGE",
+ "at": "2026-12-13T05:37:50+09:00",
+ "end": "2026-12-13T05:37:54+09:00",
+ "engine": "msedge.exe",
+ "command": [
+  "node",
+  "tests/browser.js"
+ ],
+ "options": [
+  "GW_FIDELITY_INPUT=1"
+ ],
+ "exit": 0,
+ "checks": [
+  "Practice 2 bomb and held F3 via keyboard input",
+  "Practice 2 bomb and held R3 via touch input",
+  "Practice 2 bomb and held V3 via pad input",
+  "No console/page errors or external page network requests"
+ ]
+}

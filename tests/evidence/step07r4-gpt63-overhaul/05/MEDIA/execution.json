@@ -1,0 +1,20 @@
+{
+ "id": "MEDIA",
+ "at": "2026-12-13T05:36:40+09:00",
+ "end": "2026-12-13T05:36:58+09:00",
+ "engine": "Chrome",
+ "command": [
+  "node",
+  "tests/browser.js"
+ ],
+ "options": [
+  "GW_ASSET_VERIFY=1"
+ ],
+ "exit": 0,
+ "checks": [
+  "Step 05 decoded art, real trusted audio unlock/title/start, independent volume and mute, reduced effects and safety pause",
+  "Four BGM and twelve SE decode through Web Audio, continuous loop edges and eight-voice headroom",
+  "Saved-input gallery in old/new/reduced modes, both stages and bosses, bomb and small DPR2 display, paired render measurements",
+  "No console/page errors or external page network requests"
+ ]
+}

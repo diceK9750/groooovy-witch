@@ -1,0 +1,426 @@
+{
+  "browser": "Chrome/159.0.8154.58",
+  "fixedOrigin": "http://127.0.0.1:8765",
+  "initial": {
+    "mode": "pc",
+    "music": 35,
+    "oldRecords": null
+  },
+  "restored": {
+    "music": 61,
+    "reduced": true,
+    "records": {
+      "schemaVersion": 1,
+      "nextSequence": 2,
+      "boards": {
+        "step07-fidelity-r3f-combat-2": {
+          "stageTwo": true,
+          "rows": [
+            {
+              "runId": "fixed-origin-test",
+              "mode": "campaign",
+              "balanceVersion": "step07-fidelity-r3f-combat-2",
+              "uiVersion": "step07-ui-r4-1",
+              "assetVersion": "step07-visual-r4-1",
+              "sequence": 1,
+              "reason": "all-clear",
+              "stage": 2,
+              "tick": 22222,
+              "score": 511205,
+              "hits": 1,
+              "kills": 90,
+              "bombs": 2,
+              "maxRate": 192000,
+              "visited": [
+                true,
+                true
+              ],
+              "cleared": [
+                true,
+                true
+              ],
+              "evaluation": "銀河の魔女"
+            }
+          ]
+        }
+      },
+      "revision": "85de1511-0c9d-42ee-8736-f87d38442a93"
+    }
+  },
+  "recovery": [
+    {
+      "stopAt": "before-prepare",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "committed",
+      "localStorageChangedAtStop": false,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 2,
+        "boards": {
+          "step07-fidelity-r3f-combat-2": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "85de1511-0c9d-42ee-8736-f87d38442a93"
+      }
+    },
+    {
+      "stopAt": "after-prepare",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "prepared",
+      "localStorageChangedAtStop": false,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 3,
+        "boards": {
+          "step07-fidelity-r3f-combat-2": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "recovery-1",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 2,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600100,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "a6ee4bf1-ed5a-4a50-bcd0-b0c7a21deb05"
+      }
+    },
+    {
+      "stopAt": "before-commit",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "prepared",
+      "localStorageChangedAtStop": true,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 4,
+        "boards": {
+          "step07-fidelity-r3f-combat-2": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "recovery-2",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 3,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600200,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "recovery-1",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 2,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600100,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "86c9f484-26ed-45a1-ad53-e50584d7f493"
+      }
+    },
+    {
+      "stopAt": "after-commit",
+      "promiseReturnedBeforeReload": false,
+      "checkpointAtStop": "committed",
+      "localStorageChangedAtStop": true,
+      "restoredRecords": {
+        "schemaVersion": 1,
+        "nextSequence": 5,
+        "boards": {
+          "step07-fidelity-r3f-combat-2": {
+            "stageTwo": true,
+            "rows": [
+              {
+                "runId": "recovery-3",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 4,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600300,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "recovery-2",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 3,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600200,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "recovery-1",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 2,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 600100,
+                "hits": 0,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              },
+              {
+                "runId": "fixed-origin-test",
+                "mode": "campaign",
+                "balanceVersion": "step07-fidelity-r3f-combat-2",
+                "uiVersion": "step07-ui-r4-1",
+                "assetVersion": "step07-visual-r4-1",
+                "sequence": 1,
+                "reason": "all-clear",
+                "stage": 2,
+                "tick": 22222,
+                "score": 511205,
+                "hits": 1,
+                "kills": 90,
+                "bombs": 2,
+                "maxRate": 192000,
+                "visited": [
+                  true,
+                  true
+                ],
+                "cleared": [
+                  true,
+                  true
+                ],
+                "evaluation": "銀河の魔女"
+              }
+            ]
+          }
+        },
+        "revision": "0ad4dfa2-8e3d-4bf6-9576-e8660dba3b04"
+      }
+    }
+  ],
+  "busyExit": 1,
+  "settingsOriginalPreserved": true,
+  "alternateOriginIsolated": true,
+  "archives": {
+    "version": "step07-fidelity-r3f-combat-2",
+    "initial": {
+      "stageTwo": false,
+      "rows": []
+    },
+    "wrote": true,
+    "read": [
+      "step07-fidelity-r3f-combat-2"
+    ],
+    "oldRows": [
+      [
+        [
+          "archived-1",
+          12345
+        ]
+      ],
+      [
+        [
+          "archived-2",
+          12345
+        ]
+      ],
+      [
+        [
+          "archived-3",
+          12345
+        ]
+      ],
+      [
+        [
+          "archived-4",
+          12345
+        ]
+      ],
+      [
+        [
+          "archived-5",
+          12345
+        ]
+      ]
+    ],
+    "reset": true,
+    "currentAfter": {
+      "stageTwo": false,
+      "rows": []
+    },
+    "olderIntact": true
+  }
+}

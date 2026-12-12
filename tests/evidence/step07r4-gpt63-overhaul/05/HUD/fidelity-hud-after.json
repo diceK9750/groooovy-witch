@@ -1,0 +1,589 @@
+{
+  "browser": "Chrome/159.0.8154.58",
+  "side": "after",
+  "scope": "actual production DOM, CSS, drawHud and responsive sizing; synthetic first boss bomb state",
+  "screens": [
+    {
+      "width": 960,
+      "height": 540,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 960,
+        "bottom": 55.984375
+      },
+      "pause": {
+        "left": 878,
+        "top": 8,
+        "right": 952,
+        "bottom": 52
+      },
+      "meter": {
+        "left": 77.75,
+        "top": 29.109375,
+        "right": 207.421875,
+        "bottom": 46.21875
+      },
+      "rowGap": "3.2736px",
+      "parts": [
+        {
+          "id": "flight-life",
+          "text": "LIFE 4",
+          "element": {
+            "left": 9.59375,
+            "top": 8.75,
+            "right": 68.078125,
+            "bottom": 25.84375
+          },
+          "textRuns": [
+            {
+              "left": 9.59375,
+              "top": 6.75,
+              "right": 49.046875,
+              "bottom": 26.75
+            }
+          ]
+        },
+        {
+          "id": "flight-rate",
+          "text": "RATE 27.29",
+          "element": {
+            "left": 77.75,
+            "top": 8.75,
+            "right": 150.4375,
+            "bottom": 25.84375
+          },
+          "textRuns": [
+            {
+              "left": 77.75,
+              "top": 6.75,
+              "right": 150.4375,
+              "bottom": 26.75
+            }
+          ]
+        },
+        {
+          "id": "flight-ene",
+          "text": "ENE 66%",
+          "element": {
+            "left": 9.59375,
+            "top": 29.109375,
+            "right": 68.078125,
+            "bottom": 46.203125
+          },
+          "textRuns": [
+            {
+              "left": 9.59375,
+              "top": 27.109375,
+              "right": 68.078125,
+              "bottom": 47.109375
+            }
+          ]
+        },
+        {
+          "id": "flight-score",
+          "text": "SCORE 231,814",
+          "element": {
+            "left": 252.375,
+            "top": 8.765625,
+            "right": 350.953125,
+            "bottom": 25.859375
+          },
+          "textRuns": [
+            {
+              "left": 252.375,
+              "top": 6.765625,
+              "right": 350.953125,
+              "bottom": 26.765625
+            }
+          ]
+        },
+        {
+          "id": "flight-levels",
+          "text": "F3 R3 V3",
+          "element": {
+            "left": 360.625,
+            "top": 8.765625,
+            "right": 455.96875,
+            "bottom": 25.859375
+          },
+          "textRuns": [
+            {
+              "left": 360.625,
+              "top": 6.765625,
+              "right": 418.25,
+              "bottom": 26.765625
+            }
+          ]
+        },
+        {
+          "id": "flight-stage",
+          "text": "第1面　BOSS 780/780　P1",
+          "element": {
+            "left": 252.375,
+            "top": 29.125,
+            "right": 455.96875,
+            "bottom": 46.21875
+          },
+          "textRuns": [
+            {
+              "left": 252.375,
+              "top": 27.125,
+              "right": 429.84375,
+              "bottom": 47.125
+            }
+          ]
+        },
+        {
+          "id": "flight-hits",
+          "text": "被弾 0",
+          "element": {
+            "left": 468.125,
+            "top": 8.765625,
+            "right": 509.984375,
+            "bottom": 25.859375
+          },
+          "textRuns": [
+            {
+              "left": 468.125,
+              "top": 6.765625,
+              "right": 509.984375,
+              "bottom": 26.765625
+            }
+          ]
+        },
+        {
+          "id": "flight-goal",
+          "text": "進出条件　20万点 ○／被弾2以下 ○",
+          "element": {
+            "left": 468.125,
+            "top": 29.125,
+            "right": 878,
+            "bottom": 46.21875
+          },
+          "textRuns": [
+            {
+              "left": 468.125,
+              "top": 27.125,
+              "right": 708.671875,
+              "bottom": 47.125
+            }
+          ]
+        },
+        {
+          "id": "flight-status",
+          "text": "ボム",
+          "element": {
+            "left": 519.65625,
+            "top": 8.765625,
+            "right": 878,
+            "bottom": 25.859375
+          },
+          "textRuns": [
+            {
+              "left": 519.65625,
+              "top": 6.765625,
+              "right": 543.6875,
+              "bottom": 26.765625
+            }
+          ]
+        }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-960.png",
+      "transfer": {
+        "text": "第2面進出　第1面評価　彗星の航路士",
+        "visible": true
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 1280,
+        "bottom": 74.65625
+      },
+      "pause": {
+        "left": 1198,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52
+      },
+      "meter": {
+        "left": 94.4375,
+        "top": 38.796875,
+        "right": 251.296875,
+        "bottom": 59.484375
+      },
+      "rowGap": "3.96px",
+      "parts": [
+        {
+          "id": "flight-life",
+          "text": "LIFE 4",
+          "element": {
+            "left": 12,
+            "top": 14.15625,
+            "right": 82.75,
+            "bottom": 34.84375
+          },
+          "textRuns": [
+            {
+              "left": 12,
+              "top": 12.15625,
+              "right": 59.734375,
+              "bottom": 36.15625
+            }
+          ]
+        },
+        {
+          "id": "flight-rate",
+          "text": "RATE 27.29",
+          "element": {
+            "left": 94.4375,
+            "top": 14.15625,
+            "right": 182.375,
+            "bottom": 34.84375
+          },
+          "textRuns": [
+            {
+              "left": 94.4375,
+              "top": 12.15625,
+              "right": 182.375,
+              "bottom": 36.15625
+            }
+          ]
+        },
+        {
+          "id": "flight-ene",
+          "text": "ENE 66%",
+          "element": {
+            "left": 12,
+            "top": 38.796875,
+            "right": 82.75,
+            "bottom": 59.484375
+          },
+          "textRuns": [
+            {
+              "left": 12,
+              "top": 36.796875,
+              "right": 82.75,
+              "bottom": 60.796875
+            }
+          ]
+        },
+        {
+          "id": "flight-score",
+          "text": "SCORE 231,814",
+          "element": {
+            "left": 305.5,
+            "top": 14.15625,
+            "right": 424.734375,
+            "bottom": 34.84375
+          },
+          "textRuns": [
+            {
+              "left": 305.5,
+              "top": 12.15625,
+              "right": 424.734375,
+              "bottom": 36.15625
+            }
+          ]
+        },
+        {
+          "id": "flight-levels",
+          "text": "F3 R3 V3",
+          "element": {
+            "left": 436.421875,
+            "top": 14.15625,
+            "right": 552,
+            "bottom": 34.84375
+          },
+          "textRuns": [
+            {
+              "left": 436.421875,
+              "top": 12.15625,
+              "right": 506.140625,
+              "bottom": 36.15625
+            }
+          ]
+        },
+        {
+          "id": "flight-stage",
+          "text": "第1面　BOSS 780/780　P1",
+          "element": {
+            "left": 305.5,
+            "top": 38.796875,
+            "right": 552,
+            "bottom": 59.484375
+          },
+          "textRuns": [
+            {
+              "left": 305.5,
+              "top": 36.796875,
+              "right": 520.171875,
+              "bottom": 60.796875
+            }
+          ]
+        },
+        {
+          "id": "flight-hits",
+          "text": "被弾 0",
+          "element": {
+            "left": 566.5,
+            "top": 14.15625,
+            "right": 617.140625,
+            "bottom": 34.84375
+          },
+          "textRuns": [
+            {
+              "left": 566.5,
+              "top": 12.15625,
+              "right": 617.140625,
+              "bottom": 36.15625
+            }
+          ]
+        },
+        {
+          "id": "flight-goal",
+          "text": "進出条件　20万点 ○／被弾2以下 ○",
+          "element": {
+            "left": 566.5,
+            "top": 38.796875,
+            "right": 1198,
+            "bottom": 59.484375
+          },
+          "textRuns": [
+            {
+              "left": 566.5,
+              "top": 36.796875,
+              "right": 857.484375,
+              "bottom": 60.796875
+            }
+          ]
+        },
+        {
+          "id": "flight-status",
+          "text": "ボム",
+          "element": {
+            "left": 628.828125,
+            "top": 14.15625,
+            "right": 1198,
+            "bottom": 34.84375
+          },
+          "textRuns": [
+            {
+              "left": 628.828125,
+              "top": 12.15625,
+              "right": 657.90625,
+              "bottom": 36.15625
+            }
+          ]
+        }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-1280.png",
+      "transfer": {
+        "text": "第2面進出　第1面評価　彗星の航路士",
+        "visible": true
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "bounds": {
+        "left": 75.328125,
+        "top": 0,
+        "right": 768.65625,
+        "bottom": 40.4375
+      },
+      "pause": {
+        "left": 762,
+        "top": 8,
+        "right": 836,
+        "bottom": 52
+      },
+      "meter": {
+        "left": 133.421875,
+        "top": 21.875,
+        "right": 227.890625,
+        "bottom": 34.328125
+      },
+      "rowGap": "4.3368px",
+      "parts": [
+        {
+          "id": "flight-life",
+          "text": "LIFE 4",
+          "element": {
+            "left": 83.765625,
+            "top": 5.078125,
+            "right": 126.375,
+            "bottom": 17.546875
+          },
+          "textRuns": [
+            {
+              "left": 83.765625,
+              "top": 3.078125,
+              "right": 112.515625,
+              "bottom": 18.078125
+            }
+          ]
+        },
+        {
+          "id": "flight-rate",
+          "text": "RATE 27.29",
+          "element": {
+            "left": 133.421875,
+            "top": 5.078125,
+            "right": 186.375,
+            "bottom": 17.546875
+          },
+          "textRuns": [
+            {
+              "left": 133.421875,
+              "top": 3.078125,
+              "right": 186.375,
+              "bottom": 18.078125
+            }
+          ]
+        },
+        {
+          "id": "flight-ene",
+          "text": "ENE 66%",
+          "element": {
+            "left": 83.765625,
+            "top": 21.875,
+            "right": 126.375,
+            "bottom": 34.34375
+          },
+          "textRuns": [
+            {
+              "left": 83.765625,
+              "top": 19.875,
+              "right": 126.375,
+              "bottom": 34.875
+            }
+          ]
+        },
+        {
+          "id": "flight-score",
+          "text": "SCORE 231,814",
+          "element": {
+            "left": 260.9375,
+            "top": 5.078125,
+            "right": 332.75,
+            "bottom": 17.546875
+          },
+          "textRuns": [
+            {
+              "left": 260.9375,
+              "top": 3.078125,
+              "right": 332.75,
+              "bottom": 18.078125
+            }
+          ]
+        },
+        {
+          "id": "flight-levels",
+          "text": "F3 R3 V3",
+          "element": {
+            "left": 339.796875,
+            "top": 5.078125,
+            "right": 409.015625,
+            "bottom": 17.546875
+          },
+          "textRuns": [
+            {
+              "left": 339.796875,
+              "top": 3.078125,
+              "right": 381.78125,
+              "bottom": 18.078125
+            }
+          ]
+        },
+        {
+          "id": "flight-stage",
+          "text": "第1面　BOSS 780/780　P1",
+          "element": {
+            "left": 260.9375,
+            "top": 21.875,
+            "right": 409.015625,
+            "bottom": 34.34375
+          },
+          "textRuns": [
+            {
+              "left": 260.9375,
+              "top": 19.875,
+              "right": 390.21875,
+              "bottom": 34.875
+            }
+          ]
+        },
+        {
+          "id": "flight-hits",
+          "text": "被弾 0",
+          "element": {
+            "left": 418.140625,
+            "top": 5.078125,
+            "right": 448.640625,
+            "bottom": 17.546875
+          },
+          "textRuns": [
+            {
+              "left": 418.140625,
+              "top": 3.078125,
+              "right": 448.640625,
+              "bottom": 18.078125
+            }
+          ]
+        },
+        {
+          "id": "flight-goal",
+          "text": "進出条件　20万点 ○／被弾2以下 ○",
+          "element": {
+            "left": 418.140625,
+            "top": 21.875,
+            "right": 682.65625,
+            "bottom": 34.34375
+          },
+          "textRuns": [
+            {
+              "left": 418.140625,
+              "top": 19.875,
+              "right": 593.375,
+              "bottom": 34.875
+            }
+          ]
+        },
+        {
+          "id": "flight-status",
+          "text": "ボム",
+          "element": {
+            "left": 455.6875,
+            "top": 5.078125,
+            "right": 682.65625,
+            "bottom": 17.546875
+          },
+          "textRuns": [
+            {
+              "left": 455.6875,
+              "top": 3.078125,
+              "right": 473.203125,
+              "bottom": 18.078125
+            }
+          ]
+        }
+      ],
+      "clipped": [],
+      "underPause": [],
+      "screenshot": "fidelity-hud-after-844.png",
+      "transfer": {
+        "text": "第2面進出　第1面評価　彗星の航路士",
+        "visible": true
+      }
+    }
+  ]
+}

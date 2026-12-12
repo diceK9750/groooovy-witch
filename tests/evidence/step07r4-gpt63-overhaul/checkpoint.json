@@ -1,14 +1,35 @@
 {
  "request": "CODEX-GW-07R4-OVERHAUL",
  "revision": "v1.2.42",
- "phase": "R4-04",
- "status": "PASS with P2 follow-up",
+ "phase": "R4-05",
+ "status": "LOCAL_PASS_REQUIRE_RECEIPT",
  "execution": 1,
  "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
  "handoff": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
- "previousHead": "f3f7ceb457ca86d00c06ae6d38a385ffd30f9faa",
- "time": "2026-12-13T05:35:01+09:00",
- "record": "Fixed comparison, holdout, adaptive campaign and new tapes captured. Resolve narrow layout issue, verify release entry and regressions in R4-05.",
- "next": "Codex / GPT-6.3 Astra",
- "resume": "On interruption, preserve the branch and resume only on explicit instruction from Chat. No automatic restart."
+ "previousHead": "afff7073721aff60d5369ab11628935d6aeb7703",
+ "time": "2026-12-13T05:40:09+09:00",
+ "record": "All local checks complete. Final remote checks in the separate receipt. Stop after registration.",
+ "next": "ChatGPT Chat [ゲーム制作]STG3 R4-06. No automatic restart.",
+ "resume": "On interruption, preserve the branch and resume only on explicit instruction from Chat. No automatic restart.",
+ "candidate": "afff7073721aff60d5369ab11628935d6aeb7703",
+ "completed": [
+  "R4-00",
+  "R4-01",
+  "R4-02",
+  "R4-03",
+  "R4-04",
+  "R4-05"
+ ],
+ "open": [
+  "R4-06 independent audit",
+  "R4-07 human and physical acceptance",
+  "Step07 overall PARTIAL"
+ ],
+ "trials": {
+  "campaign": 1,
+  "logicalControls": 6,
+  "logicalHoldout": 1,
+  "keyboardPlans": 3,
+  "narrowRepairs": 1
+ }
 }

@@ -1,0 +1,18 @@
+{
+ "id": "COMPAT",
+ "at": "2026-12-13T05:37:23+09:00",
+ "end": "2026-12-13T05:37:38+09:00",
+ "engine": "Chrome",
+ "command": [
+  "node",
+  "tests/browser.js"
+ ],
+ "options": [
+  "GW_STEP07_COMPAT=1"
+ ],
+ "exit": 0,
+ "checks": [
+  "Non-secure loopback fixture starts, reaches the official result, retains session-only records and offers text copy",
+  "No console/page errors or external page network requests"
+ ]
+}

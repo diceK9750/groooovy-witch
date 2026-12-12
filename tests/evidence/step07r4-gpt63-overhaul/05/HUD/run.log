@@ -1,0 +1,5 @@
+Screenshots: [isolated]\TMP\[screenshots]
+Chrome/159.0.8154.58 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+PASS First boss bomb HUD text bounds and Pause clearance at three viewport sizes (after)
+PASS No console/page errors or external page network requests
+2 browser groups passed; screenshots: [isolated]\TMP\[screenshots]
