@@ -1,0 +1,393 @@
+{
+  "844": [
+    844,
+    844,
+    390,
+    390,
+    357.0625
+  ],
+  "960": [
+    960,
+    960,
+    540,
+    540,
+    445.75
+  ],
+  "at": "2026-12-12T22:38:54.101Z",
+  "pageErrors": 0,
+  "inputErrors": 0,
+  "externalRequests": 0,
+  "browser": "Edg/158.0.4370.61",
+  "replay": {
+    "bombs": [
+      4709,
+      11796
+    ],
+    "kills": [
+      239,
+      255,
+      696,
+      1124,
+      1263,
+      1406,
+      1434,
+      1458,
+      1477,
+      1588,
+      1913,
+      1978,
+      2332,
+      2382,
+      2497,
+      2711,
+      3015,
+      3356,
+      3457,
+      4076,
+      4088,
+      4196,
+      4539,
+      4620,
+      4709,
+      4717,
+      4739,
+      4739,
+      4739,
+      4739,
+      5258,
+      6680,
+      6723,
+      7073,
+      7210,
+      7332,
+      7529,
+      7643,
+      7688,
+      7864,
+      7977,
+      7993,
+      8009,
+      8025,
+      8041,
+      8057,
+      8175,
+      8309,
+      8448,
+      8508,
+      8538,
+      8568,
+      8635,
+      8699,
+      8883,
+      8973,
+      9081,
+      9163,
+      9373,
+      9401,
+      9444,
+      9810,
+      9945,
+      10079,
+      10721,
+      10745,
+      10953,
+      11142,
+      11212,
+      11362,
+      11550,
+      13205
+    ],
+    "types": {
+      "fire": 970,
+      "spawn-warning": 254,
+      "stage-spawn": 256,
+      "damage": 808,
+      "kill": 72,
+      "escape": 174,
+      "actor-removed": 184,
+      "bonus": 38,
+      "pickup": 19,
+      "enemy-fire": 341,
+      "attack-warning": 20,
+      "bomb": 2,
+      "bomb-erased": 5,
+      "bomb-pulse": 10,
+      "stage-phase": 3,
+      "hostile-cleared": 4,
+      "boss-phase": 4,
+      "normal-shot-capped": 2,
+      "spawn-delayed": 1,
+      "result": 1
+    },
+    "first": {
+      "V1": 1,
+      "R1": 13,
+      "F1": 23,
+      "F2": 705,
+      "V2": 1270,
+      "F3": 2746,
+      "V3": 3363,
+      "R2": 4094,
+      "R3": 6854
+    },
+    "count": 13205,
+    "index": 1733,
+    "fires": {
+      "V1": 1,
+      "R1": 67,
+      "F1": 12,
+      "F2": 32,
+      "V2": 1,
+      "F3": 729,
+      "V3": 14,
+      "R2": 26,
+      "R3": 88
+    },
+    "hits": [],
+    "milestones": [
+      {
+        "stage": "1-road",
+        "tick": 1,
+        "score": 0,
+        "hits": 0
+      },
+      {
+        "stage": "1-boss",
+        "tick": 5541,
+        "score": 195749,
+        "hits": 0
+      },
+      {
+        "stage": "1-transition",
+        "tick": 6680,
+        "score": 323749,
+        "hits": 0
+      },
+      {
+        "stage": "2-road",
+        "tick": 6681,
+        "score": 323749,
+        "hits": 0
+      },
+      {
+        "stage": "2-boss",
+        "tick": 11795,
+        "score": 709609,
+        "hits": 0
+      },
+      {
+        "stage": "2-result",
+        "tick": 13205,
+        "score": 1029609,
+        "hits": 0
+      }
+    ],
+    "bonuses": {
+      "noMiss": 11000,
+      "noDamage": 0,
+      "rank": 7000,
+      "quick": 0,
+      "eneMax": 1800
+    },
+    "hash": "829110fc",
+    "score": 1029609,
+    "events": 3168,
+    "reason": "all-clear"
+  },
+  "pcm": {
+    "output": {
+      "m001": {
+        "frames": 1512000,
+        "rate": 44100,
+        "channels": 2,
+        "peak": 0.7352138161659241,
+        "wrap": 0.019405923783779144
+      },
+      "m002": {
+        "frames": 1128960,
+        "rate": 44100,
+        "channels": 2,
+        "peak": 0.7918194532394409,
+        "wrap": 0.001955568790435791
+      },
+      "m003": {
+        "frames": 1245175,
+        "rate": 44100,
+        "channels": 2,
+        "peak": 0.7705352306365967,
+        "wrap": 0.022557377815246582
+      },
+      "m004": {
+        "frames": 973241,
+        "rate": 44100,
+        "channels": 2,
+        "peak": 0.8080040216445923,
+        "wrap": 0.008261341601610184
+      },
+      "se001": {
+        "frames": 4498,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.8545295596122742,
+        "wrap": 0.00044897866824344934
+      },
+      "se002": {
+        "frames": 6306,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.797968864440918,
+        "wrap": 9.97028109850362e-7
+      },
+      "se003": {
+        "frames": 7585,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.8034905195236206,
+        "wrap": 3.50437403540127e-7
+      },
+      "se004": {
+        "frames": 41895,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.8216870427131653,
+        "wrap": 0.0003834123467640893
+      },
+      "se005": {
+        "frames": 11907,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.7459632158279419,
+        "wrap": 0.0016980810323730111
+      },
+      "se006": {
+        "frames": 9261,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.804652750492096,
+        "wrap": 0.0000016185804270207882
+      },
+      "se007": {
+        "frames": 23814,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.8081315755844116,
+        "wrap": 0.000001405882358085364
+      },
+      "se008": {
+        "frames": 19404,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.8011730313301086,
+        "wrap": 0.0000023871107259765267
+      },
+      "se009": {
+        "frames": 11907,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.8001680970191956,
+        "wrap": 0.00007876504241721705
+      },
+      "se010": {
+        "frames": 11245,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.7683311700820923,
+        "wrap": 0.0010956393925880548
+      },
+      "se011": {
+        "frames": 29547,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.801361620426178,
+        "wrap": 8.840434020385146e-7
+      },
+      "se012": {
+        "frames": 51156,
+        "rate": 44100,
+        "channels": 1,
+        "peak": 0.8002702593803406,
+        "wrap": 9.132577361015137e-8
+      }
+    },
+    "mixPeak": 0.45401525497436523,
+    "mixPeakDbfs": -6.858591090880646
+  },
+  "paused": {
+    "art": {
+      "state": "ready",
+      "bytes": 16770560,
+      "version": "step07-visual-r4-r1-44"
+    },
+    "particles": 0,
+    "peakParticles": 0,
+    "audio": {
+      "cues": 1,
+      "started": 1,
+      "dropped": 0,
+      "duplicates": 0,
+      "peakVoices": 1,
+      "switches": 2,
+      "decodedPeak": 14160656,
+      "tracks": 0,
+      "voices": 0,
+      "buffers": 12,
+      "playing": false,
+      "context": "running",
+      "failed": false,
+      "buses": {
+        "music": 0.3548121750354767,
+        "effects": 0.5002313256263733
+      },
+      "gains": {
+        "music": 0.27,
+        "effects": 0.17,
+        "muteMusic": false,
+        "muteEffects": true
+      },
+      "musicLoop": 1228800,
+      "trackSeconds": 25.6
+    },
+    "reduced": true,
+    "glow": false
+  },
+  "resumed": {
+    "art": {
+      "state": "ready",
+      "bytes": 16770560,
+      "version": "step07-visual-r4-r1-44"
+    },
+    "particles": 0,
+    "peakParticles": 0,
+    "audio": {
+      "cues": 1,
+      "started": 1,
+      "dropped": 0,
+      "duplicates": 0,
+      "peakVoices": 1,
+      "switches": 3,
+      "decodedPeak": 14160656,
+      "tracks": 1,
+      "track": "road1",
+      "voices": 0,
+      "buffers": 12,
+      "playing": true,
+      "context": "running",
+      "failed": false,
+      "buses": {
+        "music": 0.3548121750354767,
+        "effects": 0.5002313256263733
+      },
+      "gains": {
+        "music": 0.27,
+        "effects": 0.17,
+        "muteMusic": false,
+        "muteEffects": true
+      },
+      "musicLoop": 1228800,
+      "trackSeconds": 25.6
+    },
+    "reduced": true,
+    "glow": false
+  },
+  "finished": true
+}

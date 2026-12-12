@@ -1,0 +1,204 @@
+{
+  "log": [
+    {
+      "start": 1,
+      "end": 111,
+      "lastTick": 111,
+      "label": "V1   /   R1   /   F1",
+      "events": [
+        "V1",
+        "R1",
+        "F1"
+      ],
+      "elapsed": 1851
+    },
+    {
+      "start": 684,
+      "end": 797,
+      "lastTick": 797,
+      "label": "F2",
+      "events": [
+        "spawn-warning",
+        "stage-spawn",
+        "F1",
+        "damage",
+        "kill",
+        "escape",
+        "actor-removed",
+        "pickup",
+        "F2"
+      ],
+      "elapsed": 1900.1999999955297
+    },
+    {
+      "start": 1242,
+      "end": 1355,
+      "lastTick": 1355,
+      "label": "V2",
+      "events": [
+        "escape",
+        "actor-removed",
+        "stage-spawn",
+        "F2",
+        "damage",
+        "kill",
+        "pickup",
+        "V2",
+        "spawn-warning"
+      ],
+      "elapsed": 1899.8999999985099
+    },
+    {
+      "start": 2719,
+      "end": 2832,
+      "lastTick": 2832,
+      "label": "F3",
+      "events": [
+        "escape",
+        "actor-removed",
+        "enemy-fire",
+        "pickup",
+        "F3",
+        "R1",
+        "damage",
+        "spawn-warning",
+        "stage-spawn"
+      ],
+      "elapsed": 1899.8000000044703
+    },
+    {
+      "start": 3338,
+      "end": 3451,
+      "lastTick": 3451,
+      "label": "V3",
+      "events": [
+        "stage-spawn",
+        "F3",
+        "damage",
+        "kill",
+        "bonus",
+        "pickup",
+        "V3",
+        "spawn-warning",
+        "escape",
+        "actor-removed"
+      ],
+      "elapsed": 1900.0999999940395
+    },
+    {
+      "start": 4068,
+      "end": 4181,
+      "lastTick": 4181,
+      "label": "R2",
+      "events": [
+        "stage-spawn",
+        "F3",
+        "damage",
+        "enemy-fire",
+        "kill",
+        "pickup",
+        "R2",
+        "spawn-warning"
+      ],
+      "elapsed": 1904.2999999970198
+    },
+    {
+      "start": 4675,
+      "end": 4820,
+      "lastTick": 4820,
+      "label": "BOMB",
+      "events": [
+        "damage",
+        "enemy-fire",
+        "R2",
+        "bomb",
+        "bomb-erased",
+        "bomb-pulse",
+        "kill",
+        "actor-removed",
+        "spawn-warning",
+        "stage-spawn",
+        "bonus"
+      ],
+      "elapsed": 2435.2999999970198
+    },
+    {
+      "start": 6625,
+      "end": 6710,
+      "lastTick": 6680,
+      "label": "BOSS CLEAR",
+      "events": [
+        "F3",
+        "damage",
+        "enemy-fire",
+        "kill",
+        "stage-phase"
+      ],
+      "elapsed": 1432.7999999970198
+    },
+    {
+      "start": 6827,
+      "end": 6940,
+      "lastTick": 6940,
+      "label": "R3",
+      "events": [
+        "escape",
+        "actor-removed",
+        "pickup",
+        "R3",
+        "bonus"
+      ],
+      "elapsed": 1901.5
+    },
+    {
+      "start": 11760,
+      "end": 11905,
+      "lastTick": 11905,
+      "label": "BOMB   /   BOSS II",
+      "events": [
+        "damage",
+        "R3",
+        "escape",
+        "actor-removed",
+        "stage-phase",
+        "bomb",
+        "stage-spawn",
+        "bomb-pulse",
+        "F3"
+      ],
+      "elapsed": 2433
+    }
+  ],
+  "audio": {
+    "cues": 121,
+    "started": 121,
+    "dropped": 0,
+    "duplicates": 0,
+    "peakVoices": 4,
+    "switches": 4,
+    "decodedPeak": 11837288,
+    "tracks": 1,
+    "track": "boss",
+    "voices": 1,
+    "buffers": 12,
+    "playing": true,
+    "context": "running",
+    "failed": false,
+    "buses": {
+      "music": 0.3499999940395355,
+      "effects": 0.5
+    },
+    "gains": {
+      "music": 0.35,
+      "effects": 0.5,
+      "muteMusic": false,
+      "muteEffects": false
+    },
+    "musicLoop": 1059310,
+    "trackSeconds": 22.068958333333335
+  },
+  "browser": "Chrome/159.0.8154.58",
+  "pageErrors": 0,
+  "inputErrors": 0,
+  "externalRequests": 0
+}

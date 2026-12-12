@@ -1,0 +1,242 @@
+{
+  "before": {
+    "file": "tests/evidence/step07r4-gpt63-overhaul/04/profile.json",
+    "browser": "Chrome/159.0.8154.58",
+    "fps": 59.947827831845096,
+    "callback": 0.4,
+    "cadence": 16.8,
+    "clock": {
+      "droppedMs": 0,
+      "cappedFrames": 0,
+      "remainder": 5.299999999999418
+    },
+    "scenes": [
+      {
+        "size": [
+          960,
+          540
+        ],
+        "tick": 1889,
+        "hash": "73350e75",
+        "hits": 1,
+        "samples": 12,
+        "minRatio": 14.98
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tick": 1889,
+        "hash": "73350e75",
+        "hits": 1,
+        "samples": 12,
+        "minRatio": 14.72
+      }
+    ]
+  },
+  "after": {
+    "file": "tests/evidence/creative/paired/profile.json",
+    "browser": "Chrome/159.0.8154.58",
+    "fps": 59.946324211793616,
+    "callback": 0.5,
+    "cadence": 16.8,
+    "clock": {
+      "droppedMs": 0,
+      "cappedFrames": 0,
+      "remainder": 5.199999999999399
+    },
+    "scenes": [
+      {
+        "size": [
+          960,
+          540
+        ],
+        "tick": 1889,
+        "hash": "73350e75",
+        "hits": 1,
+        "samples": 12,
+        "minRatio": 18.01
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tick": 1889,
+        "hash": "73350e75",
+        "hits": 1,
+        "samples": 12,
+        "minRatio": 17.64
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "path": "trials-2IkbCm/front",
+      "tick": 2249,
+      "hash": "f6b14db0",
+      "wallMs": 37517.4764,
+      "clock": {
+        "droppedMs": 0,
+        "cappedFrames": 0,
+        "remainder": 0
+      },
+      "score": 3130,
+      "hits": [
+        1325,
+        2069,
+        2159,
+        2249
+      ],
+      "bombs": [],
+      "regularKills": 6,
+      "bosses": 0,
+      "attacks": {
+        "F1": 282
+      },
+      "longestRoadWithoutKill": {
+        "phase": "1-road",
+        "from": 1,
+        "to": 1392,
+        "length": 1391,
+        "endsWith": "kill"
+      },
+      "reason": "game-over"
+    },
+    {
+      "path": "trials-2IkbCm/react",
+      "tick": 7847,
+      "hash": "ebb5e177",
+      "wallMs": 133850.5041,
+      "clock": {
+        "droppedMs": 0,
+        "cappedFrames": 0,
+        "remainder": 0
+      },
+      "score": 232791,
+      "hits": [
+        2160,
+        6252,
+        7755,
+        7847
+      ],
+      "bombs": [
+        2660,
+        4393,
+        5542
+      ],
+      "regularKills": 51,
+      "bosses": 1,
+      "attacks": {
+        "R1": 25,
+        "F1": 6,
+        "F2": 27,
+        "R2": 50,
+        "F3": 405,
+        "V2": 19
+      },
+      "longestRoadWithoutKill": {
+        "phase": "1-road",
+        "from": 1,
+        "to": 750,
+        "length": 749,
+        "endsWith": "kill"
+      },
+      "reason": "game-over"
+    },
+    {
+      "path": "trials-2IkbCm/plan",
+      "tick": 13232,
+      "hash": "995e9eec",
+      "wallMs": 223603.9593,
+      "clock": {
+        "droppedMs": 0,
+        "cappedFrames": 0,
+        "remainder": 0
+      },
+      "score": 752815,
+      "hits": [
+        6999,
+        7092
+      ],
+      "bombs": [
+        5542,
+        6213,
+        11750
+      ],
+      "regularKills": 49,
+      "bosses": 2,
+      "attacks": {
+        "F1": 8,
+        "R1": 20,
+        "F2": 25,
+        "R2": 37,
+        "F3": 580,
+        "R3": 69,
+        "V3": 14
+      },
+      "longestRoadWithoutKill": {
+        "phase": "2-road",
+        "from": 6677,
+        "to": 7274,
+        "length": 597,
+        "endsWith": "kill"
+      },
+      "reason": "all-clear"
+    },
+    {
+      "path": "campaign-960",
+      "tick": 13205,
+      "hash": "829110fc",
+      "wallMs": 223162.9672,
+      "clock": {
+        "droppedMs": 0,
+        "cappedFrames": 0,
+        "remainder": 0
+      },
+      "score": 1029609,
+      "hits": [],
+      "bombs": [
+        4709,
+        11796
+      ],
+      "regularKills": 70,
+      "bosses": 2,
+      "attacks": {
+        "V1": 1,
+        "R1": 67,
+        "F1": 12,
+        "F2": 32,
+        "V2": 1,
+        "F3": 729,
+        "V3": 14,
+        "R2": 26,
+        "R3": 88
+      },
+      "longestRoadWithoutKill": {
+        "phase": "2-road",
+        "from": 10079,
+        "to": 10721,
+        "length": 642,
+        "endsWith": "kill"
+      },
+      "reason": "all-clear"
+    }
+  ],
+  "matchedNative": {
+    "files": [
+      "base-full",
+      "after-full"
+    ],
+    "identicalInputsAndEvents": true,
+    "hash": "f58e26e5",
+    "score": 972892,
+    "tick": 13241,
+    "hits": [
+      598,
+      8453
+    ]
+  },
+  "scope": "automated keyboard, local desktop browsers. Native frames use Skia. No independent or human rating."
+}

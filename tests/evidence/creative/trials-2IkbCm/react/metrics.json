@@ -1,0 +1,96 @@
+{
+  "mode": "react",
+  "pageErrors": 0,
+  "inputErrors": 0,
+  "externalRequests": 0,
+  "stalls": [],
+  "milestones": [
+    [
+      0,
+      "1-road",
+      0,
+      0
+    ],
+    [
+      5541,
+      "1-boss",
+      180503,
+      1
+    ],
+    [
+      7390,
+      "1-transition",
+      232659,
+      2
+    ],
+    [
+      7390,
+      "2-road",
+      232659,
+      2
+    ],
+    [
+      7847,
+      "2-result",
+      232791,
+      4
+    ]
+  ],
+  "browser": "Chrome/159.0.8154.58",
+  "wallMs": 133850.5041,
+  "tick": 7847,
+  "score": 232791,
+  "hits": 4,
+  "phase": "result",
+  "hash": "ebb5e177",
+  "clock": {
+    "droppedMs": 0,
+    "cappedFrames": 0,
+    "remainder": 0
+  },
+  "reason": "game-over",
+  "media": {
+    "art": {
+      "state": "ready",
+      "bytes": 16770560,
+      "version": "step07-visual-r4-r1-44"
+    },
+    "particles": 9,
+    "peakParticles": 282,
+    "audio": {
+      "cues": 751,
+      "started": 751,
+      "dropped": 0,
+      "duplicates": 0,
+      "peakVoices": 4,
+      "switches": 3,
+      "decodedPeak": 11837288,
+      "tracks": 0,
+      "voices": 1,
+      "buffers": 12,
+      "playing": false,
+      "context": "running",
+      "failed": false,
+      "buses": {
+        "music": 0.3499999940395355,
+        "effects": 0.5
+      },
+      "gains": {
+        "music": 0.35,
+        "effects": 0.5,
+        "muteMusic": false,
+        "muteEffects": false
+      },
+      "musicLoop": 0,
+      "trackSeconds": 0
+    },
+    "reduced": false,
+    "glow": true
+  },
+  "panel": [
+    960,
+    960,
+    540,
+    540
+  ]
+}

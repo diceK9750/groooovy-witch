@@ -1,0 +1,1087 @@
+{
+  "P001": {
+    "sheet": "actors",
+    "anchor": [
+      36,
+      48
+    ],
+    "fps": 10,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          72,
+          64
+        ]
+      },
+      "front": {
+        "count": 4,
+        "size": [
+          72,
+          64
+        ]
+      },
+      "rear": {
+        "count": 4,
+        "size": [
+          72,
+          64
+        ]
+      },
+      "vertical": {
+        "count": 4,
+        "size": [
+          72,
+          64
+        ]
+      },
+      "hit": {
+        "count": 2,
+        "size": [
+          72,
+          64
+        ]
+      },
+      "bomb": {
+        "count": 6,
+        "size": [
+          72,
+          64
+        ]
+      },
+      "freeze": {
+        "count": 2,
+        "size": [
+          72,
+          64
+        ]
+      }
+    }
+  },
+  "E01": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E02": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E03": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E04": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E05": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E06": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E07": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E08": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E09": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E10": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E11": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E12": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E13": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E14": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "E15": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 9,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 3,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "death": {
+        "count": 4,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "O01": {
+    "sheet": "actors",
+    "anchor": [
+      24,
+      24
+    ],
+    "fps": 6,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          48,
+          48
+        ]
+      },
+      "warning": {
+        "count": 1,
+        "size": [
+          48,
+          48
+        ]
+      }
+    }
+  },
+  "B01": {
+    "sheet": "bosses",
+    "anchor": [
+      64,
+      64
+    ],
+    "fps": 8,
+    "states": {
+      "p1": {
+        "count": 6,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "p1-fan": {
+        "count": 4,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "p2": {
+        "count": 6,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "p2-radial": {
+        "count": 4,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "p3": {
+        "count": 6,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "p3-fan": {
+        "count": 4,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "p2-charge": {
+        "count": 4,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "p3-radial": {
+        "count": 4,
+        "size": [
+          128,
+          128
+        ]
+      },
+      "death": {
+        "count": 8,
+        "size": [
+          128,
+          128
+        ]
+      }
+    }
+  },
+  "B02": {
+    "sheet": "bosses",
+    "anchor": [
+      80,
+      64
+    ],
+    "fps": 8,
+    "states": {
+      "p1": {
+        "count": 6,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "p1-fan": {
+        "count": 4,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "p2": {
+        "count": 6,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "p2-radial": {
+        "count": 4,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "p3": {
+        "count": 6,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "p3-fan": {
+        "count": 4,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "p2-laser": {
+        "count": 4,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "p3-freeze": {
+        "count": 4,
+        "size": [
+          160,
+          128
+        ]
+      },
+      "death": {
+        "count": 8,
+        "size": [
+          160,
+          128
+        ]
+      }
+    }
+  },
+  "F1": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "F2": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "F3": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "R1": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "R2": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "R3": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "V1": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "V2": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "V3": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "F": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "R": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "V": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "ENE": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "RATE": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "normal": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "rock": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "fire": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "freeze": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 1,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "laser": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "bomb": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "pickup": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "hit": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "kill": {
+    "sheet": "magic",
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 15,
+    "states": {
+      "flight": {
+        "count": 6,
+        "size": [
+          32,
+          32
+        ]
+      }
+    }
+  }
+}
