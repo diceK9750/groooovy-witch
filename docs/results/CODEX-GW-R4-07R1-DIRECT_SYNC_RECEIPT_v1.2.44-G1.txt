@@ -1,0 +1,102 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-R4-07R1-DIRECT（ゲーム性優先の追加指示）
+同期版：v1.2.44-G1（今回の管理用識別子、正式な次版番号は未指定）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1　ゲーム性と限定仕上げ
+Chat：独立監査・受領は未確認
+Codex：専用featureでゲーム性改修、比較収録、影響回帰、Private同期
+状態：完成候補を固定／体験評価保留／Step07 PARTIAL／旧R4-07 FAILED維持
+成果版：製品 49c53b1d133ae7f88a9ff2205de6c0cc0d18e7e1、証拠 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+検証：23件通過、通常速度Chrome・Edge、旧入力と旧素材保護、既存63参照不変
+最先行AI：Codex（追加改修候補）
+次担当・作業：ChatGPT Chatが比較映像・結果・難易度・旧合格領域を独立監査し、本人検収への移行可否を判断
+同期判定：Private GitHubで固定。独立評価を代行せず。main統合・外部公開・Step08禁止継続
+
+SYNC_RECEIPT　2026-12-13 JST
+対象 diceK9750/groooovy-witch（Private）
+refs/heads/feature/step07r4-07r1-gameplay-v1.2.44-g1
+旧版保護 e9d52d564142b46605835e733b742f6ece37df49
+製品 49c53b1d133ae7f88a9ff2205de6c0cc0d18e7e1
+証拠 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+RESULT cb16b3c183d0537cfa4ce8ac58c2f669f1749c1c
+受領票 docs/results/CODEX-GW-R4-07R1-DIRECT_SYNC_RECEIPT_v1.2.44-G1.txt
+この受領票はCodexによるPrivate GitHubへの保存と読戻しを記録する。Chat側の独立受領・監査・本人検収は未確認。
+
+【固定RESULTと控えの一致】
+docs/results/CODEX-GW-R4-07R1-DIRECT_RESULT_v1.2.44-G1.txt
+commit cb16b3c183d0537cfa4ce8ac58c2f669f1749c1c
+blob da14ba853b90707520c3e3ecd2c733b950c3cdcb　7775 bytes
+SHA256 8703bfacc792710004da85117d78be876f0f2d96e6f6a0da8b53ef0924fca1c7
+https://github.com/diceK9750/groooovy-witch/blob/cb16b3c183d0537cfa4ce8ac58c2f669f1749c1c/docs/results/CODEX-GW-R4-07R1-DIRECT_RESULT_v1.2.44-G1.txt
+実DownloadsのUTF-8控えを照合済み
+J:\Download\CODEX-GW-R4-07R1-DIRECT_RESULT_v1.2.44-G1.txt
+
+【製品・証拠の読戻し】
+docs/creative-v1.2.44/asset-manifest.json
+commit 49c53b1d133ae7f88a9ff2205de6c0cc0d18e7e1
+blob 8087704a8764280e0c9f6cc8dbb25f38fe13dc49　10695 bytes
+SHA256 52b0f841d1e85f3c7e5a695c81a14146c9eead87c43deedcb30b76fbf0fa44ca
+
+data/road-formations.js
+commit 49c53b1d133ae7f88a9ff2205de6c0cc0d18e7e1
+blob 1bfd8df0e76706829b4af49ebfade376fdb607e9　4931 bytes
+SHA256 406d61cd9009e7fd985ea45ed297ce84c2236dad4f287d028a822e52bc6d1613
+
+docs/gameplay-v1.2.44-g1/SHA256.json
+commit 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+blob c469788f4482d39a88cff7d41f9155b6c6b6d318　19008 bytes
+SHA256 c7c9e45bfb24b6cfba4af664e9ba85abaffed598980baf08667d4e4c2348e9bc
+
+docs/gameplay-v1.2.44-g1/README.md
+commit 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+blob 299b3b3d32cd642b2d6d3b0049a77e46f8c2e2c1　8243 bytes
+SHA256 56f5d733228bd9efec474c2de0d99aff5fba903ad5bad7991b7da8247aec231d
+
+docs/gameplay-v1.2.44-g1/measurements.json
+commit 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+blob 753042c94a9d3fabb2c7de80e04c2a2579cdb34d　6160 bytes
+SHA256 b37ec2d54b779758ad38b57681513e02393da8aea77fbc8c2d5575a13eef1778
+
+tests/evidence/gameplay-g1/live-switch/input.json.gz
+commit 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+blob 6cd01cf38b2151897a2f883b02ef5884d85ac37d　8313 bytes
+SHA256 111e352d06d6e9b1d7efbd08c26c005670059a9f7e07f2c7a2f6595c86796407
+
+tests/evidence/gameplay-g1/gameplay.mp4
+commit 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+blob 1c4bbf71bda8806ff6198f00c3a2488b474e6910　17944211 bytes
+SHA256 7d854e55e08e287659e759d1f84aae04b7c300a3a1ca5dd42f5dc42b2aa24153
+
+tests/evidence/gameplay-g1/live-switch/1-road-1406.png
+commit 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+blob d06ecf85ec374e1c4b5d2143154dfbe668a87a7b　317672 bytes
+SHA256 ac15158dbe7275aa74a17b7958d391f0d1fd4230a887c0f9889276da26c9baa9
+
+tests/evidence/gameplay-g1/live-switch/flight.webm
+commit 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+blob def54250409f5f7de4412521a0e3a31e2f7cd410　35766313 bytes
+SHA256 3269212acd645f7da3ce4cc419fd54a1acc7cb50bf132ddfcc12a34981dc8343
+
+【差分照合】
+既存63参照の先端が一致。追加は本featureのみ。main 671a34d972d14ea8893252c8caaf5fcb6a4fba56。
+確認時刻 2026-12-12T23:26:50.941Z、開始時参照一覧のSHA256 6d4ddff92bb9c4a9e9f57da110d1415408dce172fa1aa97a9db57bd9b8188a66（ref名とSHAの対をソートしてJSON化）。
+製品21ファイル、比較・証拠65ファイル。台帳自身を除く85ファイルについてGitHubの再帰treeとblob・bytesを照合。個別記載資料はGitHub本体を読み戻してSHA256まで照合。旧assets、旧制作原本、旧証拠、SPEC、入力・保存処理、CI構成のGitオブジェクトは同一。
+製品、証拠、RESULTの各段階で同一専用ブランチへ通常push、remote HEAD照合。RESULT先頭と末尾の進行同期一致。受領票自身のHEAD・blob・bytes・SHA256および控えは受領票のコミット後に確認し、終了報告で明示する。
+比較資料 https://github.com/diceK9750/groooovy-witch/blob/2920df0fc50724c0319ffbf68e04f8aa67d3ec98/docs/gameplay-v1.2.44-g1/README.md
+本人検収、独立評価、実スマホ・物理ゲームパッドは未実施。main統合・公開・Step08禁止を維持。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：CODEX-GW-R4-07R1-DIRECT（ゲーム性優先の追加指示）
+同期版：v1.2.44-G1（今回の管理用識別子、正式な次版番号は未指定）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1　ゲーム性と限定仕上げ
+Chat：独立監査・受領は未確認
+Codex：専用featureでゲーム性改修、比較収録、影響回帰、Private同期
+状態：完成候補を固定／体験評価保留／Step07 PARTIAL／旧R4-07 FAILED維持
+成果版：製品 49c53b1d133ae7f88a9ff2205de6c0cc0d18e7e1、証拠 2920df0fc50724c0319ffbf68e04f8aa67d3ec98
+検証：23件通過、通常速度Chrome・Edge、旧入力と旧素材保護、既存63参照不変
+最先行AI：Codex（追加改修候補）
+次担当・作業：ChatGPT Chatが比較映像・結果・難易度・旧合格領域を独立監査し、本人検収への移行可否を判断
+同期判定：Private GitHubで固定。独立評価を代行せず。main統合・外部公開・Step08禁止継続
