@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "project": "GROOOOVY-WITCH-20261204",
+  "request": "CODEX-GW-07R4-OVERHAUL",
+  "revision": "v1.2.42",
+  "phase": "R4-06",
+  "status": "SUCCESS",
+  "overall": "PARTIAL",
+  "refs": {
+    "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+    "handoff": "ba3c73db302fb7c28515e6fbe1d52fbc02a30576",
+    "priorAudit": "286299aec647d21942f43d14285a005693797d16",
+    "liveProduct": "f3f7ceb457ca86d00c06ae6d38a385ffd30f9faa",
+    "finalProduct": "afff7073721aff60d5369ab11628935d6aeb7703",
+    "evidence": "6cf811dd6cbb16c5b86a73e17d453b8c6117fbd3",
+    "result": "0bab68c7ad5143d78c45f0d09c1b567a7e5c452e",
+    "receipt": "4e5b79e76013339a6164ef0e34a009e51c8212a7"
+  },
+  "integrity": {
+    "oldRefs": 57,
+    "oldRefsMatched": 57,
+    "baselineFiles": 519,
+    "baselineMatched": 519,
+    "handoffFiles": 522,
+    "handoffMatched": 522,
+    "sourceFiles": 698,
+    "receiptFiles": 701,
+    "manifestPaths": 185,
+    "manifestTreeMatches": 185,
+    "manifestBytes": 9257897,
+    "uniqueBlobs": 170,
+    "uniqueShaMatches": 170,
+    "duplicatePaths": 15,
+    "duplicateMetadataMatch": true,
+    "rawBatches": [
+      [
+        0,
+        18,
+        18
+      ],
+      [
+        18,
+        37,
+        19
+      ],
+      [
+        37,
+        56,
+        19
+      ],
+      [
+        56,
+        75,
+        19
+      ],
+      [
+        75,
+        94,
+        19
+      ],
+      [
+        94,
+        113,
+        19
+      ],
+      [
+        113,
+        132,
+        19
+      ],
+      [
+        132,
+        151,
+        19
+      ],
+      [
+        151,
+        170,
+        19
+      ]
+    ],
+    "oldDeleted": 0,
+    "modifiedExisting": 9,
+    "added": 176,
+    "productTableMatched": 68,
+    "commitChainLength": 11,
+    "githubActionsRuns": 0,
+    "requestSyncMatch": true,
+    "resultSyncMatch": true,
+    "receiptSyncMatch": true,
+    "manifestSha256": "3074e1314c2a0e026200bb47b9d41abb258871d59b8997c570bd1d2fce027784",
+    "resultSha256": "9db5085cc96e6e93c2550a3eef851b1164a641404e3fc3e035a3b9d385e54b33",
+    "receiptSha256": "3c0c77478c5768491992f793edb83b80ca2cea2560fd834a05588434aca2b036"
+  },
+  "coverage": {
+    "specExact": 117,
+    "operations": 26,
+    "upper": 7,
+    "cross": 7,
+    "decisions": 31,
+    "areas": 8,
+    "invalidCandidateTestGroupReferences": 0,
+    "individualFreshAcceptanceNotImplied": true
+  },
+  "replay": {
+    "modules": 14,
+    "majorTrials": [
+      {
+        "name": "idle",
+        "spans": 1,
+        "combat": 2249,
+        "display": 0,
+        "score": 2300,
+        "hits": 4,
+        "eventCount": 384,
+        "hash": "953cff82",
+        "reason": "game-over",
+        "summaryMatch": true
+      },
+      {
+        "name": "front",
+        "spans": 1,
+        "combat": 2249,
+        "display": 0,
+        "score": 3130,
+        "hits": 4,
+        "eventCount": 692,
+        "hash": "f6b14db0",
+        "reason": "game-over",
+        "summaryMatch": true
+      },
+      {
+        "name": "rear",
+        "spans": 1,
+        "combat": 2249,
+        "display": 0,
+        "score": 1476,
+        "hits": 4,
+        "eventCount": 642,
+        "hash": "27c88360",
+        "reason": "game-over",
+        "summaryMatch": true
+      },
+      {
+        "name": "vertical",
+        "spans": 1,
+        "combat": 2249,
+        "display": 0,
+        "score": 2335,
+        "hits": 4,
+        "eventCount": 710,
+        "hash": "e1de5ca5",
+        "reason": "game-over",
+        "summaryMatch": true
+      },
+      {
+        "name": "react",
+        "spans": 516,
+        "combat": 10586,
+        "display": 0,
+        "score": 107485,
+        "hits": 3,
+        "eventCount": 2215,
+        "hash": "04ea8e4e",
+        "reason": "stage-one-clear",
+        "summaryMatch": true
+      },
+      {
+        "name": "plan",
+        "spans": 1005,
+        "combat": 10128,
+        "display": 0,
+        "score": 136228,
+        "hits": 1,
+        "eventCount": 2177,
+        "hash": "34ae56f8",
+        "reason": "stage-one-clear",
+        "summaryMatch": true
+      },
+      {
+        "name": "tactic-b",
+        "spans": 560,
+        "combat": 8471,
+        "display": 0,
+        "score": 165915,
+        "hits": 0,
+        "eventCount": 1795,
+        "hash": "551f80e1",
+        "reason": "stage-one-clear",
+        "summaryMatch": true
+      },
+      {
+        "name": "keys-4-plan",
+        "spans": 1762,
+        "combat": 13228,
+        "display": 180,
+        "score": 1012220,
+        "hits": 0,
+        "eventCount": 3158,
+        "hash": "52636986",
+        "reason": "all-clear",
+        "summaryMatch": true
+      },
+      {
+        "name": "keys-6-plan",
+        "spans": 1612,
+        "combat": 14562,
+        "display": 180,
+        "score": 1005365,
+        "hits": 0,
+        "eventCount": 3337,
+        "hash": "cedb3ea6",
+        "reason": "all-clear",
+        "summaryMatch": true
+      },
+      {
+        "name": "keys-8-held",
+        "spans": 1058,
+        "combat": 13212,
+        "display": 180,
+        "score": 691497,
+        "hits": 2,
+        "eventCount": 4235,
+        "hash": "0222b7b5",
+        "reason": "all-clear",
+        "summaryMatch": true
+      },
+      {
+        "name": "trial-01",
+        "spans": 1708,
+        "combat": 13273,
+        "display": 180,
+        "score": 943183,
+        "hits": 1,
+        "eventCount": 3246,
+        "hash": "1676aed2",
+        "reason": "all-clear",
+        "summaryMatch": true
+      }
+    ],
+    "majorSpans": 8225,
+    "majorCombatTicks": 92456,
+    "majorDisplayTicks": 720,
+    "idleProfiles": [
+      {
+        "file": "02/idle.json.gz",
+        "ticks": 360,
+        "hash": "1d12f6ee",
+        "spans": 1,
+        "pauses": 1,
+        "events": 21,
+        "score": 0,
+        "hits": 0,
+        "allInputsConsumed": true
+      },
+      {
+        "file": "02/matched/idle.json.gz",
+        "ticks": 362,
+        "hash": "e6d57b44",
+        "spans": 1,
+        "pauses": 1,
+        "events": 21,
+        "score": 0,
+        "hits": 0,
+        "allInputsConsumed": true
+      },
+      {
+        "file": "04/idle.json.gz",
+        "ticks": 364,
+        "hash": "cad66425",
+        "spans": 1,
+        "pauses": 1,
+        "events": 21,
+        "score": 0,
+        "hits": 0,
+        "allInputsConsumed": true
+      },
+      {
+        "file": "05/matched/idle.json.gz",
+        "ticks": 362,
+        "hash": "e6d57b44",
+        "spans": 1,
+        "pauses": 1,
+        "events": 21,
+        "score": 0,
+        "hits": 0,
+        "allInputsConsumed": true
+      }
+    ],
+    "totalInputSpans": 8229,
+    "totalCombatTicks": 93904,
+    "totalDisplayTicks": 720,
+    "crcAndSizeVerified": true,
+    "live": {
+      "gate": {
+        "tick": 6691,
+        "score": 350107,
+        "hits": 0
+      },
+      "weaponFires": {
+        "V1": 3,
+        "R1": 10,
+        "F1": 9,
+        "F2": 51,
+        "V2": 1,
+        "R2": 29,
+        "F3": 731,
+        "V3": 12,
+        "R3": 125
+      },
+      "firstFires": {
+        "V1": 2,
+        "R1": 38,
+        "F1": 48,
+        "F2": 700,
+        "V2": 1271,
+        "R2": 1767,
+        "F3": 2736,
+        "V3": 3364,
+        "R3": 4088
+      },
+      "wall": {
+        "seen": true,
+        "overlap": 338,
+        "lower": 338,
+        "upper": 0,
+        "inside": 0,
+        "first": 10424,
+        "last": 10761,
+        "minLowerClearance": 11.26953125,
+        "entryObserved": true,
+        "exitObserved": true,
+        "wallHits": 0,
+        "bombOverlap": 0,
+        "hurtOverlap": 0,
+        "objectId": 4096
+      },
+      "hits": [
+        {
+          "tick": 8433,
+          "stage": 2,
+          "stageTick": 1742,
+          "source": "contact",
+          "objectId": 3485
+        }
+      ],
+      "bonuses": {
+        "noMiss": 7500,
+        "noDamage": 2100,
+        "rank": 7000,
+        "quick": 0,
+        "eneMax": 2400
+      },
+      "speedFromRoundedReportedMs": 0.9992453480460753
+    },
+    "scene": {
+      "tick": 1889,
+      "hash": "73350e75",
+      "events": 323,
+      "score": 2300,
+      "hits": 1,
+      "visibleShots": 12,
+      "warnings": 2
+    }
+  },
+  "comparisons": {
+    "frameCallbacks": 240,
+    "mutations": [
+      5280,
+      0
+    ],
+    "fps": [
+      59.946324211793616,
+      59.94782783184509
+    ],
+    "intervalP50P95P99": [
+      [
+        16.7,
+        16.8,
+        16.9
+      ],
+      [
+        16.7,
+        16.8,
+        16.8
+      ]
+    ],
+    "callbackP50P95P99": [
+      [
+        0.3,
+        0.4,
+        0.6
+      ],
+      [
+        0.3,
+        0.5,
+        0.6
+      ]
+    ],
+    "heap": [
+      1661412,
+      1683628
+    ],
+    "recordedContrastMedian": [
+      [
+        12.63,
+        15.165
+      ],
+      [
+        12.63,
+        14.91
+      ]
+    ],
+    "layoutProblems": [
+      37,
+      0,
+      0
+    ],
+    "layoutCases": [
+      72,
+      72,
+      72
+    ],
+    "pairedScreenshotsVisuallyChecked": true,
+    "contrastFromRecordedArraysNotPixels": true,
+    "physicalPerformanceNotEstablished": true,
+    "audio": {
+      "assets": 16,
+      "mixDbfs": -9.221377191730566,
+      "reportedPeak": 0.634369969367981,
+      "reportedWrap": 0.006120995618402958
+    }
+  },
+  "nativeEvidence": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "ultra",
+    "allowancePercent": [
+      100,
+      99
+    ],
+    "paidCreditBalance": "0",
+    "autoReload": false,
+    "scope": "Codex attestation, not independent host or billing inspection",
+    "nodePassed": 196,
+    "chromeGroups": 40,
+    "edgeGroups": 12,
+    "preflightShells": [
+      "powershell.exe",
+      "pwsh.exe"
+    ],
+    "resourcesEach": 65,
+    "resourceShaMatch": true,
+    "negativePathsEach": 7,
+    "negativeArguments": 3
+  },
+  "notRun": [
+    "native Windows and actual browser re-execution by Chat",
+    "direct account billing/runtime inspection",
+    "physical iOS/Android/controller",
+    "human hearing, fun, handling",
+    "exact original unknowns",
+    "main integration",
+    "Step08"
+  ]
+}
