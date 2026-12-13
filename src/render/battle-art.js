@@ -412,7 +412,7 @@ export function createBattleArt(ctx, bank) {
       ctx.lineWidth = 1;
       background(view, reduced);
       drawOpeningDepth(view, (x, y, scale) => {
-        const size = Math.round(28 * scale);
+        const size = Math.round((referencePresentation(view)?enemyFrame({kind:'E01',radius:10},true)[0]:28)*scale);
         sprite('E01', 'flight', view.tick, x, y, [size, size]);
       });
       drawEffects(view, reduced, glow);

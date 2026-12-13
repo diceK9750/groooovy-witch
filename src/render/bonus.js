@@ -1,4 +1,5 @@
 // SCORE belongs to the ledger. Badges retain the exact award entries only.
+import { playerFrame,enemyFrame,referencePresentation } from '../../data/presentation.js';
 const styles = {
   noMiss:   ['NO MISS',   '#ffe181','M-12 -6 L-5 -4 L0 3 L5 -4 L12 -6 L9 1 L4 3 L0 9 L-4 3 L-9 1 Z'],
   noDamage: ['NO DAMAGE', '#8ef4ff','M0 -10 L9 -6 L8 3 L0 11 L-8 3 L-9 -6 Z M0 -6 L0 6 L5 1 L6 -4 Z'],
@@ -59,12 +60,13 @@ function place(view,b,used) {
     if (used.includes(p)) return Infinity;
     const near = (actor,w,h)=>Math.abs(p.x-actor.x)<107+w && Math.abs(p.y-actor.y)<19+h;
     let cost = p===b.slot ? -20 : 0;
-    if (near(view.position,41,49)) cost += 200;
+    const enhanced=referencePresentation(view);
+    if (near(view.position,enhanced?playerFrame[0]/2+5:41,enhanced?playerFrame[1]*.75:49)) cost += 200;
     for (const body of obstacles) {
       if (near(body,body.width/2+12,body.height/2)) cost += 120;
     }
     if (p.y>400) cost += 8;
-    if (view.enemies.some(a=>!a.indestructible && near(a,a.radius,a.radius))) cost += 6;
+    if (view.enemies.some(a=>{const r=enhanced?enemyFrame(a,true)?.[0]/2||a.radius:a.radius;return !a.indestructible&&near(a,r,r)})) cost += 6;
     if (view.hostile.some(a=>near(a,a.radius,a.radius))) cost += 3;
     return cost;
   }

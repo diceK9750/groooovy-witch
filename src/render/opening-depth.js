@@ -1,4 +1,4 @@
-import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from '../../data/stages.js';
+import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from '../../data/stages.js';
 
 // N01/N02 first upper row only. Time is relative to each foreground entry.
 // These are drawing coordinates. The director owns spawns and all hit tests.
@@ -8,7 +8,7 @@ const approach = [
 ];
 
 export function drawOpeningDepth(view, draw) {
-  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(view.balanceVersion) ||
+  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, g5StageRules.balanceVersion, g6StageRules.balanceVersion, g7StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(view.balanceVersion) ||
       !['stages', 'practice-1'].includes(view.fixtureId) ||
       view.stage?.stage !== 1 || view.stage.phase !== 'road') return;
   const tick = view.stage.phaseTick;
