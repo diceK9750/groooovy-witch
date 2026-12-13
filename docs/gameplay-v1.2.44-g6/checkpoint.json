@@ -1,0 +1,55 @@
+{
+  "ref": {
+    "timeUTC": "2026-12-13T04:33:05.634Z",
+    "private": true,
+    "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+    "oldTip": "870712c3a1bfff1ce4597a5e52008e494cfb4709",
+    "newRef": "refs/heads/feature/step07r4-07r1-g6",
+    "newTip": "589614843b0295f8611882aa151de5dfac40fd7a",
+    "unchanged": 68,
+    "extra": 0,
+    "originalRefsSHA256": "87b8d1e6f0a785a1e7f337bcdb6a50acfa0c5e69aec82214da1daf301647aa07"
+  },
+  "base": "870712c3a1bfff1ce4597a5e52008e494cfb4709",
+  "g5": "b54c567a40c6ba222c63da6847a04f4cf96a0c71",
+  "product": "589614843b0295f8611882aa151de5dfac40fd7a",
+  "unchanged": {
+    "assets": "4a5b73cd6cef13ddfedebfbb034b8ad3652b3e18",
+    "data": "f8a39b6b676400620db2c0766c4d1ea6af17f9b3",
+    "src/game": "66b0affef6beddf96756b526af72b392fcadc84f",
+    "src/core": "58920c87ff974c0850da353c1fe95595f66db78a",
+    "src/input": "796f356332407ba84325b8872b27a4f63cfc8d8d",
+    "src/storage": "617f4f1bdd5119ede853970f1c3898cf40e4eaa7",
+    "src/render": "9ea7ff33eb2ed90a534dbe07559c0c880679d8b3",
+    "src/media/spell-tones.js": "229aee1e760fdb7a3cfa004a45acd95ca910af89",
+    "scripts": "6e2db30d447216ef32cd4dab8053e95c3c39b1ee",
+    "styles": "eb5ee889056c960e6ab60c955e1e1b59083b93a1",
+    "index.html": "75bb06d1757691d594a8190fbbbba8e48cfb6691",
+    "tests/evidence/gameplay-g5": "9788cd6e90e5f466d44bb164dcf5f7cf446390a6",
+    "docs/gameplay-v1.2.44-g5": "0a01f3ca89b097a934dd8346cce11815c19f00f0",
+    ".github": "b8c2c2f77ab15efa124fb58a0ab05bcb07777b5f"
+  },
+  "claim": "GitHub create-only before production",
+  "clipsMatch": 12,
+  "voiceManifest": {
+    "path": "docs/gameplay-v1.2.44-g5/voices.json",
+    "rev": "589614843b0295f8611882aa151de5dfac40fd7a",
+    "sha256": "b34f1c6c72232e2c96d1d8c90afd0da853022e589c6538bc58331d4d2e2428a6",
+    "bytes": 4545,
+    "blob": "fe3b3835daf206ea1da4446b5e5e21da7bda07ba"
+  },
+  "voice": {
+    "path": "src/media/bonus-voice.js",
+    "rev": "589614843b0295f8611882aa151de5dfac40fd7a",
+    "sha256": "c553e4b8a316b38b4a8da99d63282d215ac0e663847dc51057f47f13f2a4869b",
+    "bytes": 3440,
+    "blob": "422d5e45e2477eefc751fcb00d1acca888d245e9"
+  },
+  "mix": {
+    "path": "src/media/audio.js",
+    "rev": "589614843b0295f8611882aa151de5dfac40fd7a",
+    "sha256": "2c10ccd525837f869cf9890a0790e1631a9b38d752c104f307a1808c1281e731",
+    "bytes": 13539,
+    "blob": "a9a4d4664329de0439ab3c082aa8db8524f37e83"
+  }
+}

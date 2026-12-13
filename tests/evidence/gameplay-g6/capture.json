@@ -1,0 +1,855 @@
+{
+  "scenes": [
+    {
+      "label": "UPGRADE",
+      "from": 1,
+      "to": 447,
+      "start": 0.5013333333333333,
+      "end": 7.96,
+      "hash": "97d55063",
+      "score": 0,
+      "events": [
+        {
+          "tick": 15,
+          "type": "pickup",
+          "kind": "F",
+          "level": 2
+        },
+        {
+          "tick": 81,
+          "type": "pickup",
+          "kind": "R",
+          "level": 2
+        },
+        {
+          "tick": 147,
+          "type": "pickup",
+          "kind": "V",
+          "level": 2
+        },
+        {
+          "tick": 213,
+          "type": "pickup",
+          "kind": "F",
+          "level": 3
+        },
+        {
+          "tick": 279,
+          "type": "pickup",
+          "kind": "R",
+          "level": 3
+        },
+        {
+          "tick": 345,
+          "type": "pickup",
+          "kind": "V",
+          "level": 3
+        },
+        {
+          "tick": 411,
+          "type": "pickup",
+          "kind": "F"
+        }
+      ]
+    },
+    {
+      "label": "NO DAMAGE",
+      "from": 458,
+      "to": 577,
+      "start": 7.981333333333334,
+      "end": 9.981333333333334,
+      "hash": "343e64b9",
+      "score": 300,
+      "events": [
+        {
+          "tick": 480,
+          "type": "bonus",
+          "kind": "noDamage"
+        }
+      ]
+    },
+    {
+      "label": "FOUR BONUSES",
+      "from": 450,
+      "to": 819,
+      "start": 10,
+      "end": 16.170666666666666,
+      "hash": "86dc1e88",
+      "score": 4050,
+      "events": [
+        {
+          "tick": 480,
+          "type": "bonus",
+          "kind": "quick"
+        },
+        {
+          "tick": 480,
+          "type": "bonus",
+          "kind": "rank"
+        },
+        {
+          "tick": 480,
+          "type": "bonus",
+          "kind": "noMiss"
+        },
+        {
+          "tick": 480,
+          "type": "bonus",
+          "kind": "eneMax"
+        }
+      ]
+    },
+    {
+      "label": "BOMB + UPGRADE + BONUSES",
+      "from": 1,
+      "to": 375,
+      "start": 16.181333333333335,
+      "end": 22.44,
+      "hash": "009441ec",
+      "score": 14072,
+      "events": [
+        {
+          "tick": 35,
+          "type": "bomb"
+        },
+        {
+          "tick": 35,
+          "type": "bonus",
+          "kind": "quick"
+        },
+        {
+          "tick": 35,
+          "type": "pickup",
+          "kind": "F",
+          "level": 2
+        },
+        {
+          "tick": 35,
+          "type": "bonus",
+          "kind": "rank"
+        }
+      ]
+    },
+    {
+      "label": "CAMPAIGN  /  ROAD",
+      "from": 452,
+      "to": 901,
+      "start": 22.461333333333332,
+      "end": 29.96,
+      "hash": "a382e866",
+      "score": 13367,
+      "events": [
+        {
+          "tick": 480,
+          "type": "bonus",
+          "kind": "noMiss"
+        },
+        {
+          "tick": 516,
+          "type": "bonus",
+          "kind": "quick"
+        },
+        {
+          "tick": 585,
+          "type": "bonus",
+          "kind": "quick"
+        },
+        {
+          "tick": 689,
+          "type": "pickup",
+          "kind": "F",
+          "level": 2
+        },
+        {
+          "tick": 772,
+          "type": "bonus",
+          "kind": "quick"
+        }
+      ]
+    },
+    {
+      "label": "CAMPAIGN  /  BOSS",
+      "from": 5490,
+      "to": 5750,
+      "start": 30.152,
+      "end": 34.512,
+      "hash": "44efe7b4",
+      "score": 425555,
+      "events": [
+        {
+          "tick": 5542,
+          "type": "bomb"
+        }
+      ]
+    }
+  ],
+  "videoStart": 0.432,
+  "first": 18432,
+  "gaps": 0,
+  "rate": 48000,
+  "raw": 105906176,
+  "movie": 12102665,
+  "mixes": [
+    {
+      "label": "G5-default",
+      "calls": [
+        {
+          "word": "F2",
+          "time": 0.8263333333333333,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "R2",
+          "time": 1.925,
+          "duration": 0.952375
+        },
+        {
+          "word": "V2",
+          "time": 3.026333333333333,
+          "duration": 0.7510833333333333
+        },
+        {
+          "word": "F3",
+          "time": 4.125,
+          "duration": 0.61525
+        },
+        {
+          "word": "R3",
+          "time": 5.226333333333334,
+          "duration": 0.8770416666666667
+        },
+        {
+          "word": "V3",
+          "time": 6.317,
+          "duration": 0.823875
+        },
+        {
+          "word": "noDamage",
+          "time": 8.492,
+          "duration": 1.100625
+        },
+        {
+          "word": "quick",
+          "time": 10.641333333333334,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 12.081333333333333,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 12.972000000000001,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "eneMax",
+          "time": 14.025333333333334,
+          "duration": 1.2780416666666667
+        },
+        {
+          "word": "bomb",
+          "time": 16.77,
+          "duration": 0.913375
+        },
+        {
+          "word": "F2",
+          "time": 17.775666666666666,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 18.78,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 20.22,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 23.070666666666668,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "quick",
+          "time": 24.132,
+          "duration": 1.299875
+        },
+        {
+          "word": "quick",
+          "time": 25.572,
+          "duration": 1.299875
+        },
+        {
+          "word": "F2",
+          "time": 26.957,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 27.961333333333332,
+          "duration": 1.299875
+        },
+        {
+          "word": "bomb",
+          "time": 31.039333333333335,
+          "duration": 0.913375
+        }
+      ],
+      "level": 0.9599999785423279,
+      "info": {
+        "cues": 204,
+        "started": 204,
+        "dropped": 0,
+        "duplicates": 0,
+        "peakVoices": 7,
+        "switches": 7,
+        "decodedPeak": 13574816,
+        "tracks": 1,
+        "track": "boss",
+        "voices": 0,
+        "speech": {
+          "accepted": 21,
+          "started": 21,
+          "completed": 21,
+          "unavailable": 0,
+          "maxWaiting": 3,
+          "byKind": {
+            "F2": 3,
+            "R2": 1,
+            "V2": 1,
+            "F3": 1,
+            "R3": 1,
+            "V3": 1,
+            "noDamage": 1,
+            "quick": 5,
+            "rank": 2,
+            "noMiss": 2,
+            "eneMax": 1,
+            "bomb": 2
+          },
+          "loaded": 12,
+          "waiting": 0,
+          "speaking": null
+        },
+        "tones": 10,
+        "buffers": 12,
+        "playing": true,
+        "context": "running",
+        "failed": false,
+        "buses": {
+          "music": 0.3499999940395355,
+          "effects": 0.5
+        },
+        "gains": {
+          "music": 0.35,
+          "effects": 0.5,
+          "muteMusic": false,
+          "muteEffects": false
+        },
+        "musicLoop": 1059310,
+        "trackSeconds": 22.068958333333335
+      }
+    },
+    {
+      "label": "G6-default",
+      "calls": [
+        {
+          "word": "F2",
+          "time": 0.8263333333333333,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "R2",
+          "time": 1.925,
+          "duration": 0.952375
+        },
+        {
+          "word": "V2",
+          "time": 3.026333333333333,
+          "duration": 0.7510833333333333
+        },
+        {
+          "word": "F3",
+          "time": 4.125,
+          "duration": 0.61525
+        },
+        {
+          "word": "R3",
+          "time": 5.226333333333334,
+          "duration": 0.8770416666666667
+        },
+        {
+          "word": "V3",
+          "time": 6.317,
+          "duration": 0.823875
+        },
+        {
+          "word": "noDamage",
+          "time": 8.492,
+          "duration": 1.100625
+        },
+        {
+          "word": "quick",
+          "time": 10.641333333333334,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 12.081333333333333,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 12.972000000000001,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "eneMax",
+          "time": 14.028,
+          "duration": 1.2780416666666667
+        },
+        {
+          "word": "bomb",
+          "time": 16.77,
+          "duration": 0.913375
+        },
+        {
+          "word": "F2",
+          "time": 17.775666666666666,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 18.78,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 20.22,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 23.070666666666668,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "quick",
+          "time": 24.132,
+          "duration": 1.299875
+        },
+        {
+          "word": "quick",
+          "time": 25.572,
+          "duration": 1.299875
+        },
+        {
+          "word": "F2",
+          "time": 26.957,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 27.961333333333332,
+          "duration": 1.299875
+        },
+        {
+          "word": "bomb",
+          "time": 31.039333333333335,
+          "duration": 0.913375
+        }
+      ],
+      "level": 1.9199999570846558,
+      "info": {
+        "cues": 204,
+        "started": 204,
+        "dropped": 0,
+        "duplicates": 0,
+        "peakVoices": 7,
+        "switches": 7,
+        "decodedPeak": 13574816,
+        "tracks": 1,
+        "track": "boss",
+        "voices": 0,
+        "speech": {
+          "accepted": 21,
+          "started": 21,
+          "completed": 21,
+          "unavailable": 0,
+          "maxWaiting": 3,
+          "byKind": {
+            "F2": 3,
+            "R2": 1,
+            "V2": 1,
+            "F3": 1,
+            "R3": 1,
+            "V3": 1,
+            "noDamage": 1,
+            "quick": 5,
+            "rank": 2,
+            "noMiss": 2,
+            "eneMax": 1,
+            "bomb": 2
+          },
+          "loaded": 12,
+          "waiting": 0,
+          "speaking": null
+        },
+        "tones": 10,
+        "buffers": 12,
+        "playing": true,
+        "context": "running",
+        "failed": false,
+        "buses": {
+          "music": 0.3499999940395355,
+          "effects": 0.5
+        },
+        "gains": {
+          "music": 0.35,
+          "effects": 0.5,
+          "muteMusic": false,
+          "muteEffects": false
+        },
+        "musicLoop": 1059310,
+        "trackSeconds": 22.068958333333335
+      }
+    },
+    {
+      "label": "G5-max",
+      "calls": [
+        {
+          "word": "F2",
+          "time": 0.8263333333333333,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "R2",
+          "time": 1.925,
+          "duration": 0.952375
+        },
+        {
+          "word": "V2",
+          "time": 3.026333333333333,
+          "duration": 0.7510833333333333
+        },
+        {
+          "word": "F3",
+          "time": 4.125,
+          "duration": 0.61525
+        },
+        {
+          "word": "R3",
+          "time": 5.226333333333334,
+          "duration": 0.8770416666666667
+        },
+        {
+          "word": "V3",
+          "time": 6.317,
+          "duration": 0.823875
+        },
+        {
+          "word": "noDamage",
+          "time": 8.492,
+          "duration": 1.100625
+        },
+        {
+          "word": "quick",
+          "time": 10.641333333333334,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 12.081333333333333,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 12.972000000000001,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "eneMax",
+          "time": 14.030666666666667,
+          "duration": 1.2780416666666667
+        },
+        {
+          "word": "bomb",
+          "time": 16.77,
+          "duration": 0.913375
+        },
+        {
+          "word": "F2",
+          "time": 17.775666666666666,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 18.78,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 20.22,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 23.070666666666668,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "quick",
+          "time": 24.132,
+          "duration": 1.299875
+        },
+        {
+          "word": "quick",
+          "time": 25.572,
+          "duration": 1.299875
+        },
+        {
+          "word": "F2",
+          "time": 26.957,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 27.961333333333332,
+          "duration": 1.299875
+        },
+        {
+          "word": "bomb",
+          "time": 31.039333333333335,
+          "duration": 0.913375
+        }
+      ],
+      "level": 0.9599999785423279,
+      "info": {
+        "cues": 204,
+        "started": 204,
+        "dropped": 0,
+        "duplicates": 0,
+        "peakVoices": 7,
+        "switches": 7,
+        "decodedPeak": 13574816,
+        "tracks": 1,
+        "track": "boss",
+        "voices": 0,
+        "speech": {
+          "accepted": 21,
+          "started": 21,
+          "completed": 21,
+          "unavailable": 0,
+          "maxWaiting": 3,
+          "byKind": {
+            "F2": 3,
+            "R2": 1,
+            "V2": 1,
+            "F3": 1,
+            "R3": 1,
+            "V3": 1,
+            "noDamage": 1,
+            "quick": 5,
+            "rank": 2,
+            "noMiss": 2,
+            "eneMax": 1,
+            "bomb": 2
+          },
+          "loaded": 12,
+          "waiting": 0,
+          "speaking": null
+        },
+        "tones": 10,
+        "buffers": 12,
+        "playing": true,
+        "context": "running",
+        "failed": false,
+        "buses": {
+          "music": 1,
+          "effects": 1
+        },
+        "gains": {
+          "music": 1,
+          "effects": 1,
+          "muteMusic": false,
+          "muteEffects": false
+        },
+        "musicLoop": 1059310,
+        "trackSeconds": 22.068958333333335
+      }
+    },
+    {
+      "label": "G6-max",
+      "calls": [
+        {
+          "word": "F2",
+          "time": 0.8263333333333333,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "R2",
+          "time": 1.925,
+          "duration": 0.952375
+        },
+        {
+          "word": "V2",
+          "time": 3.026333333333333,
+          "duration": 0.7510833333333333
+        },
+        {
+          "word": "F3",
+          "time": 4.125,
+          "duration": 0.61525
+        },
+        {
+          "word": "R3",
+          "time": 5.226333333333334,
+          "duration": 0.8770416666666667
+        },
+        {
+          "word": "V3",
+          "time": 6.317,
+          "duration": 0.823875
+        },
+        {
+          "word": "noDamage",
+          "time": 8.492,
+          "duration": 1.100625
+        },
+        {
+          "word": "quick",
+          "time": 10.641333333333334,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 12.081333333333333,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 12.972000000000001,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "eneMax",
+          "time": 14.030666666666667,
+          "duration": 1.2780416666666667
+        },
+        {
+          "word": "bomb",
+          "time": 16.77,
+          "duration": 0.913375
+        },
+        {
+          "word": "F2",
+          "time": 17.775666666666666,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 18.78,
+          "duration": 1.299875
+        },
+        {
+          "word": "rank",
+          "time": 20.22,
+          "duration": 0.7485416666666667
+        },
+        {
+          "word": "noMiss",
+          "time": 23.070666666666668,
+          "duration": 0.9127916666666667
+        },
+        {
+          "word": "quick",
+          "time": 24.132,
+          "duration": 1.299875
+        },
+        {
+          "word": "quick",
+          "time": 25.572,
+          "duration": 1.299875
+        },
+        {
+          "word": "F2",
+          "time": 26.957,
+          "duration": 0.8621666666666666
+        },
+        {
+          "word": "quick",
+          "time": 27.961333333333332,
+          "duration": 1.299875
+        },
+        {
+          "word": "bomb",
+          "time": 31.039333333333335,
+          "duration": 0.913375
+        }
+      ],
+      "level": 1.9199999570846558,
+      "info": {
+        "cues": 204,
+        "started": 204,
+        "dropped": 0,
+        "duplicates": 0,
+        "peakVoices": 7,
+        "switches": 7,
+        "decodedPeak": 13574816,
+        "tracks": 1,
+        "track": "boss",
+        "voices": 0,
+        "speech": {
+          "accepted": 21,
+          "started": 21,
+          "completed": 21,
+          "unavailable": 0,
+          "maxWaiting": 3,
+          "byKind": {
+            "F2": 3,
+            "R2": 1,
+            "V2": 1,
+            "F3": 1,
+            "R3": 1,
+            "V3": 1,
+            "noDamage": 1,
+            "quick": 5,
+            "rank": 2,
+            "noMiss": 2,
+            "eneMax": 1,
+            "bomb": 2
+          },
+          "loaded": 12,
+          "waiting": 0,
+          "speaking": null
+        },
+        "tones": 10,
+        "buffers": 12,
+        "playing": true,
+        "context": "running",
+        "failed": false,
+        "buses": {
+          "music": 1,
+          "effects": 1
+        },
+        "gains": {
+          "music": 1,
+          "effects": 1,
+          "muteMusic": false,
+          "muteEffects": false
+        },
+        "musicLoop": 1059310,
+        "trackSeconds": 22.068958333333335
+      }
+    }
+  ],
+  "pageErrors": 0,
+  "inputErrors": 0,
+  "externalRequests": 0,
+  "browser": "Chrome/159.0.8154.58",
+  "revision": "b54c567a40c6ba222c63da6847a04f4cf96a0c71"
+}

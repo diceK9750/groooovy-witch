@@ -1,0 +1,13 @@
+{
+  "label": "G5 soft curve with 1.92 voice gain, max sliders",
+  "frames": 1654784,
+  "peak": 0.9517940282821655,
+  "peakDbFS": -0.4291,
+  "peak4xDb": -0.403,
+  "samplesAtFullScale": 0,
+  "preCurvePeak": 1.2678366899490356,
+  "curveRange": 1,
+  "framesInKnee": 16893,
+  "framesAtInputLimit": 2684,
+  "longestRunAtInputLimit": 29
+}
