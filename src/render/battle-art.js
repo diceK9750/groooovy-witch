@@ -224,6 +224,23 @@ export function createBattleArt(ctx, bank) {
           ctx.restore();
         }
         line(ends, Math.min(4, effect.width), '#fff1d7');
+      } else if (effect.kind === 'body-wave') {
+        // Draw the actual damage footprint, including in reduced-motion mode.
+        ctx.save();
+        ctx.lineWidth = 2;
+        ellipse(effect.x, effect.y, effect.radius, effect.radius, '#a9ddff');
+        if (!reduced) {
+          ctx.strokeStyle = '#e4d5ff';
+          ctx.beginPath();
+          for (let i=0;i<=16;i++) {
+            const a=i*Math.PI/8;
+            const r=effect.radius*(i%2 ? .91 : .76);
+            const x=effect.x+Math.cos(a)*r, y=effect.y+Math.sin(a)*r;
+            if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
       } else {
         if (effect.pullRadius) ellipse(effect.x, effect.y, effect.pullRadius, effect.pullRadius, '#90a6eb48');
         ellipse(effect.x, effect.y, effect.radius, effect.radius, '#bdc2f0c7');

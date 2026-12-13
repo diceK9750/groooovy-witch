@@ -1,4 +1,4 @@
-import { stageRules } from '../../data/stages.js';
+import { g5StageRules, stageRules } from '../../data/stages.js';
 import { evaluation } from '../../data/ui.js';
 import { createRevisionGuard } from './revision.js';
 
@@ -95,6 +95,13 @@ export function normalizeRecords(raw) {
     const reached = rows.some(row => row.stage === 2);
     if (reached && !board.stageTwo) blocked = true;
     value.boards[version] = { stageTwo: board.stageTwo || reached, rows: rankRecords(rows) };
+  }
+  // Preserve an already unlocked practice stage across this rule upgrade.
+  // Historical scoreboards remain untouched; never mix their scores into the
+  // current board.
+  if (value.boards[g5StageRules.balanceVersion]?.stageTwo === true) {
+    const current = value.boards[balanceVersion] ??= emptyBoard();
+    current.stageTwo = true;
   }
   return { value, blocked };
 }

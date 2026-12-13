@@ -38,7 +38,12 @@ export function createRenderer(canvas, artBank) {
   function battleShapes(snapshot) {
     for (const effect of snapshot.effects) {
       if (effect.kind === 'beam') line(effect.x, effect.y, effect.endX, effect.width, '#78d5ec');
-      else {
+      else if (effect.kind === 'body-wave') {
+        ctx.save();
+        ctx.lineWidth = 2;
+        ellipse(effect.x, effect.y, effect.radius, effect.radius, '#a9ddff');
+        ctx.restore();
+      } else {
         if (effect.pullRadius) ellipse(effect.x, effect.y, effect.pullRadius, effect.pullRadius, '#b6a6ff48');
         ellipse(effect.x, effect.y, effect.radius, effect.radius, '#b6a6ff');
       }

@@ -214,11 +214,25 @@ export const g4StageRules = {
   playerSpeed: 300,
 };
 
-export const stageRules = {
+// Archive the exact G5/G6 combat rules used by previous scoreboards and replays.
+export const g5StageRules = {
   ...g4StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-5',
   alignHorizontalLanes: true,
   characterCalls: true,
+};
+
+// PS documentation describes an electric field around the caster as well as a
+// forward gravity orb (A01/A04). Radius/duration are provisional: reuse the
+// already established V3 pulse parameters rather than claim measured PS values.
+// Preserve the current vertical projectiles and forward capture algorithm.
+export const stageRules = {
+  ...g5StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-6-v3-approx1',
+  v3BodyWave: {
+    radius: g5StageRules.weapons.V3.pulse.radius,
+    duration: g5StageRules.v3Attraction.duration,
+  },
 };
 
 const hundredths = value => {

@@ -1,6 +1,6 @@
-import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
+import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
 
-export const uiVersion = 'step07-ui-r4-r1-44-g2-tutorial2';
+export const uiVersion = 'step07-ui-r4-r1-44-g2-tutorial2-trajectory1';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',
@@ -29,7 +29,7 @@ const firstStageRanks = [
 ];
 
 export function stageOneAssessment(version, mode, stage, cleared, score) {
-  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
+  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, g5StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
   return '第1面評価　' + firstStageRanks.find(([minimum]) => score >= minimum)[1];
 }
 
@@ -53,5 +53,5 @@ export const trainingMagic = {
   R3: { name: 'クリスタルランス', feature: 'Lv2の拡散弾から平行な2本の貫通槍へ。前方補助弾も出る。', use: '後ろに並んだ敵に。障害物で止まる。' },
   V1: { name: '上下の星弾', feature: '斜め上下に発射し、上下の境界で1度反射。', use: '上下から斜めに来る敵に。' },
   V2: { name: 'アストラウォール', feature: 'Lv1の斜め星弾から真上・真下へ幅広い攻撃に。', use: '上下から迫る敵に。' },
-  V3: { name: 'グラビティオーブ', feature: 'Lv2の上下攻撃に前方近くの重力波を追加。一部の通常敵弾を消せる。', use: '上下攻撃と近くの通常弾対策。万能の盾ではない。' },
+  V3: { name: 'グラビティオーブ', feature: 'Lv2の上下攻撃に自機の周囲を包む電撃と前方の重力波を追加。', use: '周囲の敵に電撃、前の球で通常弾を消す。万能の盾ではない。' },
 };

@@ -255,6 +255,33 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
           until: tick + rules.v3Attraction.duration });
       }
     }
+    // V3 body electricity is distinct from the existing forward gravity orb.
+    // One active wave follows the caster for its provisional duration, using
+    // the same volley ID/cap as all other V3 hits. No additional bullet erasure.
+    if (rules.v3BodyWave) {
+      if (fired?.pulse?.weapon === 'V3') {
+        effects.push({ kind:'body-wave', weapon:'V3', volleyId:fired.pulse.volleyId,
+          id:fired.pulse.volleyId, x:position.x, y:position.y,
+          radius:rules.v3BodyWave.radius, until:tick + rules.v3BodyWave.duration });
+      }
+      for (const wave of effects) {
+        if (wave.kind !== 'body-wave') continue;
+        wave.x = position.x; wave.y = position.y;
+        for (const enemy of enemies) {
+          if (enemy.indestructible || enemy.hp <= 0) continue;
+          const offset = rel(enemy, wave);
+          const contact = isRectangle(enemy)
+            ? circleRectTime(offset, offset, wave.radius, enemy.width / 2, enemy.height / 2)
+            : circleTime(offset, offset, enemy.radius + wave.radius);
+          if (contact === Infinity) continue;
+          // Conservative shield: a solid wall between caster and target must
+          // not gain a new pass-through attack as a side effect of this change.
+          const blocked = enemies.some(wall => wall.indestructible && isRectangle(wall) &&
+            circleRectTime(rel(wave, wall), rel(enemy, wall), 0, wall.width / 2, wall.height / 2) !== Infinity);
+          if (!blocked) hit(enemy, wave.weapon, wave.volleyId, rules.weapons.V3.damage);
+        }
+      }
+    }
     if (rules.v3Attraction) {
       const cfg = rules.v3Attraction;
       const { pullRadius, eraseRadius } = cfg;
@@ -320,6 +347,9 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       return !enemy && !expired;
     });
     const live = new Set(shots.map(shot => shot.volleyId));
+    if (rules.v3BodyWave) for (const effect of effects) {
+      if (effect.kind === 'body-wave') live.add(effect.volleyId);
+    }
     for (const key of volleys.keys()) if (!live.has(key)) volleys.delete(key);
   }
 
