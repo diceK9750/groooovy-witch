@@ -1,2 +1,0 @@
-# Preserve the exact bytes recorded by the original input manifest.
-prompts.json -text -eol whitespace=cr-at-eol

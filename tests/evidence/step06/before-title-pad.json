@@ -1,8 +1,0 @@
-{
-  "browser": "Chrome/158.0.8127.108",
-  "headful": false,
-  "beforeRecovery": {
-    "visible": false,
-    "startDisabled": true
-  }
-}
