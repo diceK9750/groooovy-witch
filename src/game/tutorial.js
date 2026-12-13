@@ -56,11 +56,14 @@ export function createTutorialRun(index, inputMode) {
       }
     },
     snapshot() {
+      const next = objectives.find(([key]) => !passed.has(key));
+      const goal = { key: next?.[0] ?? null, label: next?.[1] ?? '達成',
+        completed: objectives.filter(([key]) => passed.has(key)).length, total: objectives.length };
       const { tick, combat: ledger } = view;
       const result = complete ? { tick, reason:'tutorial-clear', score:ledger.score } : ledger.result;
       return { ...view, combat:{ ...ledger, result }, stage:{ stage:1, name:lessons[index].title,
         phase:result ? 'result' : 'road', phaseTick:tick, cleared:[false,false], visited:[false,false], warnings:[],
-        maxRate:ledger.rate }, tutorial:{ index, hint:hints(), passed:[...passed], complete } };
+        maxRate:ledger.rate }, tutorial:{ index, hint:hints(), passed:[...passed], complete, goal } };
     },
     replay: run.replay,
   };

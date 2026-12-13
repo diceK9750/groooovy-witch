@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GROOOOVY WITCH!!!</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#170f2c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GROOOOVY WITCH">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/art/lumina.png">
+  <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles/engine.css">
   <link rel="stylesheet" href="./styles/winter-ui.css">
 </head>
@@ -19,6 +25,11 @@
         <div><span id="flight-score"></span><span id="flight-levels"></span><span id="flight-stage"></span></div>
         <div><span id="flight-hits"></span><span id="flight-goal"></span><span id="flight-status"></span></div>
       </div>
+      <aside id="tutorial-guide" hidden aria-label="現在の課題">
+        <div id="guide-progress"></div>
+        <strong id="guide-action" role="status" aria-live="polite"></strong>
+        <div id="guide-detail"></div>
+      </aside>
     </div>
     <div id="touch-controls" hidden>
       <div id="pad" class="touch-control" aria-label="移動パッド">✛</div>
@@ -41,6 +52,7 @@
         <p id="instructions"></p>
         <div class="actions" id="run-actions">
           <button id="start" type="button">ゲームを開始</button>
+          <button id="fullscreen-toggle" type="button" hidden aria-label="全画面表示">全画面</button>
           <button id="resume" type="button" hidden>再開</button>
           <button id="reset" type="button" hidden>最初から</button>
           <button id="back" type="button" hidden>タイトルへ</button>
@@ -110,7 +122,7 @@
         </div>
         <div id="tutorial-pane" class="subscreen" hidden>
           <h2>チュートリアル</h2>
-          <p>操作を試す5つの課題。ボム課題はENE100、強化課題はFの結晶から始まります。記録は対象外です。</p>
+          <p>最初は「1 移動」から。プレイ中は画面上部に次の操作が表示され、タッチ操作では使うボタンが光ります。達成すると次の課題に進めます。</p>
           <div class="actions" id="lesson-choices"></div>
           <button type="button" data-close-screen>戻る</button>
         </div>
@@ -145,6 +157,13 @@
         </div>
       </div>
     </section>
+    <dialog id="fullscreen-guide" aria-labelledby="fullscreen-guide-title">
+      <h2 id="fullscreen-guide-title">全画面でプレイする</h2>
+      <p id="fullscreen-guide-detail"></p>
+      <p>ホーム画面から起動すれば、ブラウザのアドレスバー・タブバーなしで遊べます。端末を横向きにしてください。</p>
+      <p class="fullscreen-note">SafariとWebアプリでは、設定・スコアが別に保存される場合があります。</p>
+      <button id="fullscreen-guide-close" type="button" autofocus>閉じる</button>
+    </dialog>
     <p id="pad-warning" role="status" hidden>標準マッピング非対応のパッドを検出しました。キーボードで操作できます。</p>
   </main>
   <script type="module" src="./src/main.js"></script>

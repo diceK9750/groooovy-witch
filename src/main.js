@@ -19,6 +19,7 @@ import { createRecordId } from './storage/revision.js';
 import { createScreens } from './ui/screens.js';
 import { resultExport, resultLines } from './ui/result.js';
 import { drawHud, setText } from './ui/hud.js';
+import { tutorialGuide } from './ui/tutorial-guide.js';
 
 const byId = id => document.getElementById(id);
 const surface = byId('surface');
@@ -41,6 +42,10 @@ const padRecovery = byId('pad-recovery');
 const padChoice = byId('pad-choice');
 const selectPad = byId('select-pad');
 const touches = byId('touch-controls');
+const fullscreenToggle = byId('fullscreen-toggle');
+const fullscreenHelp = byId('fullscreen-guide');
+const guideOverlay = byId('tutorial-guide');
+const guideTargetIds = ['pad','field','front','rear','vertical','bomb','pause','resume'];
 const attackElements = ['vertical', 'rear', 'front'].map(byId);
 const artBank = createArtBank();
 const sound = createGameAudio();
@@ -96,7 +101,42 @@ let confirmation = null;
 let confirmOpener;
 let shownPhase;
 let fullscreenWarning = '';
-let previousFullscreen = false;
+const fullscreenRoot = document.documentElement;
+const nativeFullscreen = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+const installedMode = () => navigator.standalone === true ||
+  matchMedia('(display-mode: standalone)').matches ||
+  (!nativeFullscreen() && matchMedia('(display-mode: fullscreen)').matches);
+const nativeAvailable = () => (document.fullscreenEnabled !== false &&
+  typeof fullscreenRoot.requestFullscreen === 'function') ||
+  (document.webkitFullscreenEnabled !== false && typeof fullscreenRoot.webkitRequestFullscreen === 'function');
+let previousFullscreen = nativeFullscreen();
+
+function showFullscreenHelp() {
+  const appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const detail = appleMobile
+    ? 'Safariの共有ボタン →「ホーム画面に追加」→「ウェブアプリとして開く」をオン →「追加」。追加したアイコンを開いてください。'
+    : 'ブラウザのメニューに「アプリをインストール」または「ホーム画面に追加」があれば利用してください。ブラウザが対応していない場合は通常表示で続行できます。';
+  setText('fullscreen-guide-detail', detail);
+  if (!fullscreenHelp.open) fullscreenHelp.showModal();
+}
+async function requestGameFullscreen(manual = false) {
+  if (installedMode() || nativeFullscreen()) return;
+  const request = document.fullscreenEnabled !== false && typeof fullscreenRoot.requestFullscreen === 'function'
+    ? fullscreenRoot.requestFullscreen : nativeAvailable() ? fullscreenRoot.webkitRequestFullscreen : null;
+  if (!request) { if (manual) showFullscreenHelp(); return; }
+  try { await request.call(fullscreenRoot); }
+  catch { if (manual) showFullscreenHelp(); }
+}
+fullscreenToggle.addEventListener('click', async () => {
+  if (running() || confirmation || fullscreenHelp.open) return;
+  if (nativeFullscreen()) {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    try { if (exit) await exit.call(document); } catch { /* Stay in fullscreen. */ }
+  } else await requestGameFullscreen(true);
+});
+byId('fullscreen-guide-close').addEventListener('click', () => fullscreenHelp.close());
+fullscreenHelp.addEventListener('close', () => fullscreenToggle.focus({ preventScroll: true }));
 let pixelRatio;
 let frameTime;
 
@@ -236,6 +276,7 @@ function resize() {
   attackElements.forEach((element, index) => placeCircle(element, layout.attacks[index]));
   const p = layout.pause;
   place(pause, p.left, p.top, p.right - p.left, p.bottom - p.top);
+  guideOverlay.style.setProperty('--guide-right', Math.max(0, left + width - p.left + 4) + 'px');
   for (const range of [size, opacity]) byId(range.id + '-value').value = range.value + '%';
   touches.style.opacity = Number(opacity.value) / 100;
   setReason('portrait', useTouch() && innerHeight > innerWidth);
@@ -386,6 +427,27 @@ function drawDiagnostics(snapshot, active, result, assetState) {
   }
 }
 
+function drawTutorialGuide(snapshot, active, title, formal) {
+  const tutorial = snapshot.tutorial;
+  const show = formal && active && !title && Boolean(tutorial);
+  setHidden(guideOverlay, !show);
+  const guidance = show ? tutorialGuide(tutorial, inputMode, snapshot) : null;
+  if (show) {
+    const { completed, total } = tutorial.goal;
+    setText('guide-progress', '課題 ' + (tutorial.index + 1) + '/5　' + lessons[tutorial.index].title +
+      '　達成 ' + completed + '/' + total);
+    setText('guide-action', guidance.action);
+    setText('guide-detail', guidance.detail);
+  }
+  for (const id of guideTargetIds) {
+    const target = byId(id);
+    const highlighted = Boolean(guidance?.targets.includes(id) ||
+      (id === 'resume' && formal && !active && state.phase === 'paused' &&
+       tutorial?.index === 4 && state.reasons.includes('manual') && screens.screen() === 'primary'));
+    if (target.hasAttribute('data-guide-target') !== highlighted) target.toggleAttribute('data-guide-target', highlighted);
+  }
+}
+
 function draw() {
   if (pixelRatio !== devicePixelRatio) {
     pixelRatio = devicePixelRatio;
@@ -407,10 +469,11 @@ function draw() {
   if (!formal) drawDiagnostics(snapshot, active, result, assetState);
   setHidden(byId('hud'), formal);
   const flight = byId('flight-hud');
-  setHidden(flight, !formal || title);
+  setHidden(flight, !formal || title || Boolean(snapshot.tutorial));
   const lesson = String(Boolean(snapshot.tutorial));
   if (flight.dataset.lesson !== lesson) flight.dataset.lesson = lesson;
-  if (formal && stage && !title) drawHud(snapshot, runMode, assetState === 'fallback');
+  if (formal && stage && !title && !snapshot.tutorial) drawHud(snapshot, runMode, assetState === 'fallback');
+  drawTutorialGuide(snapshot, active, title, formal);
   setHidden(edition, formal);
   if (!formal && edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);
   setText('start', stage ? 'ゲームを開始' : '検証を開始');
@@ -425,6 +488,8 @@ function draw() {
   setHidden(touches, !active || !useTouch());
   setHidden(pause, !active);
   setHidden(start, !title);
+  setHidden(fullscreenToggle, !formal || active || result || installedMode());
+  setText('fullscreen-toggle', nativeFullscreen() ? '全画面解除' : '全画面');
   setHidden(resume, title || result);
   setHidden(reset, title);
   setHidden(back, title);
@@ -456,7 +521,14 @@ function draw() {
     const message = result ? endingNames[snapshot.combat.result.reason]
       : messages.join(' ／ ') || (title ? '' : '入力を離してから再開できます。');
     if (status.textContent !== message) status.textContent = message;
-    setText('instructions', snapshot.tutorial?.hint ?? (useTouch()
+    const tutorialInstruction = snapshot.tutorial && (result
+      ? (snapshot.tutorial.complete ? (tutorialIndex < lessons.length - 1
+        ? '課題達成！ 「次の課題」を押して進みましょう。' : '全課題の最後です。タイトルへ戻って本編に挑戦！')
+        : '課題をもう一度試すには「最初から」を押してください。')
+      : snapshot.tutorial.index === 4 && state.phase === 'paused' && state.reasons.includes('manual')
+        ? '「再開」を押すと課題達成！'
+        : tutorialGuide(snapshot.tutorial, inputMode, snapshot).action);
+    setText('instructions', tutorialInstruction || (useTouch()
       ? 'パッドまたは画面をタッチして移動。↕・←・→は長押し、★はタップ。'
       : 'WASD / 矢印で移動。J/Z 後、K/X 上下、L/C 前、Space/V ボム、Esc ポーズ。'));
     const padLabel = useTouch() ? 'タッチ' : 'キーボード' + (pad?.disconnected ? '／パッド切断'
@@ -477,6 +549,7 @@ function draw() {
 }
 
 function navigatePad(edges) {
+  if (fullscreenHelp.open) return;
   const selectors = 'button:not(:disabled), select, input, summary';
   const controls = [...(confirmation ? confirm : menu).querySelectorAll(selectors)]
     .filter(element => !element.closest('[inert]') && element.getClientRects().length);
@@ -558,15 +631,8 @@ function startRequested(requested, index = 0) {
   runFixture = diagnosticEntry ? fixture.value : 'stages';
   tutorialIndex = index;
   fullscreenWarning = '';
-  if (!navigator.userActivation?.isActive) {
-    fullscreenWarning = '通常表示で開始します。音が出ない場合はクリックまたはキーで音声を有効にできます。';
-  } else try {
-    const attempt = document.documentElement.requestFullscreen?.();
-    if (attempt) attempt.catch(() => { fullscreenWarning = '全画面にできなかったため、通常表示で続行します。'; });
-    else fullscreenWarning = 'このブラウザは全画面化に対応していません。';
-  } catch {
-    fullscreenWarning = '全画面にできなかったため、通常表示で続行します。';
-  }
+  // Native fullscreen is optional. Installed iPhone web apps already omit browser chrome.
+  if (navigator.userActivation?.isActive && nativeAvailable()) void requestGameFullscreen();
   startTrial();
 }
 start.addEventListener('click', () => startRequested('campaign'));
@@ -651,7 +717,7 @@ byId('accept').addEventListener('click', () => {
       sound.unlock();
       sound.select('title');
     }
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    // Keep fullscreen when returning to the title; use the explicit toggle to exit.
   }
 });
 fixture.addEventListener('change', () => {
@@ -688,6 +754,7 @@ for (const range of [size, opacity]) range.addEventListener('input', () => {
 });
 
 window.addEventListener('keydown', event => {
+  if (fullscreenHelp.open) return;
   if (!running()) {
     if (event.repeat && (event.code === 'Enter' || event.code === 'Space') &&
         event.target.matches('button, summary, input[type=checkbox]')) event.preventDefault();
@@ -753,12 +820,14 @@ window.addEventListener('pagehide', () => {
 });
 window.addEventListener('pageshow', () => setReason('pagehide', false));
 document.addEventListener('visibilitychange', () => setReason('hidden', document.hidden));
-document.addEventListener('fullscreenchange', () => {
-  const fullscreen = Boolean(document.fullscreenElement);
+function onFullscreenChange() {
+  const fullscreen = nativeFullscreen();
   if (!fullscreen && previousFullscreen && state.phase !== 'title') setReason('fullscreen', true);
   previousFullscreen = fullscreen;
   resize();
-});
+}
+document.addEventListener('fullscreenchange', onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 window.addEventListener('resize', resize);
 window.visualViewport?.addEventListener('resize', resize);
 window.visualViewport?.addEventListener('scroll', resize);

@@ -341,3 +341,36 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #menu[data-formal="true"][data-phase="paused"][data-screen="primary"] :is(#status,#instructions) { margin-block: 3px; font-size: .8rem; line-height: 1.25; }
   #menu[data-formal="true"][data-phase="paused"][data-screen="primary"] .actions { margin-top: 4px; gap: 4px; }
 }
+
+/* Fullscreen launcher and a dedicated tutorial coach, without changing combat. */
+#fullscreen-toggle { font-size: .8rem; padding-inline: .8em; white-space: nowrap; }
+#fullscreen-guide {
+  width: min(90%, 560px); max-height: min(85vh, 85dvh);
+  overflow: auto; color: #fff3ff; background: #25183f; border: 1px solid #e5c887;
+  border-radius: 12px; padding: 16px; box-shadow: 0 8px 36px #05030cb0;
+}
+#fullscreen-guide::backdrop { background: #080612b8; }
+#fullscreen-guide h2 { margin: 0 0 .5em; color: #ffe1a6; font-size: 1.2rem; }
+#fullscreen-guide p { line-height: 1.5; }
+#fullscreen-guide .fullscreen-note { font-size: .8rem; color: #e2d3f0; }
+#fullscreen-guide button { min-height: 44px; }
+#tutorial-guide {
+  position: absolute; z-index: 4; inset: 0 var(--guide-right, 0px) auto 0;
+  pointer-events: none; color: #fff6db; background: linear-gradient(110deg,#211335f5,#241e48ed);
+  border: 1px solid #dcb870; border-radius: 0 0 7px 0;
+  padding: clamp(3px, 1.2cqh, 8px) clamp(6px, 2cqw, 16px);
+  text-align: center; line-height: 1.22; text-shadow: 0 1px 2px #100b20;
+}
+#guide-progress { font-size: clamp(10px,3.7cqh,15px); color: #a9f7d9; font-weight: 700; }
+#guide-action { display: block; font-size: clamp(12px,4.8cqh,24px); font-weight: 800; color: #ffe1a6; overflow-wrap: anywhere; }
+#guide-detail { font-size: clamp(10px,3.6cqh,14px); margin-top: 1px; }
+.touch-control[data-guide-target], #pause[data-guide-target], #resume[data-guide-target] {
+  outline: 3px solid #ffe89a; outline-offset: 2px; box-shadow: 0 0 0 3px #ffe89a44, 0 0 12px #ffe89acc;
+}
+#field[data-guide-target] { box-shadow: inset 0 0 0 2px #ffe89a, inset 0 0 16px #ffe89a55; }
+@container (max-height: 270px) {
+  #fullscreen-toggle { min-height: 44px; font-size: 12px; padding-inline: .5em; }
+  #tutorial-guide { padding: 2px 5px; }
+  #guide-progress, #guide-detail { font-size: 10px; }
+  #guide-action { font-size: clamp(12px,4.8cqh,16px); }
+}
