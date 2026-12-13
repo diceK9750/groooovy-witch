@@ -1,4 +1,4 @@
-import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, stageRules } from '../../data/stages.js';
+import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, stageRules } from '../../data/stages.js';
 import { modeNames, stageOneAssessment } from '../../data/ui.js';
 
 export const setText = (id, value) => {
@@ -10,7 +10,7 @@ export const setText = (id, value) => {
 export function opportunity(view) {
   const { combat, stage, position, enemies = [], items = [] } = view;
   if (stage.phase !== 'road') return '';
-  if ([stageRules, g5StageRules, g4StageRules, g3StageRules, g2StageRules, g1StageRules].some(rules => view.balanceVersion === rules.balanceVersion)) {
+  if ([stageRules, g6StageRules, g5StageRules, g4StageRules, g3StageRules, g2StageRules, g1StageRules].some(rules => view.balanceVersion === rules.balanceVersion)) {
     if (stage.stage === 2 && stage.phaseTick >= 3395 && stage.phaseTick < 3595) return '上ENE 下RATE';
     const pair = stage.warnings?.find(w => w.kind === 'E01' && w.direction === 'T');
     if (pair) {

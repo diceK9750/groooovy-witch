@@ -12,15 +12,17 @@ function velocity(degrees, speed) {
 }
 
 export function fireWeapon(position, weapon, volleyId, nextId, config = combat.weapons[weapon], rearLancePierces = false) {
-  const origin = { x: position.x, y: position.y };
+  const origin = { x: position.x + (config.muzzleX ?? 0), y: position.y };
   if (config.beamWidth) {
-    return { shots: [], beam: { ...origin, weapon, volleyId, width: config.beamWidth, endX: origin.x + config.range } };
+    return { shots: [], beam: { ...origin, weapon, volleyId, width: config.beamWidth, endX: origin.x + config.range,
+      ...(config.frontShape && { frontShape:config.frontShape }) } };
   }
   const shots = config.angles.map((angle, index) => ({
     ...origin, id: nextId(), weapon, volleyId, angle, damage: config.damage, radius: config.radius,
     band: config.band, remaining: config.range, reflect: Boolean(config.reflect),
     ...velocity(angle, config.speed), y: origin.y + (config.offsets?.[index] ?? 0),
     ...(rearLancePierces && weapon === 'R3' && angle === 180 && { hitIds: [] }),
+    ...(config.frontShape && { frontShape:config.frontShape }),
   }));
   if (config.assist) {
     shots.push({ ...origin, id: nextId(), weapon, volleyId, angle: 0,

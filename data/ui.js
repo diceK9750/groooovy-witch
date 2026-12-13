@@ -1,6 +1,6 @@
-import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
+import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
 
-export const uiVersion = 'step07-ui-r4-r1-44-g2-tutorial2-trajectory1';
+export const uiVersion = 'step07-ui-r4-r1-44-g2-tutorial2-trajectory2';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',
@@ -29,7 +29,7 @@ const firstStageRanks = [
 ];
 
 export function stageOneAssessment(version, mode, stage, cleared, score) {
-  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, g5StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
+  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, g5StageRules.balanceVersion, g6StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
   return '第1面評価　' + firstStageRanks.find(([minimum]) => score >= minimum)[1];
 }
 
@@ -46,8 +46,8 @@ export const lessons = [
 
 export const trainingMagic = {
   F1: { name: '前方魔法', feature: '正面へまっすぐ1本。敵と同じ高さを狙う。', use: '正面の敵を狙い撃ち。' },
-  F2: { name: 'フレアスプレッド', feature: 'Lv1の1方向から3方向に拡散。上下にずれた敵にも当てやすい。', use: '広がった敵の編隊に。' },
-  F3: { name: 'ソーラーレイ', feature: 'Lv2の拡散弾から直線の貫通ビームへ。並んだ敵をまとめて攻撃。', use: '前方の列・大型敵に。壁などで止まる。' },
+  F2: { name: 'フレアスプレッド', feature: '大きな三日月弾が正面へ直進。Lv1より上下の幅が広い。', use: '少し上下にずれた敵にも当てやすい。' },
+  F3: { name: 'ソーラーレイ', feature: 'Lv2の三日月弾から太い赤橙の貫通ビームへ。並んだ敵をまとめて攻撃。', use: '前方の列・大型敵に。壁などで止まる。' },
   R1: { name: '後方魔法', feature: '後ろへ直線弾。前にも小さな補助弾が出る。', use: '背後から近づく敵に。' },
   R2: { name: 'フロストスプレッド', feature: 'Lv1より後方へ広く3方向に拡散。前方補助弾も維持。', use: '背後に広がる敵の編隊に。' },
   R3: { name: 'クリスタルランス', feature: 'Lv2の拡散弾から平行な2本の貫通槍へ。前方補助弾も出る。', use: '後ろに並んだ敵に。障害物で止まる。' },

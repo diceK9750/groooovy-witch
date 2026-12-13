@@ -226,12 +226,31 @@ export const g5StageRules = {
 // forward gravity orb (A01/A04). Radius/duration are provisional: reuse the
 // already established V3 pulse parameters rather than claim measured PS values.
 // Preserve the current vertical projectiles and forward capture algorithm.
-export const stageRules = {
+export const g6StageRules = {
   ...g5StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-6-v3-approx1',
   v3BodyWave: {
     radius: g5StageRules.weapons.V3.pulse.radius,
     duration: g5StageRules.v3Attraction.duration,
+  },
+};
+
+// User-supplied PS reference frames (F2 0:47, F3 0:57): a horizontal
+// row of large golden crescents and a broad red/orange forward beam.
+// F1 reference is Cross Edition, useful for visual design only.
+// Static frames do not prove volley count, velocity, interval or hitbox.
+// The single horizontal F2 and its rectangular envelope are a provisional
+// reconstruction, not measured PS internal data. Keep speed, period, damage
+// per shot and cap. The +27 origin follows this game's existing muzzle art.
+export const stageRules = {
+  ...g6StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-7-front-approx1',
+  weapons: {
+    ...g6StageRules.weapons,
+    F1: { ...g6StageRules.weapons.F1, muzzleX:27, frontShape:'front-bolt' },
+    F2: { ...g6StageRules.weapons.F2, angles:[0], band:[44,40],
+      muzzleX:27, frontShape:'front-crescent' },
+    F3: { ...g6StageRules.weapons.F3, beamWidth:26, muzzleX:27, frontShape:'front-ray' },
   },
 };
 
