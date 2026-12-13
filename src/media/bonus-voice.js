@@ -5,7 +5,7 @@ import { bonusVoices } from '../../data/assets.js';
 // and the end of a line (not an estimated timeout) releases the next one.
 export function createBonusVoice(context, bus, hasRoom, started) {
   const level = context.createGain();
-  level.gain.value = .55;
+  level.gain.value = .71;
   level.connect(bus);
   const samples = new Map();
   const queue = [];
@@ -21,7 +21,9 @@ export function createBonusVoice(context, bus, hasRoom, started) {
       const source = context.createBufferSource();
       source.buffer = buffer;
       source.connect(level);
-      const when = context.currentTime + (line.resume ? 0 : .035);
+      // Let the rapid-kill chime's attack through before the soft first syllable.
+      const lead = line.kind === 'quick' ? .11 : .035;
+      const when = context.currentTime + (line.resume ? 0 : lead);
       active = { source, line, when };
       source.onended = () => {
         source.disconnect();

@@ -1,6 +1,6 @@
 // Same G1 decision policy for the beam isolation run and the selected build.
 import { createStageSimulation } from '../src/game/stage-run.js';
-import { g1StageRules, g2StageRules, stageRules } from '../data/stages.js';
+import { g1StageRules, g2StageRules, g3StageRules } from '../data/stages.js';
 import { approach } from './gameplay-controller.mjs';
 import { createKeyboard } from '../src/input/pc.js';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ const [variant, profile='switch'] = process.argv.slice(2);
 if (!['pierce','candidate','g3'].includes(variant) || !['forward','switch'].includes(profile)) throw Error('Invalid trial');
 const rules = variant === 'pierce'
   ? { ...g1StageRules, balanceVersion:'probe-g1-plus-beam', frontBeamPierces:true }
-  : variant === 'g3' ? stageRules : g2StageRules;
+  : variant === 'g3' ? g3StageRules : g2StageRules;
 const dir = variant === 'g3' ? 'tests/evidence/gameplay-g3/'+profile
   : 'tests/evidence/gameplay-g2/'+variant+'-'+profile;
 const sim = createStageSimulation(rules), choose = approach(profile,5,rules), kb = createKeyboard();

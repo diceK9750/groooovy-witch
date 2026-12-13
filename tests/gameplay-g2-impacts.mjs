@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createCombat} from '../src/game/combat.js';
-import {enemies,g1StageRules,g2StageRules as stageRules,stageRules as g3} from '../data/stages.js';
+import {enemies,g1StageRules,g2StageRules as stageRules,g3StageRules as g3} from '../data/stages.js';
 
 function measure(kind,weapon,rules) {
   const d=120, a={F:0,R:180,V:weapon==='V1'?-65:-90}[weapon[0]]*Math.PI/180;

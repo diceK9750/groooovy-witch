@@ -11,7 +11,7 @@ const read = path => readFileSync(join(root,path));
 const ids = [...read('docs/SPEC.md').toString().matchAll(/^\| (\d{3}) \|/gm)].map(match=>match[1]);
 assert.deepEqual(ids,Array.from({length:117},(_,index)=>String(index+1).padStart(3,'0')));
 const manifest = JSON.parse(read('docs/creative-v1.2.44/asset-manifest.json'));
-const speech = JSON.parse(read('docs/gameplay-v1.2.44-g3/voices.json'));
+const speech = JSON.parse(read('docs/gameplay-v1.2.44-g4/voices.json'));
 assert.equal(Object.keys(manifest.files).length, 28);
 assert.equal(Object.keys(speech.files).length, 5);
 const assets = {...manifest.files, ...speech.files};

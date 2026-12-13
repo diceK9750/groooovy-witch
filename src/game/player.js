@@ -2,7 +2,6 @@ import { engine } from '../../data/engine.js';
 
 const { bounds } = engine.player;
 const { subdivisions, maxSpeed } = engine.movement;
-const step = maxSpeed / engine.time.hz;
 export const zero = Object.freeze({ x: 0, y: 0 });
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -18,7 +17,8 @@ export function boundedTarget(point) {
   };
 }
 
-export function movePlayer(position, motion = zero, target = null) {
+export function movePlayer(position, motion = zero, target = null, speed = maxSpeed) {
+  const step = speed / engine.time.hz;
   let dx = target ? target.x - position.x : motion.x;
   let dy = target ? target.y - position.y : motion.y;
   if (target) {

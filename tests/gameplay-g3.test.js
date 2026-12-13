@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-import {g2StageRules as G2,stageRules as G3,stageSchedule} from '../data/stages.js';
+import {g2StageRules as G2,g3StageRules as G3,stageSchedule} from '../data/stages.js';
 import {createPracticeReplay,createStageReplay} from '../src/game/stage-run.js';
 import {createGameAudio} from '../src/media/audio.js';
 import {assetVersion,bonusVoices} from '../data/assets.js';
@@ -14,7 +14,7 @@ test('G3 changes only enemy HP and the rules ID, leaving G2 spawns, protection a
   const {roadHP,balanceVersion:version,...same}=G3;
   assert.deepEqual({...same,roadHP:G2.roadHP,balanceVersion:G2.balanceVersion},G2);
   assert.equal(version,'step07-r4-r1-gameplay-3');
-  assert.equal(version,balanceVersion);
+  assert.equal(createStageReplay(version).snapshot().balanceVersion,version);
   assert.equal(createPracticeReplay(2,G2.balanceVersion).snapshot().balanceVersion,G2.balanceVersion);
   const counts={};
   for (const i of [0,1]) {
@@ -37,8 +37,11 @@ test('G3 changes only enemy HP and the rules ID, leaving G2 spawns, protection a
   }
 });
 
-test('G3 keeps the G2 human-review build replayable and its score and unlock on a separate board',async()=>{
-  const dir='tests/evidence/gameplay-g2/live-switch/';
+for (const [tag,rules,tick,hash,score,hits] of [
+  ['g2',G2,13224,'0844fcdf',1255990,1],
+  ['g3',G3,13086,'fb4509dd',1224013,2],
+]) test('Archived '+tag+' live replay, score and unlock remain separate',async()=>{
+  const dir='tests/evidence/gameplay-'+tag+'/live-switch/';
   const tape=JSON.parse(gunzipSync(readFileSync(dir+'input.json.gz')));
   const run=createStageReplay(tape.balanceVersion);
   let index=0,used=0;
@@ -55,27 +58,28 @@ test('G3 keeps the G2 human-review build replayable and its score and unlock on 
   const v=run.snapshot();
   assert.equal(index,tape.inputs.length);
   assert.deepEqual([v.balanceVersion,v.tick,v.hash,v.combat.score,v.combat.hits],
-    [G2.balanceVersion,13224,'0844fcdf',1255990,1]);
-  const entry={mode:'campaign',runId:'g2-row',sequence:1,balanceVersion:G2.balanceVersion,assetVersion,
-    uiVersion,reason:'all-clear',stage:2,tick:v.tick,score:v.combat.score,hits:1,kills:v.combat.kills,bombs:3,
+    [rules.balanceVersion,tick,hash,score,hits]);
+  const entry={mode:'campaign',runId:tag+'-row',sequence:1,balanceVersion:rules.balanceVersion,assetVersion,
+    uiVersion,reason:'all-clear',stage:2,tick:v.tick,score:v.combat.score,hits,kills:v.combat.kills,bombs:3,
     maxRate:192000,visited:[true,true],cleared:[true,true],evaluation:evaluation(v.combat.score)};
   const old={stageTwo:true,rows:[entry]};
-  const map=new Map([[recordsKey,JSON.stringify({schemaVersion:1,nextSequence:2,boards:{[G2.balanceVersion]:old}})]]);
+  const map=new Map([[recordsKey,JSON.stringify({schemaVersion:1,nextSequence:2,boards:{[rules.balanceVersion]:old}})]]);
   const saves=createSaves({openStorage:()=>({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}),
     locks:{request:async(_name,...args)=>args.at(-1)()},defaults:{}});
   assert.deepEqual(saves.board(),{stageTwo:false,rows:[]});
-  assert.equal(saves.history(G2.balanceVersion)[0].score,1255990);
-  assert.ok(await saves.record({...entry,balanceVersion,runId:'g3-row'}));
-  assert.deepEqual(JSON.parse(map.get(recordsKey)).boards[G2.balanceVersion],old);
-  assert.equal(saves.board().rows[0].runId,'g3-row');
+  assert.equal(saves.history(rules.balanceVersion)[0].score,score);
+  assert.ok(await saves.record({...entry,balanceVersion,runId:'current-row'}));
+  assert.deepEqual(JSON.parse(map.get(recordsKey)).boards[rules.balanceVersion],old);
+  assert.equal(saves.board().rows[0].runId,'current-row');
 });
 
-test('G3 manifest pins five different spoken PCM lines with matching words and samples',()=>{
-  const {files}=JSON.parse(readFileSync('docs/gameplay-v1.2.44-g3/voices.json'));
+for(const tag of ['g3','g4']) test(tag+' manifest pins five spoken PCM lines with matching words and samples',()=>{
+  const {files}=JSON.parse(readFileSync('docs/gameplay-v1.2.44-'+tag+'/voices.json'));
   assert.equal(new Set(Object.values(files).map(x=>x.sha256)).size,5);
-  for(const [kind,path] of Object.entries(bonusVoices)){
+  for(const [path,{kind}] of Object.entries(files)){
     const audio=readFileSync(path),row=files[path];
-    assert.equal(kind,row.kind);
+    assert.ok(Object.hasOwn(bonusVoices,kind));
+    if(tag==='g4')assert.equal(bonusVoices[kind],path);
     assert.equal(createHash('sha256').update(audio).digest('hex'),row.sha256);
     assert.equal(audio.length,row.bytes);
     assert.equal(audio.toString('ascii',0,4),'RIFF');

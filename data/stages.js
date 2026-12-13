@@ -196,7 +196,7 @@ export const g2StageRules = {
 // G3: a clean Lv.1 hit should sweep the light formations. Five also keeps
 // the centre pellet of an F2 spread lethal after the first upgrade.
 // Leave the item carriers, crystals, entry protection and bosses alone.
-export const stageRules = {
+export const g3StageRules = {
   ...g2StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-3',
   roadHP: {
@@ -204,6 +204,13 @@ export const stageRules = {
     E04: 10, E05: 14, E08: 16, E13: 12, E15: 8,
     E09: 28, E10: 48, E11: 24, E12: 35,
   },
+};
+
+// Movement belongs to the combat version. Earlier tapes use the engine default.
+export const stageRules = {
+  ...g3StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-4',
+  playerSpeed: 300,
 };
 
 const hundredths = value => {

@@ -419,7 +419,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     bits = attack;
     beginCombatTick(state, { tick, attack, bomb, phase, rules, emit });
     const previous = position;
-    if (tick >= state.freezeUntil) position = movePlayer(position, motion, target);
+    if (tick >= state.freezeUntil) position = movePlayer(position, motion, target, rules.playerSpeed);
     updateEntities();
     effects = effects.filter(effect => effect.until > tick);
     resolveWeapons(newShot(attackFamily(attack)));

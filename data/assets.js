@@ -15,11 +15,11 @@ export const soundFiles = {
 };
 
 export const bonusVoices = {
-  noMiss: 'assets/audio/voice-no-miss.wav',
-  noDamage: 'assets/audio/voice-no-damage.wav',
-  rank: 'assets/audio/voice-rank-up.wav',
-  quick: 'assets/audio/voice-high-speed.wav',
-  eneMax: 'assets/audio/voice-ene-max.wav',
+  noMiss: 'assets/audio/g4-no-miss.wav',
+  noDamage: 'assets/audio/g4-no-damage.wav',
+  rank: 'assets/audio/g4-rank-up.wav',
+  quick: 'assets/audio/g4-high-speed.wav',
+  eneMax: 'assets/audio/g4-ene-max.wav',
 };
 
 export const artPath = id => 'assets/art/' + id + '.png';

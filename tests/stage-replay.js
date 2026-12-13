@@ -94,7 +94,7 @@ function monitor() {
     },
     result(view) {
       assert.equal(view.eventCount, tally.eventCount);
-      assert.ok(tally.maxStep <= 220 / 60 + 1e-7);
+      assert.ok(tally.maxStep <= (view.balanceVersion === stageRules.balanceVersion ? stageRules.playerSpeed : 220) / 60 + 1e-7);
       return { ...summary(view), result: view.combat.result, telemetry: tally };
     },
   };
