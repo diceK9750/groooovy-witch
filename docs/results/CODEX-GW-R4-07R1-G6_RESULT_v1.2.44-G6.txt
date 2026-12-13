@@ -1,0 +1,72 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G6
+同期版：v1.2.44-G6（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G6　全12種の声量と必要最小限のピーク制御
+Chat：G6の独立受領・監査は未確認
+Codex：専用featureに製品、4条件のゲーム音声、比較映像、発声別測定を固定
+状態：G5の合格項目を維持／G6完成候補／Step07 PARTIAL
+成果版：製品 589614843b0295f8611882aa151de5dfac40fd7a、証拠 e7c12427cf75191251c65de6449765f67eeffa64
+検証：限定5試験通過、全12種+6.02 dB、各条件21件発声完了、出力クリップ0、既存68参照不変
+最先行AI：Codex（G6制作・検証）
+次担当・作業：ChatGPT ChatがG5・G6同条件の比較音声を独立監査し、本人の声量検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
+
+GROOOOVY WITCH!!!　G6 改修結果　2026-12-13 JST
+SUCCESS　G6の指定改修・限定検証を完了。全12種のキャラクターボイス専用ゲインは0.96から1.92へ変更。G5合格項目は維持。本人によるG6聴感検収とChatの独立監査は未確認。
+
+【聴き比べ】
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/comparison.mp4
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/docs/gameplay-v1.2.44-g6/README.md
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/docs/gameplay-v1.2.44-g6/measurements.json
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/capture.json
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/docs/gameplay-v1.2.44-g6/SHA256.json
+69.4秒。通常音量は冒頭から、最大音量は40.8秒から。各場面で金色のG5から緑色のG6に切り替わる。強化、NO DAMAGE、同時ボーナス、ボムと他の声の競合を収録。57.8秒からG6道中、65.2秒からG6ボス戦。ゲームCanvasに見出しを載せ、動画だけAAC用に全編同じ−2 dBと短い継ぎ目フェードを適用した。
+音量補正なしの48 kHzステレオPCM16は下の4本。音量の自動調整を切り、再生側の音量を揃えて比較できる。
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G5-default.wav
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G6-default.wav
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G5-max.wav
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G6-max.wav
+
+【固定点】
+Private diceK9750/groooovy-witch
+refs/heads/feature/step07r4-07r1-g6
+G5本人検収対象 b54c567a40c6ba222c63da6847a04f4cf96a0c71
+開始HEAD 870712c3a1bfff1ce4597a5e52008e494cfb4709（G5受領票、製品は本人検収時と同一）
+G6製品 589614843b0295f8611882aa151de5dfac40fd7a
+G6証拠 e7c12427cf75191251c65de6449765f67eeffa64
+戦闘版 step07-r4-r1-gameplay-5。旧スコア、リプレイと保存処理はそのまま利用。製品の差分は下記2ファイルだけ。
+https://github.com/diceK9750/groooovy-witch/commit/589614843b0295f8611882aa151de5dfac40fd7a
+
+【採用値と根拠】
+src/media/bonus-voice.js　声の専用ゲインだけを2倍にした。12素材すべてで、ピーク処理前の声単独の実効値は両設定とも+6.0206 dB。G5の元音源12本のSHA-256とGit blob一致。収録を交互に試聴し、連射中の技名、ボーナスの語尾、魔法の発動音に重なる掛け声が明瞭になったと判断。最大設定の連続ボーナスでは声が強めに出るが、旋律と射撃音も聞き取れた。試聴した範囲で明らかな音割れなし。
+src/media/audio.js　初回の1.92試作では最大設定でピーク処理の入力上限に2,684フレームが達した。最長連続29フレーム。入力を半分にし曲線の横軸を2倍に戻すことで同じ計算式・刻み幅を±2まで延長。通常域の実効倍率と0.85からの抑制を維持した。最終候補の入力上限到達は全条件0、最終出力のフルスケール到達も0。通常はピーク抑制なし。
+
+【同一発声区間のゲーム音声】
+BGM・SEを含む発声中のステレオ実効値。単位dBFS、左がG5、右がG6。
+通常（BGM35%・SE50%）　前方Lv.2 −22.31→−16.64、NO DAMAGE −22.25→−16.62、ボム −21.97→−17.07
+最大（BGM100%・SE100%）　前方Lv.2 −15.87→−10.52、NO DAMAGE −15.76→−10.48、ボム −15.47→−10.91
+全区間のサンプルピーク　通常 −9.02→−4.24、最大 −2.03→−0.27。G6の4倍補間による推定ピークは通常−4.24、最大−0.27。
+Chromeの同一AudioContextで4条件を同時記録し、ゲームの入力、戦闘イベント、デコード済み素材と時計を共有。実発声開始の条件間の最大差は新旧ペアで2.67 ms。前半はG5の固定戦闘条件、後半はG5本編の保存入力を用いた1面道中・ボス戦の抜粋。各場面で曲を開始。試聴は収録からのモノラル抜粋と比較動画音声を使用した。物理端末、実スピーカー、本人環境の聴感は未確認。
+
+【検証と保護】
+各条件で発声21件受付・21件完了、全12種、SE 204件、音声欠落・重複0、最大同時7声。音声制御に限定した5試験通過。発声順、ダッキング、ミュート、ポーズ復帰、8声上限は維持。制御試験は専用ゲイン変更時に実施し、ピーク処理変更後に最終4条件を記録した。通しプレイの再試験・全回帰は対象外。
+GitHub再帰ツリーと台帳15件を照合し、製品2ファイル、G5音源台帳、比較動画・4本のWAV、記録・集計等を読戻した。敵HP、移動速度、武器、上段射線、演出、得点、美術、台詞・声質・タイミング、BGM・SE素材と設定を保護。G5を含む既存68参照、main 671a34d972d14ea8893252c8caaf5fcb6a4fba56は不変。
+原作NO DAMAGEとボムの正確な発話は未確認のまま。外部配布権未確認のためPrivate検収限定。音源再制作、クレジット自動確認、有料API、追加課金、PR、main変更、外部公開、Step08なし。
+次は[ゲーム制作]STG3の独立監査と本人による音量・明瞭度の検収判断。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G6
+同期版：v1.2.44-G6（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G6　全12種の声量と必要最小限のピーク制御
+Chat：G6の独立受領・監査は未確認
+Codex：専用featureに製品、4条件のゲーム音声、比較映像、発声別測定を固定
+状態：G5の合格項目を維持／G6完成候補／Step07 PARTIAL
+成果版：製品 589614843b0295f8611882aa151de5dfac40fd7a、証拠 e7c12427cf75191251c65de6449765f67eeffa64
+検証：限定5試験通過、全12種+6.02 dB、各条件21件発声完了、出力クリップ0、既存68参照不変
+最先行AI：Codex（G6制作・検証）
+次担当・作業：ChatGPT ChatがG5・G6同条件の比較音声を独立監査し、本人の声量検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
