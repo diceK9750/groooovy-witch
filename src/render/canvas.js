@@ -1,4 +1,6 @@
 import { engine } from '../../data/engine.js';
+import { playerFrame,referencePresentation,eventActor,enemyFrame } from '../../data/presentation.js';
+import { defeatRadius,defeatTicks,drawDefeatBurst } from './defeat-burst.js';
 import { createBattleArt } from './battle-art.js';
 import { drawFrontShot, drawFrontBeam } from './front-spells.js';
 import { drawFamilyShot, drawFamilyEffect } from './family-spells.js';
@@ -9,6 +11,7 @@ export function createRenderer(canvas, artBank) {
   const art = artBank && createBattleArt(ctx, artBank);
   const { width, height, hudHeight } = engine.world;
   const { sprite, hit, bounds, pickupRadius } = engine.player;
+  let fallbackDefeats=[],lastDefeatEvent=0;
 
   function ellipse(x, y, rx, ry, color) {
     ctx.strokeStyle = color;
@@ -185,8 +188,23 @@ export function createRenderer(canvas, artBank) {
   }
 
   return {
-    observe: (view, previous) => art?.observe(view, previous),
-    reset: () => art?.reset(),
+    observe(view,previous) {
+      art?.observe(view,previous);
+      if (!referencePresentation(view)) return;
+      fallbackDefeats=fallbackDefeats.filter(e=>view.tick-e.born<defeatTicks);
+      for(const event of view.events) {
+        if(event.id<=lastDefeatEvent) continue;
+        lastDefeatEvent=event.id;
+        if(event.type==='stage-phase') fallbackDefeats=[];
+        if(event.type!=='kill') continue;
+        const actor=eventActor(event,view,previous);
+        if(!actor||actor.boss) continue;
+        if(fallbackDefeats.length>=50) fallbackDefeats.shift();
+        fallbackDefeats.push({x:actor.x,y:actor.y,born:view.tick,
+          radius:defeatRadius(enemyFrame(actor,true)?.[0]??48),seed:event.id});
+      }
+    },
+    reset() { art?.reset();fallbackDefeats=[];lastDefeatEvent=0; },
     stopResultDefeat: () => art?.stopResultDefeat(),
     info: () => art?.info(),
     resize(view, devicePixelRatio) {
@@ -240,8 +258,17 @@ export function createRenderer(canvas, artBank) {
         stageWarnings(snapshot);
       }
       if (combat) battleShapes(snapshot);
+      if (referencePresentation(snapshot)) {
+        let remaining=options?.reduced?100:400;
+        for(const e of fallbackDefeats) {
+          const cap=options?.reduced?3:9;
+          if(remaining<cap) break;
+          remaining-=drawDefeatBurst(ctx,e,snapshot.tick,!!options?.reduced,options?.glow!==false);
+        }
+      }
       ctx.strokeStyle = '#698ba6';
-      ctx.strokeRect(x - sprite.anchorX, y - sprite.anchorY, sprite.width, sprite.height);
+      const frame=referencePresentation(snapshot)?playerFrame:[sprite.width,sprite.height];
+      ctx.strokeRect(x-sprite.anchorX*frame[0]/sprite.width,y-sprite.anchorY*frame[1]/sprite.height,frame[0],frame[1]);
       ctx.fillStyle = '#9ce4ec';
       ctx.beginPath();
       ctx.moveTo(x - 25, y - 13);

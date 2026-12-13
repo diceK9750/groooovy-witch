@@ -1,4 +1,6 @@
 import { drawGrandMagic } from './grand-magic.js';
+import { playerFrame, enemyFrame, eventActor, referencePresentation } from '../../data/presentation.js';
+import { defeatTicks, defeatRadius, drawDefeatBurst } from './defeat-burst.js';
 import { drawFrontShot, drawFrontBeam } from './front-spells.js';
 import { drawFamilyShot, drawFamilyEffect } from './family-spells.js';
 import { createBadges } from './bonus.js';
@@ -68,7 +70,8 @@ export function createBattleArt(ctx, bank) {
         patterns.set(event.objectId, burst);
       }
       if (event.type === 'kill') {
-        const killed = previous?.enemies.find(actor => actor.id === event.objectId);
+        const enhanced = referencePresentation(view);
+        const killed = enhanced ? eventActor(event,view,previous) : previous?.enemies.find(actor => actor.id === event.objectId);
         if (killed?.boss) {
           if (view.stage.cleared?.[view.stage.stage - 1]) {
             defeat = { id: killed.kind, x: killed.x, y: killed.y, stage: view.stage.stage,
@@ -76,7 +79,11 @@ export function createBattleArt(ctx, bank) {
           }
         } else if (killed) {
           if (effects.length >= pendingEffectLimit) effects.shift();
-          effects.push({ id: killed.kind, x: killed.x, y: killed.y, born: tick, until: tick + 26 });
+          if (enhanced) {
+            const size=enemyFrame(killed,true)?.[0]??48;
+            effects.push({ id:killed.kind, kind:'reference-defeat', x:killed.x,y:killed.y,
+              born:tick,until:tick+defeatTicks,radius:defeatRadius(size),seed:event.id });
+          } else effects.push({ id: killed.kind, x: killed.x, y: killed.y, born: tick, until: tick + 26 });
         }
       } else if (['hit', 'pickup', 'bomb', 'stage-phase'].includes(event.type)) {
         if (event.type === 'stage-phase') {
@@ -200,8 +207,12 @@ export function createBattleArt(ctx, bank) {
     visibleParticles = defeat?.frame != null ? 29 : 0;
     visibleParticles += drawGrandMagic(ctx, view, cap-visibleParticles, reduced, glow);
     for (const item of effects) {
-      const clusters = 9;
+      const clusters = item.kind==='reference-defeat'&&reduced ? 3 : 9;
       if (visibleParticles + clusters > cap) continue;
+      if (item.kind==='reference-defeat') {
+        visibleParticles += drawDefeatBurst(ctx,item,view.tick,reduced,glow);
+        continue;
+      }
       const elapsed = view.tick - item.born;
       const actor = artFrames[item.id].states.death;
       const size = actor ? undefined : [26 + elapsed, 26 + elapsed];
@@ -301,6 +312,7 @@ export function createBattleArt(ctx, bank) {
   }
 
   function actors(view, reduced) {
+    const enhanced = referencePresentation(view);
     for (const enemy of view.enemies) {
       const protectedBody = view.tick < enemy.dangerFrom;
       const invulnerable = view.tick < enemy.invulnerableUntil;
@@ -335,7 +347,7 @@ export function createBattleArt(ctx, bank) {
         ctx.strokeRect(left + 1, top + 1, Math.max(0, w - 2), Math.max(0, h - 2));
         ctx.restore();
       } else {
-        const size = enemy.width ? undefined : [Math.round(enemy.radius * 2.8), Math.round(enemy.radius * 2.8)];
+        const size = enemyFrame(enemy,enhanced);
         const angle = enemy.kind === 'E01' && enemy.direction === 'T' ? -Math.PI/2
             : enemy.kind === 'E01' && enemy.direction === 'B' ? Math.PI/2
             : enemy.direction === 'B' && enemy.kind === 'E15' ? Math.PI : 0;
@@ -344,6 +356,13 @@ export function createBattleArt(ctx, bank) {
       ctx.globalAlpha = 1;
       if (enemy.boss || protectedBody || invulnerable) {
         actorBoundary(enemy, invulnerable ? '#b3def7dd' : protectedBody ? '#e7d3aaad' : '#ffd3baad');
+      }
+      // Enlarged artwork is not a larger physical hitbox. Retain a subdued
+      // marker at the existing collision boundary so transparent wings or
+      // decorative parts do not mislead players about lethal contact.
+      if (enhanced&&!enemy.width&&!enemy.boss&&!protectedBody&&!invulnerable&&
+          enemyFrame(enemy,true)[0] > enemy.radius*3.8) {
+        ctx.save();ctx.lineWidth=1;actorBoundary(enemy,'#d9f6ff80');ctx.restore();
       }
       if (enemy.kind === 'E03' && enemy.drop) {
         sprite(enemy.drop, 'flight', 0, enemy.x + 8, enemy.y - 10, [15, 15]);
@@ -354,7 +373,7 @@ export function createBattleArt(ctx, bank) {
     const family = attackFamily(view.bits);
     const pose = view.tick < freezeUntil ? 'freeze' : view.tick < bombUntil ? 'bomb'
       : view.tick < hurtUntil ? 'hit' : playerAttacks[family] ?? 'flight';
-    sprite('P001', pose, view.tick, x, y, undefined, flight.angle(view.tick, reduced));
+    sprite('P001', pose, view.tick, x, y, enhanced ? playerFrame : undefined, flight.angle(view.tick, reduced));
     contour(x, y, engine.player.hit.rx, engine.player.hit.ry, '#92ffed');
   }
 

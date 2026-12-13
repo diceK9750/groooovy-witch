@@ -1,6 +1,6 @@
 import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
 
-export const uiVersion = 'step07-ui-r4-r1-44-g2-tutorial2-trajectory3';
+export const uiVersion = 'step07-ui-r4-r1-44-g2-tutorial2-trajectory3-luce1';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',

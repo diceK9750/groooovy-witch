@@ -2,6 +2,7 @@ import { engine } from '../data/engine.js';
 import { combatFixtures } from '../data/combat-fixtures.js';
 import { assetVersion } from '../data/assets.js';
 import { endingNames, evaluation, lessons, modeNames, uiVersion } from '../data/ui.js';
+import { protagonistName } from '../data/presentation.js';
 import { createClock } from './core/clock.js';
 import { attackName, createEngine } from './core/engine.js';
 import { createRunState } from './core/run-state.js';
@@ -543,7 +544,7 @@ function draw() {
       : 'WASD / 矢印で移動。J/Z 後、K/X 上下、L/C 前、Space/V ボム、Esc ポーズ。'));
     const padLabel = useTouch() ? 'タッチ' : 'キーボード' + (pad?.disconnected ? '／パッド切断'
       : pad?.connected ? '＋標準パッド' : pad?.warning ? '／非標準パッド' : '／標準パッド未接続');
-    setText('control-summary', padLabel + '　BGM ' + (musicMute.checked ? 'ミュート' : musicVolume.value + '%') +
+    setText('control-summary', protagonistName + '　' + padLabel + '　BGM ' + (musicMute.checked ? 'ミュート' : musicVolume.value + '%') +
       '　SE ' + (soundMute.checked ? 'ミュート' : soundVolume.value + '%'));
     if (resultInfo) setText('result-lines', lines().join('\n'));
     setHidden(byId('details'), title || formal);

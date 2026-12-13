@@ -1,11 +1,12 @@
 import { endingNames, modeNames, stageOneAssessment } from '../../data/ui.js';
+import { protagonistName } from '../../data/presentation.js';
 
 export const formatRate = units => (Math.floor(units / 60) / 100).toFixed(2);
 const marks = flags => flags.map((value, index) => value ? '第' + (index + 1) + '面' : '').filter(Boolean).join('・') || 'なし';
 
 export function resultLines(result, status) {
   const lines = [
-    modeNames[result.mode] + '　' + endingNames[result.reason],
+    protagonistName + '　' + modeNames[result.mode] + '　' + endingNames[result.reason],
     'SCORE ' + result.score.toLocaleString('ja-JP') + '　' + result.evaluation,
     '被弾 ' + result.hits + '　最大RATE ' + formatRate(result.maxRate) + '　撃破 ' + result.kills + '　ボム ' + result.bombs,
     '到達 ' + marks(result.visited) + '　クリア ' + marks(result.cleared),

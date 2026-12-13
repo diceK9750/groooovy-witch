@@ -1,4 +1,5 @@
 // Presentation only. Event IDs seed a bounded spray without consuming simulation randomness.
+import { eventActor, referencePresentation } from '../../data/presentation.js';
 const colors = { F: '#ffad47', R: '#73efff', V: '#f298ff', bomb: '#ffdf78' };
 
 function gleam(ctx, x, y, r, color) {
@@ -18,22 +19,24 @@ export function createSpellcraft(ctx) {
     bursts.push({ start: event.tick, seed: event.id, x: position.x, y: position.y, duration, radius, count, color, label });
   }
   function observe(event, view, previous) {
+    const enhanced=referencePresentation(view);
+    const colorFor=family=>enhanced&&family==='V'?'#71efad':colors[family];
     if (event.type === 'stage-phase') { bursts = []; lastKill = null; }
     if (event.type === 'fire') {
       const family = event.weapon[0], power = Number(event.weapon[1]);
       const { x, y } = view.position;
-      const muzzles = family === 'V' ? [[0,-41],[0,13]] : [[family === 'R' ? -29 : 27,0]];
-      for (const [dx,dy] of muzzles) add(event, { x:x+dx, y:y+dy }, 6, 6+power*2, power+1, colors[family]);
+      const muzzles = enhanced&&event.weapon==='R3' ? [[48,-9],[48,9]] : family === 'V' ? [[0,-41],[0,13]] : [[family === 'R' ? -29 : 27,0]];
+      for (const [dx,dy] of muzzles) add(event, { x:x+dx, y:y+dy }, 6, 6+power*2, power+1, colorFor(family));
     }
     if (event.type === 'damage' || event.type === 'kill') {
-      const target = previous?.enemies.find(e => e.id === event.objectId)
+      const target = enhanced ? eventActor(event,view,previous) : previous?.enemies.find(e => e.id === event.objectId)
         ?? view.enemies.find(e => e.id === event.objectId);
       if (!target) return;
       if (event.type === 'damage') {
         const dx = view.position.x - target.x, dy = view.position.y - target.y;
         const fraction = Math.min(1, (target.radius ?? 12) / (Math.hypot(dx,dy) || 1));
         const point = { x: target.x + dx*fraction, y: target.y + dy*fraction };
-        add(event, point, 8, 12, 4, colors[event.weapon[0]] ?? colors.bomb);
+        add(event, point, 8, 12, 4, colorFor(event.weapon[0]) ?? colors.bomb);
       } else if (!target.boss) {
         const mid = target.radius >= 17;
         const hit = view.events.findLast(e => e.type === 'damage' && e.objectId === event.objectId);
@@ -42,8 +45,8 @@ export function createSpellcraft(ctx) {
         const total = event.points + (chained ? lastKill.total : 0);
         const count = chained ? lastKill.kills + 1 : 1;
         if (chained) lastKill.label = '';
-        add(event, target, mid ? 30 : 24, mid ? 42 : 26, mid ? 13 : 8,
-          colors[hit?.weapon?.[0]] ?? '#ffd978', (count > 1 ? count + '連 ' : '') + '+' + total);
+        add(event, target, mid ? 30 : 24, mid ? 42 : 26, enhanced ? 0 : mid ? 13 : 8,
+          colorFor(hit?.weapon?.[0]) ?? '#ffd978', (count > 1 ? count + '連 ' : '') + '+' + total);
         lastKill = Object.assign(bursts.at(-1), { total, kills: count });
       }
     }
@@ -51,7 +54,7 @@ export function createSpellcraft(ctx) {
       const k = event.kind, level = view.combat.levels[k];
       const upgraded = level > previous?.combat.levels[k];
       const text = upgraded ? k + ' LV.' + level : k === 'RATE' ? '×' + view.combat.rateText : '+ENE';
-      add(event, view.position, 38, 38, 11, colors[k] ?? '#79ffda', text);
+      add(event, view.position, 38, 38, 11, colorFor(k) ?? '#79ffda', text);
     }
     if (event.type === 'bomb-pulse') {
       const first = view.tick === view.combat.bombStart;
