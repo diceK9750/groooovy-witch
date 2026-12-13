@@ -1,0 +1,549 @@
+{
+  "project": "GROOOOVY-WITCH-20261204",
+  "stage": "G6_PAGES_PREFLIGHT",
+  "date": "2026-12-13 JST",
+  "status": "HOLD_NOT_PUBLICATION_APPROVED",
+  "fixed_product": "589614843b0295f8611882aa151de5dfac40fd7a",
+  "original_main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+  "repository_files": 1051,
+  "delivery_candidate_count": 85,
+  "excluded_count": 966,
+  "active_voice_count": 12,
+  "files": [
+    {
+      "path": "assets/art/actors.png",
+      "git_blob": "4b8fb9bbb51b9903113c675f8395e6e89969629d",
+      "bytes": 70840,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg1-1.png",
+      "git_blob": "a2bb590b6c9606ea91f18c57683dda2ab8bed593",
+      "bytes": 164468,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg1-2.png",
+      "git_blob": "6da4e104f883d24a2f753a2ff2da2a82007815ad",
+      "bytes": 5995,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg1-3.png",
+      "git_blob": "2bb750134afbc52d2d303a9557ac0fdcb295b280",
+      "bytes": 25219,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg1-4.png",
+      "git_blob": "b34eca857fae5a59ef7836de43a13590d7a24ed3",
+      "bytes": 2472,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg2-1.png",
+      "git_blob": "40f91c3346a69f285acb18a739884c11843cd4ba",
+      "bytes": 191404,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg2-2.png",
+      "git_blob": "f4571ea4812eadc766c0e0848bb77fb649d6c4ba",
+      "bytes": 7062,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg2-3.png",
+      "git_blob": "77923dc93db9651561ce01fbca07ca4b3346c7db",
+      "bytes": 21825,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bg2-4.png",
+      "git_blob": "4e349cff9b4c18361e4726a4bf3be18b7f339d26",
+      "bytes": 2969,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/bosses.png",
+      "git_blob": "bc2d71ac05f96cac66d43c96700aa38c5a84d5fa",
+      "bytes": 219953,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/lumina.png",
+      "git_blob": "8b875e17c94dd07240f577ba43ea0323d201fab1",
+      "bytes": 32396,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/art/magic.png",
+      "git_blob": "e2aac505c393d1558b42ee1c52c9bac1b6b525b6",
+      "bytes": 12121,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/g5-bomb.wav",
+      "git_blob": "f98470cd14a68e76a9a855805f842c2bd01ef043",
+      "bytes": 43886,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-ene-max.wav",
+      "git_blob": "19f412397dda8539d81af0ae5f12aeeb0c0737e8",
+      "bytes": 61390,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-f2.wav",
+      "git_blob": "cee9b830cfd3540e2d5e1e5dbf857b6567497430",
+      "bytes": 41428,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-f3.wav",
+      "git_blob": "a010213b1df26aef8255db9dbb9fc1bf5837e88b",
+      "bytes": 29576,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-high-speed.wav",
+      "git_blob": "a859b2d9120156ac9a463cbd9e3325dc8420b580",
+      "bytes": 62438,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-no-damage.wav",
+      "git_blob": "a6682049e2f7a52bac61f1e3288d45cc05ffbd95",
+      "bytes": 52874,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-no-miss.wav",
+      "git_blob": "9551c9a98aa04bb6cf59bf99685983f3ab5b5800",
+      "bytes": 43858,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-r2.wav",
+      "git_blob": "facdf01ba56cece30fc09d1f351cfc76e6b781e8",
+      "bytes": 45758,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-r3.wav",
+      "git_blob": "bd542e7e8b15c6091055f1af0ecc6986fbc725e5",
+      "bytes": 42142,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-rank-up.wav",
+      "git_blob": "a6a610521e8d1932f3f2e84596ba7560819176de",
+      "bytes": 35974,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-v2.wav",
+      "git_blob": "74fe56f45474b94c92fe3a69add9059a51158379",
+      "bytes": 36096,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/g5-v3.wav",
+      "git_blob": "bc4cafc673dfe9319b39d36d4b3909b495fc602a",
+      "bytes": 39590,
+      "review": "HOLD_EXTERNAL_DISTRIBUTION_RIGHTS"
+    },
+    {
+      "path": "assets/audio/m001.ogg",
+      "git_blob": "1e68cb8cf9a60fef09970a1c3acdf2897a37d34e",
+      "bytes": 346835,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/m002.ogg",
+      "git_blob": "be3a0d3062f92c99c1317659bbcfec819db3c407",
+      "bytes": 335624,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/m003.ogg",
+      "git_blob": "49dd7c87a82ba564d707efb1fc63ebf8339eb2c3",
+      "bytes": 345416,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/m004.ogg",
+      "git_blob": "6fc613ff4a5b9a29765a57d40954dcf56f6c5e45",
+      "bytes": 282470,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se001.wav",
+      "git_blob": "981dbb8936bad9660e8883168223e960c2b3145c",
+      "bytes": 6572,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se002.wav",
+      "git_blob": "974a2febe1d83385475f27f1eeabd833868da28b",
+      "bytes": 9196,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se003.wav",
+      "git_blob": "cc590538c82b059f4bd4a4957a09802a36c38cdb",
+      "bytes": 11052,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se004.wav",
+      "git_blob": "a2eff21ede08832cd4849156fd699ac9e23fc6c6",
+      "bytes": 60844,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se005.wav",
+      "git_blob": "6be7321d51b7b92ac3cdff215e13f7e7fab5763c",
+      "bytes": 17324,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se006.wav",
+      "git_blob": "f962ce9c40d8e32d722c29333a2d816df6627b85",
+      "bytes": 13484,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se007.wav",
+      "git_blob": "75075332ee544969d7124087125049b2a445b327",
+      "bytes": 34604,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se008.wav",
+      "git_blob": "c4d2f4d820ecff308b928d2c497e63d720a777e4",
+      "bytes": 28204,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se009.wav",
+      "git_blob": "a103c7d68d33375bd6314aedeec442f4abf44b98",
+      "bytes": 17324,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se010.wav",
+      "git_blob": "9f1d678ecccbfbceb32cad3e50c5a56ca17cc927",
+      "bytes": 16364,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se011.wav",
+      "git_blob": "36c22528f90b315c583a18f20018820b237a5fa1",
+      "bytes": 42924,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "assets/audio/se012.wav",
+      "git_blob": "f69fee800e7468bc83c467e685d3653549a9d6d3",
+      "bytes": 74284,
+      "review": "PROVENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/asset-frames.js",
+      "git_blob": "bec8b18066e2e92b4d07758000be66ee75b7e619",
+      "bytes": 9519,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/assets.js",
+      "git_blob": "604ab484317a2b0b94f399f2585c39db86e11218",
+      "bytes": 1552,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/combat-fixtures.js",
+      "git_blob": "35e4037dac6555192d99297a0eebe92888b530b9",
+      "bytes": 2369,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/combat.js",
+      "git_blob": "7cc27ce7ed48878754cb4d57d9f14260d9d6fb09",
+      "bytes": 2187,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/engine.js",
+      "git_blob": "06e8e4d294f4e176a2536eaf5b3f7462b057a7aa",
+      "bytes": 1383,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/road-formations.js",
+      "git_blob": "1bfd8df0e76706829b4af49ebfade376fdb607e9",
+      "bytes": 4931,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/stages-reconstruction.js",
+      "git_blob": "1e0ac72359b3c65de00ca3782b95eee9eeb16a14",
+      "bytes": 33189,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/stages.js",
+      "git_blob": "48581fafb3da1803bebc770c99e8d01b2198dcb2",
+      "bytes": 13661,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "data/ui.js",
+      "git_blob": "e0dd35fb53bfb6b81cc372fd2694d5667d2707f1",
+      "bytes": 2766,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "index.html",
+      "git_blob": "75bb06d1757691d594a8190fbbbba8e48cfb6691",
+      "bytes": 8708,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/core/clock.js",
+      "git_blob": "6624f53497f875d0c8c4536512e4bbb015df1a11",
+      "bytes": 1391,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/core/collision.js",
+      "git_blob": "8b16214390ba346afc404292c77e1994b6180843",
+      "bytes": 1279,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/core/determinism.js",
+      "git_blob": "fee317fbadbe7c1c2cd656a4fa49f80d0a970cd9",
+      "bytes": 618,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/core/engine.js",
+      "git_blob": "371b60018b4e0d2ea0ae0b85af840427e734fb3e",
+      "bytes": 2974,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/core/run-state.js",
+      "git_blob": "935599950fa3ba0efbd003a2e327b7878134e6ac",
+      "bytes": 1091,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/combat-collision.js",
+      "git_blob": "33ff0e9894b82e8fa465cba75e4c85397156f256",
+      "bytes": 4845,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/combat-rules.js",
+      "git_blob": "4e905253e14a82b23a0236b8c7324bfd51b1978c",
+      "bytes": 6546,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/combat.js",
+      "git_blob": "59098b4a57892d3421486b70c65d6a451c1321f0",
+      "bytes": 21851,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/player.js",
+      "git_blob": "acfb4092aefb1bd02ba91c190756d35a7fcc8570",
+      "bytes": 1454,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/stage-actors.js",
+      "git_blob": "60d0b1e56524e781429fa243a54f10f7762af451",
+      "bytes": 12804,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/stage-run.js",
+      "git_blob": "705bff490d84da70f0662707910bc64f1e92a4a3",
+      "bytes": 9637,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/tutorial.js",
+      "git_blob": "6ce5e837b54be871d336fd42db042e4686776c18",
+      "bytes": 3555,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/game/weapons.js",
+      "git_blob": "668eefa87e059fbcfeda6aa18d8cd1f5c4ef9de3",
+      "bytes": 5603,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/input/pc.js",
+      "git_blob": "0e8fd0e8d827dac69b79a3042c2c64448d39893f",
+      "bytes": 5251,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/input/touch.js",
+      "git_blob": "a2829fc422283939f79a4d44f696da3ae534f812",
+      "bytes": 3266,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/main.js",
+      "git_blob": "fc99985b3092e1802584891e0be452180cffe3b2",
+      "bytes": 33752,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/media/assets.js",
+      "git_blob": "1d45edaa2bca0691f66e5951946f9c3d52c319dc",
+      "bytes": 1334,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/media/audio.js",
+      "git_blob": "a9a4d4664329de0439ab3c082aa8db8524f37e83",
+      "bytes": 13539,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/media/bonus-voice.js",
+      "git_blob": "422d5e45e2477eefc751fcb00d1acca888d245e9",
+      "bytes": 3440,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/media/spell-tones.js",
+      "git_blob": "229aee1e760fdb7a3cfa004a45acd95ca910af89",
+      "bytes": 2530,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/battle-art.js",
+      "git_blob": "d9beac4bb4ea4c5220ab12c952a06af1b380f304",
+      "bytes": 15354,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/bonus.js",
+      "git_blob": "21139732dd75d2a11f4de8176dda44bc63513ad2",
+      "bytes": 3902,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/canvas.js",
+      "git_blob": "200fad32bf2da7e30ea87b35748c3edd3a483267",
+      "bytes": 10554,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/grand-magic.js",
+      "git_blob": "9fca85fec7bdd8b0f3bbd1b2e6fdd4cfe1eb1c1f",
+      "bytes": 5523,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/layout.js",
+      "git_blob": "40527868fe095f5145fef6ec15154df98860019d",
+      "bytes": 1866,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/lumina-flight.js",
+      "git_blob": "9c047869e8016ecbc14b21bf8e8703185acd83c4",
+      "bytes": 3238,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/opening-depth.js",
+      "git_blob": "71ff3e7a664a8e8dcc72d4f529891c2a3d08dfa5",
+      "bytes": 1451,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/render/spellcraft.js",
+      "git_blob": "195cc191dd75d7b13d89b8f8f50480fd65e13731",
+      "bytes": 4958,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/storage/revision.js",
+      "git_blob": "c271a20366f130180c4abf2b44133f8c21264c21",
+      "bytes": 2067,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/storage/saves.js",
+      "git_blob": "63dcbe083fc5269988f5e804a4a51705ed16e838",
+      "bytes": 13910,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/ui/hud.js",
+      "git_blob": "2490d128e3ab2e4c10467fecf74bd20b0fc9c1b0",
+      "bytes": 4313,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/ui/result.js",
+      "git_blob": "fbe5b94f4b479bbe54edf4134b50d815c5d41f48",
+      "bytes": 4082,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/ui/screens.js",
+      "git_blob": "ff82897a3afe6e8be6775bbc7cc5392f1b14d492",
+      "bytes": 5132,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "styles/engine.css",
+      "git_blob": "789e3e7e8530df3c3206b54efaf908b4f81212b9",
+      "bytes": 3612,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "styles/winter-ui.css",
+      "git_blob": "659591ad2432c4e29938bce410e0b3a733e46259",
+      "bytes": 9987,
+      "review": "PUBLIC_CONTENT_REVIEW_REQUIRED"
+    }
+  ],
+  "excluded_legacy_audio": [
+    "assets/audio/g4-ene-max.wav",
+    "assets/audio/g4-high-speed.wav",
+    "assets/audio/g4-no-damage.wav",
+    "assets/audio/g4-no-miss.wav",
+    "assets/audio/g4-rank-up.wav",
+    "assets/audio/voice-ene-max.wav",
+    "assets/audio/voice-high-speed.wav",
+    "assets/audio/voice-no-damage.wav",
+    "assets/audio/voice-no-miss.wav",
+    "assets/audio/voice-rank-up.wav"
+  ],
+  "source_references": [
+    "data/assets.js",
+    "scripts/serve.js",
+    "docs/ASSET_MANIFEST.md",
+    "docs/gameplay-v1.2.44-g5/voices.json"
+  ],
+  "notes": [
+    "Private preparation manifest, not a website or deployment.",
+    "Candidate list derived from source server allowlist and active asset table; import closure and runtime behavior not newly tested.",
+    "Do not publish private history, audit documents, or evidence.",
+    "G5/G6 Haruka outputs require applicable distribution terms or a cleared replacement; earlier audio and audio/video evidence are also retained in private history.",
+    "Existing original game and main unchanged."
+  ]
+}
