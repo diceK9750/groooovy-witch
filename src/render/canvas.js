@@ -45,6 +45,10 @@ export function createRenderer(canvas, artBank) {
         ctx.restore();
       } else {
         if (effect.pullRadius) ellipse(effect.x, effect.y, effect.pullRadius, effect.pullRadius, '#b6a6ff48');
+        if (effect.kind === 'pulse' && snapshot.effects.some(wave =>
+          wave.kind === 'body-wave' && wave.volleyId === effect.volleyId)) {
+          circle(effect.x, effect.y, effect.radius, '#100d22e0');
+        }
         ellipse(effect.x, effect.y, effect.radius, effect.radius, '#b6a6ff');
       }
     }

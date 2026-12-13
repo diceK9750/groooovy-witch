@@ -243,6 +243,17 @@ export function createBattleArt(ctx, bank) {
         ctx.restore();
       } else {
         if (effect.pullRadius) ellipse(effect.x, effect.y, effect.pullRadius, effect.pullRadius, '#90a6eb48');
+        // A01's in-game advice explicitly describes a dark orb. Keep its
+        // existing footprint; distinguish it from the body electricity.
+        if (effect.kind === 'pulse' && view.effects.some(wave =>
+          wave.kind === 'body-wave' && wave.volleyId === effect.volleyId)) {
+          ctx.save();
+          ctx.fillStyle = '#100d22e0';
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
         ellipse(effect.x, effect.y, effect.radius, effect.radius, '#bdc2f0c7');
       }
     }
