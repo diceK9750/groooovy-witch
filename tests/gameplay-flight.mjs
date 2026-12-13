@@ -14,13 +14,15 @@ const [profile]=process.argv.slice(2);
 if(!['switch','held','plan','react'].includes(profile))throw Error('Select controller');
 const movie=profile==='switch',width=movie?960:844;
 const g2=process.argv[3]==='--g2';
-const dir='tests/evidence/gameplay-'+(g2?'g2':'g1')+'/live-'+profile+'/';
+const g3=process.argv[3]==='--g3';
+const revision=g3?'g3':g2?'g2':'g1';
+const dir='tests/evidence/gameplay-'+revision+'/live-'+profile+'/';
 mkdirSync(dir);
 const server=await startServer(),url='http://127.0.0.1:'+server.address().port;
 const report={profile,width,milestones:[],pageErrors:0,externalRequests:0,inputErrors:0,stalls:[],clockMap:[]};
 let b;
 try{
-  const home=join(mkdtempSync(join(tmpdir(),g2?'gw-g2-':'gw-g1-')),'profile');
+  const home=join(mkdtempSync(join(tmpdir(),'gw-'+revision+'-')),'profile');
   const exe=movie?'C:/Program Files/Google/Chrome/Application/chrome.exe':'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   b=await attachBrowser(process.env.GW_CHROMIUM||exe,home,url,report);
   const {page,send,click,key,screenshot,until}=b;
@@ -57,6 +59,7 @@ try{
   await screenshot(dir+'title.png');
   await click('heading');
   await until(()=>page('gwDiagnostics.media().audio.buffers===12 && gwDiagnostics.media().audio.track==="title"'));
+  if(g3)await until(()=>page('gwDiagnostics.media().audio.speech?.loaded===5'));
   const plan=createStrategy(profile,profile==='react'?11:6);
   const choose=movie?approach():profile==='held'?pilot(4,'held'):v=>keyboardPlan(v,plan(v));
   await click('start');
@@ -92,7 +95,7 @@ try{
         }
       }
     }
-    const shots=g2?(s.phase==='road'?(s.stage===1?[510,1458,2906,3856]:[715,3400]):[]):s.phase==='boss'?[170]:s.phase==='road'?
+    const shots=g3?(scene==='1-road'?[282,495,1280,2450,3035]:scene==='2-road'?[1288]:[]):g2?(s.phase==='road'?(s.stage===1?[510,1458,2906,3856]:[715,3400]):[]):s.phase==='boss'?[170]:s.phase==='road'?
       (s.stage===1?[414,888,1406,1686,2258,3075,3474,4680]:[219,729,2010,2945,3470,3780,3975,4960]):[];
     for(const n of shots){
       const id=scene+'-'+n;
@@ -109,7 +112,7 @@ try{
   await screenshot(dir+'end.png');
   if(movie){
     const length=await page('finish()');
-    const path=join(tmpdir(),g2?'g2-live.webm':'g1-live.webm');
+    const path=join(tmpdir(),revision+'-live.webm');
     writeFileSync(path,'',{flag:'wx'});
     for(let i=0;i<length;i+=1048576)appendFileSync(path,Buffer.from(await page('chunk('+i+')'),'base64'));
     report.rawBytes=length;

@@ -41,7 +41,18 @@ async function setup(tag) {
   rays.push({tick:8,kind:'O01',x:702,y:270,type:'obstacle',height:48,width:48});
   const burst = [[290,194],[406,375],[490,305],[582,171],[716,304]].map(([x,y])=>target(16,'E04',x,y));
   burst.push(target(14,'E09',816,382),target(10,'E08',437,454),target(14,'E10',701,185));
-  const clips = [
+  const tempo = [
+    ['F1   /   SIX BEES',1,132,{},Array.from({length:6},(_,i)=>({
+      ...target(1+i*8,'E01',520,270),vx:-185})),t=>({attack:t<=94?1:0})],
+    ['F3   /   HAWK  +  IMP',1,117,{levels:{F:3}},[target(1,'E05',445,270),
+      target(1,'E10',695,270)],t=>({attack:t>=20&&t<=98?1:0})],
+  ];
+  const awards = [
+    ['AFTER A HIT',458,577,{hits:1},[],()=>({})],
+    ['FOUR AWARDS   /   ONE TICK',450,720,{levels:{F:3},ene:300,rate:24000-479*23-10},
+      Array.from({length:5},(_,i)=>target(458,'E01',335+i*93,270)),t=>({attack:t===480?1:0})],
+  ];
+  const clips = tag==='G3' ? [...tempo,...awards] : tag==='G2-control' ? tempo : [
     ['F3   /   O01',1,111,{levels:{F:3}},rays,t=>({attack:t>=25?1:0})],
     ['RANK  +  SAFE  +  ENE',451,574,{ene:300,rate:24000-23*480},[],()=>({})],
     ['AFTER A HIT',460,566,{hits:1},[],()=>({})],
@@ -49,6 +60,10 @@ async function setup(tag) {
   ];
   window.playClips = async()=>{
     const log=[], stills={};
+    if (tag==='G3') {
+      for(let i=0;i<300&&audio.info().speech.loaded!==5;i++)await wait(10);
+      if(audio.info().speech.loaded!==5)throw Error('voice load');
+    }
     audio.select('road1');
     for(let i=0;i<300&&(!audio.info().playing||audio.info().buffers!==12);i++) await wait(10);
     if(!audio.info().playing)throw Error('track');
@@ -65,7 +80,8 @@ async function setup(tag) {
         if (!audio.info().playing) throw Error('music on cut');
       }
       for(let t=1;t<from;t++)sim.advance(input(t));
-      const events=[],clock=performance.now();
+      const events=[],speech=[],clock=performance.now();
+      let speaking=null;
       let v=sim.snapshot();
       for(let t=from;t<=to;t++) {
         const old=v;
@@ -73,12 +89,19 @@ async function setup(tag) {
         v.stage={phase:'road',stage:1,phaseTick:t,warnings:[]};
         draw.observe(v,old);
         audio.consume(v,old);
+        const word=audio.info().speech?.speaking ?? null;
+        if (word!==speaking) {
+          speech.push({tick:t,word,ms:performance.now()-clock});
+          speaking=word;
+        }
         draw.draw(v,{domHud:true});
         g.fillStyle='#19112f';g.fillRect(0,0,960,56);
         g.textAlign='left'; g.font='bold 20px monospace';g.fillStyle='#a5ffed';
         g.fillText(tag+'   /   FIXTURE     '+label,22,35);
         g.fillStyle='#ffdb7d';g.textAlign='right';g.fillText('SCORE  '+v.combat.score,935,35);g.textAlign='left';
-        const key = label.startsWith('F3') && t===37 ? 'beam'
+        const key = label.startsWith('FOUR') && t===513 ? 'four'
+          : label.startsWith('F1') && t===72 ? 'swarm'
+          : label.startsWith('F3') && t===37 ? 'beam'
           : t===513 ? (initial.hits?'no-damage':'triple')
           : label.startsWith('GRAND') && [45,79,108,172].includes(t) ? 'magic-'+(t-35) : null;
         if (key) stills[key]=canvas.toDataURL().split(',')[1];
@@ -86,7 +109,7 @@ async function setup(tag) {
         await wait(Math.max(0,clock+(t-from+1)*1000/60-performance.now()));
       }
       log.push({label,from,to,offset:clock-start,elapsed:performance.now()-clock,events,
-        score:v.combat.score,bonuses:v.combat.bonuses,art:draw.info()});
+        score:v.combat.score,bonuses:v.combat.bonuses,art:draw.info(),speech});
     }
     const data=await new Promise(done=>{
       rec.onstop=()=>{ const f=new FileReader();f.onload=()=>done(f.result.split(',')[1]);f.readAsDataURL(new Blob(blocks)) };
@@ -96,9 +119,9 @@ async function setup(tag) {
   };
 }
 const [tag,rootPath] = process.argv.slice(2);
-if(!['G1','G2'].includes(tag)||!rootPath)throw Error('Supply revision label and game root');
+if(!['G1','G2','G2-control','G3'].includes(tag)||!rootPath)throw Error('Supply revision label and game root');
 const stats={pageErrors:0,inputErrors:0,externalRequests:0};
-const dest='tests/evidence/gameplay-g2/'+tag;
+const dest='tests/evidence/gameplay-'+(['G3','G2-control'].includes(tag)?'g3':'g2')+'/'+tag;
 await mkdir(dest);
 const s=await startServer({rootPath:resolve(rootPath)}),url='http://127.0.0.1:'+s.address().port;
 let b;

@@ -1,0 +1,2586 @@
+{
+  "distance": 120,
+  "hz": 60,
+  "tally": {
+    "reused": 108,
+    "changed": 108,
+    "fewer": 103,
+    "faster": 103
+  },
+  "rows": [
+    {
+      "kind": "E01",
+      "weapon": "F1",
+      "G2": {
+        "hp": 7,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 14,
+        "kill": 22,
+        "elapsed": 8
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "F2",
+      "G2": {
+        "hp": 7,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "F3",
+      "G2": {
+        "hp": 7,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 1,
+        "kill": 1,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 1,
+        "kill": 1,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "R1",
+      "G2": {
+        "hp": 7,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 22,
+        "elapsed": 9
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "R2",
+      "G2": {
+        "hp": 7,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 12,
+        "kill": 12,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 12,
+        "kill": 12,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "R3",
+      "G2": {
+        "hp": 7,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 11,
+        "kill": 11,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 11,
+        "kill": 11,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "V1",
+      "G2": {
+        "hp": 7,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 17,
+        "kill": 27,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 17,
+        "kill": 17,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "V2",
+      "G2": {
+        "hp": 7,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 16,
+        "kill": 16,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 16,
+        "kill": 16,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E01",
+      "weapon": "V3",
+      "G2": {
+        "hp": 7,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "F1",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 14,
+        "kill": 22,
+        "elapsed": 8
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "F2",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "F3",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 1,
+        "kill": 7,
+        "elapsed": 6
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 1,
+        "kill": 1,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "R1",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 22,
+        "elapsed": 9
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "R2",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 22,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 12,
+        "kill": 12,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "R3",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 11,
+        "kill": 19,
+        "elapsed": 8
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 11,
+        "kill": 11,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "V1",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 17,
+        "kill": 27,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 17,
+        "kill": 17,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "V2",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 16,
+        "kill": 26,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 16,
+        "kill": 16,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E02",
+      "weapon": "V3",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 14,
+        "kill": 24,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "F1",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 29,
+        "elapsed": 16
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 21,
+        "elapsed": 8
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "F2",
+      "G2": {
+        "hp": 18,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 13,
+        "kill": 43,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "F3",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 1,
+        "kill": 13,
+        "elapsed": 12
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 1,
+        "kill": 7,
+        "elapsed": 6
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "R1",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 12,
+        "kill": 30,
+        "elapsed": 18
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 21,
+        "elapsed": 9
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "R2",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 12,
+        "kill": 32,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 22,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "R3",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 11,
+        "kill": 27,
+        "elapsed": 16
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 11,
+        "kill": 19,
+        "elapsed": 8
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "V1",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 16,
+        "kill": 36,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 16,
+        "kill": 26,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "V2",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 15,
+        "kill": 35,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 15,
+        "kill": 25,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E04",
+      "weapon": "V3",
+      "G2": {
+        "hp": 18,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 14,
+        "kill": 34,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 14,
+        "kill": 24,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "F1",
+      "G2": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 13,
+        "kill": 37,
+        "elapsed": 24
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 29,
+        "elapsed": 16
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "F2",
+      "G2": {
+        "hp": 24,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 13,
+        "kill": 53,
+        "elapsed": 40
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 33,
+        "elapsed": 20
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "F3",
+      "G2": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 1,
+        "kill": 19,
+        "elapsed": 18
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 1,
+        "kill": 7,
+        "elapsed": 6
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "R1",
+      "G2": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 12,
+        "kill": 39,
+        "elapsed": 27
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 12,
+        "kill": 30,
+        "elapsed": 18
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "R2",
+      "G2": {
+        "hp": 24,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 12,
+        "kill": 32,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 22,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "R3",
+      "G2": {
+        "hp": 24,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 11,
+        "kill": 27,
+        "elapsed": 16
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 11,
+        "kill": 19,
+        "elapsed": 8
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "V1",
+      "G2": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 16,
+        "kill": 46,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 16,
+        "kill": 36,
+        "elapsed": 20
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "V2",
+      "G2": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 15,
+        "kill": 45,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 15,
+        "kill": 25,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E05",
+      "weapon": "V3",
+      "G2": {
+        "hp": 24,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 33,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 14,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "F1",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 14,
+        "kill": 22,
+        "elapsed": 8
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "F2",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "F3",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 1,
+        "kill": 7,
+        "elapsed": 6
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 1,
+        "kill": 1,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "R1",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 22,
+        "elapsed": 9
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "R2",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 22,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 12,
+        "kill": 12,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "R3",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 11,
+        "kill": 19,
+        "elapsed": 8
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 11,
+        "kill": 11,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "V1",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 17,
+        "kill": 27,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 17,
+        "kill": 17,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "V2",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 16,
+        "kill": 26,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 16,
+        "kill": 16,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E06",
+      "weapon": "V3",
+      "G2": {
+        "hp": 10,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 14,
+        "kill": 24,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E07",
+      "weapon": "F1",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "F2",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "F3",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 1,
+        "kill": 1,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 1,
+        "kill": 1,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "R1",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 13,
+        "kill": 13,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "R2",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 12,
+        "kill": 12,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 12,
+        "kill": 12,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "R3",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 11,
+        "kill": 11,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 11,
+        "kill": 11,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "V1",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 17,
+        "kill": 17,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 17,
+        "kill": 17,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "V2",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 16,
+        "kill": 16,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 16,
+        "kill": 16,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E07",
+      "weapon": "V3",
+      "G2": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "G3": {
+        "hp": 5,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": false
+    },
+    {
+      "kind": "E08",
+      "weapon": "F1",
+      "G2": {
+        "hp": 28,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 13,
+        "kill": 45,
+        "elapsed": 32
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 29,
+        "elapsed": 16
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "F2",
+      "G2": {
+        "hp": 28,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 12,
+        "kill": 62,
+        "elapsed": 50
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 12,
+        "kill": 42,
+        "elapsed": 30
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "F3",
+      "G2": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 1,
+        "kill": 19,
+        "elapsed": 18
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 1,
+        "kill": 13,
+        "elapsed": 12
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "R1",
+      "G2": {
+        "hp": 28,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 12,
+        "kill": 48,
+        "elapsed": 36
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 12,
+        "kill": 30,
+        "elapsed": 18
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "R2",
+      "G2": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 11,
+        "kill": 41,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 11,
+        "kill": 21,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "R3",
+      "G2": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 10,
+        "kill": 34,
+        "elapsed": 24
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 10,
+        "kill": 18,
+        "elapsed": 8
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "V1",
+      "G2": {
+        "hp": 28,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 16,
+        "kill": 56,
+        "elapsed": 40
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 16,
+        "kill": 36,
+        "elapsed": 20
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "V2",
+      "G2": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 15,
+        "kill": 45,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 15,
+        "kill": 35,
+        "elapsed": 20
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E08",
+      "weapon": "V3",
+      "G2": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 13,
+        "kill": 43,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 16,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "F1",
+      "G2": {
+        "hp": 56,
+        "contacts": 10,
+        "volleys": 10,
+        "first": 12,
+        "kill": 84,
+        "elapsed": 72
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 12,
+        "kill": 44,
+        "elapsed": 32
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "F2",
+      "G2": {
+        "hp": 56,
+        "contacts": 12,
+        "volleys": 12,
+        "first": 12,
+        "kill": 122,
+        "elapsed": 110
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 12,
+        "kill": 62,
+        "elapsed": 50
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "F3",
+      "G2": {
+        "hp": 56,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 1,
+        "kill": 43,
+        "elapsed": 42
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 1,
+        "kill": 19,
+        "elapsed": 18
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "R1",
+      "G2": {
+        "hp": 56,
+        "contacts": 10,
+        "volleys": 10,
+        "first": 11,
+        "kill": 92,
+        "elapsed": 81
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 11,
+        "kill": 47,
+        "elapsed": 36
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "R2",
+      "G2": {
+        "hp": 56,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 11,
+        "kill": 71,
+        "elapsed": 60
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 11,
+        "kill": 41,
+        "elapsed": 30
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "R3",
+      "G2": {
+        "hp": 56,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 10,
+        "kill": 58,
+        "elapsed": 48
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 10,
+        "kill": 34,
+        "elapsed": 24
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "V1",
+      "G2": {
+        "hp": 56,
+        "contacts": 10,
+        "volleys": 10,
+        "first": 15,
+        "kill": 105,
+        "elapsed": 90
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 15,
+        "kill": 55,
+        "elapsed": 40
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "V2",
+      "G2": {
+        "hp": 56,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 14,
+        "kill": 84,
+        "elapsed": 70
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 14,
+        "kill": 44,
+        "elapsed": 30
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E09",
+      "weapon": "V3",
+      "G2": {
+        "hp": 56,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 13,
+        "kill": 73,
+        "elapsed": 60
+      },
+      "G3": {
+        "hp": 28,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 13,
+        "kill": 43,
+        "elapsed": 30
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "F1",
+      "G2": {
+        "hp": 91,
+        "contacts": 16,
+        "volleys": 16,
+        "first": 12,
+        "kill": 132,
+        "elapsed": 120
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 12,
+        "kill": 68,
+        "elapsed": 56
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "F2",
+      "G2": {
+        "hp": 91,
+        "contacts": 19,
+        "volleys": 19,
+        "first": 12,
+        "kill": 192,
+        "elapsed": 180
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 10,
+        "volleys": 10,
+        "first": 12,
+        "kill": 102,
+        "elapsed": 90
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "F3",
+      "G2": {
+        "hp": 91,
+        "contacts": 13,
+        "volleys": 13,
+        "first": 1,
+        "kill": 73,
+        "elapsed": 72
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 1,
+        "kill": 37,
+        "elapsed": 36
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "R1",
+      "G2": {
+        "hp": 91,
+        "contacts": 16,
+        "volleys": 16,
+        "first": 11,
+        "kill": 146,
+        "elapsed": 135
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 11,
+        "kill": 74,
+        "elapsed": 63
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "R2",
+      "G2": {
+        "hp": 91,
+        "contacts": 12,
+        "volleys": 12,
+        "first": 11,
+        "kill": 121,
+        "elapsed": 110
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 11,
+        "kill": 61,
+        "elapsed": 50
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "R3",
+      "G2": {
+        "hp": 91,
+        "contacts": 12,
+        "volleys": 12,
+        "first": 10,
+        "kill": 98,
+        "elapsed": 88
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 10,
+        "kill": 50,
+        "elapsed": 40
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "V1",
+      "G2": {
+        "hp": 91,
+        "contacts": 16,
+        "volleys": 16,
+        "first": 15,
+        "kill": 165,
+        "elapsed": 150
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 15,
+        "kill": 85,
+        "elapsed": 70
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "V2",
+      "G2": {
+        "hp": 91,
+        "contacts": 13,
+        "volleys": 13,
+        "first": 14,
+        "kill": 134,
+        "elapsed": 120
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 14,
+        "kill": 74,
+        "elapsed": 60
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E10",
+      "weapon": "V3",
+      "G2": {
+        "hp": 91,
+        "contacts": 12,
+        "volleys": 12,
+        "first": 12,
+        "kill": 122,
+        "elapsed": 110
+      },
+      "G3": {
+        "hp": 48,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 12,
+        "kill": 62,
+        "elapsed": 50
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "F1",
+      "G2": {
+        "hp": 48,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 12,
+        "kill": 68,
+        "elapsed": 56
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 12,
+        "kill": 36,
+        "elapsed": 24
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "F2",
+      "G2": {
+        "hp": 48,
+        "contacts": 10,
+        "volleys": 10,
+        "first": 12,
+        "kill": 102,
+        "elapsed": 90
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 12,
+        "kill": 52,
+        "elapsed": 40
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "F3",
+      "G2": {
+        "hp": 48,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 1,
+        "kill": 37,
+        "elapsed": 36
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 1,
+        "kill": 19,
+        "elapsed": 18
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "R1",
+      "G2": {
+        "hp": 48,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 12,
+        "kill": 75,
+        "elapsed": 63
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 12,
+        "kill": 39,
+        "elapsed": 27
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "R2",
+      "G2": {
+        "hp": 48,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 11,
+        "kill": 61,
+        "elapsed": 50
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 11,
+        "kill": 31,
+        "elapsed": 20
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "R3",
+      "G2": {
+        "hp": 48,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 10,
+        "kill": 50,
+        "elapsed": 40
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 10,
+        "kill": 26,
+        "elapsed": 16
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "V1",
+      "G2": {
+        "hp": 48,
+        "contacts": 8,
+        "volleys": 8,
+        "first": 15,
+        "kill": 85,
+        "elapsed": 70
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 15,
+        "kill": 45,
+        "elapsed": 30
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "V2",
+      "G2": {
+        "hp": 48,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 14,
+        "kill": 74,
+        "elapsed": 60
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 14,
+        "kill": 44,
+        "elapsed": 30
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E11",
+      "weapon": "V3",
+      "G2": {
+        "hp": 48,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 13,
+        "kill": 63,
+        "elapsed": 50
+      },
+      "G3": {
+        "hp": 24,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 33,
+        "elapsed": 20
+      },
+      "prior": false,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "F1",
+      "G2": {
+        "hp": 70,
+        "contacts": 12,
+        "volleys": 12,
+        "first": 12,
+        "kill": 100,
+        "elapsed": 88
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 12,
+        "kill": 52,
+        "elapsed": 40
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "F2",
+      "G2": {
+        "hp": 70,
+        "contacts": 14,
+        "volleys": 14,
+        "first": 12,
+        "kill": 142,
+        "elapsed": 130
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 7,
+        "volleys": 7,
+        "first": 12,
+        "kill": 72,
+        "elapsed": 60
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "F3",
+      "G2": {
+        "hp": 70,
+        "contacts": 10,
+        "volleys": 10,
+        "first": 1,
+        "kill": 55,
+        "elapsed": 54
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 1,
+        "kill": 25,
+        "elapsed": 24
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "R1",
+      "G2": {
+        "hp": 70,
+        "contacts": 12,
+        "volleys": 12,
+        "first": 11,
+        "kill": 110,
+        "elapsed": 99
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 11,
+        "kill": 56,
+        "elapsed": 45
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "R2",
+      "G2": {
+        "hp": 70,
+        "contacts": 9,
+        "volleys": 9,
+        "first": 10,
+        "kill": 90,
+        "elapsed": 80
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 10,
+        "kill": 50,
+        "elapsed": 40
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "R3",
+      "G2": {
+        "hp": 70,
+        "contacts": 9,
+        "volleys": 9,
+        "first": 9,
+        "kill": 73,
+        "elapsed": 64
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 9,
+        "kill": 41,
+        "elapsed": 32
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "V1",
+      "G2": {
+        "hp": 70,
+        "contacts": 12,
+        "volleys": 12,
+        "first": 15,
+        "kill": 125,
+        "elapsed": 110
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 6,
+        "volleys": 6,
+        "first": 15,
+        "kill": 65,
+        "elapsed": 50
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "V2",
+      "G2": {
+        "hp": 70,
+        "contacts": 10,
+        "volleys": 10,
+        "first": 13,
+        "kill": 103,
+        "elapsed": 90
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 13,
+        "kill": 53,
+        "elapsed": 40
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E12",
+      "weapon": "V3",
+      "G2": {
+        "hp": 70,
+        "contacts": 9,
+        "volleys": 9,
+        "first": 12,
+        "kill": 92,
+        "elapsed": 80
+      },
+      "G3": {
+        "hp": 35,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 12,
+        "kill": 52,
+        "elapsed": 40
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "F1",
+      "G2": {
+        "hp": 21,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 13,
+        "kill": 37,
+        "elapsed": 24
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 21,
+        "elapsed": 8
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "F2",
+      "G2": {
+        "hp": 21,
+        "contacts": 5,
+        "volleys": 5,
+        "first": 13,
+        "kill": 53,
+        "elapsed": 40
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 33,
+        "elapsed": 20
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "F3",
+      "G2": {
+        "hp": 21,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 1,
+        "kill": 13,
+        "elapsed": 12
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 1,
+        "kill": 7,
+        "elapsed": 6
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "R1",
+      "G2": {
+        "hp": 21,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 12,
+        "kill": 39,
+        "elapsed": 27
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 21,
+        "elapsed": 9
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "R2",
+      "G2": {
+        "hp": 21,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 12,
+        "kill": 32,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 22,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "R3",
+      "G2": {
+        "hp": 21,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 11,
+        "kill": 27,
+        "elapsed": 16
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 11,
+        "kill": 19,
+        "elapsed": 8
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "V1",
+      "G2": {
+        "hp": 21,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 16,
+        "kill": 46,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 16,
+        "kill": 26,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "V2",
+      "G2": {
+        "hp": 21,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 15,
+        "kill": 35,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 15,
+        "kill": 25,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E13",
+      "weapon": "V3",
+      "G2": {
+        "hp": 21,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 33,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 12,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "F1",
+      "G2": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 13,
+        "kill": 29,
+        "elapsed": 16
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 21,
+        "elapsed": 8
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "F2",
+      "G2": {
+        "hp": 16,
+        "contacts": 4,
+        "volleys": 4,
+        "first": 13,
+        "kill": 43,
+        "elapsed": 30
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 13,
+        "kill": 23,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "F3",
+      "G2": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 1,
+        "kill": 13,
+        "elapsed": 12
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 1,
+        "kill": 7,
+        "elapsed": 6
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "R1",
+      "G2": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 12,
+        "kill": 30,
+        "elapsed": 18
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 21,
+        "elapsed": 9
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "R2",
+      "G2": {
+        "hp": 16,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 12,
+        "kill": 22,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 12,
+        "kill": 12,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "R3",
+      "G2": {
+        "hp": 16,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 11,
+        "kill": 19,
+        "elapsed": 8
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 11,
+        "kill": 11,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "V1",
+      "G2": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 16,
+        "kill": 36,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 16,
+        "kill": 26,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "V2",
+      "G2": {
+        "hp": 16,
+        "contacts": 3,
+        "volleys": 3,
+        "first": 15,
+        "kill": 35,
+        "elapsed": 20
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 15,
+        "kill": 25,
+        "elapsed": 10
+      },
+      "prior": true,
+      "changed": true
+    },
+    {
+      "kind": "E15",
+      "weapon": "V3",
+      "G2": {
+        "hp": 16,
+        "contacts": 2,
+        "volleys": 2,
+        "first": 14,
+        "kill": 24,
+        "elapsed": 10
+      },
+      "G3": {
+        "hp": 8,
+        "contacts": 1,
+        "volleys": 1,
+        "first": 14,
+        "kill": 14,
+        "elapsed": 0
+      },
+      "prior": true,
+      "changed": true
+    }
+  ]
+}

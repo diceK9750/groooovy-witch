@@ -1,17 +1,18 @@
 // Same G1 decision policy for the beam isolation run and the selected build.
 import { createStageSimulation } from '../src/game/stage-run.js';
-import { g1StageRules, stageRules } from '../data/stages.js';
+import { g1StageRules, g2StageRules, stageRules } from '../data/stages.js';
 import { approach } from './gameplay-controller.mjs';
 import { createKeyboard } from '../src/input/pc.js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const [variant, profile='switch'] = process.argv.slice(2);
-if (!['pierce','candidate'].includes(variant) || !['forward','switch'].includes(profile)) throw Error('Invalid trial');
+if (!['pierce','candidate','g3'].includes(variant) || !['forward','switch'].includes(profile)) throw Error('Invalid trial');
 const rules = variant === 'pierce'
   ? { ...g1StageRules, balanceVersion:'probe-g1-plus-beam', frontBeamPierces:true }
-  : stageRules;
-const dir = 'tests/evidence/gameplay-g2/'+variant+'-'+profile;
+  : variant === 'g3' ? stageRules : g2StageRules;
+const dir = variant === 'g3' ? 'tests/evidence/gameplay-g3/'+profile
+  : 'tests/evidence/gameplay-g2/'+variant+'-'+profile;
 const sim = createStageSimulation(rules), choose = approach(profile,5,rules), kb = createKeyboard();
 let held = new Set(), view = sim.snapshot(), maxBeam = 0, multiBeam = 0, road = null;
 const roads = [], hits = [], bonuses = [], suppressed = [], damage = new Map();

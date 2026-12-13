@@ -1,0 +1,504 @@
+{
+  "log": [
+    {
+      "label": "F1   /   SIX BEES",
+      "from": 1,
+      "to": 132,
+      "offset": 0.5,
+      "elapsed": 2199.2999999970198,
+      "events": [
+        {
+          "type": "damage",
+          "tick": 33,
+          "id": 21,
+          "objectId": 1,
+          "weapon": "F1",
+          "damage": 6,
+          "volleyId": 2
+        },
+        {
+          "type": "kill",
+          "tick": 33,
+          "id": 22,
+          "objectId": 1,
+          "points": 84
+        },
+        {
+          "type": "damage",
+          "tick": 41,
+          "id": 27,
+          "objectId": 5,
+          "weapon": "F1",
+          "damage": 6,
+          "volleyId": 6
+        },
+        {
+          "type": "kill",
+          "tick": 41,
+          "id": 28,
+          "objectId": 5,
+          "points": 85
+        },
+        {
+          "type": "damage",
+          "tick": 49,
+          "id": 32,
+          "objectId": 9,
+          "weapon": "F1",
+          "damage": 6,
+          "volleyId": 10
+        },
+        {
+          "type": "kill",
+          "tick": 49,
+          "id": 33,
+          "objectId": 9,
+          "points": 86
+        },
+        {
+          "type": "damage",
+          "tick": 57,
+          "id": 37,
+          "objectId": 13,
+          "weapon": "F1",
+          "damage": 6,
+          "volleyId": 14
+        },
+        {
+          "type": "kill",
+          "tick": 57,
+          "id": 38,
+          "objectId": 13,
+          "points": 87
+        },
+        {
+          "type": "damage",
+          "tick": 65,
+          "id": 42,
+          "objectId": 17,
+          "weapon": "F1",
+          "damage": 6,
+          "volleyId": 18
+        },
+        {
+          "type": "bonus",
+          "tick": 65,
+          "id": 43,
+          "kind": "quick",
+          "points": 750
+        },
+        {
+          "type": "kill",
+          "tick": 65,
+          "id": 44,
+          "objectId": 17,
+          "points": 88
+        },
+        {
+          "type": "damage",
+          "tick": 73,
+          "id": 48,
+          "objectId": 23,
+          "weapon": "F1",
+          "damage": 6,
+          "volleyId": 24
+        },
+        {
+          "type": "kill",
+          "tick": 73,
+          "id": 49,
+          "objectId": 23,
+          "points": 89
+        }
+      ],
+      "score": 1269,
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 750,
+        "eneMax": 0
+      },
+      "art": {
+        "particles": 0,
+        "peakParticles": 66
+      },
+      "speech": [
+        {
+          "tick": 65,
+          "word": "quick",
+          "ms": 1067.2000000029802
+        },
+        {
+          "tick": 116,
+          "word": null,
+          "ms": 1916.7999999970198
+        }
+      ]
+    },
+    {
+      "label": "F3   /   HAWK  +  IMP",
+      "from": 1,
+      "to": 117,
+      "offset": 2258.10000000149,
+      "elapsed": 1950.7999999970198,
+      "events": [
+        {
+          "type": "damage",
+          "tick": 20,
+          "id": 5,
+          "objectId": 1,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 3
+        },
+        {
+          "type": "damage",
+          "tick": 20,
+          "id": 6,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 3
+        },
+        {
+          "type": "damage",
+          "tick": 26,
+          "id": 9,
+          "objectId": 1,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 7
+        },
+        {
+          "type": "damage",
+          "tick": 26,
+          "id": 10,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 7
+        },
+        {
+          "type": "kill",
+          "tick": 26,
+          "id": 11,
+          "objectId": 1,
+          "points": 173
+        },
+        {
+          "type": "damage",
+          "tick": 32,
+          "id": 14,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 12
+        },
+        {
+          "type": "damage",
+          "tick": 38,
+          "id": 17,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 15
+        },
+        {
+          "type": "damage",
+          "tick": 44,
+          "id": 20,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 18
+        },
+        {
+          "type": "damage",
+          "tick": 50,
+          "id": 23,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 21
+        },
+        {
+          "type": "damage",
+          "tick": 56,
+          "id": 26,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 24
+        },
+        {
+          "type": "kill",
+          "tick": 56,
+          "id": 27,
+          "objectId": 2,
+          "points": 1588
+        }
+      ],
+      "score": 1761,
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "art": {
+        "particles": 0,
+        "peakParticles": 37
+      },
+      "speech": []
+    },
+    {
+      "label": "AFTER A HIT",
+      "from": 458,
+      "to": 577,
+      "offset": 4272.70000000298,
+      "elapsed": 2000.6999999955297,
+      "events": [
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 1,
+          "kind": "noDamage",
+          "points": 300
+        }
+      ],
+      "score": 300,
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 300,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "art": {
+        "particles": 0,
+        "peakParticles": 0
+      },
+      "speech": [
+        {
+          "tick": 480,
+          "word": "noDamage",
+          "ms": 366.79999999701977
+        },
+        {
+          "tick": 526,
+          "word": null,
+          "ms": 1133.7999999970198
+        }
+      ]
+    },
+    {
+      "label": "FOUR AWARDS   /   ONE TICK",
+      "from": 450,
+      "to": 720,
+      "offset": 6333,
+      "elapsed": 4522.10000000149,
+      "events": [
+        {
+          "type": "damage",
+          "tick": 480,
+          "id": 8,
+          "objectId": 1,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 6
+        },
+        {
+          "type": "damage",
+          "tick": 480,
+          "id": 9,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 6
+        },
+        {
+          "type": "damage",
+          "tick": 480,
+          "id": 10,
+          "objectId": 3,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 6
+        },
+        {
+          "type": "damage",
+          "tick": 480,
+          "id": 11,
+          "objectId": 4,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 6
+        },
+        {
+          "type": "damage",
+          "tick": 480,
+          "id": 12,
+          "objectId": 5,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 6
+        },
+        {
+          "type": "kill",
+          "tick": 480,
+          "id": 13,
+          "objectId": 1,
+          "points": 320
+        },
+        {
+          "type": "kill",
+          "tick": 480,
+          "id": 14,
+          "objectId": 2,
+          "points": 320
+        },
+        {
+          "type": "kill",
+          "tick": 480,
+          "id": 15,
+          "objectId": 3,
+          "points": 320
+        },
+        {
+          "type": "kill",
+          "tick": 480,
+          "id": 16,
+          "objectId": 4,
+          "points": 320
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 17,
+          "kind": "quick",
+          "points": 750
+        },
+        {
+          "type": "kill",
+          "tick": 480,
+          "id": 18,
+          "objectId": 5,
+          "points": 320
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 19,
+          "kind": "rank",
+          "points": 1000
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 20,
+          "kind": "noMiss",
+          "points": 500
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 21,
+          "kind": "eneMax",
+          "points": 200
+        }
+      ],
+      "score": 4050,
+      "bonuses": {
+        "noMiss": 500,
+        "noDamage": 0,
+        "rank": 1000,
+        "quick": 750,
+        "eneMax": 200
+      },
+      "art": {
+        "particles": 0,
+        "peakParticles": 109
+      },
+      "speech": [
+        {
+          "tick": 480,
+          "word": "quick",
+          "ms": 503.1000000014901
+        },
+        {
+          "tick": 531,
+          "word": "rank",
+          "ms": 1353
+        },
+        {
+          "tick": 579,
+          "word": "noMiss",
+          "ms": 2153.7000000029802
+        },
+        {
+          "tick": 617,
+          "word": "eneMax",
+          "ms": 2787.39999999851
+        },
+        {
+          "tick": 677,
+          "word": null,
+          "ms": 3782.7999999970198
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "cues": 45,
+    "started": 45,
+    "dropped": 0,
+    "duplicates": 0,
+    "peakVoices": 7,
+    "switches": 4,
+    "decodedPeak": 12175200,
+    "tracks": 1,
+    "track": "road1",
+    "voices": 0,
+    "speech": {
+      "accepted": 6,
+      "started": 6,
+      "completed": 6,
+      "unavailable": 0,
+      "maxWaiting": 3,
+      "byKind": {
+        "quick": 2,
+        "noDamage": 1,
+        "rank": 1,
+        "noMiss": 1,
+        "eneMax": 1
+      },
+      "loaded": 5,
+      "waiting": 0,
+      "speaking": null
+    },
+    "tones": 10,
+    "buffers": 12,
+    "playing": true,
+    "context": "running",
+    "failed": false,
+    "buses": {
+      "music": 0.3499999940395355,
+      "effects": 0.5
+    },
+    "gains": {
+      "music": 0.35,
+      "effects": 0.5,
+      "muteMusic": false,
+      "muteEffects": false
+    },
+    "musicLoop": 1228800,
+    "trackSeconds": 25.6
+  },
+  "version": "step07-r4-r1-gameplay-3",
+  "browser": "Chrome/159.0.8154.58",
+  "pageErrors": 0,
+  "inputErrors": 0,
+  "externalRequests": 0
+}

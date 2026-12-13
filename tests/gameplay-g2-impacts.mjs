@@ -1,9 +1,9 @@
 // Isolate durability from aim time and drops. One stationary target per run.
 // V1 uses its 65-degree line. Others use the primary axis at the same distance.
 import assert from 'node:assert/strict';
-import {writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {createCombat} from '../src/game/combat.js';
-import {enemies,g1StageRules,stageRules} from '../data/stages.js';
+import {enemies,g1StageRules,g2StageRules as stageRules,stageRules as g3} from '../data/stages.js';
 
 function measure(kind,weapon,rules) {
   const d=120, a={F:0,R:180,V:weapon==='V1'?-65:-90}[weapon[0]]*Math.PI/180;
@@ -24,6 +24,29 @@ function measure(kind,weapon,rules) {
     }
   }
   throw Error(kind+' '+weapon);
+}
+if (process.argv[2]==='--g3') {
+  const stored=JSON.parse(readFileSync('tests/evidence/gameplay-g2/impacts.json')).rows;
+  const rows=[];
+  for(const kind of Object.keys(g3.roadHP).sort()) {
+    for(const weapon of Object.keys(g3.weapons)) {
+      const archived=stored.find(x=>x.kind===kind && x.weapon===weapon);
+      // E11 wasn't in the old matrix. Reuse E07 unchanged on both sides.
+      const G2=archived?.G2 ?? measure(kind,weapon,stageRules);
+      const G3=g3.roadHP[kind]===G2.hp ? G2 : measure(kind,weapon,g3);
+      assert.ok(G3.contacts<=G2.contacts && G3.elapsed<=G2.elapsed);
+      rows.push({kind,weapon,G2,G3,prior:!!archived,changed:G2!==G3});
+    }
+  }
+  const tally={
+    reused:rows.filter(r=>r.prior).length,
+    changed:rows.filter(r=>r.changed).length,
+    fewer:rows.filter(r=>r.G3.contacts<r.G2.contacts).length,
+    faster:rows.filter(r=>r.G3.elapsed<r.G2.elapsed).length,
+  };
+  console.log(tally);
+  writeFileSync('tests/evidence/gameplay-g3/impacts.json',JSON.stringify({distance:120,hz:60,tally,rows},null,2)+'\n',{flag:'wx'});
+  process.exit(0);
 }
 const rows=[];
 for(const kind of Object.keys(stageRules.roadHP).sort()) {
