@@ -1,0 +1,137 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G6
+同期版：v1.2.44-G6（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G6　全12種の声量と必要最小限のピーク制御
+Chat：G6の独立受領・監査は未確認
+Codex：専用featureに製品、4条件のゲーム音声、比較映像、発声別測定を固定
+状態：G5の合格項目を維持／G6完成候補／Step07 PARTIAL
+成果版：製品 589614843b0295f8611882aa151de5dfac40fd7a、証拠 e7c12427cf75191251c65de6449765f67eeffa64
+検証：限定5試験通過、全12種+6.02 dB、各条件21件発声完了、出力クリップ0、既存68参照不変
+最先行AI：Codex（G6制作・検証）
+次担当・作業：ChatGPT ChatがG5・G6同条件の比較音声を独立監査し、本人の声量検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
+
+GROOOOVY WITCH!!!　G6 Private GitHub 同期受領票　2026-12-13 JST
+
+【保存先と固定点】
+Private diceK9750/groooovy-witch
+refs/heads/feature/step07r4-07r1-g6
+G5本人検収対象 b54c567a40c6ba222c63da6847a04f4cf96a0c71
+開始HEAD 870712c3a1bfff1ce4597a5e52008e494cfb4709（G5受領票、製品は本人検収時と同一）
+G6製品 589614843b0295f8611882aa151de5dfac40fd7a
+G6証拠 e7c12427cf75191251c65de6449765f67eeffa64
+固定RESULT 42af0b56c54e9d1ca42dabb0cfec372dfdddc509
+受領票 docs/results/CODEX-GW-R4-07R1-G6_SYNC_RECEIPT_v1.2.44-G6.txt
+本票はCodex側で実施した同期・読戻しの記録。ChatGPT Chatの独立受領・監査および本人によるG6検収は未確認。
+
+【RESULT読戻し】
+docs/results/CODEX-GW-R4-07R1-G6_RESULT_v1.2.44-G6.txt
+commit 42af0b56c54e9d1ca42dabb0cfec372dfdddc509
+blob f31ac6e9238bb85d563004ac2aec18d12b49c0b1　7829 bytes
+SHA256 a6d693836f99d30ae13a82ed1956ef7c8db090cb1b5ade00e2c8fe8e9661a69e
+https://github.com/diceK9750/groooovy-witch/blob/42af0b56c54e9d1ca42dabb0cfec372dfdddc509/docs/results/CODEX-GW-R4-07R1-G6_RESULT_v1.2.44-G6.txt
+実Downloads Known FolderのUTF-8控え J:\Download\CODEX-GW-R4-07R1-G6_RESULT_v1.2.44-G6.txt
+GitHub取得内容、ローカル原本、実DownloadsのSHA-256一致。進行同期の冒頭と末尾一致。
+
+【製品2ファイルと再利用音源台帳の読戻し】
+src/media/bonus-voice.js
+commit 589614843b0295f8611882aa151de5dfac40fd7a
+blob 422d5e45e2477eefc751fcb00d1acca888d245e9　3440 bytes
+SHA256 c553e4b8a316b38b4a8da99d63282d215ac0e663847dc51057f47f13f2a4869b
+https://github.com/diceK9750/groooovy-witch/blob/589614843b0295f8611882aa151de5dfac40fd7a/src/media/bonus-voice.js
+
+src/media/audio.js
+commit 589614843b0295f8611882aa151de5dfac40fd7a
+blob a9a4d4664329de0439ab3c082aa8db8524f37e83　13539 bytes
+SHA256 2c10ccd525837f869cf9890a0790e1631a9b38d752c104f307a1808c1281e731
+https://github.com/diceK9750/groooovy-witch/blob/589614843b0295f8611882aa151de5dfac40fd7a/src/media/audio.js
+
+docs/gameplay-v1.2.44-g5/voices.json
+commit 589614843b0295f8611882aa151de5dfac40fd7a
+blob fe3b3835daf206ea1da4446b5e5e21da7bda07ba　4545 bytes
+SHA256 b34f1c6c72232e2c96d1d8c90afd0da853022e589c6538bc58331d4d2e2428a6
+https://github.com/diceK9750/groooovy-witch/blob/589614843b0295f8611882aa151de5dfac40fd7a/docs/gameplay-v1.2.44-g5/voices.json
+
+【比較動画・WAV・記録・台帳の読戻し】
+docs/gameplay-v1.2.44-g6/SHA256.json
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob 67b935f97b25b6117bfd87072fc36b265b5716f8　3456 bytes
+SHA256 c2c43eaabdf42dfa2d6a9aeb1dbf88ad4e32afc7e8ebeaf690ad058525a04756
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/docs/gameplay-v1.2.44-g6/SHA256.json
+
+docs/gameplay-v1.2.44-g6/README.md
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob eda7b52bdca416094c57e9d9d5f0c190da89880f　6961 bytes
+SHA256 f1d59b3c99071732bbbf9ba73e0a02e6448a7a7155812ed96bb2304839c43b07
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/docs/gameplay-v1.2.44-g6/README.md
+
+docs/gameplay-v1.2.44-g6/measurements.json
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob 96009d2b53a716f6d7b846232f57284e458005cc　13717 bytes
+SHA256 17116f7c6b47ca813e6750008cef9249d103ec35ebe2d6fb320fbdf571c6f4aa
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/docs/gameplay-v1.2.44-g6/measurements.json
+
+docs/gameplay-v1.2.44-g6/checkpoint.json
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob 82f19965b891510adb16756215700b2be02f124b　2401 bytes
+SHA256 dbb13e13e66cf94d703469d9ff594005298cb81f7577d4cf07c18a6c72203524
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/docs/gameplay-v1.2.44-g6/checkpoint.json
+
+tests/evidence/gameplay-g6/capture.json
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob bd4a6adf4296775f568f75780e7f273fd20993a9　18717 bytes
+SHA256 aadb25f3d3a6eb56dc021735fde6e8770a5375185dc8e7fc396598c1a971ae0a
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/capture.json
+
+tests/evidence/gameplay-g6/comparison.mp4
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob 7614577ead908898cebe273a08dcd84ee423b81d　32593900 bytes
+SHA256 fd82b9d7001ef6a2078a3ba512b250b1d4bf31e95576b1f056169586d0656427
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/comparison.mp4
+
+tests/evidence/gameplay-g6/G5-default.wav
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob 1bbe549cd8651f044f14ca31012fded9b1fb7a8f　6619180 bytes
+SHA256 5be6fbeb35ed970481d54b378ee164a4d30972a9fe18c4ee78edcf6dbc4e1deb
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G5-default.wav
+
+tests/evidence/gameplay-g6/G6-default.wav
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob 27f9920f2f0737cbd1df4065aa03fb1c961d49b1　6619180 bytes
+SHA256 3be4864b3200dc722e87f6afdcb2426d9d0aeaebc385401ae55034a74fc09eea
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G6-default.wav
+
+tests/evidence/gameplay-g6/G5-max.wav
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob ae26f9f65a78c01a67ad2bac65be9d37ae5a5446　6619180 bytes
+SHA256 f9bc8c47affedcd7157ad2e430af9543115a7a1c9fd782612f3f684bfcbe7c02
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G5-max.wav
+
+tests/evidence/gameplay-g6/G6-max.wav
+commit e7c12427cf75191251c65de6449765f67eeffa64
+blob a4ca69e495030f099c67d14eae40f28923f46362　6619180 bytes
+SHA256 16f2de4c45901ed03359c573d9d95b80ec35456cccf9a2a60f4f97ce99828821
+https://github.com/diceK9750/groooovy-witch/blob/e7c12427cf75191251c65de6449765f67eeffa64/tests/evidence/gameplay-g6/G6-max.wav
+
+【照合範囲と保護】
+2026-12-13T04:34:32.354Z の照合でPrivate設定true。GitHubの再帰ツリーに省略なし。SHA256.jsonの製品2件と検証・資料13件、計15件のblobとサイズを照合。台帳自身、上記比較動画と4本の非正規化WAVもGitHubから個別に取得して照合した。
+G5先端から専用featureを新規作成してから改修。main 671a34d972d14ea8893252c8caaf5fcb6a4fba56 とG5を含む既存68参照は不変。既存参照一覧の照合用SHA-256 87b8d1e6f0a785a1e7f337bcdb6a50acfa0c5e69aec82214da1daf301647aa07。
+G5の12音源は全件一致。戦闘版と旧スコア・リプレイを保護。原作NO DAMAGE・ボムの正確な発話は未確認。Private検収限定。クレジット自動確認、追加課金、main変更、外部公開、Step08なし。
+本票自身の固定commit・blob・SHA-256は登録後の終了報告に記載する。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G6
+同期版：v1.2.44-G6（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G6　全12種の声量と必要最小限のピーク制御
+Chat：G6の独立受領・監査は未確認
+Codex：専用featureに製品、4条件のゲーム音声、比較映像、発声別測定を固定
+状態：G5の合格項目を維持／G6完成候補／Step07 PARTIAL
+成果版：製品 589614843b0295f8611882aa151de5dfac40fd7a、証拠 e7c12427cf75191251c65de6449765f67eeffa64
+検証：限定5試験通過、全12種+6.02 dB、各条件21件発声完了、出力クリップ0、既存68参照不変
+最先行AI：Codex（G6制作・検証）
+次担当・作業：ChatGPT ChatがG5・G6同条件の比較音声を独立監査し、本人の声量検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
