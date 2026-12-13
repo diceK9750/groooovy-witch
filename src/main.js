@@ -19,7 +19,7 @@ import { createRecordId } from './storage/revision.js';
 import { createScreens } from './ui/screens.js';
 import { resultExport, resultLines } from './ui/result.js';
 import { drawHud, setText } from './ui/hud.js';
-import { tutorialGuide } from './ui/tutorial-guide.js';
+import { tutorialGuide, tutorialStats } from './ui/tutorial-guide.js';
 
 const byId = id => document.getElementById(id);
 const surface = byId('surface');
@@ -45,6 +45,7 @@ const touches = byId('touch-controls');
 const fullscreenToggle = byId('fullscreen-toggle');
 const fullscreenHelp = byId('fullscreen-guide');
 const guideOverlay = byId('tutorial-guide');
+const tutorialMarker = byId('tutorial-marker');
 const guideTargetIds = ['pad','field','front','rear','vertical','bomb','pause','resume'];
 const attackElements = ['vertical', 'rear', 'front'].map(byId);
 const artBank = createArtBank();
@@ -434,16 +435,25 @@ function drawTutorialGuide(snapshot, active, title, formal) {
   const guidance = show ? tutorialGuide(tutorial, inputMode, snapshot) : null;
   if (show) {
     const { completed, total } = tutorial.goal;
-    setText('guide-progress', '課題 ' + (tutorial.index + 1) + '/5　' + lessons[tutorial.index].title +
-      '　達成 ' + completed + '/' + total);
+    setText('guide-progress', '課題 ' + (tutorial.index + 1) + '/' + lessons.length + '　' + tutorial.short +
+      '　達成 ' + completed + '/' + total + '　' + tutorialStats(tutorial,snapshot));
     setText('guide-action', guidance.action);
     setText('guide-detail', guidance.detail);
+  }
+  const marker = show && tutorial.goal.marker;
+  setHidden(tutorialMarker, !marker);
+  if (marker) {
+    const left = marker.x / engine.world.width * 100 + '%';
+    const top = marker.y / engine.world.height * 100 + '%';
+    if (tutorialMarker.style.left !== left) tutorialMarker.style.left = left;
+    if (tutorialMarker.style.top !== top) tutorialMarker.style.top = top;
+    setText('tutorial-marker-label', marker.label);
   }
   for (const id of guideTargetIds) {
     const target = byId(id);
     const highlighted = Boolean(guidance?.targets.includes(id) ||
       (id === 'resume' && formal && !active && state.phase === 'paused' &&
-       tutorial?.index === 4 && state.reasons.includes('manual') && screens.screen() === 'primary'));
+       tutorial?.kind === 'pause' && state.reasons.includes('manual') && screens.screen() === 'primary'));
     if (target.hasAttribute('data-guide-target') !== highlighted) target.toggleAttribute('data-guide-target', highlighted);
   }
 }
@@ -523,9 +533,9 @@ function draw() {
     if (status.textContent !== message) status.textContent = message;
     const tutorialInstruction = snapshot.tutorial && (result
       ? (snapshot.tutorial.complete ? (tutorialIndex < lessons.length - 1
-        ? '課題達成！ 「次の課題」を押して進みましょう。' : '全課題の最後です。タイトルへ戻って本編に挑戦！')
+        ? '課題達成！ 「次の課題」を押して進みましょう。' : '最後の課題を達成！ タイトルへ戻って本編に挑戦しよう。')
         : '課題をもう一度試すには「最初から」を押してください。')
-      : snapshot.tutorial.index === 4 && state.phase === 'paused' && state.reasons.includes('manual')
+      : snapshot.tutorial.kind === 'pause' && state.phase === 'paused' && state.reasons.includes('manual')
         ? '「再開」を押すと課題達成！'
         : tutorialGuide(snapshot.tutorial, inputMode, snapshot).action);
     setText('instructions', tutorialInstruction || (useTouch()

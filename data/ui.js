@@ -1,6 +1,6 @@
 import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
 
-export const uiVersion = 'step07-ui-r4-r1-44-g2';
+export const uiVersion = 'step07-ui-r4-r1-44-g2-tutorial2';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',
@@ -33,11 +33,25 @@ export function stageOneAssessment(version, mode, stage, cleared, score) {
   return '第1面評価　' + firstStageRanks.find(([minimum]) => score >= minimum)[1];
 }
 
+// Training only: each magic family is learned through its three real levels.
 export const lessons = [
-  { title: '移動', pc: '方向キー・WASD、または標準パッドで移動。',
-    touch: '左パッドで移動して指を離し、次に戦場へ触れて移動。両方に触れると左パッドが優先されます。' },
-  { title: '三方向の魔法', hint: '前・後・上下を順に発射。前と後の同時押し、上下を含む同時押しも試します。' },
-  { title: 'RATEと強化', hint: '攻撃を離してRATEを上げ、Fの結晶に近づいて前方魔法を強化。' },
-  { title: 'ボム', hint: 'ENEは100から開始。ボムを一度押し、演出終了後にもう一度押してENE不足を確認。' },
-  { title: 'ポーズ', hint: '戦闘をポーズし、メニューの「再開」で戻ります。' },
+  { title: '移動', short: '移動', kind: 'move' },
+  { title: '前方魔法 F：Lv1〜3', short: '前方 F', kind: 'weapon', family: 'F' },
+  { title: '後方魔法 R：Lv1〜3', short: '後方 R', kind: 'weapon', family: 'R' },
+  { title: '上下魔法 V：Lv1〜3', short: '上下 V', kind: 'weapon', family: 'V' },
+  { title: 'RATE・ENE', short: 'RATE・ENE', kind: 'resources' },
+  { title: 'ボム', short: 'ボム', kind: 'bomb' },
+  { title: 'ポーズ・再開', short: 'ポーズ', kind: 'pause' },
 ];
+
+export const trainingMagic = {
+  F1: { name: '前方魔法', feature: '正面へまっすぐ1本。敵と同じ高さを狙う。', use: '正面の敵を狙い撃ち。' },
+  F2: { name: 'フレアスプレッド', feature: 'Lv1の1方向から3方向に拡散。上下にずれた敵にも当てやすい。', use: '広がった敵の編隊に。' },
+  F3: { name: 'ソーラーレイ', feature: 'Lv2の拡散弾から直線の貫通ビームへ。並んだ敵をまとめて攻撃。', use: '前方の列・大型敵に。壁などで止まる。' },
+  R1: { name: '後方魔法', feature: '後ろへ直線弾。前にも小さな補助弾が出る。', use: '背後から近づく敵に。' },
+  R2: { name: 'フロストスプレッド', feature: 'Lv1より後方へ広く3方向に拡散。前方補助弾も維持。', use: '背後に広がる敵の編隊に。' },
+  R3: { name: 'クリスタルランス', feature: 'Lv2の拡散弾から平行な2本の貫通槍へ。前方補助弾も出る。', use: '後ろに並んだ敵に。障害物で止まる。' },
+  V1: { name: '上下の星弾', feature: '斜め上下に発射し、上下の境界で1度反射。', use: '上下から斜めに来る敵に。' },
+  V2: { name: 'アストラウォール', feature: 'Lv1の斜め星弾から真上・真下へ幅広い攻撃に。', use: '上下から迫る敵に。' },
+  V3: { name: 'グラビティオーブ', feature: 'Lv2の上下攻撃に前方近くの重力波を追加。一部の通常敵弾を消せる。', use: '上下攻撃と近くの通常弾対策。万能の盾ではない。' },
+};

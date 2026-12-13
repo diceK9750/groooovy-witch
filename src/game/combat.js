@@ -83,6 +83,9 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
   const state = createLedger(definition.initial);
   const spawnList = [...definition.spawns].sort((a, b) => a.tick - b.tick);
   const fixturePhase = definition.phase ?? 'road';
+  // Only the explicit, stage-less training fixture can use interactive practice scenes.
+  const training = definition.tutorial === true && !stage;
+  const tutorialScenes = training ? [] : null;
   const inputLog = [];
   const runLog = [];
   const volleys = new Map();
@@ -392,6 +395,18 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     bits = 0;
   }
 
+  function setTutorialScene(specs) {
+    if (!training) throw new Error('Training scenes require a tutorial fixture');
+    const scheduled = structuredClone(specs).map(spec => ({ ...spec, tick: tick + 1 }));
+    // Keep real ledger, event IDs, clock and weapon rules; only replace practice objects.
+    enemies = []; hostile = []; items = []; shots = []; effects = [];
+    volleys.clear();
+    spawnList.splice(0, spawnList.length, ...scheduled);
+    nextSpawn = 0;
+    nextFireTick = tick + 1;
+    tutorialScenes.push({ tick, spawns: structuredClone(scheduled) });
+  }
+
   function advance({ motion = zero, target = null, attack = 0, bomb = false } = {}) {
     if (state.result) return false;
     if (suspended) return true;
@@ -424,7 +439,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     effects = effects.filter(effect => effect.until > tick);
     resolveWeapons(newShot(attackFamily(attack)));
     resolveBomb();
-    const hit = collision(previous);
+    const hit = training ? null : collision(previous);
     const kills = enemies.filter(enemy => enemy.hp === 0 && !enemy.indestructible);
     const roadEnd = stage && phase === 'road' && stage.phaseTick === (stage.roadTicks ?? rules.roadTicks);
     const escapes = enemies.filter(enemy => enemy.hp > 0 && (!stage || !enemy.boss) &&
@@ -474,6 +489,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
 
   return {
     advance,
+    ...(training && { setTutorialScene }),
     ...(stage && { setPaused, stagePhase: () => stage.phase }),
     snapshot: () => structuredClone({
       tick, position, bits, bombCount: state.bombCount, eventCount, latest, events,
@@ -483,6 +499,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     }),
     replay: () => ({
       seed: initialSeed, balanceVersion: rules.balanceVersion, fixtureId: definition.id,
+      ...(training && { tutorialScenes: structuredClone(tutorialScenes) }),
       ...(stage ? { timeline: structuredClone(runLog) } :
         { initial: structuredClone(definition.initial ?? {}), fixture: structuredClone(definition) }),
       inputs: inputLog.map(entry => ({ tick: entry.tick, count: entry.count, input: JSON.parse(entry.encoded) })),
