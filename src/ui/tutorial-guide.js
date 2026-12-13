@@ -11,14 +11,14 @@ export function tutorialGuide(tutorial,mode,snapshot) {
   const pick=(mobile,pc)=>touch?mobile:pc;
   const step=(action,detail,targets=[])=>({action,detail,targets:touch?targets:[]});
   const move=pick('左パッド・戦場タッチで','方向キー / WASD で');
-  if(tutorial.feedback) return step('✓ '+tutorial.feedback,'練習中はダメージなし。次の案内に切り替わります。');
+  if(tutorial.feedback) return step('✓ '+tutorial.feedback,tutorial.feedbackDetail || '次の案内に切り替わります。');
   if(!g || g.key==null) return step('課題達成！','次の課題へ進もう。');
   if(g.key==='shoot') {
     const weapon=g.family+g.level, k=keys[g.family], info=trainingMagic[weapon];
     if(g.releaseNeeded) return step('いったん攻撃ボタンを離そう',info.name+'：'+info.feature);
     const remain=weapon==='V3'&&!g.erased?'／通常弾も消そう':'';
     return step(info.name+' Lv'+g.level+'：'+pick(k.touch,k.pc)+' 長押し',
-      info.feature+' '+info.use+' 金色の輪から狙う。残り'+g.remaining+'体'+remain,[k.target]);
+      info.feature+' '+info.use+' 輪から狙う。残り'+g.remaining+'体'+remain,[k.target]);
   }
   if(g.key==='upgrade') return step(g.family+'の結晶を取って Lv'+g.level+' へ',
     move+'結晶に触れよう。同じ種類を1個取ると1段階強化。',['pad','field']);

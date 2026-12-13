@@ -277,7 +277,7 @@ function resize() {
   attackElements.forEach((element, index) => placeCircle(element, layout.attacks[index]));
   const p = layout.pause;
   place(pause, p.left, p.top, p.right - p.left, p.bottom - p.top);
-  guideOverlay.style.setProperty('--guide-right', Math.max(0, left + width - p.left + 4) + 'px');
+  guideOverlay.style.setProperty('--guide-right', Math.max(0, area.width - p.left + 4) + 'px');
   for (const range of [size, opacity]) byId(range.id + '-value').value = range.value + '%';
   touches.style.opacity = Number(opacity.value) / 100;
   setReason('portrait', useTouch() && innerHeight > innerWidth);

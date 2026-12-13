@@ -400,3 +400,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #guide-action { font-size:clamp(12px,4.3cqh,16px); }
   #guide-detail { font-size:10px; line-height:1.2; }
 }
+/* Tutorial coach spans the actual safe viewport instead of the letterboxed canvas. */
+#tutorial-guide { z-index:4; }
+@container (max-height: 220px) {
+  #tutorial-guide { padding:2px 4px; line-height:1.1; }
+  #guide-progress { font-size:10px; }
+  #guide-action { font-size:12px; line-height:1.1; }
+  #guide-detail { font-size:10px; line-height:1.15; }
+}

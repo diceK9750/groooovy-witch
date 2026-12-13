@@ -39,7 +39,7 @@ export function createTutorialRun(index, inputMode) {
   const objectives = makeObjectives(lesson,inputMode);
   const passed = [];
   let current = 0, complete = false, manualPause = false, resumed = false;
-  let marker = null, feedback = null, releaseNeeded = false, moveDistance = 0, idleTicks = 0;
+  let marker = null, feedback = null, feedbackDetail = '', releaseNeeded = false, moveDistance = 0, idleTicks = 0;
   let killed = 0, erased = false, sceneTargetCount = 0, pendingUntil = 0;
   let view = run.snapshot();
 
@@ -81,6 +81,7 @@ export function createTutorialRun(index, inputMode) {
     const g = objectives[current];
     passed.push(g.key + (g.family ? '-'+g.family+g.level : ''));
     feedback = message;
+    feedbackDetail = g.key === 'shoot' ? trainingMagic[g.family+g.level].feature : g.key === 'upgrade' ? '次は強化した魔法を試そう。' : '次の案内に切り替わります。';
     marker = null;
     current++;
     pendingUntil = view.tick + 60;
@@ -159,7 +160,7 @@ export function createTutorialRun(index, inputMode) {
       const result=complete?{tick,reason:'tutorial-clear',score:ledger.score}:ledger.result;
       return {...view,combat:{...ledger,result},stage:{stage:1,name:lesson.title,
         phase:result?'result':'road',phaseTick:tick,cleared:[false,false],visited:[false,false],warnings:[],maxRate:ledger.rate},
-        tutorial:{index,kind:lesson.kind,short:lesson.short,goal,feedback,passed:[...passed],complete}};
+        tutorial:{index,kind:lesson.kind,short:lesson.short,goal,feedback,feedbackDetail,passed:[...passed],complete}};
     },
     replay:run.replay,
   };
