@@ -1,0 +1,189 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G5
+同期版：v1.2.44-G5（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G5　最上段到達性・武器強化・獲得告知・音声ミックス・ボム発声
+Chat：G5独立受領・監査は未確認
+Codex：専用featureに製品、12音源、原作観察、比較、通常速度プレイを固定
+状態：G4までの指定合格成果を維持／G5完成候補／Step07 PARTIAL
+成果版：製品 b54c567a40c6ba222c63da6847a04f4cf96a0c71、証拠 41018b2b07f68cf4f853e230cc750bc67b39d69b
+検証：限定15試験通過、F1で最上段8体撃破、Chrome両面無被弾クリア、実走82発声完了、旧67参照不変
+最先行AI：Codex（G5制作・検証）
+次担当・作業：ChatGPT Chatが到達性と音声の独立監査を実施し、暫定2台詞を含め本人検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
+
+GROOOOVY WITCH!!!　G5 Private GitHub 同期受領票　2026-12-13 JST
+
+【保存先と固定点】
+Private diceK9750/groooovy-witch
+refs/heads/feature/step07r4-07r1-g5
+G4本人検収対象 4f2371c37125f3134eda04b07a1e6db8fd33739b
+開始HEAD 13be0aeec40c4421f8ff20b4ff8a885d9d20069d（G4受領票、製品は本人検収時と同一）
+G5製品 b54c567a40c6ba222c63da6847a04f4cf96a0c71
+G5証拠 41018b2b07f68cf4f853e230cc750bc67b39d69b
+固定RESULT 4eb1f6b9469e06ecc2b32027bf458bb8cf239040
+受領票 docs/results/CODEX-GW-R4-07R1-G5_SYNC_RECEIPT_v1.2.44-G5.txt
+本票はCodex側の同期と読戻しの記録。ChatGPT Chatの受領・独立監査、本人検収は未確認。
+
+【RESULT読戻し】
+docs/results/CODEX-GW-R4-07R1-G5_RESULT_v1.2.44-G5.txt
+commit 4eb1f6b9469e06ecc2b32027bf458bb8cf239040
+blob f23c393f38dcf1a59ba3c892753ce860e7199f91　8631 bytes
+SHA256 8e10b41b7513365fd602edcb4d96f8e5dab995110b05742b8099e7e3a5a5e9c3
+https://github.com/diceK9750/groooovy-witch/blob/4eb1f6b9469e06ecc2b32027bf458bb8cf239040/docs/results/CODEX-GW-R4-07R1-G5_RESULT_v1.2.44-G5.txt
+実Downloads Known FolderのUTF-8控え J:\Download\CODEX-GW-R4-07R1-G5_RESULT_v1.2.44-G5.txt
+作業ファイル、GitHub内容、Downloads控えの一致と冒頭末尾進行同期の一致を確認済み。
+
+【製品・12音源・原作参照記録・比較証拠の読戻し】
+docs/gameplay-v1.2.44-g5/voices.json
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob fe3b3835daf206ea1da4446b5e5e21da7bda07ba　4545 bytes
+SHA256 b34f1c6c72232e2c96d1d8c90afd0da853022e589c6538bc58331d4d2e2428a6
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/docs/gameplay-v1.2.44-g5/voices.json
+
+data/stages.js
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob 48581fafb3da1803bebc770c99e8d01b2198dcb2　13661 bytes
+SHA256 d6501091708dabed46a06e1f67b799930b3216116e841e4049f171d8840748cc
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/data/stages.js
+
+assets/audio/g5-bomb.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob f98470cd14a68e76a9a855805f842c2bd01ef043　43886 bytes
+SHA256 caddcf3666c948b684e95e69d9ff296b8204b13eed8e331b5d16163452da6b1b
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-bomb.wav
+
+assets/audio/g5-ene-max.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob 19f412397dda8539d81af0ae5f12aeeb0c0737e8　61390 bytes
+SHA256 7e940ac75b501a3318a01c5bd9bd190fa965f60b2b107962eeae80285ac3290d
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-ene-max.wav
+
+assets/audio/g5-f2.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob cee9b830cfd3540e2d5e1e5dbf857b6567497430　41428 bytes
+SHA256 efbc7e4f4bec3c50213041d8557f880c02c8212f1c051bf91226453a6ba1e4f2
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-f2.wav
+
+assets/audio/g5-f3.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob a010213b1df26aef8255db9dbb9fc1bf5837e88b　29576 bytes
+SHA256 f52fa9d5a119f9c934b7c06eb68e20b4028a075fba037337431f171821854f34
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-f3.wav
+
+assets/audio/g5-high-speed.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob a859b2d9120156ac9a463cbd9e3325dc8420b580　62438 bytes
+SHA256 8c6764497bc67525617da9e26fefe3f55d695858d57fd5ea89cd673d9baac850
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-high-speed.wav
+
+assets/audio/g5-no-damage.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob a6682049e2f7a52bac61f1e3288d45cc05ffbd95　52874 bytes
+SHA256 af31b7a9a93a8a0c0904360cc17e35b01d1c4e5d22e79bf2f26eedbbe95e9299
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-no-damage.wav
+
+assets/audio/g5-no-miss.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob 9551c9a98aa04bb6cf59bf99685983f3ab5b5800　43858 bytes
+SHA256 b7955212eaef8971ab176f8ac72426fc7e648df71b0186148831a92bccd047e3
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-no-miss.wav
+
+assets/audio/g5-r2.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob facdf01ba56cece30fc09d1f351cfc76e6b781e8　45758 bytes
+SHA256 dfb8d8f2d3f06e1acc713e68dcf0ad88bc9ee0eb5607e8fe1fb744171dfcd237
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-r2.wav
+
+assets/audio/g5-r3.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob bd542e7e8b15c6091055f1af0ecc6986fbc725e5　42142 bytes
+SHA256 dd6c451e83a48c3dce6ad7a0ef3cf593593ead940da633883eeb00e7edf10463
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-r3.wav
+
+assets/audio/g5-rank-up.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob a6a610521e8d1932f3f2e84596ba7560819176de　35974 bytes
+SHA256 616272c4a6c7c3bae6d3b731a238ff15e7be56924b9e69b3a558f08216635b80
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-rank-up.wav
+
+assets/audio/g5-v2.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob 74fe56f45474b94c92fe3a69add9059a51158379　36096 bytes
+SHA256 77ec5bcdac0e500c8f8ac31d6b54dd585e7b58faaafc3a15178c9153b1627a45
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-v2.wav
+
+assets/audio/g5-v3.wav
+commit b54c567a40c6ba222c63da6847a04f4cf96a0c71
+blob bc4cafc673dfe9319b39d36d4b3909b495fc602a　39590 bytes
+SHA256 3bf79f427d95e0f37dc08bf997a75829472b157c92e51dbf13b295d6dbd95d5d
+https://github.com/diceK9750/groooovy-witch/blob/b54c567a40c6ba222c63da6847a04f4cf96a0c71/assets/audio/g5-v3.wav
+
+docs/gameplay-v1.2.44-g5/SHA256.json
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob c8603bb22252fcca358be5ce2c8332151d23102f　20955 bytes
+SHA256 6ca595bfa2b407e9a3f4dda0543d9bcc7800e120920706f1ec6ab754671396fe
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/docs/gameplay-v1.2.44-g5/SHA256.json
+
+docs/gameplay-v1.2.44-g5/README.md
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob 62a7d8c4bc61f7408f34c5ee5d057d64be8cefbc　6706 bytes
+SHA256 c73fe0ee0a0c5361894adf4e8c4ce70012274669a131acafdb97d82ede70eafe
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/docs/gameplay-v1.2.44-g5/README.md
+
+docs/gameplay-v1.2.44-g5/reference.md
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob 10ffa7f2317eba51beb84264a108aa96edaac93d　5565 bytes
+SHA256 31bcbf5f9ca24b3c863e2d02b0027b88dec7e4a4277356ef707887111f3c2b0f
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/docs/gameplay-v1.2.44-g5/reference.md
+
+docs/gameplay-v1.2.44-g5/measurements.json
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob 849d9fb1f2e429679d4a51f74553d092d34c60b1　7514 bytes
+SHA256 17e5f2d1e135dce542afdbc454519651368a3f7a05131bc24efc2a224d06b7b9
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/docs/gameplay-v1.2.44-g5/measurements.json
+
+tests/evidence/gameplay-g5/live-switch/input.json.gz
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob c0b4447fd59af8f46b214c25aa43741f4f81d9ef　8801 bytes
+SHA256 a648d529c18b969ab6f64a3b8a69081168bcf118ad063d5175cd5f5d18d577d2
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/tests/evidence/gameplay-g5/live-switch/input.json.gz
+
+tests/evidence/gameplay-g5/comparison.mp4
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob bc66384af86d5d83b6a0f1a867a0a91fbdc2880d　21433093 bytes
+SHA256 78794f609d67d709ad03b9cfebfaa9243d75b7ab95b2d7f9e2e6c805e64d9275
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/tests/evidence/gameplay-g5/comparison.mp4
+
+tests/evidence/gameplay-g5/G5-tail/late-648.png
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob b4c26b003171df1feb2e37d7b529ec8f8770ff1d　374156 bytes
+SHA256 4f0b9025498626aaea2d44c5ce20788d2a7a6845748d2697bc836fcf6dc70f77
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/tests/evidence/gameplay-g5/G5-tail/late-648.png
+
+tests/evidence/gameplay-g5/G5-tail/bomb-54.png
+commit 41018b2b07f68cf4f853e230cc750bc67b39d69b
+blob ee2f3e795c4c62ac50b7eb242ceb8fa453c2d08c　658348 bytes
+SHA256 b0ce4f2d37c95ebdd57a1cc4eea01d9ee13b106bac0b63634807d7576de7603f
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/tests/evidence/gameplay-g5/G5-tail/bomb-54.png
+
+【照合範囲と保護】
+SHA256.jsonは製品36件と証拠59件の計95件を収載。GitHubの再帰ツリーは省略なし、各blobとサイズの一致を確認。台帳自身は別途読戻し。Private設定はtrue。新規featureは開始HEADから作成。既存67参照、main 671a34d972d14ea8893252c8caaf5fcb6a4fba56とG4先端を照合。旧38素材を維持した。通し録画は台帳のtests/evidence/gameplay-g5/live-switch/flight.webmを参照。
+https://github.com/diceK9750/groooovy-witch/blob/41018b2b07f68cf4f853e230cc750bc67b39d69b/tests/evidence/gameplay-g5/live-switch/flight.webm
+音声・映像はPrivate検収限定。NO DAMAGE、ボムの発話は暫定。原作素材は納品内容に含めていない。main変更、公開、課金、クレジット自動確認、Step08なし。本票自身の固定commit・blob・SHA256は登録後に確認して終了報告で伝える。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G5
+同期版：v1.2.44-G5（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G5　最上段到達性・武器強化・獲得告知・音声ミックス・ボム発声
+Chat：G5独立受領・監査は未確認
+Codex：専用featureに製品、12音源、原作観察、比較、通常速度プレイを固定
+状態：G4までの指定合格成果を維持／G5完成候補／Step07 PARTIAL
+成果版：製品 b54c567a40c6ba222c63da6847a04f4cf96a0c71、証拠 41018b2b07f68cf4f853e230cc750bc67b39d69b
+検証：限定15試験通過、F1で最上段8体撃破、Chrome両面無被弾クリア、実走82発声完了、旧67参照不変
+最先行AI：Codex（G5制作・検証）
+次担当・作業：ChatGPT Chatが到達性と音声の独立監査を実施し、暫定2台詞を含め本人検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
