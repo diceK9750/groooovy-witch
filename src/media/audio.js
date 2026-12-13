@@ -212,12 +212,13 @@ export function createGameAudio({
         master = context.createGain();
         musicBus = context.createGain();
         soundBus = context.createGain();
-        master.gain.value = masterLevel;
-        // Unity through the normal range, soft ceiling for hot simultaneous peaks.
+        // WaveShaper clamps its input to ±1. Scale in and out by reciprocal
+        // factors to extend the same soft curve to ±2 without flattening loud calls.
+        master.gain.value = context.createWaveShaper ? masterLevel / 2 : masterLevel;
         if (context.createWaveShaper) {
           const ceiling = context.createWaveShaper();
-          ceiling.curve = Float32Array.from({length:4097}, (_,i) => {
-            const x = i / 2048 - 1, a = Math.abs(x);
+          ceiling.curve = Float32Array.from({length:8193}, (_,i) => {
+            const x = i / 2048 - 2, a = Math.abs(x);
             return a <= .85 ? x : Math.sign(x) * (.85 + .12 * Math.tanh((a - .85) / .12));
           });
           master.connect(ceiling).connect(context.createGain()).connect(context.destination);

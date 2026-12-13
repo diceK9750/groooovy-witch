@@ -5,7 +5,7 @@ import { bonusVoices, characterVoices } from '../../data/assets.js';
 // and the end of a line (not an estimated timeout) releases the next one.
 export function createBonusVoice(context, bus, hasRoom, started, duck) {
   const level = context.createGain();
-  level.gain.value = .96;
+  level.gain.value = 1.92;
   level.connect(bus);
   const samples = new Map();
   const queue = [];
