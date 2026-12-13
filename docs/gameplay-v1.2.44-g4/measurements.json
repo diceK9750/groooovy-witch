@@ -1,0 +1,359 @@
+{
+  "trials": {
+    "280": {
+      "score": 1500741,
+      "hits": [],
+      "version": "g4-probe-280",
+      "reason": "all-clear",
+      "tick": 12942,
+      "hash": "455d70a5",
+      "total": 278,
+      "byRoad": [
+        {
+          "F": 77,
+          "R": 25,
+          "V": 47
+        },
+        {
+          "F": 37,
+          "R": 42,
+          "V": 50
+        }
+      ],
+      "pickups": 22,
+      "bonuses": 70
+    },
+    "300": {
+      "score": 1491220,
+      "hits": [],
+      "version": "step07-r4-r1-gameplay-4",
+      "reason": "all-clear",
+      "tick": 13026,
+      "hash": "ff648ef6",
+      "total": 282,
+      "byRoad": [
+        {
+          "F": 83,
+          "R": 27,
+          "V": 48
+        },
+        {
+          "F": 30,
+          "R": 40,
+          "V": 54
+        }
+      ],
+      "pickups": 22,
+      "bonuses": 73
+    },
+    "330": {
+      "score": 1348604,
+      "hits": [
+        [
+          8613,
+          "contact",
+          "E15"
+        ]
+      ],
+      "version": "g4-probe-330",
+      "reason": "all-clear",
+      "tick": 13014,
+      "hash": "5c842a9f",
+      "total": 278,
+      "byRoad": [
+        {
+          "F": 91,
+          "R": 24,
+          "V": 44
+        },
+        {
+          "F": 31,
+          "R": 46,
+          "V": 42
+        }
+      ],
+      "pickups": 23,
+      "bonuses": 74
+    },
+    "live-switch": {
+      "score": 1360866,
+      "hits": [
+        [
+          10088,
+          "contact",
+          "E01"
+        ]
+      ],
+      "version": "step07-r4-r1-gameplay-4",
+      "reason": "all-clear",
+      "tick": 13014,
+      "hash": "33f649b6",
+      "total": 274,
+      "byRoad": [
+        {
+          "F": 88,
+          "R": 22,
+          "V": 49
+        },
+        {
+          "F": 36,
+          "V": 46,
+          "R": 33
+        }
+      ],
+      "pickups": 21,
+      "bonuses": 73
+    }
+  },
+  "motion": [
+    {
+      "speed": 220,
+      "second": 219.9609375,
+      "tap": 10.998046875,
+      "trim": 2.748046875,
+      "pickup": 73,
+      "avoid": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "cleared": 20
+    },
+    {
+      "speed": 280,
+      "second": 279.9609375,
+      "tap": 13.998046875,
+      "trim": 3.498046875,
+      "pickup": 60,
+      "avoid": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "cleared": 21
+    },
+    {
+      "speed": 300,
+      "second": 300,
+      "tap": 15,
+      "trim": 3.75,
+      "pickup": 56,
+      "avoid": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "cleared": 21
+    },
+    {
+      "speed": 330,
+      "second": 330,
+      "tap": 16.5,
+      "trim": 4.125,
+      "pickup": 52,
+      "avoid": [
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "cleared": 21
+    }
+  ],
+  "liveClock": {
+    "droppedMs": 0,
+    "cappedFrames": 0,
+    "remainder": 0
+  },
+  "liveAudio": {
+    "cues": 1890,
+    "started": 1890,
+    "dropped": 0,
+    "duplicates": 0,
+    "peakVoices": 6,
+    "switches": 5,
+    "decodedPeak": 15436456,
+    "tracks": 0,
+    "voices": 2,
+    "speech": {
+      "accepted": 73,
+      "started": 73,
+      "completed": 73,
+      "unavailable": 0,
+      "maxWaiting": 1,
+      "byKind": {
+        "quick": 29,
+        "noMiss": 19,
+        "rank": 7,
+        "eneMax": 15,
+        "noDamage": 3
+      },
+      "loaded": 5,
+      "waiting": 0,
+      "speaking": null
+    },
+    "tones": 10,
+    "buffers": 12,
+    "playing": false,
+    "context": "running",
+    "failed": false,
+    "buses": {
+      "music": 0.3499999940395355,
+      "effects": 0.5
+    },
+    "gains": {
+      "music": 0.35,
+      "effects": 0.5,
+      "muteMusic": false,
+      "muteEffects": false
+    },
+    "musicLoop": 0,
+    "trackSeconds": 0
+  },
+  "awards": [
+    {
+      "label": "AFTER A HIT",
+      "score": 300,
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 300,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "awards": [
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 1,
+          "kind": "noDamage",
+          "points": 300
+        }
+      ],
+      "words": [
+        "noDamage"
+      ]
+    },
+    {
+      "label": "FOUR AWARDS   /   ONE TICK",
+      "score": 4050,
+      "bonuses": {
+        "noMiss": 500,
+        "noDamage": 0,
+        "rank": 1000,
+        "quick": 750,
+        "eneMax": 200
+      },
+      "awards": [
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 17,
+          "kind": "quick",
+          "points": 750
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 19,
+          "kind": "rank",
+          "points": 1000
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 20,
+          "kind": "noMiss",
+          "points": 500
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 21,
+          "kind": "eneMax",
+          "points": 200
+        }
+      ],
+      "words": [
+        "quick",
+        "rank",
+        "noMiss",
+        "eneMax"
+      ]
+    }
+  ],
+  "tests": {
+    "focused": 10,
+    "passed": 10
+  }
+}

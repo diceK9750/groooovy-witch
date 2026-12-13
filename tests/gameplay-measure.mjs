@@ -1,8 +1,8 @@
 // Per-road opportunities and outcomes for a new trial, or a single saved tape.
-import {createStageReplay} from '../src/game/stage-run.js';
+import {createStageReplay,createStageSimulation} from '../src/game/stage-run.js';
 import {createStrategy,keyboardPlan} from './stage-strategies.js';
 import {createKeyboard} from '../src/input/pc.js';
-import {stageRules,r3fCombat2StageRules} from '../data/stages.js';
+import {stageRules,g3StageRules,r3fCombat2StageRules} from '../data/stages.js';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {approach} from './gameplay-controller.mjs';
@@ -10,13 +10,16 @@ import {pilot} from './step07r4-pilot.mjs';
 import assert from 'node:assert/strict';
 
 const [dir,profile,version='new']=process.argv.slice(2);
-if(!dir||!['tape','switch','plan','react','forward','held'].includes(profile)||!['old','new'].includes(version))throw Error('Specify output, profile and rules');
+if(!dir||!['tape','switch','plan','react','forward','held'].includes(profile)||!['old','new','280','300','330'].includes(version))throw Error('Specify output, profile and rules');
 const replay=profile==='tape';
 if(version==='old'&&profile==='held')throw Error('Use the archived pilot tape for held input');
 if(!replay)mkdirSync(dir,{recursive:true});
 const tape=replay&&JSON.parse(gunzipSync(readFileSync(dir+'/input.json.gz')));
-const sim=createStageReplay(tape.balanceVersion??(version==='old'?r3fCombat2StageRules:stageRules).balanceVersion);
-const rules=version==='old'?r3fCombat2StageRules:stageRules;
+const trial=Number(version);
+const rules=trial && trial!==stageRules.playerSpeed
+  ? {...g3StageRules,playerSpeed:trial,balanceVersion:'g4-probe-'+trial}
+  : version==='old'?r3fCombat2StageRules:stageRules;
+const sim=replay?createStageReplay(tape.balanceVersion):createStageSimulation(rules);
 const kb=createKeyboard(),plan=createStrategy(profile,profile==='react'?11:6,rules);
 const choose=['switch','forward'].includes(profile)?approach(profile,5,rules):profile==='held'?pilot(4,'held'):v=>keyboardPlan(v,plan(v));
 const report={profile,version:sim.snapshot().balanceVersion,roads:[],hits:[],bombs:[],bonuses:[],pickups:[],caps:[],bossFires:{},phases:[]};

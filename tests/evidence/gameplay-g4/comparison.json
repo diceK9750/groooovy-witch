@@ -1,0 +1,44 @@
+[
+  {
+    "path": "tests/evidence/gameplay-g4/G4/cuts.webm",
+    "offset": 0,
+    "length": 2.46,
+    "banner": "G3    /    220 px per second     -     SAME INPUT"
+  },
+  {
+    "path": "tests/evidence/gameplay-g4/G4/cuts.webm",
+    "offset": 2.49,
+    "length": 2.46,
+    "banner": "G4    /    300 px per second     -     SAME INPUT"
+  },
+  {
+    "path": "tests/evidence/gameplay-g3/G3/cuts.webm",
+    "offset": 4.26,
+    "length": 6.5,
+    "banner": "G3    /    FIVE BONUS CALLS     -     BEFORE"
+  },
+  {
+    "path": "tests/evidence/gameplay-g4/G4/cuts.webm",
+    "offset": 4.98,
+    "length": 6.5,
+    "banner": "G4    /    FIVE BONUS CALLS     -     AFTER"
+  },
+  {
+    "path": "tests/evidence/gameplay-g4/live-switch/flight.webm",
+    "offset": 3.23,
+    "length": 7.37,
+    "banner": "G4    /    LIVE     -     STAGE 1"
+  },
+  {
+    "path": "tests/evidence/gameplay-g4/live-switch/flight.webm",
+    "offset": 14.95,
+    "length": 5.68,
+    "banner": "G4    /    LIVE     -     RANK UP"
+  },
+  {
+    "path": "tests/evidence/gameplay-g4/live-switch/flight.webm",
+    "offset": 181.48,
+    "length": 6.89,
+    "banner": "G4    /    LIVE     -     STAGE 2"
+  }
+]

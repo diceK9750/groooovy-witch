@@ -1,0 +1,96 @@
+{
+  "ref": {
+    "timeUTC": "2026-12-13T02:14:36.310Z",
+    "private": true,
+    "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+    "oldTip": "42a5f3d2d97d016af48c1f976e30d16b199ff553",
+    "newRef": "refs/heads/feature/step07r4-07r1-g4",
+    "newTip": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+    "unchanged": 66,
+    "extra": 0,
+    "originalRefsSHA256": "0b022cbaebca49d9469e775338e27f1dfa8fa18fdcb9a43353cba6b51acea30c"
+  },
+  "base": "42a5f3d2d97d016af48c1f976e30d16b199ff553",
+  "g3": "05bad6377f88ec4a115ab130f234f515b997a17f",
+  "product": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+  "protect": [
+    "assets/art",
+    "docs/creative-v1.2.44",
+    "docs/SPEC.md",
+    "tests/evidence/creative",
+    "tests/evidence/gameplay-g1",
+    "tests/evidence/gameplay-g2",
+    "docs/gameplay-v1.2.44-g1",
+    "docs/gameplay-v1.2.44-g2",
+    "src/storage",
+    "src/input",
+    "src/game/combat-rules.js",
+    "data/engine.js",
+    "data/combat.js",
+    "src/media/audio.js",
+    "src/core/collision.js",
+    "tests/evidence/gameplay-g3",
+    "docs/gameplay-v1.2.44-g3",
+    "src/game/weapons.js",
+    "src/media/spell-tones.js",
+    "src/render/bonus.js",
+    "src/render/grand-magic.js",
+    "src/render/battle-art.js",
+    "data/road-formations.js",
+    "src/render/lumina-flight.js",
+    ".github"
+  ],
+  "claim": "GitHub create-only before production",
+  "preservedAssets": 33,
+  "voiceManifest": {
+    "path": "docs/gameplay-v1.2.44-g4/voices.json",
+    "rev": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+    "sha256": "5663d2bd98196cd0fb9bd869d835ff257b6c61154ce8616cca10973c81b62c56",
+    "bytes": 2142,
+    "blob": "6b17444fb0d08d7b573a9ba53655bc761dc235c2"
+  },
+  "tuning": {
+    "path": "data/stages.js",
+    "rev": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+    "sha256": "db67664a350e40fde60bbf7104ea64d6e7ce3405ae1e7b69594a36f969ce55e3",
+    "bytes": 13030,
+    "blob": "e5506552a65f2dc36183325ee2c362aaf6f7b0a3"
+  },
+  "lines": [
+    {
+      "path": "assets/audio/g4-ene-max.wav",
+      "rev": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+      "sha256": "b88101dc84bc1ca0021c119b027ce47e0a8c050ca61046d819c619422c5cf2f3",
+      "bytes": 38130,
+      "blob": "af94245ee9059e0876255273e2e2679daa7a727a"
+    },
+    {
+      "path": "assets/audio/g4-high-speed.wav",
+      "rev": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+      "sha256": "83434f73949746a4f2d38002e46699a8b596560c96f7213571dda032a500fb7e",
+      "bytes": 27678,
+      "blob": "2c048ab3514774f74e2b24f2f9ac63504722a49d"
+    },
+    {
+      "path": "assets/audio/g4-no-damage.wav",
+      "rev": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+      "sha256": "1435c4803aeb3bab7f08857fa474d11f998927fb39f9f063fa7f9dfa74e12681",
+      "bytes": 31860,
+      "blob": "e9a5e60a725512ff937a1b651e800efd348e4b3a"
+    },
+    {
+      "path": "assets/audio/g4-no-miss.wav",
+      "rev": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+      "sha256": "7213f2ccee18b6494bb8807a33ce610079b80f4c45b65fb10862042d83628656",
+      "bytes": 34110,
+      "blob": "46d1d40bff9da0a6181a5e334b571b958074a3b7"
+    },
+    {
+      "path": "assets/audio/g4-rank-up.wav",
+      "rev": "4f2371c37125f3134eda04b07a1e6db8fd33739b",
+      "sha256": "3e88a5c58766944cbffc336869f3a868ba192f4cdeed3ff5aff4bd486237f0f5",
+      "bytes": 34506,
+      "blob": "11af82a50aa02ece8e3dd02b2b6d7e0cbfed02b7"
+    }
+  ]
+}

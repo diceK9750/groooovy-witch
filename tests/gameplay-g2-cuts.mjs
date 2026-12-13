@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 
 async function setup(tag) {
   const {createCombat} = await import('/src/game/combat.js');
-  const {stageRules:rules,enemies} = await import('/data/stages.js');
+  const {stageRules:rules,g3StageRules,enemies} = await import('/data/stages.js');
   const {createRenderer} = await import('/src/render/canvas.js');
   const {createArtBank} = await import('/src/media/assets.js');
   const {createGameAudio} = await import('/src/media/audio.js');
@@ -52,7 +52,18 @@ async function setup(tag) {
     ['FOUR AWARDS   /   ONE TICK',450,720,{levels:{F:3},ene:300,rate:24000-479*23-10},
       Array.from({length:5},(_,i)=>target(458,'E01',335+i*93,270)),t=>({attack:t===480?1:0})],
   ];
-  const clips = tag==='G3' ? [...tempo,...awards] : tag==='G2-control' ? tempo : [
+  const flight = [
+    {tick:1,type:'item',kind:'F',x:504,y:270},
+    {tick:1,type:'hostile',kind:'normal',x:611,y:270},
+    target(63,'E01',712,171),target(81,'E01',734,171),
+  ];
+  const move = t=>({
+    motion:t<=60?{x:1,y:0}:t<=80?{x:0,y:-1}:t<=110?{x:1,y:1}:{x:0,y:0},
+    attack:t>79?1:0,
+  });
+  const motion = [g3StageRules,rules].map(r=>[
+    'MOVE    '+(r.playerSpeed??220)+' px/s',1,146,{},flight,move,r]);
+  const clips = tag==='G4' ? [...motion,...awards] : tag==='G4-audition' ? awards : tag==='G3' ? [...tempo,...awards] : tag==='G2-control' ? tempo : [
     ['F3   /   O01',1,111,{levels:{F:3}},rays,t=>({attack:t>=25?1:0})],
     ['RANK  +  SAFE  +  ENE',451,574,{ene:300,rate:24000-23*480},[],()=>({})],
     ['AFTER A HIT',460,566,{hits:1},[],()=>({})],
@@ -60,7 +71,7 @@ async function setup(tag) {
   ];
   window.playClips = async()=>{
     const log=[], stills={};
-    if (tag==='G3') {
+    if (tag==='G3'||tag.startsWith('G4')) {
       for(let i=0;i<300&&audio.info().speech.loaded!==5;i++)await wait(10);
       if(audio.info().speech.loaded!==5)throw Error('voice load');
     }
@@ -69,8 +80,8 @@ async function setup(tag) {
     if(!audio.info().playing)throw Error('track');
     const start = performance.now();
     rec.start();
-    for (const [label,from,to,initial,spawns,input] of clips) {
-      const sim = createCombat({id:'g2-demo',maxTicks:800,initial,spawns},137,rules);
+    for (const [label,from,to,initial,spawns,input,revision=rules] of clips) {
+      const sim = createCombat({id:'g2-demo',maxTicks:800,initial,spawns},137,revision);
       draw.reset();
       // A new simulation restarts event IDs at 1; reset the audio session too.
       if (log.length) {
@@ -80,7 +91,7 @@ async function setup(tag) {
         if (!audio.info().playing) throw Error('music on cut');
       }
       for(let t=1;t<from;t++)sim.advance(input(t));
-      const events=[],speech=[],clock=performance.now();
+      const events=[],speech=[],positions=[],clock=performance.now();
       let speaking=null;
       let v=sim.snapshot();
       for(let t=from;t<=to;t++) {
@@ -99,16 +110,20 @@ async function setup(tag) {
         g.textAlign='left'; g.font='bold 20px monospace';g.fillStyle='#a5ffed';
         g.fillText(tag+'   /   FIXTURE     '+label,22,35);
         g.fillStyle='#ffdb7d';g.textAlign='right';g.fillText('SCORE  '+v.combat.score,935,35);g.textAlign='left';
+        if(label.startsWith('MOVE') && [30,60,80,110,146].includes(t)) {
+          positions.push({t,...v.position});
+          if(t===60)stills['move-'+(revision.playerSpeed??220)]=canvas.toDataURL().split(',')[1];
+        }
         const key = label.startsWith('FOUR') && t===513 ? 'four'
           : label.startsWith('F1') && t===72 ? 'swarm'
           : label.startsWith('F3') && t===37 ? 'beam'
           : t===513 ? (initial.hits?'no-damage':'triple')
           : label.startsWith('GRAND') && [45,79,108,172].includes(t) ? 'magic-'+(t-35) : null;
         if (key) stills[key]=canvas.toDataURL().split(',')[1];
-        for(const e of v.events)if(['bonus','bomb','bomb-pulse','kill','damage'].includes(e.type)) events.push(e);
+        for(const e of v.events)if(['bonus','bomb','bomb-pulse','kill','damage','pickup','hit'].includes(e.type)) events.push(e);
         await wait(Math.max(0,clock+(t-from+1)*1000/60-performance.now()));
       }
-      log.push({label,from,to,offset:clock-start,elapsed:performance.now()-clock,events,
+      log.push({label,from,to,version:revision.balanceVersion,positions,offset:clock-start,elapsed:performance.now()-clock,events,
         score:v.combat.score,bonuses:v.combat.bonuses,art:draw.info(),speech});
     }
     const data=await new Promise(done=>{
@@ -119,9 +134,9 @@ async function setup(tag) {
   };
 }
 const [tag,rootPath] = process.argv.slice(2);
-if(!['G1','G2','G2-control','G3'].includes(tag)||!rootPath)throw Error('Supply revision label and game root');
+if(!['G1','G2','G2-control','G3','G4','G4-audition'].includes(tag)||!rootPath)throw Error('Supply revision label and game root');
 const stats={pageErrors:0,inputErrors:0,externalRequests:0};
-const dest='tests/evidence/gameplay-'+(['G3','G2-control'].includes(tag)?'g3':'g2')+'/'+tag;
+const dest='tests/evidence/gameplay-'+(tag.startsWith('G4')?'g4':['G3','G2-control'].includes(tag)?'g3':'g2')+'/'+tag;
 await mkdir(dest);
 const s=await startServer({rootPath:resolve(rootPath)}),url='http://127.0.0.1:'+s.address().port;
 let b;
