@@ -1,5 +1,6 @@
 import { drawGrandMagic } from './grand-magic.js';
 import { drawFrontShot, drawFrontBeam } from './front-spells.js';
+import { drawFamilyShot, drawFamilyEffect } from './family-spells.js';
 import { createBadges } from './bonus.js';
 import { createFlight, drawTerraces } from './lumina-flight.js';
 import { createSpellcraft, drawTrail } from './spellcraft.js';
@@ -213,6 +214,7 @@ export function createBattleArt(ctx, bank) {
 
   function projectiles(view, reduced) {
     for (const effect of view.effects) {
+      if (drawFamilyEffect(ctx,effect,reduced)) continue;
       if (effect.kind === 'beam') {
         if (drawFrontBeam(ctx,effect)) continue;
         const ends = [effect, { x: effect.endX, y: effect.y }];
@@ -260,7 +262,7 @@ export function createBattleArt(ctx, bank) {
       }
     }
     for (const shot of view.shots) {
-      if (drawFrontShot(ctx,shot)) continue;
+      if (drawFrontShot(ctx,shot) || drawFamilyShot(ctx,shot)) continue;
       drawTrail(ctx, shot, reduced);
       const size = shot.band ?? pointArtSize[shot.weapon] ?? [shot.radius * 2, shot.radius * 2];
       const angle = shot.band ? 0 : Math.atan2(shot.vy, shot.vx) + (shot.weapon[0] === 'R' ? Math.PI : 0);

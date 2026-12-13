@@ -1,6 +1,7 @@
 import { engine } from '../../data/engine.js';
 import { createBattleArt } from './battle-art.js';
 import { drawFrontShot, drawFrontBeam } from './front-spells.js';
+import { drawFamilyShot, drawFamilyEffect } from './family-spells.js';
 import { drawOpeningDepth } from './opening-depth.js';
 
 export function createRenderer(canvas, artBank) {
@@ -38,6 +39,7 @@ export function createRenderer(canvas, artBank) {
 
   function battleShapes(snapshot) {
     for (const effect of snapshot.effects) {
+      if (drawFamilyEffect(ctx,effect,true)) continue;
       if (effect.kind === 'beam') {
         if (!drawFrontBeam(ctx,effect)) line(effect.x, effect.y, effect.endX, effect.width, '#78d5ec');
       }
@@ -56,7 +58,7 @@ export function createRenderer(canvas, artBank) {
       }
     }
     for (const shot of snapshot.shots) {
-      if (drawFrontShot(ctx,shot)) continue;
+      if (drawFrontShot(ctx,shot) || drawFamilyShot(ctx,shot)) continue;
       if (shot.band) {
         const [w, h] = shot.band;
         ctx.fillStyle = '#b6a6ff';

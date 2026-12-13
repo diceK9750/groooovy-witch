@@ -262,7 +262,8 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       if (fired?.pulse?.weapon === 'V3') {
         effects.push({ kind:'body-wave', weapon:'V3', volleyId:fired.pulse.volleyId,
           id:fired.pulse.volleyId, x:position.x, y:position.y,
-          radius:rules.v3BodyWave.radius, until:tick + rules.v3BodyWave.duration });
+          radius:rules.v3BodyWave.radius, until:tick + rules.v3BodyWave.duration,
+          ...(fired.pulse.familyShape && { familyShape:fired.pulse.familyShape }) });
       }
       for (const wave of effects) {
         if (wave.kind !== 'body-wave') continue;

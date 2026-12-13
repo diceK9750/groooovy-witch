@@ -23,12 +23,21 @@ export function fireWeapon(position, weapon, volleyId, nextId, config = combat.w
     ...velocity(angle, config.speed), y: origin.y + (config.offsets?.[index] ?? 0),
     ...(rearLancePierces && weapon === 'R3' && angle === 180 && { hitIds: [] }),
     ...(config.frontShape && { frontShape:config.frontShape }),
+    ...(config.familyShape && { familyShape:config.familyShape }),
+    ...(config.rearStar && angle === 180 && {
+      x:origin.x+config.rearStar, remaining:config.range+config.rearStar,
+      starRemaining:config.rearStar, starDistance:config.rearStar }),
+    ...(config.repeatReflect && {
+      y:Math.max(hudHeight+config.radius,Math.min(height-config.radius,origin.y+(config.offsets?.[index]??0))),
+      repeatReflect:true, bounceAngle:config.bounceAngle, bounceCount:0 }),
   }));
   if (config.assist) {
     shots.push({ ...origin, id: nextId(), weapon, volleyId, angle: 0,
-      damage: config.assist, radius: config.radius, remaining: config.range, reflect: false, ...velocity(0, config.speed) });
+      damage: config.assist, radius: config.radius, remaining: config.range, reflect: false, ...velocity(0, config.speed),
+      ...(config.familyShape && { familyShape:'rear-assist' }) });
   }
-  const pulse = config.pulse && { x: origin.x + config.pulse.offset, y: origin.y, radius: config.pulse.radius, volleyId, weapon };
+  const pulse = config.pulse && { x: origin.x + config.pulse.offset, y: origin.y, radius: config.pulse.radius, volleyId, weapon,
+    ...(config.familyShape && { familyShape:config.familyShape }) };
   return { shots, pulse };
 }
 
@@ -44,7 +53,18 @@ export function moveShot(shot) {
   const floor = height - padY;
   const boundary = shot.vy < 0 ? ceiling : floor;
   let paths;
-  if (shot.reflect && shot.vy !== 0 && (shot.vy < 0 ? to.y <= ceiling : to.y >= floor)) {
+  if (shot.repeatReflect && shot.vy !== 0 && (shot.vy < 0 ? to.y <= ceiling : to.y >= floor)) {
+    const bounce = Math.max(0, Math.min(fraction, (boundary-from.y)/shot.vy));
+    const middle = { x:from.x+shot.vx*bounce, y:boundary };
+    // The remaining fraction of this tick uses the reflected vector.
+    // V2 deliberately trades vertical speed for rightward speed on bounce.
+    const newAngle = (shot.vy < 0 ? 1 : -1) * shot.bounceAngle;
+    Object.assign(shot,velocity(newAngle,distance*hz));
+    shot.bounceCount++;
+    to.x = middle.x+shot.vx*(fraction-bounce);
+    to.y = middle.y+shot.vy*(fraction-bounce);
+    paths = [{from,to:middle,start:0,end:bounce},{from:middle,to,start:bounce,end:fraction}];
+  } else if (shot.reflect && shot.vy !== 0 && (shot.vy < 0 ? to.y <= ceiling : to.y >= floor)) {
     const bounce = Math.max(0, (boundary - from.y) / shot.vy);
     const middle = { x: from.x + shot.vx * bounce, y: boundary };
     to.y = boundary - shot.vy * (fraction - bounce);
@@ -53,6 +73,8 @@ export function moveShot(shot) {
     shot.reflect = false;
   } else paths = [{ from, to, start: 0, end: fraction }];
   Object.assign(shot, to);
+  if (shot.starRemaining !== undefined)
+    shot.starRemaining = Math.max(0,shot.starRemaining-distance*fraction);
   return {
     paths, expired: shot.remaining <= 1e-9 || to.x + padX < 0 || to.x - padX > width ||
       to.y + padY < hudHeight || to.y - padY > height,

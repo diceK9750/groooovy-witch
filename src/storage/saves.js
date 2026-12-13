@@ -1,4 +1,4 @@
-import { g5StageRules, g6StageRules, stageRules } from '../../data/stages.js';
+import { g5StageRules, g6StageRules, g7StageRules, stageRules } from '../../data/stages.js';
 import { evaluation } from '../../data/ui.js';
 import { createRevisionGuard } from './revision.js';
 
@@ -99,7 +99,7 @@ export function normalizeRecords(raw) {
   // Preserve an already unlocked practice stage across this rule upgrade.
   // Historical scoreboards remain untouched; never mix their scores into the
   // current board.
-  if ([g5StageRules,g6StageRules].some(rules => value.boards[rules.balanceVersion]?.stageTwo === true)) {
+  if ([g5StageRules,g6StageRules,g7StageRules].some(rules => value.boards[rules.balanceVersion]?.stageTwo === true)) {
     const current = value.boards[balanceVersion] ??= emptyBoard();
     current.stageTwo = true;
   }

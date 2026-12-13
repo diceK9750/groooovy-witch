@@ -242,7 +242,7 @@ export const g6StageRules = {
 // The single horizontal F2 and its rectangular envelope are a provisional
 // reconstruction, not measured PS internal data. Keep speed, period, damage
 // per shot and cap. The +27 origin follows this game's existing muzzle art.
-export const stageRules = {
+export const g7StageRules = {
   ...g6StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-7-front-approx1',
   weapons: {
@@ -251,6 +251,31 @@ export const stageRules = {
     F2: { ...g6StageRules.weapons.F2, angles:[0], band:[44,40],
       muzzleX:27, frontShape:'front-crescent' },
     F3: { ...g6StageRules.weapons.F3, beamWidth:26, muzzleX:27, frontShape:'front-ray' },
+  },
+};
+
+// User observations, 2026-12-14: R3 stars originate in front, move left
+// and become ice lances. Both V1/V2 are round and repeatedly reflect while
+// advancing right. V2 has a shallower outgoing angle than V1.
+// Numerical offsets, radii, angles and morph length remain provisional.
+// Range permits a full traversal even along the steeper V1 path.
+const bounceRange = radius => Math.ceil((engine.world.width + 2 * radius) / Math.cos(65 * Math.PI / 180)) + 20;
+const bounceOrb = (old, radius, outgoing, familyShape) => {
+  const { band, ...rest } = old;
+  return { ...rest, radius, angles:[-65,65], range:bounceRange(radius),
+    reflect:true, repeatReflect:true, bounceAngle:outgoing, familyShape };
+};
+export const stageRules = {
+  ...g7StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-8-rear-vertical-approx1',
+  weapons: {
+    ...g7StageRules.weapons,
+    R1: { ...g7StageRules.weapons.R1, familyShape:'rear-bolt' },
+    R2: { ...g7StageRules.weapons.R2, familyShape:'rear-ice' },
+    R3: { ...g7StageRules.weapons.R3, familyShape:'rear-morph', rearStar:48 },
+    V1: bounceOrb(g7StageRules.weapons.V1,12,65,'vertical-orb1'),
+    V2: bounceOrb(g7StageRules.weapons.V2,22,45,'vertical-orb2'),
+    V3: { ...g7StageRules.weapons.V3, familyShape:'vertical-energy' },
   },
 };
 
