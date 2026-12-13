@@ -1,0 +1,62 @@
+[
+  {
+    "path": "tests/evidence/gameplay-g5/G5/cuts.webm",
+    "offset": 0.08,
+    "length": 3.43,
+    "banner": "G4     /    F1    -    TOP LANE   64"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/G5/cuts.webm",
+    "offset": 3.65,
+    "length": 3.43,
+    "banner": "G5     /    F1    -    TOP LANE  104"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/G5-tail/cuts.webm",
+    "offset": 0.02,
+    "length": 3.8,
+    "banner": "G5     /    F1    -    LATE FIRE"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/G5/cuts.webm",
+    "offset": 7.24,
+    "length": 2.43,
+    "banner": "G5     /    STAGE 2    -    STARTER F1"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/G5/cuts.webm",
+    "offset": 9.81,
+    "length": 7.4,
+    "banner": "G5     /    SIX LEVEL UPS    +    SURPLUS"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/G5/cuts.webm",
+    "offset": 17.34,
+    "length": 8.18,
+    "banner": "G5     /    ALL FIVE BONUSES"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/G5-tail/cuts.webm",
+    "offset": 3.96,
+    "length": 6.09,
+    "banner": "G5     /    BOMB   +   UPGRADE   +   TWO BONUSES"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/live-switch/flight.webm",
+    "offset": 8.03,
+    "length": 7.17,
+    "banner": "G5     /    LIVE   -   STAGE 1   /   F2"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/live-switch/flight.webm",
+    "offset": 91.36,
+    "length": 3.86,
+    "banner": "G5     /    LIVE   -   BOSS 1"
+  },
+  {
+    "path": "tests/evidence/gameplay-g5/live-switch/flight.webm",
+    "offset": 193.58,
+    "length": 5.14,
+    "banner": "G5     /    LIVE   -   BOSS 2"
+  }
+]

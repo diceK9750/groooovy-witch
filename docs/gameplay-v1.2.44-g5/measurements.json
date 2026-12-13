@@ -1,0 +1,471 @@
+{
+  "tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "version": "step07-r4-r1-gameplay-5",
+  "hash": "f5902d75",
+  "score": 1490915,
+  "reason": "all-clear",
+  "tick": 12936,
+  "hits": 0,
+  "roadKills": [
+    {
+      "F": 86,
+      "R": 26,
+      "V": 56
+    },
+    {
+      "F": 23,
+      "R": 41,
+      "V": 59
+    }
+  ],
+  "pickups": [
+    [
+      689,
+      "F",
+      "3.03"
+    ],
+    [
+      1269,
+      "V",
+      "4.29"
+    ],
+    [
+      1518,
+      "R",
+      "5.01"
+    ],
+    [
+      1729,
+      "RATE",
+      "9.02"
+    ],
+    [
+      2388,
+      "RATE",
+      "14.24"
+    ],
+    [
+      2712,
+      "F",
+      "15.18"
+    ],
+    [
+      3084,
+      "RATE",
+      "19.93"
+    ],
+    [
+      3388,
+      "V",
+      "20.69"
+    ],
+    [
+      3797,
+      "ENE",
+      "21.92"
+    ],
+    [
+      3995,
+      "R",
+      "22.47"
+    ],
+    [
+      4613,
+      "RATE",
+      "28.19"
+    ],
+    [
+      5337,
+      "RATE",
+      "32.00"
+    ],
+    [
+      5386,
+      "ENE",
+      "32.00"
+    ],
+    [
+      6544,
+      "R",
+      "32.00"
+    ],
+    [
+      7658,
+      "RATE",
+      "32.00"
+    ],
+    [
+      8074,
+      "V",
+      "32.00"
+    ],
+    [
+      8674,
+      "F",
+      "32.00"
+    ],
+    [
+      9472,
+      "R",
+      "32.00"
+    ],
+    [
+      9812,
+      "RATE",
+      "32.00"
+    ],
+    [
+      10196,
+      "RATE",
+      "32.00"
+    ],
+    [
+      10378,
+      "ENE",
+      "32.00"
+    ],
+    [
+      11325,
+      "RATE",
+      "32.00"
+    ]
+  ],
+  "bombs": [
+    5542,
+    11527
+  ],
+  "bonuses": 74,
+  "speech": {
+    "accepted": 82,
+    "started": 82,
+    "completed": 82,
+    "unavailable": 0,
+    "maxWaiting": 2,
+    "byKind": {
+      "quick": 29,
+      "noMiss": 22,
+      "F2": 1,
+      "rank": 7,
+      "V2": 1,
+      "R2": 1,
+      "eneMax": 16,
+      "F3": 1,
+      "V3": 1,
+      "R3": 1,
+      "bomb": 2
+    },
+    "loaded": 12,
+    "waiting": 0,
+    "speaking": null
+  },
+  "liveAudio": {
+    "cues": 1831,
+    "started": 1831,
+    "dropped": 0,
+    "duplicates": 0,
+    "peakVoices": 6,
+    "switches": 5,
+    "decodedPeak": 16910128,
+    "tracks": 0,
+    "voices": 2,
+    "speech": {
+      "accepted": 82,
+      "started": 82,
+      "completed": 82,
+      "unavailable": 0,
+      "maxWaiting": 2,
+      "byKind": {
+        "quick": 29,
+        "noMiss": 22,
+        "F2": 1,
+        "rank": 7,
+        "V2": 1,
+        "R2": 1,
+        "eneMax": 16,
+        "F3": 1,
+        "V3": 1,
+        "R3": 1,
+        "bomb": 2
+      },
+      "loaded": 12,
+      "waiting": 0,
+      "speaking": null
+    },
+    "tones": 10,
+    "buffers": 12,
+    "playing": false,
+    "context": "running",
+    "failed": false,
+    "buses": {
+      "music": 0.3499999940395355,
+      "effects": 0.5
+    },
+    "gains": {
+      "music": 0.35,
+      "effects": 0.5,
+      "muteMusic": false,
+      "muteEffects": false
+    },
+    "musicLoop": 0,
+    "trackSeconds": 0
+  },
+  "clock": {
+    "droppedMs": 0,
+    "cappedFrames": 0,
+    "remainder": 0
+  },
+  "lanes": [
+    {
+      "stage": 1,
+      "version": "step07-r4-r1-gameplay-4",
+      "changes": [
+        {
+          "id": "1-high-row-0",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-1",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-2",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-3",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-4",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-5",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-6",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-7",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-3-0",
+          "from": 103,
+          "to": 104
+        }
+      ],
+      "kills": 1,
+      "bees": 0
+    },
+    {
+      "stage": 1,
+      "version": "step07-r4-r1-gameplay-5",
+      "changes": [
+        {
+          "id": "1-high-row-0",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-1",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-2",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-3",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-4",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-5",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-6",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-high-row-7",
+          "from": 64,
+          "to": 104
+        },
+        {
+          "id": "1-3-0",
+          "from": 103,
+          "to": 104
+        }
+      ],
+      "kills": 9,
+      "bees": 8
+    },
+    {
+      "stage": 2,
+      "version": "step07-r4-r1-gameplay-4",
+      "changes": [
+        {
+          "id": "2-opening-carriers-0",
+          "from": 97,
+          "to": 104
+        }
+      ],
+      "kills": 1,
+      "bees": 0
+    },
+    {
+      "stage": 2,
+      "version": "step07-r4-r1-gameplay-5",
+      "changes": [
+        {
+          "id": "2-opening-carriers-0",
+          "from": 97,
+          "to": 104
+        }
+      ],
+      "kills": 1,
+      "bees": 0
+    }
+  ],
+  "scenes": [
+    {
+      "label": "OLD TOP ROW   /   F1",
+      "score": 521,
+      "words": [],
+      "bonuses": {
+        "noMiss": 500,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      }
+    },
+    {
+      "label": "NEW TOP ROW   /   F1",
+      "score": 1799,
+      "words": [],
+      "bonuses": {
+        "noMiss": 500,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      }
+    },
+    {
+      "label": "STAGE 2   /   STARTER F1",
+      "score": 11,
+      "words": [],
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      }
+    },
+    {
+      "label": "POWER UP   /   F   R   V",
+      "score": 0,
+      "words": [
+        "F2",
+        "R2",
+        "V2",
+        "F3",
+        "R3",
+        "V3"
+      ],
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      }
+    },
+    {
+      "label": "AFTER A HIT",
+      "score": 300,
+      "words": [
+        "noDamage"
+      ],
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 300,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      }
+    },
+    {
+      "label": "FOUR AWARDS   /   ONE TICK",
+      "score": 4050,
+      "words": [
+        "quick",
+        "rank",
+        "noMiss",
+        "eneMax"
+      ],
+      "bonuses": {
+        "noMiss": 500,
+        "noDamage": 0,
+        "rank": 1000,
+        "quick": 750,
+        "eneMax": 200
+      }
+    },
+    {
+      "label": "F1   /   LATE FIRE",
+      "score": 2683,
+      "words": [],
+      "bonuses": {
+        "noMiss": 500,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      }
+    },
+    {
+      "label": "BOMB   +   F2   +   RANK",
+      "score": 14072,
+      "words": [
+        "bomb",
+        "F2",
+        "quick",
+        "rank"
+      ],
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 0,
+        "rank": 1000,
+        "quick": 750,
+        "eneMax": 0
+      }
+    }
+  ]
+}

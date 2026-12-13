@@ -16,7 +16,8 @@ const movie=profile==='switch',width=movie?960:844;
 const g2=process.argv[3]==='--g2';
 const g3=process.argv[3]==='--g3';
 const g4=process.argv[3]==='--g4';
-const revision=g4?'g4':g3?'g3':g2?'g2':'g1';
+const g5=process.argv[3]==='--g5';
+const revision=g5?'g5':g4?'g4':g3?'g3':g2?'g2':'g1';
 const dir='tests/evidence/gameplay-'+revision+'/live-'+profile+'/';
 mkdirSync(dir);
 const server=await startServer(),url='http://127.0.0.1:'+server.address().port;
@@ -60,6 +61,7 @@ try{
   await screenshot(dir+'title.png');
   await click('heading');
   await until(()=>page('gwDiagnostics.media().audio.buffers===12 && gwDiagnostics.media().audio.track==="title"'));
+  if(g5)await until(()=>page('gwDiagnostics.media().audio.speech?.loaded===12'));
   if(g3||g4)await until(()=>page('gwDiagnostics.media().audio.speech?.loaded===5'));
   const plan=createStrategy(profile,profile==='react'?11:6);
   const choose=movie?approach():profile==='held'?pilot(4,'held'):v=>keyboardPlan(v,plan(v));
@@ -88,7 +90,7 @@ try{
     for(const k of held)if(!keys.has(k))await key('keyUp',k);
     for(const k of keys)if(!held.has(k))await key('keyDown',k);
     held=keys;
-    if(g2 && c.bombStart!=null && t<c.bombUntil){
+    if((g2||g5) && c.bombStart!=null && t<c.bombUntil){
       for(const n of [9,46,82,133]){
         const id=scene+'-magic-'+n;
         if(t-c.bombStart>=n && !taken.has(id)){
@@ -96,7 +98,7 @@ try{
         }
       }
     }
-    const shots=g4||g3?(scene==='1-road'?[282,495,1280,2450,3035]:scene==='2-road'?[1288]:[]):g2?(s.phase==='road'?(s.stage===1?[510,1458,2906,3856]:[715,3400]):[]):s.phase==='boss'?[170]:s.phase==='road'?
+    const shots=g5?(scene==='1-road'?[607,696,1280,1526,2460]:scene==='2-road'?[92,1288]:[]):g4||g3?(scene==='1-road'?[282,495,1280,2450,3035]:scene==='2-road'?[1288]:[]):g2?(s.phase==='road'?(s.stage===1?[510,1458,2906,3856]:[715,3400]):[]):s.phase==='boss'?[170]:s.phase==='road'?
       (s.stage===1?[414,888,1406,1686,2258,3075,3474,4680]:[219,729,2010,2945,3470,3780,3975,4960]):[];
     for(const n of shots){
       const id=scene+'-'+n;

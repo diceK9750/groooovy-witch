@@ -2,7 +2,7 @@
 import {createStageReplay,createStageSimulation} from '../src/game/stage-run.js';
 import {createStrategy,keyboardPlan} from './stage-strategies.js';
 import {createKeyboard} from '../src/input/pc.js';
-import {stageRules,g3StageRules,r3fCombat2StageRules} from '../data/stages.js';
+import {stageRules,g4StageRules,g3StageRules,r3fCombat2StageRules} from '../data/stages.js';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {approach} from './gameplay-controller.mjs';
@@ -18,7 +18,7 @@ const tape=replay&&JSON.parse(gunzipSync(readFileSync(dir+'/input.json.gz')));
 const trial=Number(version);
 const rules=trial && trial!==stageRules.playerSpeed
   ? {...g3StageRules,playerSpeed:trial,balanceVersion:'g4-probe-'+trial}
-  : version==='old'?r3fCombat2StageRules:stageRules;
+  : trial?g4StageRules:version==='old'?r3fCombat2StageRules:stageRules;
 const sim=replay?createStageReplay(tape.balanceVersion):createStageSimulation(rules);
 const kb=createKeyboard(),plan=createStrategy(profile,profile==='react'?11:6,rules);
 const choose=['switch','forward'].includes(profile)?approach(profile,5,rules):profile==='held'?pilot(4,'held'):v=>keyboardPlan(v,plan(v));

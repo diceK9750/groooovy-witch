@@ -8,7 +8,8 @@ import { tmpdir } from 'node:os';
 
 async function setup(tag) {
   const {createCombat} = await import('/src/game/combat.js');
-  const {stageRules:rules,g3StageRules,enemies} = await import('/data/stages.js');
+  const {createStageReplay,createStageDirector} = await import('/src/game/stage-run.js');
+  const {stageRules:rules,g3StageRules,g4StageRules,enemies,stages} = await import('/data/stages.js');
   const {createRenderer} = await import('/src/render/canvas.js');
   const {createArtBank} = await import('/src/media/assets.js');
   const {createGameAudio} = await import('/src/media/audio.js');
@@ -63,7 +64,23 @@ async function setup(tag) {
   });
   const motion = [g3StageRules,rules].map(r=>[
     'MOVE    '+(r.playerSpeed??220)+' px/s',1,146,{},flight,move,r]);
-  const clips = tag==='G4' ? [...motion,...awards] : tag==='G4-audition' ? awards : tag==='G3' ? [...tempo,...awards] : tag==='G2-control' ? tempo : [
+  const held=t=>({motion:{x:0,y:-1},attack:1});
+  const pickup=(tick,kind)=>({tick,type:'item',kind,x:150,y:270});
+  const g5=[
+    ['OLD TOP ROW   /   F1',544,753,{},[],held,g4StageRules,1],
+    ['NEW TOP ROW   /   F1',544,753,{},[],held,rules,1],
+    ['STAGE 2   /   STARTER F1',1,151,{},[],held,rules,2],
+    ['POWER UP   /   F   R   V',1,447,{},
+      ['F','R','V','F','R','V','F'].map((kind,i)=>pickup(14+i*66,kind)),t=>({attack:[1,4,2][Math.floor(t/66)%3]})],
+    awards[0],
+    [awards[1][0],450,819,...awards[1].slice(3)],
+    ['BOMB   +   F2   +   RANK',1,231,{ene:200,rate:24000-35*23},
+      [...burst,pickup(34,'F')],t=>({bomb:t===35})],
+  ];
+  // Complete only the long award tail, plus a late-fire entry so targets are on screen.
+  const late = ['F1   /   LATE FIRE',542,772,{},[],t=>({motion:{x:0,y:-1},attack:t>=585?1:0}),rules,1];
+  const tail = [...g5.at(-1)];tail[2]=375;
+  const clips = tag==='G5-tail' ? [late,tail] : tag==='G5' ? g5 : tag==='G4' ? [...motion,...awards] : tag==='G4-audition' ? awards : tag==='G3' ? [...tempo,...awards] : tag==='G2-control' ? tempo : [
     ['F3   /   O01',1,111,{levels:{F:3}},rays,t=>({attack:t>=25?1:0})],
     ['RANK  +  SAFE  +  ENE',451,574,{ene:300,rate:24000-23*480},[],()=>({})],
     ['AFTER A HIT',460,566,{hits:1},[],()=>({})],
@@ -71,7 +88,10 @@ async function setup(tag) {
   ];
   window.playClips = async()=>{
     const log=[], stills={};
-    if (tag==='G3'||tag.startsWith('G4')) {
+    if (tag.startsWith('G5')) {
+      for(let i=0;i<300&&audio.info().speech.loaded!==12;i++)await wait(10);
+      if(audio.info().speech.loaded!==12)throw Error('voice load');
+    } else if (tag==='G3'||tag.startsWith('G4')) {
       for(let i=0;i<300&&audio.info().speech.loaded!==5;i++)await wait(10);
       if(audio.info().speech.loaded!==5)throw Error('voice load');
     }
@@ -80,8 +100,10 @@ async function setup(tag) {
     if(!audio.info().playing)throw Error('track');
     const start = performance.now();
     rec.start();
-    for (const [label,from,to,initial,spawns,input,revision=rules] of clips) {
-      const sim = createCombat({id:'g2-demo',maxTicks:800,initial,spawns},137,revision);
+    for (const [label,from,to,initial,spawns,input,revision=rules,road] of clips) {
+      const sim = road===1 ? createStageReplay(revision.balanceVersion)
+        : road===2 ? createCombat({id:'stage-two-F1',spawns:[]},stages[1].seed,revision,createStageDirector(revision,2))
+        : createCombat({id:'g2-demo',maxTicks:tag==='G5'?890:800,initial,spawns},137,revision);
       draw.reset();
       // A new simulation restarts event IDs at 1; reset the audio session too.
       if (log.length) {
@@ -97,7 +119,7 @@ async function setup(tag) {
       for(let t=from;t<=to;t++) {
         const old=v;
         sim.advance(input(t));v=sim.snapshot();
-        v.stage={phase:'road',stage:1,phaseTick:t,warnings:[]};
+        if(!road)v.stage={phase:'road',stage:1,phaseTick:t,warnings:[]};
         draw.observe(v,old);
         audio.consume(v,old);
         const word=audio.info().speech?.speaking ?? null;
@@ -114,13 +136,18 @@ async function setup(tag) {
           positions.push({t,...v.position});
           if(t===60)stills['move-'+(revision.playerSpeed??220)]=canvas.toDataURL().split(',')[1];
         }
+        if(tag.startsWith('G5')&&((road===1&&[607,665,710].includes(t)) || (road===2&&t===81) ||
+          (label.startsWith('POWER')&&[42,240,369].includes(t)) || (label.startsWith('BOMB')&&[54,98].includes(t)))) {
+          stills[label.split(' ')[0].toLowerCase()+'-'+t]=canvas.toDataURL().split(',')[1];
+        }
         const key = label.startsWith('FOUR') && t===513 ? 'four'
           : label.startsWith('F1') && t===72 ? 'swarm'
           : label.startsWith('F3') && t===37 ? 'beam'
           : t===513 ? (initial.hits?'no-damage':'triple')
           : label.startsWith('GRAND') && [45,79,108,172].includes(t) ? 'magic-'+(t-35) : null;
+        if (road && label.startsWith('F1') && [621,648,679,705].includes(t)) stills['late-'+t]=canvas.toDataURL().split(',')[1];
         if (key) stills[key]=canvas.toDataURL().split(',')[1];
-        for(const e of v.events)if(['bonus','bomb','bomb-pulse','kill','damage','pickup','hit'].includes(e.type)) events.push(e);
+        for(const e of v.events)if(['bonus','bomb','bomb-pulse','kill','damage','pickup','hit','stage-spawn'].includes(e.type)) events.push(e);
         await wait(Math.max(0,clock+(t-from+1)*1000/60-performance.now()));
       }
       log.push({label,from,to,version:revision.balanceVersion,positions,offset:clock-start,elapsed:performance.now()-clock,events,
@@ -134,9 +161,9 @@ async function setup(tag) {
   };
 }
 const [tag,rootPath] = process.argv.slice(2);
-if(!['G1','G2','G2-control','G3','G4','G4-audition'].includes(tag)||!rootPath)throw Error('Supply revision label and game root');
+if(!['G1','G2','G2-control','G3','G4','G4-audition','G5','G5-tail'].includes(tag)||!rootPath)throw Error('Supply revision label and game root');
 const stats={pageErrors:0,inputErrors:0,externalRequests:0};
-const dest='tests/evidence/gameplay-'+(tag.startsWith('G4')?'g4':['G3','G2-control'].includes(tag)?'g3':'g2')+'/'+tag;
+const dest='tests/evidence/gameplay-'+(tag.startsWith('G5')?'g5':tag.startsWith('G4')?'g4':['G3','G2-control'].includes(tag)?'g3':'g2')+'/'+tag;
 await mkdir(dest);
 const s=await startServer({rootPath:resolve(rootPath)}),url='http://127.0.0.1:'+s.address().port;
 let b;
@@ -150,10 +177,11 @@ try {
   const res=await b.send('Runtime.evaluate',{expression:'playClips()',awaitPromise:true,returnByValue:true},50000);
   if(res.exceptionDetails)throw Error(res.exceptionDetails.exception?.description);
   const {log,data,stills,audio,version}=res.result.value;
-  if (audio.duplicates||audio.dropped||stats.pageErrors) throw Error('capture error');
+  if (stats.pageErrors) throw Error('capture error');
   const put=(p,v)=>writeFile(join(dest,p),v,{flag:'wx'});
   await put('cuts.webm',Buffer.from(data,'base64'));
   for(const [k,v] of Object.entries(stills))await put(k+'.png',Buffer.from(v,'base64'));
   await put('cuts.json',JSON.stringify({log,audio,version,browser:b.browser,...stats},null,2)+'\n');
+  if (audio.duplicates||audio.dropped) throw Error('audio event error');
   console.log(tag,audio,stats,log.map(c=>[c.label,c.score,c.bonuses]));
 }finally{await b?.cleanup();s.close()}
