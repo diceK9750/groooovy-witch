@@ -1,0 +1,67 @@
+【進行同期／冒頭】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G4
+同期版：v1.2.44-G4（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G4　自機移動速度・5種のボーナスボイス
+Chat：G4独立受領・監査は未確認
+Codex：専用featureに製品、音声、比較、通常速度プレイを固定
+状態：G1・G2とG3の指定合格成果を維持／G4完成候補／Step07 PARTIAL
+成果版：製品 4f2371c37125f3134eda04b07a1e6db8fd33739b、証拠 2b553f96d3b5e05ffa748d6e13a69e806b134f93
+検証：限定10試験通過、Chrome両面クリア、全5種73回発声完了、旧66参照不変
+最先行AI：Codex（G4制作・検証）
+次担当・作業：ChatGPT Chatが移動と声の比較を独立監査し、本人検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
+
+GROOOOVY WITCH!!!　G4 改修結果　2026-12-13 JST
+依頼2項目の制作・限定検証・Private同期を完了。人間の合否判定は未実施。
+
+【確認先】
+https://github.com/diceK9750/groooovy-witch/blob/2b553f96d3b5e05ffa748d6e13a69e806b134f93/tests/evidence/gameplay-g4/comparison.mp4
+https://github.com/diceK9750/groooovy-witch/blob/2b553f96d3b5e05ffa748d6e13a69e806b134f93/tests/evidence/gameplay-g4/live-switch/flight.webm
+https://github.com/diceK9750/groooovy-witch/blob/2b553f96d3b5e05ffa748d6e13a69e806b134f93/docs/gameplay-v1.2.44-g4/README.md
+https://github.com/diceK9750/groooovy-witch/blob/2b553f96d3b5e05ffa748d6e13a69e806b134f93/docs/gameplay-v1.2.44-g4/measurements.json
+https://github.com/diceK9750/groooovy-witch/blob/2b553f96d3b5e05ffa748d6e13a69e806b134f93/docs/gameplay-v1.2.44-g4/voices.json
+38秒の音付き比較。冒頭は220と300の同一入力、4.9秒からG3、11.4秒からG4のボーナス5種、17.9秒から実際の1面・2面。比較部分は製品の戦闘処理で条件を固定。録画はCanvasとWeb Audio出力。上端にはDOM HUDの代わりに比較見出しを付け、HUD込みのスクリーンショットも保存した。
+
+【固定点】
+Private diceK9750/groooovy-witch
+refs/heads/feature/step07r4-07r1-g4
+G3本人検収対象 05bad6377f88ec4a115ab130f234f515b997a17f
+開始HEAD 42a5f3d2d97d016af48c1f976e30d16b199ff553（G3受領票、ゲーム本体は検収時と同一）
+G4製品 4f2371c37125f3134eda04b07a1e6db8fd33739b
+G4証拠 2b553f96d3b5e05ffa748d6e13a69e806b134f93
+隔離作業先 J:\AI\Temp\GROOOOVY-WITCH-20261204\DIRECT_666d78c555d746e590754fe3daa731ea\work
+正式依頼v1.2.44の既確認記録は182f5ba44f93cc18e5e2ea01f80b057cc4341ede、blob c0b7f368cb8f5ce592edf62df997670c71993bbe。G3本人検収後の最新G4直接指示を適用。制作前に新規featureをcreate-onlyで取得。セッションのモデル表示はgpt-6.3-astra。契約や請求の照会なし。
+
+【1　移動】
+新戦闘版step07-r4-r1-gameplay-4に限り300論理px/s、固定60Hzで最大5px/tick。共通220と旧9版、移動境界、スティックの比例制御、斜め正規化、タッチ追従、衝突判定を維持。G2の指定動画観察と35秒以降の保存済み画面を再利用した。原作の座標系や最高速度は不明。原作の映像・音声は製品や証拠に含めていない。
+3候補で同じ判断方針を使い、各1回、2面をクリアした。順に、被弾、取得、道中撃破（前・後・上下）、3tickの直進距離。
+280　0、22、278（114・67・97）、14.00px
+300　0、22、282（113・67・102）、15.00px
+330　1、23、278（122・70・86）、16.50px
+280は得点が最大、330は取得数が最大。通常弾の短距離回避は220で20/21、新3候補は各21/21。300では無被弾を保ち、上下の位置合わせで最も多く撃破。短押しで330より1.5px手前で止められることも重視した。人の被弾率の推測はしていない。映像の固定入力では60tick後の移動が219.96から300px、F取得が97から56tick、初撃破が139から111tickに変わった。
+
+【2　ボーナスボイス】
+既存Windowsの日本語合成音声で台詞違いと新規3案を聴き比べた。Harukaを元に発音、抑揚、母音の長さ、音量と余韻を音節別に編集。無声音と有声音を分け、音の周期に合わせて重ね合わせた。単音とゲーム内のB・C案を確認し、声が埋もれにくく、語尾が明るいC案を採用。
+NO MISS「ノーミスだね！」、NO DAMAGE「かんぺき！」、RANK UP「ランクアップ！」、HIGH SPEED「はやーい！」、ENE MAX「満タンだよ！」。各0.58〜0.79秒。速攻の声は110ms、他は35msの待ちを置き、声だけゲイン0.55から0.71。既存音楽と効果音の音源・音量は維持。同一tickの4件は速攻、ランク、ノーミス、ENEの順。固定条件で総得点4,050と単独300が旧版と一致。速攻が頻発する箇所で同じ台詞が続く。原作流用、人物音声の複製なし。音声・映像は外部配布権未確認のためPrivate検収限定。
+
+【検証と保護】
+Chrome通常速度でキーボード自動操作、2面クリア。1,360,866点、被弾1、道中撃破274、13,014tick、33f649b6。入力再生一致。NO MISS 19、NO DAMAGE 3、RANK UP 7、HIGH SPEED 29、ENE MAX 15。発生・受付・開始・完了は各73、発声待ち・音声エラー・破棄・重複0。両面抜粋の映像・音声と比較5種を確認。既定音量の通し音声ピーク−9.5dBFS。
+限定10試験通過。全入力方式のロジックと全10戦闘版の初動、境界・衝突、G3通し再生fb4509ddとスコア隔離、音源台帳、順次再生、ミュート、途中ポーズ復帰、再生枠待ち、既存の冒頭到達性・時間を検証。制御の境界条件は模擬音声コンテキスト。物理端末の操作、全旧入力の一括再試験、本人の聴感や操作性の判定は未実施。
+製品27ファイル、証拠42ファイル。台帳収載68件のblob・サイズをGitHubツリーと照合し、5音源・調整データ・比較動画・実画面・入力・集計・説明・台帳を読戻した。G3の敵HP、武器、ボム、得点、美術、リュミナ、音楽、効果音と旧33素材を保持。旧66参照とmain 671a34d972d14ea8893252c8caaf5fcb6a4fba56不変。新規インストール、クレジット自動確認、追加課金、有料API、他AI委託、PR、外部公開、main変更、Step08なし。次は[ゲーム制作]STG3でG4受領・独立監査。
+
+【進行同期／末尾】
+案件ID：GROOOOVY-WITCH-20261204
+依頼ID：R4-07R1-G4
+同期版：v1.2.44-G4（管理用識別子）
+送信元→先：Codex GPT-6.3 Astra→ChatGPT Chat [ゲーム制作]STG3
+対象Step：Step07／R4-07R1-G4　自機移動速度・5種のボーナスボイス
+Chat：G4独立受領・監査は未確認
+Codex：専用featureに製品、音声、比較、通常速度プレイを固定
+状態：G1・G2とG3の指定合格成果を維持／G4完成候補／Step07 PARTIAL
+成果版：製品 4f2371c37125f3134eda04b07a1e6db8fd33739b、証拠 2b553f96d3b5e05ffa748d6e13a69e806b134f93
+検証：限定10試験通過、Chrome両面クリア、全5種73回発声完了、旧66参照不変
+最先行AI：Codex（G4制作・検証）
+次担当・作業：ChatGPT Chatが移動と声の比較を独立監査し、本人検収への移行を判断
+同期判定：Private GitHubに固定。main変更・外部公開・Step08禁止を継続
