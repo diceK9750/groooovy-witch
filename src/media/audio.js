@@ -1,3 +1,4 @@
+import { createBonusVoice } from './bonus-voice.js';
 import { spellTones } from './spell-tones.js';
 import { musicFiles, soundFiles, soundPath, trackPath } from '../../data/assets.js';
 
@@ -20,7 +21,7 @@ export function createGameAudio({
   makeContext = () => new AudioContext(),
   read = file => fetch(new URL('../../' + file, import.meta.url)),
 } = {}) {
-  let context, master, musicBus, soundBus;
+  let context, master, musicBus, soundBus, speech;
   let activating;
   let available = false;
   let failed = false;
@@ -43,6 +44,10 @@ export function createGameAudio({
   const settings = { music: .35, effects: .50, muteMusic: false, muteEffects: false };
   const metrics = { cues: 0, started: 0, dropped: 0, duplicates: 0, peakVoices: 0, switches: 0, decodedPeak: 0 };
   let soundBytes = 0;
+
+  const audible = () => voices.size + (speech?.playing ? 1 : 0);
+  const markPeak = () => { metrics.peakVoices = Math.max(metrics.peakVoices, audible()); };
+  const silent = () => settings.muteEffects || settings.effects === 0;
 
   function gain(node, value) {
     node.gain.cancelScheduledValues(context.currentTime);
@@ -128,7 +133,7 @@ export function createGameAudio({
       return;
     }
     metrics.cues++;
-    if (voices.size >= voiceLimit) {
+    if (audible() >= voiceLimit) {
       const lowest = [...voices].reduce((a, b) => a.priority <= b.priority ? a : b);
       if (priority <= lowest.priority) {
         metrics.dropped++;
@@ -152,6 +157,7 @@ export function createGameAudio({
       voices.delete(voice);
       source.disconnect();
       level.disconnect();
+      speech.pump();
     };
     voices.add(voice);
     if (name === 'contact') {
@@ -159,7 +165,7 @@ export function createGameAudio({
       source.start(context.currentTime, 0, .09);
     } else source.start(context.currentTime + delay);
     metrics.started++;
-    metrics.peakVoices = Math.max(metrics.peakVoices, voices.size);
+    markPeak();
   }
 
   function startEffectsLoad() {
@@ -170,6 +176,11 @@ export function createGameAudio({
         tones = spellTones(context);
         for (const buffer of tones.values()) soundBytes += bytes(buffer);
       }
+      speech.load(decode).then(({failed:voiceError, buffers}) => {
+        failed ||= voiceError;
+        for (const buffer of buffers) soundBytes += bytes(buffer);
+        metrics.decodedPeak = Math.max(metrics.decodedPeak, soundBytes + (trackBuffer ? bytes(trackBuffer.buffer) : 0));
+      });
       activating = Promise.allSettled(Object.values(soundFiles).map(async ([id]) => {
         const buffer = await decode(soundPath(id));
         samples.set(id, buffer);
@@ -198,14 +209,17 @@ export function createGameAudio({
         master.connect(context.destination);
         musicBus.connect(master);
         soundBus.connect(master);
+        speech = createBonusVoice(context, soundBus, () => voices.size < voiceLimit, markPeak);
         applyVolume();
       }
+      speech.resume();
       // Invoke resume during the trusted click/key event. No decode gates play.
       const promise = context.state === 'running' ? Promise.resolve() : context.resume();
       Promise.resolve(promise).then(() => {
         available = context.state === 'running';
         if (!available) return;
         startEffectsLoad();
+        speech.pump();
         startTrack(epoch);
       }).catch(() => { failed = true; });
     } catch { failed = true; }
@@ -222,9 +236,10 @@ export function createGameAudio({
 
   return {
     unlock, select,
-    volume(values) { Object.assign(settings, values); applyVolume(); },
-    pause() { hush(true); },
+    volume(values) { Object.assign(settings, values); if (silent()) speech?.clear(); applyVolume(); },
+    pause() { speech?.pause(); hush(true); },
     reset() {
+      speech?.clear();
       hush();
       latestEvent = 0;
       boundaryAwards = [];
@@ -236,6 +251,7 @@ export function createGameAudio({
     consume(view, previous, boundary = false) {
       let bossKilled = false;
       let stagger = 0;
+      const spoken = new Set();
       for (const event of view.events) {
         if (event.id <= latestEvent) {
           metrics.duplicates++;
@@ -244,9 +260,16 @@ export function createGameAudio({
         latestEvent = event.id;
         const victim = event.type === 'kill' && previous?.enemies.find(actor => actor.id === event.objectId);
         const bossKill = victim?.boss;
-        if (event.type === 'bonus' && tones.has(event.kind)) {
-          if (boundary) boundaryAwards.push(event.kind);
-          else cue(event.kind, view.tick, 1, false, stagger++ * .055);
+        if (event.type === 'bonus') {
+          // Match the badge's same-kind aggregation within this combat tick.
+          if (!silent() && !spoken.has(event.kind)) {
+            speech?.enqueue(event.kind);
+            spoken.add(event.kind);
+          }
+          if (tones.has(event.kind)) {
+            if (boundary) boundaryAwards.push(event.kind);
+            else cue(event.kind, view.tick, 1, false, stagger++ * .055);
+          }
           continue;
         }
         if (event.type === 'bomb-pulse') {
@@ -292,7 +315,8 @@ export function createGameAudio({
       }
       if (result) cue('result', tick, 1, true, bossKilled ? .16 : 0);
     },
-    info: () => ({ ...metrics, tracks: trackSource ? 1 : 0, track: trackSource && track, voices: voices.size,
+    info: () => ({ ...metrics, tracks: trackSource ? 1 : 0, track: trackSource && track, voices: audible(),
+      speech: speech?.info(),
       tones: tones.size, buffers: samples.size, playing: Boolean(trackSource), context: context?.state ?? 'locked', failed,
       buses: { music: musicBus?.gain.value, effects: soundBus?.gain.value },
       gains: { ...settings }, musicLoop: trackBuffer?.buffer.length ?? 0, trackSeconds: trackBuffer?.buffer.duration ?? 0 }),

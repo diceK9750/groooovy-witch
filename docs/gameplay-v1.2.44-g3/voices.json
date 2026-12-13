@@ -1,0 +1,62 @@
+{
+  "version": "step07-bonus-voice-g3",
+  "production": "Offline Windows.Media.SpeechSynthesis / Japanese / Microsoft Ayumi. Custom intonation, dynamics and short reflections. No source-game audio, no cloning, no external generation.",
+  "use": "GROOOOVY WITCH private G3 evaluation only. No public distribution assessment.",
+  "files": {
+    "assets/audio/voice-no-miss.wav": {
+      "kind": "noMiss",
+      "sha256": "b4c898695ca1573e44b1a874f4922c33f0cb1f28f109431a268177036b4c6642",
+      "bytes": 28278,
+      "blob": "69a8ec979bb132c951798ea98e52222acb886f95",
+      "words": "ノーミス！",
+      "pitch": "+29%",
+      "rate": "+9%",
+      "sampleRate": 24000,
+      "samples": 14117
+    },
+    "assets/audio/voice-no-damage.wav": {
+      "kind": "noDamage",
+      "sha256": "ab95a6b5658226230a30fb809ef441f139e4df1ef621ff9abf644522613a8903",
+      "bytes": 35226,
+      "blob": "c2b5cffb18b5bfb0b1bf61b6fde44ec7c6c5887f",
+      "words": "ノーダメージ！",
+      "pitch": "+25%",
+      "rate": "+13%",
+      "sampleRate": 24000,
+      "samples": 17591
+    },
+    "assets/audio/voice-rank-up.wav": {
+      "kind": "rank",
+      "sha256": "6cfe4dadb39575c48d8995fdb3504e05058b4b55178f845c84f75cda018ca59d",
+      "bytes": 36438,
+      "blob": "0a4eee89e1c3b38716c30be5d733748531060655",
+      "words": "ランクアップ！",
+      "pitch": "+23%",
+      "rate": "+11%",
+      "sampleRate": 24000,
+      "samples": 18197
+    },
+    "assets/audio/voice-high-speed.wav": {
+      "kind": "quick",
+      "sha256": "2ad0206e9f979e1b238bed425daf0b77ae76aeef52867013cf9f7471a5389912",
+      "bytes": 38700,
+      "blob": "1aa776c1b58c58420f0691ab2217c5434518b44d",
+      "words": "ハイスピード！",
+      "pitch": "+26%",
+      "rate": "+15%",
+      "sampleRate": 24000,
+      "samples": 19328
+    },
+    "assets/audio/voice-ene-max.wav": {
+      "kind": "eneMax",
+      "sha256": "eb497993a5140937698891b1029b43e8b38954c96640c92893292ab7092c6136",
+      "bytes": 46156,
+      "blob": "c30f311c717ef60082c0b7ed6199f43912309515",
+      "words": "エナジーマックス！",
+      "pitch": "+23%",
+      "rate": "+18%",
+      "sampleRate": 24000,
+      "samples": 23056
+    }
+  }
+}

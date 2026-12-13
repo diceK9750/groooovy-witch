@@ -1,0 +1,37 @@
+[
+  {
+    "id": "g3-b-no-miss",
+    "voice": "Ayumi",
+    "pitch": "+29%",
+    "rate": "+9%",
+    "text": "ノーミス！"
+  },
+  {
+    "id": "g3-b-no-damage",
+    "voice": "Ayumi",
+    "pitch": "+25%",
+    "rate": "+13%",
+    "text": "ノーダメージ！"
+  },
+  {
+    "id": "g3-b-rank-up",
+    "voice": "Ayumi",
+    "pitch": "+23%",
+    "rate": "+11%",
+    "text": "ランクアップ！"
+  },
+  {
+    "id": "g3-b-high-speed",
+    "voice": "Ayumi",
+    "pitch": "+26%",
+    "rate": "+15%",
+    "text": "ハイスピード！"
+  },
+  {
+    "id": "g3-b-ene-max",
+    "voice": "Ayumi",
+    "pitch": "+23%",
+    "rate": "+18%",
+    "text": "エナジーマックス！"
+  }
+]

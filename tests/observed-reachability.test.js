@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { g1StageRules, r3fCombat2StageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stages } from '../data/stages.js';
+import { g1StageRules, g2StageRules, r3fCombat2StageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stages } from '../data/stages.js';
 import { createCombat } from '../src/game/combat.js';
 import { createPracticeReplay, createPracticeRun, createStageDirector, createStageReplay, createStageRun } from '../src/game/stage-run.js';
 import { createKeyboard } from '../src/input/pc.js';
@@ -110,7 +110,8 @@ test('R3F default campaign and Stage 2 practice preserve opening reachability an
     [createStageReplay(r3fCombat1StageRules.balanceVersion), createPracticeReplay(2, r3fCombat1StageRules.balanceVersion), 'step07-fidelity-r3f-combat-1'],
     [createStageReplay(r3fCombat2StageRules.balanceVersion), createPracticeReplay(2, r3fCombat2StageRules.balanceVersion), 'step07-fidelity-r3f-combat-2'],
     [createStageReplay(g1StageRules.balanceVersion), createPracticeReplay(2, g1StageRules.balanceVersion), 'step07-r4-r1-gameplay-1'],
-    [createStageRun(), createPracticeRun(2), 'step07-r4-r1-gameplay-2'],
+    [createStageReplay(g2StageRules.balanceVersion), createPracticeReplay(2, g2StageRules.balanceVersion), 'step07-r4-r1-gameplay-2'],
+    [createStageRun(), createPracticeRun(2), 'step07-r4-r1-gameplay-3'],
   ]) {
     assert.equal(campaign.snapshot().balanceVersion, expectedVersion);
     for (let t = 0; t < 549; t++) campaign.advance({ motion: { x: 0, y: 1 } });

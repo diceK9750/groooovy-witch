@@ -180,7 +180,7 @@ export const g1StageRules = {
   },
 };
 
-export const stageRules = {
+export const g2StageRules = {
   ...g1StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-2',
   frontBeamPierces: true,
@@ -190,6 +190,19 @@ export const stageRules = {
     E01: 7, E02: 10, E06: 10, E07: 5,
     E04: 18, E05: 24, E08: 28, E13: 21, E15: 16,
     E09: 56, E10: 91, E12: 70,
+  },
+};
+
+// G3: a clean Lv.1 hit should sweep the light formations. Five also keeps
+// the centre pellet of an F2 spread lethal after the first upgrade.
+// Leave the item carriers, crystals, entry protection and bosses alone.
+export const stageRules = {
+  ...g2StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-3',
+  roadHP: {
+    E01: 5, E02: 5, E06: 5, E07: 5,
+    E04: 10, E05: 14, E08: 16, E13: 12, E15: 8,
+    E09: 28, E10: 48, E11: 24, E12: 35,
   },
 };
 

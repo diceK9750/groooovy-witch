@@ -14,12 +14,21 @@ export const soundFiles = {
   kill: ['se010', 2, 6], start: ['se011', 4, 4], result: ['se012', 6, 4],
 };
 
+export const bonusVoices = {
+  noMiss: 'assets/audio/voice-no-miss.wav',
+  noDamage: 'assets/audio/voice-no-damage.wav',
+  rank: 'assets/audio/voice-rank-up.wav',
+  quick: 'assets/audio/voice-high-speed.wav',
+  eneMax: 'assets/audio/voice-ene-max.wav',
+};
+
 export const artPath = id => 'assets/art/' + id + '.png';
 export const trackPath = id => 'assets/audio/' + id + '.ogg';
 export const soundPath = id => 'assets/audio/' + id + '.wav';
 
 export const servedAssets = [
   ...artFiles.map(artPath),
+  ...Object.values(bonusVoices),
   ...Object.values(musicFiles).map(trackPath),
   ...Object.values(soundFiles).map(([id]) => soundPath(id)),
 ];

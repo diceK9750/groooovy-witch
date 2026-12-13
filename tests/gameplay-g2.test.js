@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { g1StageRules as before, stageRules as now, stageSchedule } from '../data/stages.js';
+import { g1StageRules as before, g2StageRules as now, stageSchedule } from '../data/stages.js';
 import { createCombat } from '../src/game/combat.js';
 import { createStageReplay } from '../src/game/stage-run.js';
 import { createSaves, recordsKey, balanceVersion } from '../src/storage/saves.js';
@@ -124,7 +124,9 @@ test('G2 five distinct motifs, five pulse sounds, mute, duplicate suppression an
   audio.volume({muteEffects:false});
   audio.consume({tick:482,events:[{...events[0],id:7}]},null,true);
   audio.boundary(482,false,false);
-  assert.equal(audio.info().started,6);assert.equal(audio.info().voices,1);
+  assert.equal(audio.info().started,6);
+  assert.equal(audio.info().speech.speaking,'rank');
+  assert.equal(audio.info().voices,2); // one original motif plus the G3 line
   audio.pause();assert.equal(audio.info().voices,0);
 });
 
