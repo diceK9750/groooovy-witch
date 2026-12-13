@@ -240,3 +240,104 @@
   #menu[data-phase="result"] :is(#result-lines, #hub-actions, #status, #run-actions) { margin-block: 5px; }
   #menu[data-phase="result"] #export-notice:empty { display: none; }
 }
+
+/* Fit the real, safe viewport on mobile Safari; never scroll the page itself. */
+html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+#surface {
+  --gw-vw: 100vw;
+  --gw-vh: 100vh;
+  --gw-left: 0px;
+  --gw-top: 0px;
+  --gw-safe-left: env(safe-area-inset-left, 0px);
+  --gw-safe-right: env(safe-area-inset-right, 0px);
+  --gw-safe-top: env(safe-area-inset-top, 0px);
+  --gw-safe-bottom: env(safe-area-inset-bottom, 0px);
+  position: fixed;
+  inset: auto;
+  left: calc(var(--gw-left) + var(--gw-safe-left));
+  top: calc(var(--gw-top) + var(--gw-safe-top));
+  width: max(0px, calc(var(--gw-vw) - var(--gw-safe-left) - var(--gw-safe-right)));
+  height: max(0px, calc(var(--gw-vh) - var(--gw-safe-top) - var(--gw-safe-bottom)));
+  overflow: hidden;
+  container-type: size;
+}
+@supports (height: 100dvh) {
+  #surface { --gw-vw: 100dvw; --gw-vh: 100dvh; }
+}
+#menu { overscroll-behavior: contain; }
+/* The container is the visible safe area, not the nominal device screen. */
+@container (min-width: 460px) and (max-height: 440px) {
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] {
+    padding: clamp(4px, 2cqh, 8px);
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel {
+    min-height: 0;
+    margin-block: 0;
+    padding: clamp(7px, 3cqh, 15px) clamp(10px, 3cqw, 24px);
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #heading {
+    width: 66%;
+    font-size: clamp(21px, min(5.7cqw, 12cqh), 46px);
+    line-height: 1;
+    margin-bottom: .15em;
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #title-art {
+    display: block;
+    width: min(43%, 90cqh);
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #control-summary {
+    max-width: 72%;
+    margin: 3px 0;
+    font-size: clamp(11px, 4.3cqh, 15px);
+    line-height: 1.2;
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #instructions {
+    max-width: 72%;
+    margin: 0 0 3px;
+    font-size: clamp(11px, 4.1cqh, 14px);
+    line-height: 1.25;
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] :is(#run-actions, #hub-actions) {
+    gap: 4px;
+    margin-top: 4px;
+    max-width: 100%;
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #start {
+    min-height: 44px;
+    padding: 0 .9em;
+    font-size: 14px;
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #hub-actions button {
+    min-height: 44px;
+    padding: 0 .6em;
+    font-size: 12px;
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #diagnostic-settings:empty { display: none; }
+}
+/* On the shortest landscape viewports, put the two button groups side by side. */
+@container (min-width: 460px) and (max-height: 270px) {
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #heading {
+    width: 100%;
+    font-size: clamp(19px, min(4.8cqw, 12cqh), 32px);
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #menu-primary {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas: "summary summary" "instructions instructions" "run hub";
+    align-items: end;
+    column-gap: 6px;
+  }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #control-summary { grid-area: summary; }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #instructions { grid-area: instructions; }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #run-actions { grid-area: run; }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #hub-actions { grid-area: hub; }
+  #menu[data-formal="true"][data-phase="title"][data-screen="primary"] #hub-actions button { white-space: nowrap; }
+}
+/* Compact pause UI; longer settings/records can still scroll inside the menu. */
+@container (min-width: 460px) and (max-height: 300px) {
+  #menu[data-formal="true"][data-phase="paused"][data-screen="primary"] { padding: 5px; }
+  #menu[data-formal="true"][data-phase="paused"][data-screen="primary"] .panel { padding: 8px 12px; }
+  #menu[data-formal="true"][data-phase="paused"][data-screen="primary"] :is(#status,#instructions) { margin-block: 3px; font-size: .8rem; line-height: 1.25; }
+  #menu[data-formal="true"][data-phase="paused"][data-screen="primary"] .actions { margin-top: 4px; gap: 4px; }
+}

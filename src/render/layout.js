@@ -11,15 +11,17 @@ export function layoutFor(width, height, size) {
   const gap = touch.separation;
   const room = width - margin * 2 - gap;
   // Give the outer controls room even when the safe viewport has no gutters.
+  const compact = height < margin * 2 + 44 + 3 * 44 + gap * 2;
+  const rows = compact ? 2 : 3;
   const diameter = Math.max(44, Math.min(fit(touch.button), (room - 44 - gap * 2) / 3,
-    (height - margin * 2 - 44 - gap * 2) / 3));
+    (height - margin * 2 - 44 - gap * 2) / rows));
   const padSize = Math.max(44, Math.min(fit(touch.pad), room - 3 * diameter - gap * 2, height - margin * 2));
   const radius = diameter / 2;
   const offset = diameter + gap;
   const centerX = width - margin - radius - offset;
-  const middleY = height - margin - radius - offset;
+  const middleY = height - margin - radius - (compact ? 0 : offset);
   const fits = room >= padSize + 3 * diameter + gap * 2 &&
-    height >= margin * 2 + 44 + 3 * diameter + gap * 2;
+    height >= margin * 2 + 44 + rows * diameter + gap * 2;
   return {
     view, fits,
     pad: { x: margin + padSize / 2, y: height - margin - padSize / 2, radius: padSize / 2 },
@@ -28,7 +30,7 @@ export function layoutFor(width, height, size) {
       { x: centerX - offset, y: middleY, radius, bit: 4 },
       { x: centerX + offset, y: middleY, radius, bit: 1 },
     ],
-    bomb: { x: centerX, y: middleY + offset, radius },
+    bomb: { x: centerX, y: middleY + (compact ? 0 : offset), radius },
     pause: { left: width - margin - 74, right: width - margin, top: margin, bottom: margin + 44 },
     field: {
       left: view.left, right: view.left + viewWidth, top: view.top + viewHeight * world.hudHeight / world.height,

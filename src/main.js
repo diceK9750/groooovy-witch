@@ -209,8 +209,23 @@ function placeCircle(element, { x, y, radius }) {
   place(element, x - radius, y - radius, radius * 2, radius * 2);
 }
 
+function syncVisibleViewport() {
+  const viewport = window.visualViewport;
+  // Keep user-initiated pinch zoom accessible; track browser chrome at normal zoom.
+  if (!viewport || Math.abs(viewport.scale - 1) > .01 || viewport.width <= 0 || viewport.height <= 0) return;
+  for (const [name, value] of Object.entries({
+    '--gw-vw': viewport.width, '--gw-vh': viewport.height,
+    '--gw-left': viewport.offsetLeft, '--gw-top': viewport.offsetTop,
+  })) {
+    const next = value + 'px';
+    if (surface.style.getPropertyValue(name) !== next) surface.style.setProperty(name, next);
+  }
+}
+
 function resize() {
+  syncVisibleViewport();
   const area = surface.getBoundingClientRect();
+  if (area.width <= 0 || area.height <= 0) return;
   layout = layoutFor(area.width, area.height, Number(size.value));
   const { left, top, width, height } = layout.view;
   place(view, left, top, width, height);
@@ -745,6 +760,8 @@ document.addEventListener('fullscreenchange', () => {
   resize();
 });
 window.addEventListener('resize', resize);
+window.visualViewport?.addEventListener('resize', resize);
+window.visualViewport?.addEventListener('scroll', resize);
 new ResizeObserver(resize).observe(surface);
 resize();
 window.gwDiagnostics = Object.freeze({
