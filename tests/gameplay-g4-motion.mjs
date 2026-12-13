@@ -2,7 +2,7 @@
 import {createCombat} from '../src/game/combat.js';
 import {analog} from '../src/input/pc.js';
 import {engine} from '../data/engine.js';
-import {g3StageRules,stageRules} from '../data/stages.js';
+import {g3StageRules,g4StageRules as stageRules} from '../data/stages.js';
 import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 

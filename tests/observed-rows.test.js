@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { r3fCombat2StageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { g4StageRules, r3fCombat2StageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { createStageReplay } from '../src/game/stage-run.js';
 import { drawOpeningDepth } from '../src/render/opening-depth.js';
 import { updateEnemy } from '../src/game/stage-actors.js';
@@ -29,7 +29,8 @@ test('the first forward-power carrier crosses during the fifth row and the later
   const carrier = schedule.filter(a => a.wave === 3);
   assert.equal(carrier.length, 1);
   assert.deepEqual([carrier[0].kind, carrier[0].drop, carrier[0].due, carrier[0].y, carrier[0].speed],
-    ['E03','F',680,103,448]);
+    ['E03','F',680,104,448]);
+  assert.equal(stageSchedule(0,g4StageRules).find(a=>a.wave===3).y,103);
   const returning = schedule.filter(a => a.wave === 'return-low');
   assert.equal(returning.length, 8);
   for (const [i, bee] of returning.entries()) {
@@ -46,7 +47,8 @@ test('the first forward-power carrier crosses during the fifth row and the later
 
 test('two high and low straight formations precede the lower and upper oscillating groups', () => {
   const schedule = stageSchedule(0);
-  for (const [wave, due, ratio] of [['high-row',566,.119], ['low-row',645,.801]]) {
+  assert.equal(stageSchedule(0,g4StageRules).find(a=>a.wave==='high-row').y,64);
+  for (const [wave, due, ratio] of [['high-row',566,104/540], ['low-row',645,.801]]) {
     const actors = schedule.filter(a => a.wave === wave);
     assert.equal(actors.length, 8);
     for (const [i, actor] of actors.entries()) {

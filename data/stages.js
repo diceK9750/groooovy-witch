@@ -1,4 +1,5 @@
 import { addFormations, adjustGroup } from './road-formations.js';
+import { engine } from './engine.js';
 import { combat } from './combat.js';
 import { buildR3fSchedule, r3fRoadTicks } from './stages-reconstruction.js';
 
@@ -207,10 +208,17 @@ export const g3StageRules = {
 };
 
 // Movement belongs to the combat version. Earlier tapes use the engine default.
-export const stageRules = {
+export const g4StageRules = {
   ...g3StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-4',
   playerSpeed: 300,
+};
+
+export const stageRules = {
+  ...g4StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-5',
+  alignHorizontalLanes: true,
+  characterCalls: true,
 };
 
 const hundredths = value => {
@@ -295,6 +303,13 @@ export function stageSchedule(index, rules = stageRules) {
       throw new Error('Invalid scheduled actor: ' + actor.scheduledId);
     }
     if (rules.roadHP?.[actor.kind]) actor.hp = rules.roadHP[actor.kind];
+    // Only horizontal, constant-height lanes. Warnings, spawns, drops and hits
+    // share this coordinate. Keep vertical entry points and curved paths intact.
+    if (rules.alignHorizontalLanes && (actor.direction === 'R' || actor.direction === 'L') &&
+        (actor.route === 'straight' || actor.route === 'carrier')) {
+      const { top, bottom } = engine.player.bounds;
+      actor.y = Math.min(bottom, Math.max(top, actor.y));
+    }
     ids.add(actor.scheduledId);
   }
   return actors.sort((a, b) => a.due - b.due);

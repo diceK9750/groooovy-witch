@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-import {g2StageRules as G2,g3StageRules as G3,stageSchedule} from '../data/stages.js';
+import {g2StageRules as G2,g3StageRules as G3,g4StageRules as G4,stageSchedule} from '../data/stages.js';
 import {createPracticeReplay,createStageReplay} from '../src/game/stage-run.js';
 import {createGameAudio} from '../src/media/audio.js';
 import {assetVersion,bonusVoices} from '../data/assets.js';
@@ -40,6 +40,7 @@ test('G3 changes only enemy HP and the rules ID, leaving G2 spawns, protection a
 for (const [tag,rules,tick,hash,score,hits] of [
   ['g2',G2,13224,'0844fcdf',1255990,1],
   ['g3',G3,13086,'fb4509dd',1224013,2],
+  ['g4',G4,13014,'33f649b6',1360866,1],
 ]) test('Archived '+tag+' live replay, score and unlock remain separate',async()=>{
   const dir='tests/evidence/gameplay-'+tag+'/live-switch/';
   const tape=JSON.parse(gunzipSync(readFileSync(dir+'input.json.gz')));
@@ -79,7 +80,6 @@ for(const tag of ['g3','g4']) test(tag+' manifest pins five spoken PCM lines wit
   for(const [path,{kind}] of Object.entries(files)){
     const audio=readFileSync(path),row=files[path];
     assert.ok(Object.hasOwn(bonusVoices,kind));
-    if(tag==='g4')assert.equal(bonusVoices[kind],path);
     assert.equal(createHash('sha256').update(audio).digest('hex'),row.sha256);
     assert.equal(audio.length,row.bytes);
     assert.equal(audio.toString('ascii',0,4),'RIFF');

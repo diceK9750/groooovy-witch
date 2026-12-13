@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { pathToFileURL } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
-import { legacyStageRules, stageRules } from '../data/stages.js';
+import { g4StageRules, legacyStageRules, stageRules } from '../data/stages.js';
 import { createStageReplay, createStageRun } from '../src/game/stage-run.js';
 import { createStrategy } from './stage-strategies.js';
 
@@ -94,7 +94,7 @@ function monitor() {
     },
     result(view) {
       assert.equal(view.eventCount, tally.eventCount);
-      assert.ok(tally.maxStep <= (view.balanceVersion === stageRules.balanceVersion ? stageRules.playerSpeed : 220) / 60 + 1e-7);
+      assert.ok(tally.maxStep <= ([g4StageRules, stageRules].find(r => r.balanceVersion === view.balanceVersion)?.playerSpeed ?? 220) / 60 + 1e-7);
       return { ...summary(view), result: view.combat.result, telemetry: tally };
     },
   };

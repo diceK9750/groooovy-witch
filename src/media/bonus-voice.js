@@ -1,11 +1,11 @@
-import { bonusVoices } from '../../data/assets.js';
+import { bonusVoices, characterVoices } from '../../data/assets.js';
 
 // A single speaking part shares the SE volume and eight-voice budget.
 // Only the current line has a source. A busy mixer delays the next word,
 // and the end of a line (not an estimated timeout) releases the next one.
-export function createBonusVoice(context, bus, hasRoom, started) {
+export function createBonusVoice(context, bus, hasRoom, started, duck) {
   const level = context.createGain();
-  level.gain.value = .71;
+  level.gain.value = .96;
   level.connect(bus);
   const samples = new Map();
   const queue = [];
@@ -21,16 +21,18 @@ export function createBonusVoice(context, bus, hasRoom, started) {
       const source = context.createBufferSource();
       source.buffer = buffer;
       source.connect(level);
-      // Let the rapid-kill chime's attack through before the soft first syllable.
-      const lead = line.kind === 'quick' ? .11 : .035;
+      // Let the chime or pickup speak first. Magic starts on release.
+      const lead = line.kind === 'bomb' ? .018 : Object.hasOwn(bonusVoices,line.kind) ? .14 : .085;
       const when = context.currentTime + (line.resume ? 0 : lead);
       active = { source, line, when };
+      duck(true);
       source.onended = () => {
         source.disconnect();
         if (active?.source !== source) return;
         active = null;
         counts.completed++;
         pump();
+        if (!active) duck(false);
       };
       source.start(when, line.offset);
       if (!line.resume) {
@@ -53,11 +55,12 @@ export function createBonusVoice(context, bus, hasRoom, started) {
       else counts.completed++;
     }
     source.stop();
+    duck(false);
   }
 
   return {
     async load(decode) {
-      const result = await Promise.allSettled(Object.entries(bonusVoices).map(async ([kind,path]) => {
+      const result = await Promise.allSettled(Object.entries(characterVoices).map(async ([kind,path]) => {
         samples.set(kind, await decode(path));
       }));
       ready = true;
@@ -65,8 +68,12 @@ export function createBonusVoice(context, bus, hasRoom, started) {
       return { failed:result.some(entry=>entry.status==='rejected'), buffers:[...samples.values()] };
     },
     enqueue(kind) {
-      if (!Object.hasOwn(bonusVoices,kind)) return;
-      queue.push({kind,offset:0});
+      if (!Object.hasOwn(characterVoices,kind)) return;
+      // Do not cut a word in half. Give the next free slot to the bomb,
+      // then to genuine weapon upgrades, preserving order within each class.
+      const priority = kind === 'bomb' ? 2 : Object.hasOwn(bonusVoices,kind) ? 0 : 1;
+      const next = queue.findIndex(row => !row.resume && row.priority < priority);
+      queue.splice(next < 0 ? queue.length : next, 0, {kind,priority,offset:0});
       counts.accepted++;
       pump();
       counts.maxWaiting = Math.max(counts.maxWaiting,queue.length);

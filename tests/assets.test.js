@@ -33,8 +33,8 @@ test('all adopted sprites, IDs, frame counts, anchors and asset paths resolve', 
   }));
   assert.equal(artFiles.length, 12);
   assert.equal(Object.keys(bonusVoices).length, 5);
-  assert.equal(servedAssets.length, 33);
-  assert.equal(new Set(servedAssets).size, 33);
+  assert.equal(servedAssets.length, 40);
+  assert.equal(new Set(servedAssets).size, 40);
   assert.equal(Object.keys(musicFiles).length, 4);
   assert.equal(Object.keys(soundFiles).length, 12);
   const warrior = artFrames.P001;

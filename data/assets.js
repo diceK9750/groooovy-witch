@@ -15,11 +15,22 @@ export const soundFiles = {
 };
 
 export const bonusVoices = {
-  noMiss: 'assets/audio/g4-no-miss.wav',
-  noDamage: 'assets/audio/g4-no-damage.wav',
-  rank: 'assets/audio/g4-rank-up.wav',
-  quick: 'assets/audio/g4-high-speed.wav',
-  eneMax: 'assets/audio/g4-ene-max.wav',
+  noMiss: 'assets/audio/g5-no-miss.wav',
+  noDamage: 'assets/audio/g5-no-damage.wav',
+  rank: 'assets/audio/g5-rank-up.wav',
+  quick: 'assets/audio/g5-high-speed.wav',
+  eneMax: 'assets/audio/g5-ene-max.wav',
+};
+
+export const characterVoices = {
+  ...bonusVoices,
+  F2: 'assets/audio/g5-f2.wav',
+  F3: 'assets/audio/g5-f3.wav',
+  R2: 'assets/audio/g5-r2.wav',
+  R3: 'assets/audio/g5-r3.wav',
+  V2: 'assets/audio/g5-v2.wav',
+  V3: 'assets/audio/g5-v3.wav',
+  bomb: 'assets/audio/g5-bomb.wav',
 };
 
 export const artPath = id => 'assets/art/' + id + '.png';
@@ -28,7 +39,7 @@ export const soundPath = id => 'assets/audio/' + id + '.wav';
 
 export const servedAssets = [
   ...artFiles.map(artPath),
-  ...Object.values(bonusVoices),
+  ...Object.values(characterVoices),
   ...Object.values(musicFiles).map(trackPath),
   ...Object.values(soundFiles).map(([id]) => soundPath(id)),
 ];

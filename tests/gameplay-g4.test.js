@@ -8,20 +8,22 @@ import {createKeyboard,createGamepad,resolveInput,analog} from '../src/input/pc.
 import {createTouch} from '../src/input/touch.js';
 import {balanceVersion} from '../src/storage/saves.js';
 
-const {stageRules,g3StageRules}=stages;
+const {stageRules,g3StageRules,g4StageRules}=stages;
 const game=(spawns=[])=>createCombat({id:'motion',maxTicks:300,spawns},137,stageRules);
 const right={motion:{x:1,y:0}};
 
 test('G4 inherits all G3 combat data except version and speed, including campaign and practice',()=>{
   assert.equal(engine.time.hz,60);
   assert.equal(engine.movement.maxSpeed,220);
-  assert.equal(balanceVersion,'step07-r4-r1-gameplay-4');
-  assert.deepEqual(stageRules,{...g3StageRules,balanceVersion,playerSpeed:300});
+  assert.equal(g4StageRules.balanceVersion,'step07-r4-r1-gameplay-4');
+  assert.equal(balanceVersion,'step07-r4-r1-gameplay-5');
+  assert.deepEqual(g4StageRules,{...g3StageRules,balanceVersion:g4StageRules.balanceVersion,playerSpeed:300});
+  assert.deepEqual(stageRules,{...g4StageRules,balanceVersion,alignHorizontalLanes:true,characterCalls:true});
   const all=Object.entries(stages).filter(([k])=>/stageRules$/i.test(k));
-  assert.equal(all.length,10);
+  assert.equal(all.length,11);
   for(const [,rules] of all) {
     const id=rules.balanceVersion;
-    const step=id===balanceVersion?5:3754/1024;
+    const step=[g4StageRules.balanceVersion,balanceVersion].includes(id)?5:3754/1024;
     for(const sim of [createStageReplay(id),createPracticeReplay(1,id),createPracticeReplay(2,id)]){
       const x=sim.snapshot().position.x;
       sim.advance(right);

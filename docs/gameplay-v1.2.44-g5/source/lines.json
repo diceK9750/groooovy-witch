@@ -1,0 +1,93 @@
+[
+  {
+    "id": "g5-noMiss",
+    "voice": "Haruka",
+    "rate": "+9%",
+    "pitch": "+10%",
+    "text": "ノーミスボーナス！"
+  },
+  {
+    "id": "g5-noDamage",
+    "voice": "Haruka",
+    "rate": "+13%",
+    "pitch": "+11%",
+    "text": "ノーダメージボーナス！"
+  },
+  {
+    "id": "g5-rank",
+    "voice": "Haruka",
+    "rate": "+1%",
+    "pitch": "+18%",
+    "text": "ヤッホー！"
+  },
+  {
+    "id": "g5-quick",
+    "voice": "Haruka",
+    "rate": "+19%",
+    "pitch": "+12%",
+    "text": "ハイスピードアタックボーナス！"
+  },
+  {
+    "id": "g5-eneMax",
+    "voice": "Haruka",
+    "rate": "+18%",
+    "pitch": "+13%",
+    "text": "エネルギーマックスボーナス！"
+  },
+  {
+    "id": "g5-F2",
+    "voice": "Haruka",
+    "rate": "+13%",
+    "pitch": "+23%",
+    "text": "フレアスプレッド！"
+  },
+  {
+    "id": "g5-F3",
+    "voice": "Haruka",
+    "rate": "+10%",
+    "pitch": "+23%",
+    "text": "ソーラーレイ！"
+  },
+  {
+    "id": "g5-R2",
+    "voice": "Haruka",
+    "rate": "+14%",
+    "pitch": "+24%",
+    "text": "フロストスプレッド！"
+  },
+  {
+    "id": "g5-R3",
+    "voice": "Haruka",
+    "rate": "+12%",
+    "pitch": "+25%",
+    "text": "クリスタルランス！"
+  },
+  {
+    "id": "g5-V2",
+    "voice": "Haruka",
+    "rate": "+11%",
+    "pitch": "+24%",
+    "text": "アストラウォール！"
+  },
+  {
+    "id": "g5-V3",
+    "voice": "Haruka",
+    "rate": "+11%",
+    "pitch": "+23%",
+    "text": "グラビティオーブ！"
+  },
+  {
+    "id": "g5-bomb",
+    "voice": "Haruka",
+    "rate": "+2%",
+    "pitch": "+26%",
+    "text": "こわいぞーっ！"
+  },
+  {
+    "id": "g5-surge",
+    "voice": "Haruka",
+    "rate": "+6%",
+    "pitch": "+22%",
+    "text": "シュッ！"
+  }
+]

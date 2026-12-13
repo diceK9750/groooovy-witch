@@ -49,7 +49,7 @@ export function beginCombatTick(state, { tick, attack, bomb, phase, rules = comb
       state.bombUntil = tick + rules.bomb.ticks;
       state.freezeUntil = 0;
       state.bombCount++;
-      emit('bomb');
+      emit('bomb', rules.characterCalls ? { call:'bomb' } : undefined);
     }
   }
   if (phase === 'road' || (phase === 'boss' && rules.rate.bossGrowth)) {
@@ -100,13 +100,15 @@ function defeat(state, tick, enemy, rules, emit) {
 
 function collect(state, item, x, rules, emit) {
   const kind = item.kind;
+  const before = state.levels[kind];
   if (kind === 'RATE') {
     const rateUp = rules.rate.pickupBase + rules.rate.pickupSpan * clamp(x / engine.world.width, 0, 1);
     state.rate = Math.min(rules.rate.maximum, state.rate + Math.round(rules.rate.scale * rateUp));
   } else if (kind === 'ENE') addEne(state, rules.ene.pickup);
   else if (state.levels[kind] < rules.item.maxLevel) state.levels[kind]++;
   else addEne(state, rules.ene.surplus);
-  emit('pickup', { kind, objectId: item.id });
+  emit('pickup', { kind, objectId: item.id,
+    ...(rules.characterCalls && state.levels[kind] > before && { levelUp: state.levels[kind] }) });
 }
 
 function once(state, group, id) {

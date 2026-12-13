@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { artFrames } from '../data/asset-frames.js';
-import { g1StageRules, g2StageRules, g3StageRules, r3fCombat2StageRules, r3fCombat1StageRules, r3fStageRules, roadTicksFor, stageRules, stageSchedule, stages } from '../data/stages.js';
+import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, r3fCombat2StageRules, r3fCombat1StageRules, r3fStageRules, roadTicksFor, stageRules, stageSchedule, stages } from '../data/stages.js';
 import { r3fEventCatalog } from '../data/stages-reconstruction.js';
 import { createCombat } from '../src/game/combat.js';
 import { updateEnemy } from '../src/game/stage-actors.js';
@@ -19,7 +19,8 @@ test('R3F road clocks drive campaign, practice, and HUD countdowns at 92.35s and
   assert.equal(g1StageRules.balanceVersion, 'step07-r4-r1-gameplay-1');
   assert.equal(g2StageRules.balanceVersion, 'step07-r4-r1-gameplay-2');
   assert.equal(g3StageRules.balanceVersion, 'step07-r4-r1-gameplay-3');
-  assert.equal(stageRules.balanceVersion, 'step07-r4-r1-gameplay-4');
+  assert.equal(g4StageRules.balanceVersion, 'step07-r4-r1-gameplay-4');
+  assert.equal(stageRules.balanceVersion, 'step07-r4-r1-gameplay-5');
   assert.deepEqual([roadTicksFor(stageRules, 0), roadTicksFor(stageRules, 1)], [5541, 5115]);
 
   const s1Director = createStageDirector(stageRules, 0);

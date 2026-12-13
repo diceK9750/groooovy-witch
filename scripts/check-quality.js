@@ -11,13 +11,13 @@ const read = path => readFileSync(join(root,path));
 const ids = [...read('docs/SPEC.md').toString().matchAll(/^\| (\d{3}) \|/gm)].map(match=>match[1]);
 assert.deepEqual(ids,Array.from({length:117},(_,index)=>String(index+1).padStart(3,'0')));
 const manifest = JSON.parse(read('docs/creative-v1.2.44/asset-manifest.json'));
-const speech = JSON.parse(read('docs/gameplay-v1.2.44-g4/voices.json'));
+const speech = JSON.parse(read('docs/gameplay-v1.2.44-g5/voices.json'));
 assert.equal(Object.keys(manifest.files).length, 28);
-assert.equal(Object.keys(speech.files).length, 5);
+assert.equal(Object.keys(speech.files).length, 12);
 const assets = {...manifest.files, ...speech.files};
 assert.equal(assetVersion, 'step07-visual-r4-r1-44');
 assert.equal(manifest.assetVersion, assetVersion);
-assert.equal(servedAssets.length, 33);
+assert.equal(servedAssets.length, 40);
 assert.deepEqual([...servedAssets].sort(),Object.keys(assets).sort());
 for (const [path,expected] of Object.entries(assets)) {
   const bytes = read(path);

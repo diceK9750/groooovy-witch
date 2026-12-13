@@ -21,7 +21,7 @@ export function createGameAudio({
   makeContext = () => new AudioContext(),
   read = file => fetch(new URL('../../' + file, import.meta.url)),
 } = {}) {
-  let context, master, musicBus, soundBus, speech;
+  let context, master, musicBus, soundBus, speechBus, musicDuck, effectsDuck, speech;
   let activating;
   let available = false;
   let failed = false;
@@ -49,15 +49,22 @@ export function createGameAudio({
   const markPeak = () => { metrics.peakVoices = Math.max(metrics.peakVoices, audible()); };
   const silent = () => settings.muteEffects || settings.effects === 0;
 
-  function gain(node, value) {
+  function gain(node, value, seconds = .025) {
     node.gain.cancelScheduledValues(context.currentTime);
-    node.gain.setTargetAtTime(value, context.currentTime, .025);
+    node.gain.setTargetAtTime(value, context.currentTime, seconds);
+  }
+
+  function duck(speaking) {
+    const fade = speaking ? .014 : .09;
+    gain(musicDuck, speaking ? .65 : 1, fade);
+    gain(effectsDuck, speaking ? .79 : 1, fade);
   }
 
   function applyVolume() {
     if (!context) return;
     gain(musicBus, settings.muteMusic ? 0 : settings.music);
     gain(soundBus, settings.muteEffects ? 0 : settings.effects);
+    gain(speechBus, settings.muteEffects ? 0 : settings.effects);
   }
 
   async function decode(file) {
@@ -206,10 +213,22 @@ export function createGameAudio({
         musicBus = context.createGain();
         soundBus = context.createGain();
         master.gain.value = masterLevel;
-        master.connect(context.destination);
-        musicBus.connect(master);
-        soundBus.connect(master);
-        speech = createBonusVoice(context, soundBus, () => voices.size < voiceLimit, markPeak);
+        // Unity through the normal range, soft ceiling for hot simultaneous peaks.
+        if (context.createWaveShaper) {
+          const ceiling = context.createWaveShaper();
+          ceiling.curve = Float32Array.from({length:4097}, (_,i) => {
+            const x = i / 2048 - 1, a = Math.abs(x);
+            return a <= .85 ? x : Math.sign(x) * (.85 + .12 * Math.tanh((a - .85) / .12));
+          });
+          master.connect(ceiling).connect(context.createGain()).connect(context.destination);
+        } else master.connect(context.destination);
+        musicDuck = context.createGain();
+        effectsDuck = context.createGain();
+        speechBus = context.createGain();
+        musicBus.connect(musicDuck).connect(master);
+        soundBus.connect(effectsDuck).connect(master);
+        speechBus.connect(master);
+        speech = createBonusVoice(context, speechBus, () => voices.size < voiceLimit, markPeak, duck);
         applyVolume();
       }
       speech.resume();
@@ -260,6 +279,10 @@ export function createGameAudio({
         latestEvent = event.id;
         const victim = event.type === 'kill' && previous?.enemies.find(actor => actor.id === event.objectId);
         const bossKill = victim?.boss;
+        if (!silent()) {
+          if (event.type === 'bomb' && event.call === 'bomb') speech?.enqueue('bomb');
+          if (event.type === 'pickup' && event.levelUp) speech?.enqueue(event.kind + event.levelUp);
+        }
         if (event.type === 'bonus') {
           // Match the badge's same-kind aggregation within this combat tick.
           if (!silent() && !spoken.has(event.kind)) {
