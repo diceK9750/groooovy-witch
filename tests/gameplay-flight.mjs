@@ -13,13 +13,14 @@ import {gzipSync} from 'node:zlib';
 const [profile]=process.argv.slice(2);
 if(!['switch','held','plan','react'].includes(profile))throw Error('Select controller');
 const movie=profile==='switch',width=movie?960:844;
-const dir='tests/evidence/gameplay-g1/live-'+profile+'/';
+const g2=process.argv[3]==='--g2';
+const dir='tests/evidence/gameplay-'+(g2?'g2':'g1')+'/live-'+profile+'/';
 mkdirSync(dir);
 const server=await startServer(),url='http://127.0.0.1:'+server.address().port;
 const report={profile,width,milestones:[],pageErrors:0,externalRequests:0,inputErrors:0,stalls:[],clockMap:[]};
 let b;
 try{
-  const home=join(mkdtempSync(join(tmpdir(),'gw-g1-')),'profile');
+  const home=join(mkdtempSync(join(tmpdir(),g2?'gw-g2-':'gw-g1-')),'profile');
   const exe=movie?'C:/Program Files/Google/Chrome/Application/chrome.exe':'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   b=await attachBrowser(process.env.GW_CHROMIUM||exe,home,url,report);
   const {page,send,click,key,screenshot,until}=b;
@@ -83,7 +84,15 @@ try{
     for(const k of held)if(!keys.has(k))await key('keyUp',k);
     for(const k of keys)if(!held.has(k))await key('keyDown',k);
     held=keys;
-    const shots=s.phase==='boss'?[170]:s.phase==='road'?
+    if(g2 && c.bombStart!=null && t<c.bombUntil){
+      for(const n of [9,46,82,133]){
+        const id=scene+'-magic-'+n;
+        if(t-c.bombStart>=n && !taken.has(id)){
+          taken.add(id); await screenshot(dir+id+'.png');
+        }
+      }
+    }
+    const shots=g2?(s.phase==='road'?(s.stage===1?[510,1458,2906,3856]:[715,3400]):[]):s.phase==='boss'?[170]:s.phase==='road'?
       (s.stage===1?[414,888,1406,1686,2258,3075,3474,4680]:[219,729,2010,2945,3470,3780,3975,4960]):[];
     for(const n of shots){
       const id=scene+'-'+n;
@@ -100,7 +109,7 @@ try{
   await screenshot(dir+'end.png');
   if(movie){
     const length=await page('finish()');
-    const path=join(tmpdir(),'g1-live.webm');
+    const path=join(tmpdir(),g2?'g2-live.webm':'g1-live.webm');
     writeFileSync(path,'',{flag:'wx'});
     for(let i=0;i<length;i+=1048576)appendFileSync(path,Buffer.from(await page('chunk('+i+')'),'base64'));
     report.rawBytes=length;

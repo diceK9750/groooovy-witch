@@ -1,0 +1,53 @@
+{
+  "ref": {
+    "timeUTC": "2026-12-13T00:07:11.377Z",
+    "private": true,
+    "main": "671a34d972d14ea8893252c8caaf5fcb6a4fba56",
+    "oldTip": "98e23289bb4b53d5b9d107b8b1a20b0062985ffe",
+    "newRef": "refs/heads/feature/step07r4-07r1-g2",
+    "newTip": "8eb81f64f690b59f43f7db0788ba9f63fe222741",
+    "unchanged": 64,
+    "extra": 0,
+    "originalRefsSHA256": "84056702d743b2a9b49b9a9b18de264d833f52944db9de3d52ae8608ea8872eb"
+  },
+  "base": "98e23289bb4b53d5b9d107b8b1a20b0062985ffe",
+  "g1": "49c53b1d133ae7f88a9ff2205de6c0cc0d18e7e1",
+  "product": "8eb81f64f690b59f43f7db0788ba9f63fe222741",
+  "protect": [
+    "assets",
+    "docs/creative-v1.2.44",
+    "docs/SPEC.md",
+    "tests/evidence/creative",
+    "tests/evidence/gameplay-g1",
+    "docs/gameplay-v1.2.44-g1",
+    "src/storage",
+    "src/input",
+    "src/game/combat-rules.js",
+    "data/road-formations.js",
+    "src/render/lumina-flight.js",
+    "data/assets.js",
+    ".github"
+  ],
+  "claim": "GitHub create-only before production",
+  "request": {
+    "path": "docs/requests/CODEX-GW-R4-07R1-DIRECT_REQUEST_v1.2.44.txt",
+    "rev": "182f5ba44f93cc18e5e2ea01f80b057cc4341ede",
+    "sha256": "d1d8eb07de7cc279f60db5eeb26ed234e461bb0c4a8e046a72922851140e1c9e",
+    "bytes": 9862,
+    "blob": "c0b7f368cb8f5ce592edf62df997670c71993bbe"
+  },
+  "assets": {
+    "path": "docs/creative-v1.2.44/asset-manifest.json",
+    "rev": "8eb81f64f690b59f43f7db0788ba9f63fe222741",
+    "sha256": "52b0f841d1e85f3c7e5a695c81a14146c9eead87c43deedcb30b76fbf0fa44ca",
+    "bytes": 10695,
+    "blob": "8087704a8764280e0c9f6cc8dbb25f38fe13dc49"
+  },
+  "tuning": {
+    "path": "data/stages.js",
+    "rev": "8eb81f64f690b59f43f7db0788ba9f63fe222741",
+    "sha256": "a7360e9af188593dfb601ed1d21a594b7b6c5f9d909b44fb6dcb05749dd14117",
+    "bytes": 12375,
+    "blob": "dfce25ac1bd9193f2ae70025a42ae68749c9a107"
+  }
+}

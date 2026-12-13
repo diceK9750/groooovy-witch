@@ -1,0 +1,452 @@
+{
+  "base": "98e23289bb4b53d5b9d107b8b1a20b0062985ffe",
+  "product": "8eb81f64f690b59f43f7db0788ba9f63fe222741",
+  "scope": "All changed product and evidence files, excluding SHA256.json, RESULT, SYNC_RECEIPT",
+  "files": {
+    "data/stages.js": {
+      "sha256": "a7360e9af188593dfb601ed1d21a594b7b6c5f9d909b44fb6dcb05749dd14117",
+      "bytes": 12375,
+      "blob": "dfce25ac1bd9193f2ae70025a42ae68749c9a107"
+    },
+    "data/ui.js": {
+      "sha256": "b8be25e0cf4d21cc1aeca4acb6d3b037296104f9761e8be5d341cbf54e02cd89",
+      "bytes": 2637,
+      "blob": "cf36dca618a54eb9e03cd8193f1132294322413c"
+    },
+    "docs/gameplay-v1.2.44-g2/README.md": {
+      "sha256": "8f5cbb5df0dc38a4896dd513278ab01e3801923978de2c6ab2b969525ed1393f",
+      "bytes": 9196,
+      "blob": "43b5a1bd62574b9acbb80455efd3baeef52e1e43"
+    },
+    "docs/gameplay-v1.2.44-g2/checkpoint.json": {
+      "sha256": "806fed70286200e2f03713a225f8dfad2189a06ccca690d33aba65cb161d075d",
+      "bytes": 1855,
+      "blob": "38775cf72b09277fb29f5206fff5ba4a249e394c"
+    },
+    "docs/gameplay-v1.2.44-g2/measurements.json": {
+      "sha256": "271106dbc0e8b2fa2dd050ad5ae6c94afdf68eb055db6824fd16aae97562abb7",
+      "bytes": 7710,
+      "blob": "9673274c224b31ff7b0004589dfb847753447b59"
+    },
+    "src/game/combat.js": {
+      "sha256": "b763b2cc83c5cf1752270e1e328e11678fe003fcab5c0ff1bd2aef4a5a19861b",
+      "bytes": 21832,
+      "blob": "7884b9a122b690512d56f8e32d75cc065be82aa4"
+    },
+    "src/game/stage-run.js": {
+      "sha256": "6c1755c491d32ce646debcb9c8ccd7b55c26532469252e415686bd8f66f2380f",
+      "bytes": 9019,
+      "blob": "932fa510da5cf88df51e27e1a1e213ae05c213c9"
+    },
+    "src/game/weapons.js": {
+      "sha256": "8508afac8c3beab367ccadfe4ce71d198d2e9f76b75bc6fd8efb2e59cd93f16f",
+      "bytes": 5603,
+      "blob": "668eefa87e059fbcfeda6aa18d8cd1f5c4ef9de3"
+    },
+    "src/media/audio.js": {
+      "sha256": "4bba24937641a537d6e56409cda169aa0069d1dc46f3e6831807fefcc225fcc9",
+      "bytes": 11107,
+      "blob": "5a037bd6b34e3ea3c4579729c41868f31cd1e7a4"
+    },
+    "src/media/spell-tones.js": {
+      "sha256": "b7ceaec58e31845d65ee6cc466eec4c25d73d84ec3c82e878ff581d9993675e2",
+      "bytes": 2530,
+      "blob": "229aee1e760fdb7a3cfa004a45acd95ca910af89"
+    },
+    "src/render/battle-art.js": {
+      "sha256": "3ee0c7b22536432280469c86cdb2aa057fd7ab818c52b95f42b1bcb1fd5845f8",
+      "bytes": 15354,
+      "blob": "d9beac4bb4ea4c5220ab12c952a06af1b380f304"
+    },
+    "src/render/bonus.js": {
+      "sha256": "eeffc5ac9fad4fdde224bc428e24e340d4da9b8994c8e600069afd84073460dd",
+      "bytes": 3902,
+      "blob": "21139732dd75d2a11f4de8176dda44bc63513ad2"
+    },
+    "src/render/grand-magic.js": {
+      "sha256": "964149f71f4590bd75efef6a6d90a5f504e7007bc05a5fff3143fbfa403d0d7c",
+      "bytes": 5523,
+      "blob": "9fca85fec7bdd8b0f3bbd1b2e6fdd4cfe1eb1c1f"
+    },
+    "src/render/opening-depth.js": {
+      "sha256": "b2df45bed741ad6819928cca9a1252d5805c20a2810141220a6dfbbb0518df2c",
+      "bytes": 1322,
+      "blob": "f365b2a1da4e36ccf34b528beabdb71e5834b077"
+    },
+    "src/render/spellcraft.js": {
+      "sha256": "e5c7873d14d733b822b1486d4c70e0990459179abcdeb241bb098934779d24fd",
+      "bytes": 4958,
+      "blob": "195cc191dd75d7b13d89b8f8f50480fd65e13731"
+    },
+    "src/ui/hud.js": {
+      "sha256": "9299f7e97180928330f54c316e9d2a55d827dbec166f828df56eb8adfe5d2866",
+      "bytes": 4247,
+      "blob": "2d7814821f8c66c43031968a9cd31aeb33cdae01"
+    },
+    "tests/evidence/gameplay-g2/G1/beam.png": {
+      "sha256": "bfec94dd90b3147aa5c7de4e0effe4b2bc2810c865a669ad835933659daf9a0a",
+      "bytes": 378357,
+      "blob": "d3c83cc3e8c3eac6f4103dc8671ca4c800597a80"
+    },
+    "tests/evidence/gameplay-g2/G1/cuts.json": {
+      "sha256": "564f875ca4e8d35e1057e8f8a3fb63eac494c8053d18ae1ac967a967f2087a8c",
+      "bytes": 10649,
+      "blob": "aea735bcd271539d8160790b320954ea706c572e"
+    },
+    "tests/evidence/gameplay-g2/G1/cuts.webm": {
+      "sha256": "1679850a761c075e4a6a7e0bb00230ef2e0056f5d91a4a19cb98d64cef868e1d",
+      "bytes": 3792639,
+      "blob": "afd052228f3834b931918bdc55024ae48dce44b6"
+    },
+    "tests/evidence/gameplay-g2/G1/magic-10.png": {
+      "sha256": "f219db396c1373a275f764de622a3514d1a4cbba5feeb31b482dacc11cfc5f6e",
+      "bytes": 407278,
+      "blob": "6c673ee2590429fd01c0a565e23e5c26bf20d731"
+    },
+    "tests/evidence/gameplay-g2/G1/magic-137.png": {
+      "sha256": "0dcc1b7f0f50c68f215bb8fc8ca728e0c3c3fea71373dfacd58fd9ce41ab9054",
+      "bytes": 384533,
+      "blob": "a61289cf2b22008662c91c102bcd50633ef1baf1"
+    },
+    "tests/evidence/gameplay-g2/G1/magic-44.png": {
+      "sha256": "a4cc7fadc4b0c5919a25207648cd0dcf03231e5272f77bea8e1cd93da602aab6",
+      "bytes": 392021,
+      "blob": "37f7ed50cce86e62e0e324398b49d7323b667017"
+    },
+    "tests/evidence/gameplay-g2/G1/magic-73.png": {
+      "sha256": "3150b9e31e282bca009c2fc5163643b188167bedbda340fe81400d5a8114bbed",
+      "bytes": 385187,
+      "blob": "3abb8b50d392adb327c9f18665487787e829fd8b"
+    },
+    "tests/evidence/gameplay-g2/G1/no-damage.png": {
+      "sha256": "0fffe836aff1a73e5debfb1edf911f399f48a510e2bdc4d4ff445ede9369ccea",
+      "bytes": 327423,
+      "blob": "00ef68fb81a9a3d992c7bcc7263bacd298f19781"
+    },
+    "tests/evidence/gameplay-g2/G1/triple.png": {
+      "sha256": "bb19f1797414bd23494423ccd1f72b67cc292da386b52ddcc424a1497994aff0",
+      "bytes": 328765,
+      "blob": "c2b61a8427602341744395906e9ef57471025d38"
+    },
+    "tests/evidence/gameplay-g2/G2/beam.png": {
+      "sha256": "db1df043c19e9d0c379f93528dc3e65f9dfe54436641357c4310ea442a55f627",
+      "bytes": 377777,
+      "blob": "873bf4f509f7a2c95de51bd107972213ee38fdec"
+    },
+    "tests/evidence/gameplay-g2/G2/cuts.json": {
+      "sha256": "9bdfa7cfa187d4298736cd033bb104fc23ba42489b37e354d77eba70d5673d48",
+      "bytes": 10814,
+      "blob": "32505ebe951dea989d03b92cb88b3c058565e5a0"
+    },
+    "tests/evidence/gameplay-g2/G2/cuts.webm": {
+      "sha256": "155f2d07cd211989b9bf37b891aaf1b632c5fead3b52d54b3d788a417da7b5b1",
+      "bytes": 3939873,
+      "blob": "3d0f227f5049740c6de129c9c7a5116922982ee6"
+    },
+    "tests/evidence/gameplay-g2/G2/magic-10.png": {
+      "sha256": "0809776790125166e0d0d3faf5d6c63d680e202563a87738103fe0586adc6eb2",
+      "bytes": 585479,
+      "blob": "ef37d355d3a8bd150e1937c2fa5d3f956b87c07e"
+    },
+    "tests/evidence/gameplay-g2/G2/magic-137.png": {
+      "sha256": "b1535d5eb1e0194767165de73c97e922acc6fc3edb346ee7742cf2b50db14220",
+      "bytes": 783330,
+      "blob": "f6baf263e6dd873be6b6008e8c9409e1d06d3ed0"
+    },
+    "tests/evidence/gameplay-g2/G2/magic-44.png": {
+      "sha256": "c8fb94ade18536d4a96e293c622dc792349e8f3bae111461bfd8475818045611",
+      "bytes": 790119,
+      "blob": "c358b2e0519b761b4551fdb31c5da49bd72e3ab9"
+    },
+    "tests/evidence/gameplay-g2/G2/magic-73.png": {
+      "sha256": "bf2d7d7b506cf4377a194428a018e4e8f8927ba3d7b887843ed7bd7b27d74635",
+      "bytes": 800901,
+      "blob": "9df35d46f2ce01cf43b06bfabe629c25474ec02a"
+    },
+    "tests/evidence/gameplay-g2/G2/no-damage.png": {
+      "sha256": "261a491f30d2a5866c67e76dbf93d21d22b8f9c1343f592488c0c5bf5497de7a",
+      "bytes": 331726,
+      "blob": "84b8b99b1985837a1efc7b9bf1dc770083d220c7"
+    },
+    "tests/evidence/gameplay-g2/G2/triple.png": {
+      "sha256": "9dde213e6d524e0b41246f70f8d1058800052bac4ac5b3576d0a7bf5e8532131",
+      "bytes": 339949,
+      "blob": "d41b4b9e6f05bff54b1a4949af3193f3f31bbac6"
+    },
+    "tests/evidence/gameplay-g2/candidate-forward/balance.json": {
+      "sha256": "e08c139bf0bd87524019aeeddff85e3822c3834f6780d7e2129339ffbb29de56",
+      "bytes": 2237,
+      "blob": "f9cec61fb111379b885eea8a9e54f087a708201f"
+    },
+    "tests/evidence/gameplay-g2/candidate-forward/input.json.gz": {
+      "sha256": "c12d91999e6780ddb01628612290016715838326c515ba9f7f29f11fe322c7a4",
+      "bytes": 3919,
+      "blob": "67d6df93da5b512acd35b0c410a53d0d03a7fadf"
+    },
+    "tests/evidence/gameplay-g2/candidate-switch/balance.json": {
+      "sha256": "4747ee3d112ae5dfbd18f86ea7c042fb5dd649b34653ba2978427ac401a91fce",
+      "bytes": 6908,
+      "blob": "b4d456a3ff1ee4a13425124c8a8b9d7cfe6cf247"
+    },
+    "tests/evidence/gameplay-g2/candidate-switch/input.json.gz": {
+      "sha256": "9dd708c7e8f17761301c3e3572d724577ddffc0cb2c99003438cd30869c54aaf",
+      "bytes": 8407,
+      "blob": "93264af67b013fd2a14c0133b76b2c9db9a601c1"
+    },
+    "tests/evidence/gameplay-g2/comparison.json": {
+      "sha256": "264564aa4d677ec40913f2493055702234595cf7a52f1e5739045aaea248cc2f",
+      "bytes": 909,
+      "blob": "c348575d556639b3c42e981530de8fc4be51488a"
+    },
+    "tests/evidence/gameplay-g2/comparison.mp4": {
+      "sha256": "4fc8b657725ac7bf242bd45e0ac6b58fad1fb66c6247a4ac87e883b9b16e20d4",
+      "bytes": 21704449,
+      "blob": "eb785aedb3f7688bad9ea1857543bfa29c24f4c3"
+    },
+    "tests/evidence/gameplay-g2/impacts.json": {
+      "sha256": "3de844997a14129246aed19c9d754785c02e9ff802e8f3d06304b379f0b82fad",
+      "bytes": 38323,
+      "blob": "fa44b0c3ddee5dbf72bbef816378cb22cc1529ad"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-boss-magic-133.png": {
+      "sha256": "aa6ae45aafe934934dee27fa0b34e7ecce6a425f885c3febf3744427646517f3",
+      "bytes": 572717,
+      "blob": "e8a71e7beeb844edc758684b46e6d6a21b483a54"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-boss-magic-46.png": {
+      "sha256": "6ba5c83823c679f81e5c9ac6791840bd3c2bc9c6b7f83669768f3663a4761af8",
+      "bytes": 566163,
+      "blob": "ea54f16ed88fed9ccbac9eeff22ff69add0f8e99"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-boss-magic-82.png": {
+      "sha256": "6f844ee92d8ec1440eca78320b07e583c50964b6bae66415ab64d6de063ed1d7",
+      "bytes": 567170,
+      "blob": "3b53c6736b5b98014ac90a572551ab7a1c42a2a7"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-boss-magic-9.png": {
+      "sha256": "4d9444c9a36fa9ceb5c75ce87cf71f9ef662a0cad31a2fd15ac5d5c67ca7cb48",
+      "bytes": 493460,
+      "blob": "6abe8761238b560f78e778c9edf7c6992f5d5272"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-1458.png": {
+      "sha256": "600db299769cc647c6f72b52710f8e7fb663191d36a7be64cfc6ad250fc90e5a",
+      "bytes": 327820,
+      "blob": "2835d89f7521a1c657e93061cc18efd90ff70029"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-2906.png": {
+      "sha256": "9c5b1e109524488293e2fe235a487a39d300d25e25d0bafb578f4793343c5bf6",
+      "bytes": 306414,
+      "blob": "7c59a587c50d37fe0245457786f52c4bc423b96a"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-3856.png": {
+      "sha256": "475ae380672df4bdfb118e9ab9799736992bb0d31b32d2f1066ba00d7dee04d3",
+      "bytes": 336735,
+      "blob": "28b39cdeba2162c89ccb7083be39d2d3d1d3c7a4"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-510.png": {
+      "sha256": "e12eb1cf6a6b643a6c18406b08245defb71efefed6bd543c9087c98f27ee151d",
+      "bytes": 326862,
+      "blob": "cfe97acb0b9feb6083aab1852eea2426723e7502"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-magic-133.png": {
+      "sha256": "fc43f3b2fcd74e95624249e6de16eb7b78c323144419c1f3c7a3fc9dc36d4283",
+      "bytes": 544716,
+      "blob": "ad600f70b8bd5ba351828c0a5c87aa45b65a0231"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-magic-46.png": {
+      "sha256": "6ce2ff1551e6bcb2a0eeda36664deeb466a568a6308a7239b66a3d89c44b2ca4",
+      "bytes": 528210,
+      "blob": "5e62fe3623e5070a30f6a0ea00ce819020dc603b"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-magic-82.png": {
+      "sha256": "45f0e41e23d5279c8b83b5a92d9958790f9101e5893141a77263bbe267c48667",
+      "bytes": 548197,
+      "blob": "a9e7115bc53ef150ab8a7375a4b255cffa7179e0"
+    },
+    "tests/evidence/gameplay-g2/live-switch/1-road-magic-9.png": {
+      "sha256": "362318c1def21083e1922acd0b68cc69a3901ec1572754b9b9a3d8a719fe3ba2",
+      "bytes": 459722,
+      "blob": "1af90b67c712b9fe67c46cd6f29134d6a2a476d7"
+    },
+    "tests/evidence/gameplay-g2/live-switch/2-boss-magic-133.png": {
+      "sha256": "adab991c511ae6153fe0cc87a4b264daf9809722662adcaa0faec43dc1fb8a76",
+      "bytes": 597341,
+      "blob": "2ea43fe88138e3170a40733ca7d236c5b49f9f6d"
+    },
+    "tests/evidence/gameplay-g2/live-switch/2-boss-magic-46.png": {
+      "sha256": "f75f4656838736d04d541647941a29bdca05e8b3c84a80a3997c3771cbb3cffb",
+      "bytes": 579583,
+      "blob": "e86983545a9c55598847961078b72673d0982fb3"
+    },
+    "tests/evidence/gameplay-g2/live-switch/2-boss-magic-82.png": {
+      "sha256": "c3b2d21d108778d348accf844f9f6204eff51a2f8af21c69b2d3bb3a59b97167",
+      "bytes": 579786,
+      "blob": "a44db98bf75d7b443d2ad8720287ffee00a0833f"
+    },
+    "tests/evidence/gameplay-g2/live-switch/2-boss-magic-9.png": {
+      "sha256": "d95479c2ee614217f6b09915f209f775dc4f34b38b9c58c93de1addc88e02657",
+      "bytes": 516293,
+      "blob": "d1174f85429caf7727ba4b2472039d12220c3374"
+    },
+    "tests/evidence/gameplay-g2/live-switch/2-road-3400.png": {
+      "sha256": "c0eeacc661c3329c6b1a63dbda72e0a71a09b39b862cbee12ec83c3fbb896cc6",
+      "bytes": 363191,
+      "blob": "f25b969ff22db358e60a1b988348c5349044603a"
+    },
+    "tests/evidence/gameplay-g2/live-switch/2-road-715.png": {
+      "sha256": "d87cfe39767349854a5311c974627945da28d2bd746eeade31459e1564691cc5",
+      "bytes": 353104,
+      "blob": "a00955b8066be998226948e74e0a06cc5fb1cdcb"
+    },
+    "tests/evidence/gameplay-g2/live-switch/end.png": {
+      "sha256": "41398dfe11c52094385586c7c27ef702566382b3496fbe7fe874f6964d7c5f65",
+      "bytes": 284222,
+      "blob": "66cee3e6647a43e5d59fd482fdc26d803d1a9fbb"
+    },
+    "tests/evidence/gameplay-g2/live-switch/flight.webm": {
+      "sha256": "e5a1f3f8568c1f577e62b1eb03b5f8ea79773201ae01aa693a290a81792ef0ca",
+      "bytes": 35825294,
+      "blob": "7f0c0b24362065cb75b3717ea2f1c6ab93056d9f"
+    },
+    "tests/evidence/gameplay-g2/live-switch/input.json.gz": {
+      "sha256": "96d27a1e3d2981e0bf19b49231f962f4a0ad18a88b7a559e637a20d9fffa2dbf",
+      "bytes": 8423,
+      "blob": "2a1e3d48f94e0c0ba71f39314b17714330f858a1"
+    },
+    "tests/evidence/gameplay-g2/live-switch/metrics.json": {
+      "sha256": "e75c7e686058b9cda531b6989b70d6c90153cae6d0abd979c89d70340ef7cb65",
+      "bytes": 18359,
+      "blob": "728e6019b0c49dbb17a10fb0d5d65840737f7a9a"
+    },
+    "tests/evidence/gameplay-g2/live-switch/pace.json": {
+      "sha256": "c217c3b6b5ff33e0386a24a047bd7efa7b24e9bd1983b43541b5e9e781c3fed7",
+      "bytes": 11516,
+      "blob": "cfa0e8f5674b564d46797ed61f47e7d87bdf783d"
+    },
+    "tests/evidence/gameplay-g2/live-switch/title.png": {
+      "sha256": "295ac5cee0b0779bddc40bd45c97fa7c57a3d50dca9d6dd88b5dbb8e3eab4939",
+      "bytes": 481139,
+      "blob": "4ca49731710cb6a4dbb0e9bde90856ada3afa23d"
+    },
+    "tests/evidence/gameplay-g2/paired/idle.json.gz": {
+      "sha256": "299a7a6f711f47ff0289c1b182c1e40d65f8b6245d0f867663c726c870901c71",
+      "bytes": 173,
+      "blob": "b428c068964adb2bc99e91b8670004bd4671cbe7"
+    },
+    "tests/evidence/gameplay-g2/paired/profile.json": {
+      "sha256": "cac85a583d4189e3b824a46aa01c08e872563874f760c9bb599f48908df0b32f",
+      "bytes": 13210,
+      "blob": "d7b99034b072d7c57ebf6d9adc8732fec04feb8c"
+    },
+    "tests/evidence/gameplay-g2/paired/scene-844.png": {
+      "sha256": "2ee5b99077279b07a0b88b6189cacf3789f04841976e38c54eee6e58186ba648",
+      "bytes": 337736,
+      "blob": "0374d09c153ac50ceca52bff27136878dca8e912"
+    },
+    "tests/evidence/gameplay-g2/paired/scene-960.png": {
+      "sha256": "c094923f284f921d10812411beb4c86a6cbfda34a3a65a930579e282508e7d64",
+      "bytes": 322829,
+      "blob": "ba368c727a810787e9f00d66a0c9c029a00bf29c"
+    },
+    "tests/evidence/gameplay-g2/pierce-forward/balance.json": {
+      "sha256": "6525b38b4893b1941ee2fe1aacdf632d272ea7c6afeec6bdcb2a990cc27a309e",
+      "bytes": 2302,
+      "blob": "035e6292897b76ce31f50771540ed4ff72ad9897"
+    },
+    "tests/evidence/gameplay-g2/pierce-forward/input.json.gz": {
+      "sha256": "63a2e649aed45a7df70996cb0d00a63ddc9670d40b12c47451056d7191a9e6b4",
+      "bytes": 3811,
+      "blob": "1a5628c2c41dae04bbd01fcc3c2afad755a7ae5f"
+    },
+    "tests/evidence/gameplay-g2/pierce-switch/balance.json": {
+      "sha256": "bf62b6bc796a3f948afc478a07b235d3267141f8fb810d50aaff8ccb2c49f015",
+      "bytes": 5788,
+      "blob": "441f8f196672ce5745868682e6f76c578281e27c"
+    },
+    "tests/evidence/gameplay-g2/pierce-switch/input.json.gz": {
+      "sha256": "9b8c8f78c30028cd6258c56e016e906ad81ea00bdaedca71ca1adc3464884f17",
+      "bytes": 8337,
+      "blob": "4557f71ab27be12f8437bc571d2039e3dccc84b3"
+    },
+    "tests/evidence/gameplay-g2/wall-844-46.png": {
+      "sha256": "1a8c8db477d7a846cfe0f44b986a2e895293e10b479d193e67c0c569678825f2",
+      "bytes": 361504,
+      "blob": "a70cec3eaaf52e97222e0c09d02fedb7525d7553"
+    },
+    "tests/evidence/gameplay-g2/wall-844-73.png": {
+      "sha256": "308062dca616da9f70510d1f2f0dffed7719da2260a8344f988f53406028b69a",
+      "bytes": 413155,
+      "blob": "8ce3b6d17f388b7b46201be7f1842a9c0e26e451"
+    },
+    "tests/evidence/gameplay-g2/wall-960-46.png": {
+      "sha256": "85c5f56eaab7528333be174d59011b70a0187996bfcde3d877764f4cb34fdf07",
+      "bytes": 547895,
+      "blob": "b7c6ac0a42f8c37950b8d51e7e01a90e9b2bfd3c"
+    },
+    "tests/evidence/gameplay-g2/wall-960-9.png": {
+      "sha256": "1843025c047a54f79fb3bf12fbd3ef018a264fa595575cf75859677d2763d6ff",
+      "bytes": 437200,
+      "blob": "023cef146b0444bfec4b3fbf11a2ff70481230f8"
+    },
+    "tests/evidence/gameplay-g2/wall.json": {
+      "sha256": "bbe36468cb7534a396f0ba760980d18a9d53d5554354d743560d9298a5d5a44a",
+      "bytes": 1079,
+      "blob": "28c1f8accd92a805eb82241a9bf651b8756c0694"
+    },
+    "tests/gameplay-flight.mjs": {
+      "sha256": "fdfe6b227765979afa6e2fee9f5d204869e4885b743289db4f529dbde669a407",
+      "bytes": 5636,
+      "blob": "5a46db9d7ad62391831e0060dca2b8299712507e"
+    },
+    "tests/gameplay-g1.test.js": {
+      "sha256": "a261a1fbbd95f772dcb96321496b583a00f238a3da27226ed8336e5e68b07ea3",
+      "bytes": 6454,
+      "blob": "6cb7dd6a98fcc1c1648d0067dff7cc1dc1140a2c"
+    },
+    "tests/gameplay-g2-balance.mjs": {
+      "sha256": "51e0ece4999ff6c463cda661b444688f08d92f8b154b26afcff35cbb578fc8eb",
+      "bytes": 2920,
+      "blob": "e9d0324b5d5fcf1dd5fc2714ab1a89dffabcb183"
+    },
+    "tests/gameplay-g2-cuts.mjs": {
+      "sha256": "d24789ea87da5891adb78ce34bf6e1482afe5a1747d0d8890c7a9ef4264db54f",
+      "bytes": 6513,
+      "blob": "78ca7e2ed5e6b7af38a9ddd9df582484357ec6c9"
+    },
+    "tests/gameplay-g2-impacts.mjs": {
+      "sha256": "d88859ee82c2823846a1914cd2b493c5c40fbb44851deba9d796f4d8b785e95b",
+      "bytes": 2118,
+      "blob": "b16541f4bdb97b758522794776e6b1392f514eb7"
+    },
+    "tests/gameplay-g2-wall.mjs": {
+      "sha256": "805def66bb4105c974442ecf6ab4505bdfea628c8eae2a3e68b8c8f891839688",
+      "bytes": 4060,
+      "blob": "d8111f69840a48ed6718ef4bb53a1fd582a39e22"
+    },
+    "tests/gameplay-g2.test.js": {
+      "sha256": "c1e37455590b4f91b808e9af468bd333d9aa32445cb25d1ebe87de4bbeb7c2c5",
+      "bytes": 8567,
+      "blob": "44dac94c2ae1138157854f82743973a883b677e7"
+    },
+    "tests/observed-reachability.test.js": {
+      "sha256": "6edd610bc728a67c38f2fb8dc0fbee322657e5211b1e56754f1c2c7db8880a4c",
+      "bytes": 7403,
+      "blob": "9da30fba0187c7dbc7ac6302f3649f00311814b0"
+    },
+    "tests/step07r3f-combat-mechanics.test.js": {
+      "sha256": "f302da0f61e6e7c6433e635687c29738336c87c4b6571c40aabc90ee80731752",
+      "bytes": 16603,
+      "blob": "57b982b5d4dcdc47e80ea7799700f020b4fa850f"
+    },
+    "tests/step07r3f-reconstruction.test.js": {
+      "sha256": "f338cf050626c3611e777191f08ed3df102188f4794af92006ddbaab918e5706",
+      "bytes": 11325,
+      "blob": "3abe4db9d4291895d582d716fc344d8a3a90fd95"
+    },
+    "tests/step07r4-compare.mjs": {
+      "sha256": "e162083700f6ce23349f8772f3ff83fadb08a9f0b593cb37f6b902cdb8a3bb53",
+      "bytes": 6638,
+      "blob": "d151a08de8a9067391816aeda942b9bacc9c2c84"
+    }
+  }
+}

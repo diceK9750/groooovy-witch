@@ -1,0 +1,533 @@
+{
+  "log": [
+    {
+      "label": "F3   /   O01",
+      "from": 1,
+      "to": 111,
+      "offset": 0.5,
+      "elapsed": 1850.2000000029802,
+      "events": [
+        {
+          "type": "damage",
+          "tick": 25,
+          "id": 9,
+          "objectId": 1,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 7
+        },
+        {
+          "type": "damage",
+          "tick": 25,
+          "id": 10,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 7
+        },
+        {
+          "type": "damage",
+          "tick": 25,
+          "id": 11,
+          "objectId": 3,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 7
+        },
+        {
+          "type": "damage",
+          "tick": 25,
+          "id": 12,
+          "objectId": 4,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 7
+        },
+        {
+          "type": "damage",
+          "tick": 31,
+          "id": 15,
+          "objectId": 1,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 13
+        },
+        {
+          "type": "damage",
+          "tick": 31,
+          "id": 16,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 13
+        },
+        {
+          "type": "damage",
+          "tick": 31,
+          "id": 17,
+          "objectId": 3,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 13
+        },
+        {
+          "type": "damage",
+          "tick": 31,
+          "id": 18,
+          "objectId": 4,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 13
+        },
+        {
+          "type": "damage",
+          "tick": 37,
+          "id": 21,
+          "objectId": 1,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 19
+        },
+        {
+          "type": "damage",
+          "tick": 37,
+          "id": 22,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 19
+        },
+        {
+          "type": "damage",
+          "tick": 37,
+          "id": 23,
+          "objectId": 3,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 19
+        },
+        {
+          "type": "damage",
+          "tick": 37,
+          "id": 24,
+          "objectId": 4,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 19
+        },
+        {
+          "type": "damage",
+          "tick": 43,
+          "id": 27,
+          "objectId": 1,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 25
+        },
+        {
+          "type": "damage",
+          "tick": 43,
+          "id": 28,
+          "objectId": 2,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 25
+        },
+        {
+          "type": "damage",
+          "tick": 43,
+          "id": 29,
+          "objectId": 3,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 25
+        },
+        {
+          "type": "damage",
+          "tick": 43,
+          "id": 30,
+          "objectId": 4,
+          "weapon": "F3",
+          "damage": 7,
+          "volleyId": 25
+        },
+        {
+          "type": "kill",
+          "tick": 43,
+          "id": 31,
+          "objectId": 1,
+          "points": 179
+        },
+        {
+          "type": "kill",
+          "tick": 43,
+          "id": 32,
+          "objectId": 2,
+          "points": 179
+        },
+        {
+          "type": "kill",
+          "tick": 43,
+          "id": 33,
+          "objectId": 3,
+          "points": 179
+        },
+        {
+          "type": "kill",
+          "tick": 43,
+          "id": 34,
+          "objectId": 4,
+          "points": 179
+        }
+      ],
+      "score": 716,
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "art": {
+        "particles": 4,
+        "peakParticles": 104
+      }
+    },
+    {
+      "label": "RANK  +  SAFE  +  ENE",
+      "from": 451,
+      "to": 574,
+      "offset": 1921.2000000029802,
+      "elapsed": 2071.7999999970198,
+      "events": [
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 1,
+          "kind": "rank",
+          "points": 1000
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 2,
+          "kind": "noMiss",
+          "points": 500
+        },
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 3,
+          "kind": "eneMax",
+          "points": 200
+        }
+      ],
+      "score": 1700,
+      "bonuses": {
+        "noMiss": 500,
+        "noDamage": 0,
+        "rank": 1000,
+        "quick": 0,
+        "eneMax": 200
+      },
+      "art": {
+        "particles": 0,
+        "peakParticles": 0
+      }
+    },
+    {
+      "label": "AFTER A HIT",
+      "from": 460,
+      "to": 566,
+      "offset": 4056.10000000149,
+      "elapsed": 1788.6000000014901,
+      "events": [
+        {
+          "type": "bonus",
+          "tick": 480,
+          "id": 1,
+          "kind": "noDamage",
+          "points": 300
+        }
+      ],
+      "score": 300,
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 300,
+        "rank": 0,
+        "quick": 0,
+        "eneMax": 0
+      },
+      "art": {
+        "particles": 0,
+        "peakParticles": 0
+      }
+    },
+    {
+      "label": "GRAND MAGIC   /   FIVE PULSES",
+      "from": 1,
+      "to": 221,
+      "offset": 5904.80000000447,
+      "elapsed": 3683.2999999970198,
+      "events": [
+        {
+          "type": "bomb",
+          "tick": 35,
+          "id": 9
+        },
+        {
+          "type": "bomb-pulse",
+          "tick": 35,
+          "id": 10,
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 11,
+          "objectId": 1,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 12,
+          "objectId": 2,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 13,
+          "objectId": 3,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 14,
+          "objectId": 4,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 15,
+          "objectId": 5,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 16,
+          "objectId": 6,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 17,
+          "objectId": 7,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "damage",
+          "tick": 35,
+          "id": 18,
+          "objectId": 8,
+          "weapon": "bomb",
+          "damage": 30
+        },
+        {
+          "type": "kill",
+          "tick": 35,
+          "id": 19,
+          "objectId": 1,
+          "points": 226
+        },
+        {
+          "type": "kill",
+          "tick": 35,
+          "id": 20,
+          "objectId": 4,
+          "points": 136
+        },
+        {
+          "type": "kill",
+          "tick": 35,
+          "id": 21,
+          "objectId": 5,
+          "points": 136
+        },
+        {
+          "type": "kill",
+          "tick": 35,
+          "id": 22,
+          "objectId": 6,
+          "points": 136
+        },
+        {
+          "type": "bonus",
+          "tick": 35,
+          "id": 23,
+          "kind": "quick",
+          "points": 750
+        },
+        {
+          "type": "kill",
+          "tick": 35,
+          "id": 24,
+          "objectId": 7,
+          "points": 136
+        },
+        {
+          "type": "kill",
+          "tick": 35,
+          "id": 25,
+          "objectId": 8,
+          "points": 136
+        },
+        {
+          "type": "bomb-pulse",
+          "tick": 65,
+          "id": 26,
+          "damage": 10
+        },
+        {
+          "type": "damage",
+          "tick": 65,
+          "id": 27,
+          "objectId": 2,
+          "weapon": "bomb",
+          "damage": 10
+        },
+        {
+          "type": "damage",
+          "tick": 65,
+          "id": 28,
+          "objectId": 3,
+          "weapon": "bomb",
+          "damage": 10
+        },
+        {
+          "type": "bomb-pulse",
+          "tick": 95,
+          "id": 29,
+          "damage": 10
+        },
+        {
+          "type": "damage",
+          "tick": 95,
+          "id": 30,
+          "objectId": 2,
+          "weapon": "bomb",
+          "damage": 10
+        },
+        {
+          "type": "damage",
+          "tick": 95,
+          "id": 31,
+          "objectId": 3,
+          "weapon": "bomb",
+          "damage": 10
+        },
+        {
+          "type": "bomb-pulse",
+          "tick": 125,
+          "id": 32,
+          "damage": 10
+        },
+        {
+          "type": "damage",
+          "tick": 125,
+          "id": 33,
+          "objectId": 2,
+          "weapon": "bomb",
+          "damage": 10
+        },
+        {
+          "type": "damage",
+          "tick": 125,
+          "id": 34,
+          "objectId": 3,
+          "weapon": "bomb",
+          "damage": 10
+        },
+        {
+          "type": "kill",
+          "tick": 125,
+          "id": 35,
+          "objectId": 2,
+          "points": 1183
+        },
+        {
+          "type": "bomb-pulse",
+          "tick": 155,
+          "id": 36,
+          "damage": 10
+        },
+        {
+          "type": "damage",
+          "tick": 155,
+          "id": 37,
+          "objectId": 3,
+          "weapon": "bomb",
+          "damage": 10
+        }
+      ],
+      "score": 2839,
+      "bonuses": {
+        "noMiss": 0,
+        "noDamage": 0,
+        "rank": 0,
+        "quick": 750,
+        "eneMax": 0
+      },
+      "art": {
+        "particles": 0,
+        "peakParticles": 256
+      }
+    }
+  ],
+  "audio": {
+    "cues": 31,
+    "started": 31,
+    "dropped": 0,
+    "duplicates": 0,
+    "peakVoices": 4,
+    "switches": 4,
+    "decodedPeak": 10557324,
+    "tracks": 1,
+    "track": "road1",
+    "voices": 0,
+    "tones": 10,
+    "buffers": 12,
+    "playing": true,
+    "context": "running",
+    "failed": false,
+    "buses": {
+      "music": 0.3499999940395355,
+      "effects": 0.5
+    },
+    "gains": {
+      "music": 0.35,
+      "effects": 0.5,
+      "muteMusic": false,
+      "muteEffects": false
+    },
+    "musicLoop": 1128960,
+    "trackSeconds": 25.6
+  },
+  "version": "step07-r4-r1-gameplay-2",
+  "browser": "Chrome/159.0.8154.58",
+  "pageErrors": 0,
+  "inputErrors": 0,
+  "externalRequests": 0
+}
