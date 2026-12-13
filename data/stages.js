@@ -165,7 +165,7 @@ export const r3fCombat2StageRules = {
 
 // G1 is a new score board. Never patch the version used by v1.2.44 replays.
 const old = r3fCombat2StageRules.weapons;
-export const stageRules = {
+export const g1StageRules = {
   ...r3fCombat2StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-1',
   roadFormations: true,
@@ -177,6 +177,19 @@ export const stageRules = {
     V1: { ...old.V1, speed: 385, period: 10, damage: 6, cap: 6 },
     V2: { ...old.V2, speed: 405, damage: 7, cap: 7 },
     V3: { ...old.V3, speed: 450, period: 10, damage: 8, cap: 8 },
+  },
+};
+
+export const stageRules = {
+  ...g1StageRules,
+  balanceVersion: 'step07-r4-r1-gameplay-2',
+  frontBeamPierces: true,
+  // Breakpoints at 5/6 (spread / starter), 7 (ray) and 8 (lance / orb).
+  // Carriers, the protected squid entry, crystals and bosses retain G1 durability.
+  roadHP: {
+    E01: 7, E02: 10, E06: 10, E07: 5,
+    E04: 18, E05: 24, E08: 28, E13: 21, E15: 16,
+    E09: 56, E10: 91, E12: 70,
   },
 };
 
@@ -261,6 +274,7 @@ export function stageSchedule(index, rules = stageRules) {
     if (ids.has(actor.scheduledId) || actor.due <= actor.warningTicks || actor.due > roadTicksFor(rules, index)) {
       throw new Error('Invalid scheduled actor: ' + actor.scheduledId);
     }
+    if (rules.roadHP?.[actor.kind]) actor.hp = rules.roadHP[actor.kind];
     ids.add(actor.scheduledId);
   }
   return actors.sort((a, b) => a.due - b.due);

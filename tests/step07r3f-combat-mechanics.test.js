@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bosses, legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
+import { bosses, g1StageRules, r3fCombat2StageRules, legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fStageRules, stageRules, stageSchedule } from '../data/stages.js';
 import { createCombat, normalShotCap } from '../src/game/combat.js';
 import { normalShotSpeed, updateBoss, updateEnemy } from '../src/game/stage-actors.js';
 import { createPracticeReplay, createStageReplay } from '../src/game/stage-run.js';
@@ -78,17 +78,20 @@ test('V3 attracts and erases normal shots within gravity wave while keeping base
   assert.equal(specSnap.hostile[1].vy, 0);
   assert.equal(specSnap.hostile[2].vy, 0);
 
-  // V3 firepower (damage 6, cap 6) and V3 + bomb same-tick non-duplication remain unchanged.
-  const firepower = arena({ position: { x: 200, y: 270 }, levels: { V: 3 }, ene: 200 },
-    [
-      { tick: 1, type: 'enemy', x: 235, y: 270, radius: 16, hp: 50, base: 100, ene: 10 },
-      { tick: 1, type: 'hostile', kind: 'normal', x: 245, y: 270, vx: 0, vy: 0 },
-    ], stageRules);
-  firepower.advance({ attack: 5, bomb: true });
-  const fpSnap = firepower.snapshot();
-  assert.deepEqual(fpSnap.events.filter(e => e.type === 'damage').map(e => [e.weapon, e.damage]),
-    [['V3', 6], ['bomb', 30]]);
-  assert.equal(fpSnap.events.filter(e => e.type === 'enemy-shot-erased').length, 1);
+  // The archived combat-2 cap was 6. G1 raised both to 8; G2 keeps it.
+  for (const [rules, expected] of [[r3fCombat2StageRules, 6], [g1StageRules, 8], [stageRules, 8]]) {
+    assert.deepEqual([rules.weapons.V3.damage, rules.weapons.V3.cap], [expected, expected]);
+    const firepower = arena({ position: { x: 200, y: 270 }, levels: { V: 3 }, ene: 200 },
+      [
+        { tick: 1, type: 'enemy', x: 235, y: 270, radius: 16, hp: 50, base: 100, ene: 10 },
+        { tick: 1, type: 'hostile', kind: 'normal', x: 245, y: 270, vx: 0, vy: 0 },
+      ], rules);
+    firepower.advance({ attack: 5, bomb: true });
+    const fpSnap = firepower.snapshot();
+    assert.deepEqual(fpSnap.events.filter(e => e.type === 'damage').map(e => [e.weapon, e.damage]),
+      [['V3', expected], ['bomb', 30]]);
+    assert.equal(fpSnap.events.filter(e => e.type === 'enemy-shot-erased').length, 1);
+  }
 
   // Determinism check under V3 attraction + cap bound.
   const copySim = arena({ position: { x: 200, y: 270 }, levels: { V: 3 } }, spec, stageRules);

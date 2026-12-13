@@ -53,9 +53,6 @@ export function createSpellcraft(ctx) {
       const text = upgraded ? k + ' LV.' + level : k === 'RATE' ? '×' + view.combat.rateText : '+ENE';
       add(event, view.position, 38, 38, 11, colors[k] ?? '#79ffda', text);
     }
-    if (event.type === 'bonus' && event.kind === 'quick') {
-      add(event, view.position, 44, 52, 12, '#ffe574', 'QUICK +' + event.points);
-    }
     if (event.type === 'bomb-pulse') {
       const first = view.tick === view.combat.bombStart;
       add(event, view.position, first ? 32 : 21, first ? 155 : 94, first ? 24 : 12, colors.bomb);

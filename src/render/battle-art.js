@@ -1,3 +1,5 @@
+import { drawGrandMagic } from './grand-magic.js';
+import { createBadges } from './bonus.js';
 import { createFlight, drawTerraces } from './lumina-flight.js';
 import { createSpellcraft, drawTrail } from './spellcraft.js';
 import { engine } from '../../data/engine.js';
@@ -15,6 +17,7 @@ const pendingEffectLimit = 50;
 export function createBattleArt(ctx, bank) {
   const patterns = new Map();
   const spells = createSpellcraft(ctx);
+  const badges = createBadges();
   const flight = createFlight();
   const scale = new DOMMatrix([2, 0, 0, 2, 0, 0]);
   let effects = [];
@@ -56,6 +59,7 @@ export function createBattleArt(ctx, bank) {
       if (event.id <= mostRecent) continue;
       mostRecent = event.id;
       spells.observe(event, view, previous);
+      badges.observe(event);
       if (event.type === 'enemy-fire' && event.source.startsWith('B')) {
         const burst = patterns.get(event.objectId) ?? { count: 0, kind: event.kind };
         burst.count++;
@@ -192,6 +196,7 @@ export function createBattleArt(ctx, bank) {
     const cap = reduced ? 100 : 400;
     // Boss shatter sprites contain at most 29 clusters. Other overlays cap at 9.
     visibleParticles = defeat?.frame != null ? 29 : 0;
+    visibleParticles += drawGrandMagic(ctx, view, cap-visibleParticles, reduced, glow);
     for (const item of effects) {
       const clusters = 9;
       if (visibleParticles + clusters > cap) continue;
@@ -203,30 +208,6 @@ export function createBattleArt(ctx, bank) {
     }
     visibleParticles += spells.draw(view.tick, cap - visibleParticles, reduced, glow);
     peakParticles = Math.max(peakParticles, visibleParticles);
-    const bombAge = view.tick - view.combat.bombStart;
-    if (view.tick < view.combat.bombUntil) {
-      const radius = 24 + Math.min(42, bombAge / 3);
-      if (!reduced) {
-        ctx.save();
-        ctx.translate(view.position.x, view.position.y);
-        ctx.rotate(bombAge / 54);
-        ctx.strokeStyle = '#ffedaca6';
-        ctx.lineWidth = 1.5;
-        for (let i = 0; i < 8; i++) {
-          ctx.rotate(Math.PI / 4);
-          ctx.beginPath();
-          ctx.moveTo(radius-3, -5);
-          ctx.lineTo(radius+5, 0);
-          ctx.lineTo(radius-3, 5);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-      ellipse(view.position.x, view.position.y, radius, radius, '#d7b58c90');
-      if (glow && !reduced) {
-        ellipse(view.position.x, view.position.y, radius + 5, radius + 5, '#e6a18154');
-      }
-    }
   }
 
   function projectiles(view, reduced) {
@@ -365,7 +346,7 @@ export function createBattleArt(ctx, bank) {
     observe: effectsFrom,
     drawDefeat,
     stopResultDefeat() { if (defeat?.phase === 'result') stopDefeat(); },
-    reset() { flight.reset(); spells.reset(); effects = []; poses.clear(); defeat = undefined; mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
+    reset() { flight.reset(); spells.reset(); badges.reset(); effects = []; poses.clear(); defeat = undefined; mostRecent = 0; visibleParticles = 0; peakParticles = 0; },
     info: () => ({ particles: visibleParticles, peakParticles,
       defeat: defeat && { id: defeat.id, phase: defeat.phase, x: defeat.x, y: defeat.y, frame: defeat.frame } }),
     draw(view, { reduced = false, glow = true, now = performance.now() } = {}) {
@@ -383,6 +364,7 @@ export function createBattleArt(ctx, bank) {
         sprite('E01', 'flight', view.tick, x, y, [size, size]);
       });
       drawEffects(view, reduced, glow);
+      badges.draw(ctx, view, reduced);
       projectiles(view, reduced);
       actors(view, reduced);
       danger(view);

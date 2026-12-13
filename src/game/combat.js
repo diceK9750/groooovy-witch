@@ -5,7 +5,7 @@ import { hash, stageHashJson, xorshift } from '../core/determinism.js';
 import { movePlayer, zero } from './player.js';
 import { circleRectTime, circleTime, ellipseCircleContact, ellipseLaserContact, ellipseRectContact, isRectangle } from './combat-collision.js';
 import { beginCombatTick, createLedger, endCombatTick, enePercent, finishCombat, rateDisplay } from './combat-rules.js';
-import { beamContact, fireWeapon, lanceContacts, moveShot, shotContact, weaponDamage } from './weapons.js';
+import { beamContact, beamContacts, fireWeapon, lanceContacts, moveShot, shotContact, weaponDamage } from './weapons.js';
 
 const { width, height, hudHeight } = engine.world;
 const hz = engine.time.hz;
@@ -210,10 +210,21 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       weaponDamage(enemy, weapon, volleyId, amount, rules.weapons[weapon].cap, volleys, tick, emit, Boolean(stage));
     if (fired?.beam) {
       const beam = fired.beam;
-      const { selected, time } = beamContact(beam, enemies);
-      if (selected) {
-        beam.endX = beam.x + (beam.endX - beam.x) * time;
-        hit(selected, beam.weapon, beam.volleyId, rules.weapons[beam.weapon].damage);
+      const strike = enemy => hit(enemy, beam.weapon, beam.volleyId, rules.weapons[beam.weapon].damage);
+      if (rules.frontBeamPierces && beam.weapon === 'F3') {
+        for (const { enemy, time } of beamContacts(beam, enemies)) {
+          if (!enemy.indestructible) strike(enemy);
+          if (enemy.indestructible || enemy.boss || tick < enemy.invulnerableUntil) {
+            beam.endX = beam.x + (beam.endX - beam.x) * time;
+            break;
+          }
+        }
+      } else {
+        const { selected, time } = beamContact(beam, enemies);
+        if (selected) {
+          beam.endX = beam.x + (beam.endX - beam.x) * time;
+          strike(selected);
+        }
       }
       effects.push({ ...beam, kind: 'beam', id: beam.volleyId, until: tick + 3 });
     }

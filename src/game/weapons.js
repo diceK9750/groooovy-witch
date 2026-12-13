@@ -102,15 +102,33 @@ export function lanceContacts(shot, segment, enemies) {
   return contacts.sort((a, b) => a.time - b.time || a.enemy.id - b.enemy.id);
 }
 
-export function beamContact(beam, enemies) {
+function beamMeasure(beam) {
   const start = { x: beam.x, y: beam.y };
   const end = { x: beam.endX, y: beam.y };
   const r = beam.width / 2;
-  return earliest(enemies, enemy => {
+  return enemy => {
     if (isRectangle(enemy)) {
       return shotTime({ radius: r }, { from: start, to: end, start: 1, end: 1 }, enemy);
     }
     return circleTime({ x: start.x - enemy.x, y: start.y - enemy.y },
       { x: end.x - enemy.x, y: end.y - enemy.y }, r + enemy.radius);
-  });
+  };
+}
+
+export function beamContact(beam, enemies) {
+  return earliest(enemies, beamMeasure(beam));
+}
+
+// Use the same swept footprint for the blocker and every target. At a tie
+// the solid surface wins, regardless of spawn order.
+export function beamContacts(beam, enemies) {
+  const measure = beamMeasure(beam);
+  const contacts = [];
+  for (const enemy of enemies) {
+    if (enemy.hp <= 0) continue;
+    const time = measure(enemy);
+    if (time !== Infinity) contacts.push({ enemy, time });
+  }
+  return contacts.sort((a, b) => a.time - b.time ||
+    Number(!!b.enemy.indestructible) - Number(!!a.enemy.indestructible) || a.enemy.id - b.enemy.id);
 }

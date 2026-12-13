@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {stageRules, stageSchedule, r3fCombat2StageRules as old} from '../data/stages.js';
+import {g1StageRules as stageRules, stageSchedule, r3fCombat2StageRules as old} from '../data/stages.js';
 import {r3fEventCatalog} from '../data/stages-reconstruction.js';
 import {createStageReplay} from '../src/game/stage-run.js';
 import {balanceVersion, createSaves, recordsKey} from '../src/storage/saves.js';
@@ -14,7 +14,7 @@ import {createFlight, softenRim, drawTerraces} from '../src/render/lumina-flight
 
 test('observed waves and obstacles remain byte-equivalent in the schedule, additions are finite and warned',()=>{
   for(const i of [0,1]){
-    const before=stageSchedule(i,old),after=stageSchedule(i);
+    const before=stageSchedule(i,old),after=stageSchedule(i,stageRules);
     const protectedWaves=r3fEventCatalog.filter(e=>e.stage===i+1&&e.evidence!=='provisional').map(e=>e.wave);
     const fixed=actor=>protectedWaves.includes(actor.wave)||actor.type==='obstacle'||actor.scheduledId.includes('opening-carrier');
     assert.deepEqual(after.filter(fixed),before.filter(fixed));
@@ -32,7 +32,7 @@ test('observed waves and obstacles remain byte-equivalent in the schedule, addit
     assert.equal(after.filter(a=>a.drop).length,before.filter(a=>a.drop).length);
     assert.deepEqual(stageSchedule(i,old),before);
   }
-  assert.equal(new Set([0,1].flatMap(i=>stageSchedule(i).filter(a=>a.kind.startsWith('E')).map(a=>a.kind))).size,15);
+  assert.equal(new Set([0,1].flatMap(i=>stageSchedule(i,stageRules).filter(a=>a.kind.startsWith('E')).map(a=>a.kind))).size,15);
   for(const k of ['F1','F2','F3'])assert.deepEqual(stageRules.weapons[k],old.weapons[k]);
   for(const key of ['bonus','rate','ene','bomb','enemyShots','v3Attraction'])assert.deepEqual(stageRules[key],old[key]);
 });

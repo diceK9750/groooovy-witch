@@ -1,3 +1,4 @@
+import { spellTones } from './spell-tones.js';
 import { musicFiles, soundFiles, soundPath, trackPath } from '../../data/assets.js';
 
 const basicCue = {
@@ -36,6 +37,8 @@ export function createGameAudio({
   let pendingCue;
   const voices = new Set();
   const samples = new Map();
+  let tones = new Map();
+  let boundaryAwards = [];
   const cooldowns = new Map();
   const settings = { music: .35, effects: .50, muteMusic: false, muteEffects: false };
   const metrics = { cues: 0, started: 0, dropped: 0, duplicates: 0, peakVoices: 0, switches: 0, decodedPeak: 0 };
@@ -114,10 +117,11 @@ export function createGameAudio({
 
   function cue(name, tick, variant = 1, wait = false, delay = 0) {
     if (!name || settings.muteEffects) return;
-    const [id, priority, gap] = name === 'contact' ? [soundFiles.kill[0], 1, 8] : soundFiles[name];
+    const [id, priority, gap] = tones.has(name) ? [name, 7, 0]
+      : name === 'contact' ? [soundFiles.kill[0], 1, 8] : soundFiles[name];
     if (tick < (cooldowns.get(name) ?? -1)) return;
     cooldowns.set(name, tick + gap);
-    const buffer = samples.get(id);
+    const buffer = tones.get(id) ?? samples.get(id);
     if (!available || !buffer || context.state !== 'running') {
       if (wait && !failed) pendingCue = { name, tick, session };
       else { metrics.cues++; metrics.dropped++; }
@@ -139,7 +143,7 @@ export function createGameAudio({
     // Keep the first attack clear and leave space for melody and pickup cues.
     const weight = firing ? (tick-lastShot <= 13 ? .43 : .68) : name === 'contact' ? .42 : 1;
     if (firing) lastShot = tick;
-    level.gain.value = voiceLevel * weight;
+    level.gain.value = voiceLevel * weight * (tones.has(name) ? (name.startsWith('wave') ? 1.52 : 1.22) : 1);
     source.buffer = buffer;
     source.playbackRate.value = variant;
     source.connect(level).connect(soundBus);
@@ -162,6 +166,10 @@ export function createGameAudio({
     const token = session;
     const pending = pendingCue;
     if (!samples.size && !activating) {
+      if (context.createBuffer) {
+        tones = spellTones(context);
+        for (const buffer of tones.values()) soundBytes += bytes(buffer);
+      }
       activating = Promise.allSettled(Object.values(soundFiles).map(async ([id]) => {
         const buffer = await decode(soundPath(id));
         samples.set(id, buffer);
@@ -219,6 +227,7 @@ export function createGameAudio({
     reset() {
       hush();
       latestEvent = 0;
+      boundaryAwards = [];
       cooldowns.clear();
       trackBuffer = undefined;
       trackOffset = 0;
@@ -226,6 +235,7 @@ export function createGameAudio({
     begin() { cue('start', 0, 1, true); },
     consume(view, previous, boundary = false) {
       let bossKilled = false;
+      let stagger = 0;
       for (const event of view.events) {
         if (event.id <= latestEvent) {
           metrics.duplicates++;
@@ -234,13 +244,22 @@ export function createGameAudio({
         latestEvent = event.id;
         const victim = event.type === 'kill' && previous?.enemies.find(actor => actor.id === event.objectId);
         const bossKill = victim?.boss;
+        if (event.type === 'bonus' && tones.has(event.kind)) {
+          if (boundary) boundaryAwards.push(event.kind);
+          else cue(event.kind, view.tick, 1, false, stagger++ * .055);
+          continue;
+        }
+        if (event.type === 'bomb-pulse') {
+          const wave = 'wave' + (view.tick - view.combat.bombStart) / 30;
+          if (!boundary && tones.has(wave)) cue(wave, view.tick);
+          continue;
+        }
         if (boundary) {
           bossKilled ||= Boolean(bossKill && view.stage.cleared[view.stage.stage - 1]);
           continue;
         }
         let name = basicCue[event.type];
         if (event.type === 'fire') name = families[event.weapon[0]];
-        if (event.type === 'bonus' && event.kind === 'quick') name = 'rate';
         if (event.type === 'damage' && event.weapon !== 'bomb' &&
             !view.events.some(e => e.type === 'kill' && e.objectId === event.objectId)) {
           cue('contact', view.tick, 1.68);
@@ -265,6 +284,8 @@ export function createGameAudio({
     },
     boundary(tick, bossKilled, result) {
       hush();
+      boundaryAwards.forEach((kind, i) => cue(kind, tick, 1, false, i*.055));
+      boundaryAwards = [];
       if (bossKilled) {
         cooldowns.delete('kill');
         cue('kill', tick, .72);
@@ -272,7 +293,7 @@ export function createGameAudio({
       if (result) cue('result', tick, 1, true, bossKilled ? .16 : 0);
     },
     info: () => ({ ...metrics, tracks: trackSource ? 1 : 0, track: trackSource && track, voices: voices.size,
-      buffers: samples.size, playing: Boolean(trackSource), context: context?.state ?? 'locked', failed,
+      tones: tones.size, buffers: samples.size, playing: Boolean(trackSource), context: context?.state ?? 'locked', failed,
       buses: { music: musicBus?.gain.value, effects: soundBus?.gain.value },
       gains: { ...settings }, musicLoop: trackBuffer?.buffer.length ?? 0, trackSeconds: trackBuffer?.buffer.duration ?? 0 }),
   };
