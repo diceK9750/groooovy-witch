@@ -33,8 +33,14 @@ export function drawFamilyShot(ctx,shot) {
     ctx.fillStyle='#f1fcff';ctx.fillRect(-length*.80,-half*.42,length*1.55,half*.84);
   } else if (shot.familyShape==='vertical-energy') {
     const [w,h]=shot.band;
-    ctx.fillStyle='#16a75a';ctx.beginPath();ctx.ellipse(0,0,w/2,h/2,0,0,tau);ctx.fill();
-    ctx.fillStyle='#d7fff0';ctx.beginPath();ctx.ellipse(0,0,w*.29,h*.27,0,0,tau);ctx.fill();
+    ctx.scale(w/44,h/14);
+    ctx.beginPath();
+    ctx.moveTo(-20,0);ctx.lineTo(-10,-4);ctx.lineTo(-7,3);
+    ctx.lineTo(5,-4);ctx.lineTo(8,4);ctx.lineTo(20,0);
+    ctx.lineJoin='round';
+    for (const [width,color] of [[6,'#06483e'],[4,'#37f588'],[2,'#f2fff7']]) {
+      ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+    }
   } else {
     const r=shot.radius;
     disk(ctx,0,0,r,shot.familyShape==='vertical-orb1'?'#169c57':'#087c69');
@@ -52,14 +58,26 @@ export function drawFamilyEffect(ctx,effect,reduced=false) {
     if (effect.pullRadius) {
       ctx.strokeStyle='#58c4a44d';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,effect.pullRadius,0,tau);ctx.stroke();
     }
-    disk(ctx,x,y,r,'#080d23');disk(ctx,x,y,r*.83,'#111f5c');
+    disk(ctx,x,y,r,'#070b1e');disk(ctx,x,y,r*.83,'#101a48');
+    disk(ctx,x,y,r*.64,'#070b1e');
     disk(ctx,x,y,r*.29,'#4ed6c5');disk(ctx,x,y,r*.19,'#ecfff8');
+    ctx.strokeStyle='#69fabc';ctx.lineWidth=2;
+    for (const start of [.15,Math.PI+.15]) {
+      ctx.beginPath();ctx.arc(x,y,r-1,start,start+1.8);ctx.stroke();
+    }
   } else {
-    ctx.strokeStyle='#53e3a5';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,r-2,0,tau);
+    ctx.strokeStyle='#045043';ctx.lineWidth=4;ctx.stroke();
+    ctx.strokeStyle='#53f5a8';ctx.lineWidth=2;ctx.stroke();
     if (!reduced) {
-      ctx.strokeStyle='#e4fff3';ctx.beginPath();
-      for(let i=0;i<=16;i++){const a=i*Math.PI/8,d=r*(i%2?.91:.70),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;if(!i)ctx.moveTo(px,py);else ctx.lineTo(px,py)}
-      ctx.stroke();
+      ctx.beginPath();
+      for(let i=0;i<=24;i++){
+        const a=i*Math.PI/12, d=r*(i%2?.96:.76);
+        const px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;
+        if(!i)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.lineJoin='round';ctx.strokeStyle='#07643e';ctx.lineWidth=5;ctx.stroke();
+      ctx.strokeStyle='#e4fff3';ctx.lineWidth=2;ctx.stroke();
     }
   }
   ctx.restore();return true;

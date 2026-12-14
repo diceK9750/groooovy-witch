@@ -278,6 +278,10 @@ function resize() {
   attackElements.forEach((element, index) => placeCircle(element, layout.attacks[index]));
   const p = layout.pause;
   place(pause, p.left, p.top, p.right - p.left, p.bottom - p.top);
+  const pauseSpace = Math.max(0, left + width - p.left + 4);
+  const hudStyle = byId('flight-hud').style;
+  hudStyle.setProperty('--pause-space', pauseSpace + 'px');
+  hudStyle.setProperty('--hud-unit', (width - pauseSpace) / 54 + 'px');
   guideOverlay.style.setProperty('--guide-right', Math.max(0, area.width - p.left + 4) + 'px');
   for (const range of [size, opacity]) byId(range.id + '-value').value = range.value + '%';
   touches.style.opacity = Number(opacity.value) / 100;
@@ -483,7 +487,9 @@ function draw() {
   setHidden(flight, !formal || title || Boolean(snapshot.tutorial));
   const lesson = String(Boolean(snapshot.tutorial));
   if (flight.dataset.lesson !== lesson) flight.dataset.lesson = lesson;
-  if (formal && stage && !title && !snapshot.tutorial) drawHud(snapshot, runMode, assetState === 'fallback');
+  if (formal && stage && !title && !snapshot.tutorial) {
+    drawHud(snapshot, runMode, assetState === 'fallback', saves.board().rows[0]?.score ?? 0);
+  }
   drawTutorialGuide(snapshot, active, title, formal);
   setHidden(edition, formal);
   if (!formal && edition.textContent !== currentEdition(snapshot)) edition.textContent = currentEdition(snapshot);

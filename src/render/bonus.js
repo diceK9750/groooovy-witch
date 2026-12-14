@@ -8,6 +8,64 @@ const styles = {
   eneMax:   ['ENE MAX',   '#87ffca','M0 -11 L9 -2 L0 11 L-9 -2 Z M0 -6 L-5 -2 L0 5 L5 -2 Z'],
 };
 
+// A short, local title with a deep ink edge stays legible over both skies.
+function lettering(g,text,x,y,size,width,color) {
+  g.font = 'italic 900 '+size+'px "Arial Black", system-ui, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.strokeStyle = '#160f35';
+  g.lineWidth = Math.max(4,size*.16);
+  g.strokeText(text,x,y+2,width);
+  g.strokeText(text,x,y,width);
+  g.fillStyle = color;
+  g.fillText(text,x,y,width);
+}
+
+export function drawStageCue(g,view,reduced) {
+  if (!referencePresentation(view) || view.tutorial) return;
+  const {phase,stage,phaseTick:age} = view.stage;
+  const ready = phase === 'road' && stage === 1;
+  const duration = ready ? 144 : 54;
+  if ((!ready && phase !== 'boss') || age <= 0 || age >= duration) return;
+  g.save();
+  const enter = reduced ? 0 : (1-Math.min(1,age/20))**2;
+  g.globalAlpha = Math.min(1,age/7,(duration-age)/12);
+  g.translate(480, (ready ? 202 : 117) + 16*enter);
+  const color = ready ? '#8df6ff' : '#ffb78a';
+  const edge = ready ? 124 : 90;
+  for (const side of [-1,1]) {
+    g.save();
+    g.scale(side,1);
+    g.translate(edge+26*enter,0);
+    g.fillStyle=color;
+    g.beginPath();
+    g.moveTo(-7,0);g.lineTo(0,-10);g.lineTo(6,-2);
+    g.lineTo(64,0);g.lineTo(6,2);g.lineTo(0,10);g.closePath();g.fill();
+    g.restore();
+  }
+  lettering(g,ready?'READY':'BOSS',0,0,ready?54:37,edge*2-20,'#fff8e4');
+  g.restore();
+}
+
+function awardTitle(g,b,x,y,tick,reduced) {
+  const [name,color,path] = styles[b.kind];
+  const age=tick-b.tick;
+  const enter=reduced?0:(1-Math.min(1,age/20))**2;
+  g.save();
+  g.globalAlpha=Math.min(1,(84-age)/12);
+  g.translate(x,y);
+  lettering(g,name,-14-22*enter,-11,26,160,color);
+  lettering(g,'BONUS',-23+14*enter,13,17,75,'#fff8ea');
+  lettering(g,'+'+b.points,57+24*enter,12,23,79,color);
+  g.translate(-79,12);
+  g.fillStyle='#201336';
+  const crest=new Path2D(path);
+  g.lineWidth=4;g.strokeStyle='#201336';g.stroke(crest);
+  g.fillStyle=color;g.fill(crest,'evenodd');
+  g.restore();
+}
+
 function badge(g,b,x,y,tick,reduced) {
   const [name,color,path] = styles[b.kind];
   const age = tick-b.tick;
@@ -54,13 +112,15 @@ function badge(g,b,x,y,tick,reduced) {
 // Choose a clear space. A wall or the player can displace an award,
 // but individual bullets must never drag it across the playfield.
 const slots = [92,136,472,428].flatMap(y=>[480,232,728].map(x=>({x,y})));
+const titleSlots = [96,160,467,403].flatMap(y=>[480,232,728].map(x=>({x,y})));
 function place(view,b,used) {
   const obstacles = view.enemies.filter(e=>e.indestructible || e.boss);
+  const enhanced=referencePresentation(view);
+  const positions=enhanced?titleSlots:slots;
   function weight(p) {
     if (used.includes(p)) return Infinity;
-    const near = (actor,w,h)=>Math.abs(p.x-actor.x)<107+w && Math.abs(p.y-actor.y)<19+h;
+    const near = (actor,w,h)=>Math.abs(p.x-actor.x)<107+w && Math.abs(p.y-actor.y)<(enhanced?31:19)+h;
     let cost = p===b.slot ? -20 : 0;
-    const enhanced=referencePresentation(view);
     if (near(view.position,enhanced?playerFrame[0]/2+5:41,enhanced?playerFrame[1]*.75:49)) cost += 200;
     for (const body of obstacles) {
       if (near(body,body.width/2+12,body.height/2)) cost += 120;
@@ -70,8 +130,8 @@ function place(view,b,used) {
     if (view.hostile.some(a=>near(a,a.radius,a.radius))) cost += 3;
     return cost;
   }
-  let best=slots[0], min=Infinity;
-  for (const p of slots) {
+  let best=positions[0], min=Infinity;
+  for (const p of positions) {
     const value=weight(p);
     if (value<min) { best=p; min=value; }
   }
@@ -99,7 +159,8 @@ export function createBadges() {
       const used = [];
       for (const entry of active) {
         const {x,y} = place(view,entry,used);
-        badge(g,entry,x,y,view.tick,reduced);
+        if (referencePresentation(view)) awardTitle(g,entry,x,y,view.tick,reduced);
+        else badge(g,entry,x,y,view.tick,reduced);
       }
     },
   };

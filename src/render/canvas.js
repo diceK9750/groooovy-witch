@@ -122,6 +122,19 @@ export function createRenderer(canvas, artBank) {
     for (let i = 0; i < pending.length; i++) {
       const warning = pending[i];
       const { x, y, width: w, height: h, direction } = warning;
+      // The chevron alone cannot distinguish a short ledge from a central wall.
+      // Mark only the vertical span already announced by the stage director.
+      if (referencePresentation(snapshot) && warning.kind === 'O01' && direction === 'R') {
+        const top = Math.max(hudHeight, y - h/2);
+        const bottom = Math.min(height, y + h/2);
+        ctx.save();
+        ctx.fillStyle = '#2c143fcc';
+        ctx.fillRect(width-7, top, 7, bottom-top);
+        ctx.fillStyle = '#ffc484';
+        ctx.fillRect(width-5, top, 3, bottom-top);
+        for (const edge of [top, bottom-3]) ctx.fillRect(width-18, edge, 16, 3);
+        ctx.restore();
+      }
       if (direction === 'fixed') {
         ctx.setLineDash([5, 4]);
         ctx.strokeRect(x - w / 2, y - h / 2, w, h);
@@ -172,7 +185,8 @@ export function createRenderer(canvas, artBank) {
     ctx.restore();
   }
 
-  function stageLabels(stage, onHud = false, showDefeat = false, domHud = false) {
+  function stageLabels(view, onHud = false, showDefeat = false, domHud = false) {
+    const { stage } = view;
     ctx.textAlign = onHud ? 'right' : 'center';
     ctx.fillStyle = '#c6daed';
     ctx.font = '16px system-ui, sans-serif';
@@ -181,9 +195,17 @@ export function createRenderer(canvas, artBank) {
       ctx.fillStyle = '#0b1420dc';
       ctx.fillRect(0, hudHeight, width, height - hudHeight);
       ctx.fillStyle = '#e0f2ff';
-      ctx.font = (showDefeat ? 18 : 28) + 'px system-ui, sans-serif';
+      const enhanced = referencePresentation(view);
+      const family = enhanced ? '"Meiryo", "Hiragino Sans", system-ui, sans-serif' : 'system-ui, sans-serif';
+      ctx.font = (showDefeat ? 18 : 28) + 'px ' + family;
       ctx.textAlign = 'center';
       ctx.fillText('第2面へ　' + Math.ceil((stage.transferTicks - stage.transfer) / 60), width / 2, showDefeat ? 78 : 290);
+      // Inputs are cleared again at the end of the intermission.
+      if (enhanced && !showDefeat) {
+        ctx.fillStyle = '#90f6d4';
+        ctx.font = 'bold 22px ' + family;
+        ctx.fillText('いったん離して、第2面で押し直そう', width / 2, 332, 430);
+      }
     }
   }
 
@@ -226,7 +248,7 @@ export function createRenderer(canvas, artBank) {
         ctx.clip();
         stageWarnings(snapshot);
         ctx.restore();
-        stageLabels(stage, true, art.info().defeat?.frame != null, options?.domHud);
+        stageLabels(snapshot, true, art.info().defeat?.frame != null, options?.domHud);
         art.drawDefeat();
         return;
       }
@@ -296,7 +318,7 @@ export function createRenderer(canvas, artBank) {
       }
       if (stage) {
         ctx.restore();
-        stageLabels(stage, false, false, options?.domHud);
+        stageLabels(snapshot, false, false, options?.domHud);
       }
     },
   };

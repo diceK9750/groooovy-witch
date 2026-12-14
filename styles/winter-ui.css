@@ -104,14 +104,14 @@
   inset: 0 0 auto;
   height: calc(100% * 56 / 540);
   display: grid;
-  grid-template-columns: 15.5em 14.5em minmax(0, 1fr);
+  grid-template-columns: 14.5em 17em minmax(0, 1fr);
   align-items: center;
   padding: 0 min(1vw, 12px);
-  padding-right: min(82px, 12vw);
+  padding-right: var(--pause-space, 86px);
   color: #f1ebfc;
   background: linear-gradient(105deg, #221a3a, #121426 64%, #1a1932);
   border-bottom: 1px solid #796596;
-  font: clamp(6px, min(1.55vw, 2.78vh), 18px)/1.15 system-ui, sans-serif;
+  font: clamp(6px, min(var(--hud-unit, 1.55vw), 2.78vh), 18px)/1.15 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
   overflow: hidden;
@@ -125,12 +125,32 @@
 }
 #flight-hud div + div { padding-left: .75em; border-left: 1px solid #665981; }
 #flight-hud span { white-space: nowrap; }
-#flight-hud div:first-child { grid-template-columns: max-content max-content max-content; }
+#flight-hud div:first-child {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  padding-right: .65em;
+}
+#flight-hud div:last-child { grid-template-columns: max-content max-content minmax(0, 1fr); }
+#flight-hud div:nth-child(2) { grid-template-columns: 9.4em max-content; column-gap: .45em; }
 #flight-life, #flight-score, #bomb-stock { color: var(--gold); font-weight: 750; }
 #flight-rate, #flight-ene, #flight-goal { color: var(--mint); }
+#flight-high { font-size: .93em; color: #abe3ff; }
+#flight-high.notice { font-size: .9em; color: #ffe397; }
+#flight-high.dense { font-size: .76em; }
+#life-track { display: flex; gap: .13em; height: .72em; }
+#life-track i {
+  flex: 1;
+  background: #100d26;
+  border-radius: .14em;
+  box-shadow: inset 0 0 0 1px #b598bb73;
+}
+#life-track i.filled {
+  background: linear-gradient(#fff1a1, #ffb134 45%, #e45e23);
+  box-shadow: inset 0 0 0 1px #ffd5889c;
+}
+#life-track[data-value="1"] i.filled { background: #ff668c; }
 #flight-ene { grid-row: 2; }
-#flight-stage, #flight-goal { grid-column: 1 / -1; grid-row: 2; }
-#flight-status { grid-row: 1; grid-column: 2; color: #ffdaa6; }
+#flight-goal { grid-column: 1 / -1; grid-row: 2; font-size: .95em; }
+#flight-status { grid-row: 1; grid-column: 3; color: #ffdaa6; }
 #flight-hud #flight-status { white-space: normal; }
 #flight-hud[data-lesson="true"] #flight-status {
   grid-row: 1 / 3;
@@ -139,18 +159,33 @@
   overflow-wrap: anywhere;
 }
 #flight-hud[data-lesson="true"] #flight-goal { grid-column: 1; font-size: .8em; }
-#energy-meter { width: 100%; height: 1.15em; accent-color: var(--mint); }
+#energy-meter {
+  --charge: #659ffa;
+  appearance: none;
+  width: 100%;
+  height: .72em;
+  border: 0;
+  border-radius: .14em;
+  background: #100d26;
+  accent-color: var(--charge);
+}
+#energy-meter[data-stock="1"] { --charge: #56eb9a; }
+#energy-meter[data-stock="2"] { --charge: #ff89c7; }
+#energy-meter[data-stock="3"] { --charge: #ff645c; }
+#energy-meter::-webkit-meter-bar { height: 100%; background: #100d26; border: 0; }
+#energy-meter::-webkit-meter-optimum-value,
+#energy-meter::-webkit-meter-suboptimum-value,
+#energy-meter::-webkit-meter-even-less-good-value { background: var(--charge); }
+#energy-meter::-moz-meter-bar { background: var(--charge); }
 .energy-track { grid-column: 2 / 4; display: flex; position: relative; }
 .energy-track::after {
   content: '';
   position: absolute;
-  inset: 17% 33.333%;
-  border-inline: 2px solid var(--ink);
-  box-shadow: -1px 0 var(--gold), 1px 0 var(--gold);
+  inset: 0 33.333%;
+  border-inline: 1px solid var(--ink);
+  box-shadow: -1px 0 #fff8, 1px 0 #fff8;
 }
 @media (max-width: 900px) {
-  /* Reserve the full pause target even on short, narrow landscape screens. */
-  #flight-hud { padding-right: 86px; }
   #flight-hud div { row-gap: .4em; }
 }
 @media (max-width: 650px), (orientation: portrait) {

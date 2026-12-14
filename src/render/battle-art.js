@@ -3,7 +3,7 @@ import { playerFrame, enemyFrame, eventActor, referencePresentation } from '../.
 import { defeatTicks, defeatRadius, drawDefeatBurst } from './defeat-burst.js';
 import { drawFrontShot, drawFrontBeam } from './front-spells.js';
 import { drawFamilyShot, drawFamilyEffect } from './family-spells.js';
-import { createBadges } from './bonus.js';
+import { createBadges, drawStageCue } from './bonus.js';
 import { createFlight, drawTerraces } from './lumina-flight.js';
 import { createSpellcraft, drawTrail } from './spellcraft.js';
 import { engine } from '../../data/engine.js';
@@ -416,6 +416,7 @@ export function createBattleArt(ctx, bank) {
         sprite('E01', 'flight', view.tick, x, y, [size, size]);
       });
       drawEffects(view, reduced, glow);
+      drawStageCue(ctx, view, reduced);
       badges.draw(ctx, view, reduced);
       projectiles(view, reduced);
       actors(view, reduced);

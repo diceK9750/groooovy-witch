@@ -34,15 +34,26 @@ export function opportunity(view) {
   return '';
 }
 
-export function drawHud(snapshot, mode, fallback) {
+export function drawHud(snapshot, mode, fallback, highScore = 0) {
   const { combat: stats, stage, tick, tutorial } = snapshot;
   setText('flight-life', 'LIFE ' + stats.life);
+  const life = document.getElementById('life-track');
+  if (life.dataset.value !== String(stats.life)) {
+    life.dataset.value = String(stats.life);
+    for (let i = 0; i < life.children.length; i++) {
+      life.children[i].classList.toggle('filled', i < stats.life);
+    }
+  }
   setText('flight-rate', 'RATE ' + stats.rateText);
   setText('flight-ene', 'ENE ' + stats.enePercent + '%');
-  setText('bomb-stock', 'ボム ×' + Math.floor(stats.ene / stageRules.ene.bombCost));
+  const stock = Math.floor(stats.ene / stageRules.ene.bombCost);
+  setText('bomb-stock', 'ボム ×' + stock);
   const meter = document.getElementById('energy-meter');
   if (meter.value !== stats.ene) meter.value = stats.ene;
+  if (meter.dataset.stock !== String(stock)) meter.dataset.stock = String(stock);
   setText('flight-score', 'SCORE ' + stats.score.toLocaleString('ja-JP'));
+  // Only campaign runs qualify for the active version's leaderboard.
+  const high = mode === 'campaign' ? Math.max(highScore, stats.score) : highScore;
   setText('flight-levels', 'F' + stats.levels.F + ' R' + stats.levels.R + ' V' + stats.levels.V);
   const label = tutorial ? '課題 ' + (tutorial.index + 1) + '　' + stage.name
     : '第' + stage.stage + '面　' + (stage.phase === 'boss' && stage.boss
@@ -62,6 +73,14 @@ export function drawHud(snapshot, mode, fallback) {
     .filter(([,end]) => tick < end).map(([name]) => name);
   if (snapshot.notice) timers.push('ENE不足');
   if (fallback) timers.push('仮表示');
-  setText('flight-status', [...timers, tutorial?.hint].filter(Boolean).join('　') ||
-    (!tutorial ? opportunity(snapshot) : ''));
+  const status = [...timers, tutorial?.hint].filter(Boolean).join('　') ||
+    (!tutorial ? opportunity(snapshot) : '');
+  // Give long boss labels the entire line. Urgent notices take priority over HIGH.
+  const compact = timers.length > 0 && (stage.phase !== 'road' || status.length > 9);
+  setText('flight-status', compact ? '' : status);
+  const highLabel = document.getElementById('flight-high');
+  const dense = compact && timers.length >= 4;
+  if (highLabel.classList.contains('dense') !== dense) highLabel.classList.toggle('dense', dense);
+  if (highLabel.classList.contains('notice') !== compact) highLabel.classList.toggle('notice', compact);
+  setText('flight-high', compact ? timers.join(' ') : 'HIGH ' + high.toLocaleString('ja-JP'));
 }
