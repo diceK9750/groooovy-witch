@@ -1,29 +1,43 @@
 // Original artwork drawn procedurally; no pixels or assets copied from the PS game.
 // Candidate only. The F2 visible envelope shares its simulation band dimensions.
-export function drawFrontShot(ctx,shot) {
+export function drawFrontShot(ctx,shot,tick=0,reduced=false) {
   if (!['front-bolt','front-crescent'].includes(shot.frontShape)) return false;
   ctx.save();
   ctx.translate(shot.x,shot.y);
+  const flicker = reduced ? 0 : Math.sin(tick*.45 + shot.x*.017);
   if (shot.frontShape === 'front-bolt') {
+    ctx.fillStyle='#ff7a23a3';
+    ctx.beginPath();ctx.moveTo(-32-5*flicker,-5);ctx.lineTo(0,0);
+    ctx.lineTo(-27+4*flicker,5);ctx.lineTo(-17,0);ctx.fill();
     // Bright small horizontal firebolt; tail is a purely decorative glow.
-    ctx.fillStyle='#f2a13f';
+    ctx.fillStyle='#d94636';
     ctx.beginPath();
     ctx.moveTo(-21,0); ctx.quadraticCurveTo(-8,-9,4,-8);
     ctx.quadraticCurveTo(18,-7,20,0); ctx.quadraticCurveTo(18,7,4,8);
     ctx.quadraticCurveTo(-8,9,-21,0); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#fff1ad';
+    ctx.fillStyle='#ffac29';
+    ctx.beginPath();
+    ctx.moveTo(-16,0);ctx.lineTo(3,-7);ctx.lineTo(18,-1);ctx.lineTo(3,7);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff5b3';
     ctx.beginPath(); ctx.ellipse(7,0,10,5,0,0,Math.PI*2); ctx.fill();
   } else {
     const w=shot.band[0]/2,h=shot.band[1]/2;
     ctx.scale(w/22,h/20);
-    ctx.fillStyle='#eeb52c';
+    ctx.lineWidth=2.3;
+    ctx.strokeStyle='#ffaf49b0';
+    ctx.beginPath();ctx.moveTo(-21,-14);
+    ctx.quadraticCurveTo(-5+2*flicker,0,-21,14);ctx.stroke();
+    const rim=ctx.createLinearGradient(0,-20,0,20);
+    rim.addColorStop(0,'#ec5130');rim.addColorStop(.5,'#ffcf36');rim.addColorStop(1,'#ec5130');
+    ctx.fillStyle=rim;
     ctx.beginPath();
     ctx.moveTo(-22,-20);
     ctx.quadraticCurveTo(15,-18,22,0);
     ctx.quadraticCurveTo(15,18,-22,20);
     ctx.quadraticCurveTo(2,0,-22,-20);
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle='#fff2a5';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.strokeStyle='#8b2a3c';ctx.lineWidth=2;ctx.stroke();
+    ctx.strokeStyle='#fff2a5';ctx.lineWidth=1;ctx.stroke();
     ctx.fillStyle='#fff2b3';
     ctx.beginPath();
     ctx.moveTo(1,-13);ctx.quadraticCurveTo(18,-9,20,0);
@@ -35,13 +49,42 @@ export function drawFrontShot(ctx,shot) {
   return true;
 }
 
-export function drawFrontBeam(ctx,effect) {
+export function drawFrontBeam(ctx,effect,tick=0,reduced=false) {
   if (effect.frontShape !== 'front-ray') return false;
   ctx.save();
   ctx.lineCap='round';
-  for (const [fraction,color] of [[1,'#9b354d'],[.78,'#ea5d50'],[.44,'#ffae79'],[.18,'#fff0cf']]) {
-    ctx.lineWidth=effect.width*fraction;ctx.strokeStyle=color;
-    ctx.beginPath();ctx.moveTo(effect.x,effect.y);ctx.lineTo(effect.endX,effect.y);ctx.stroke();
+  const {x,y,endX,width}=effect;
+  const half=width/2;
+  // Keep the original round caps. All flowing highlights stay inside the ray.
+  const flame=ctx.createLinearGradient(0,y-half,0,y+half);
+  for(const [offset,color] of [[0,'#80213e'],[.14,'#f73325'],[.36,'#ff991c'],[.5,'#fff2a1'],
+    [.64,'#ffad28'],[.86,'#ec3e23'],[1,'#80213e']])flame.addColorStop(offset,color);
+  ctx.lineWidth=width;ctx.strokeStyle=flame;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(endX,y);ctx.stroke();
+  ctx.lineWidth=width*.21;ctx.strokeStyle='#fffbd4';ctx.stroke();
+  if (!reduced) {
+    for(const side of [-1,1]) {
+      const offset=(tick*8+(side>0?45:0))%92;
+      ctx.fillStyle='#fff39bda';
+      for(let i=x+offset;i<endX;i+=92){
+        const span=Math.min(71,endX-i);
+        ctx.beginPath();ctx.moveTo(i,y+side*half*.27);
+        ctx.lineTo(i+span*.76,y+side*half*.63);
+        ctx.lineTo(i+span,y+side*half*.28);
+        ctx.lineTo(i+span*.74,y+side*half*.39);
+        ctx.closePath();ctx.fill();
+      }
+    }
+  }
+  ctx.fillStyle='#fffbd4';
+  if (!reduced) {
+    const head=half*(.7+.12*Math.sin(tick*.54));
+    ctx.strokeStyle='#ffe874';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(x,y,head*.55,head,0,0,Math.PI*2);ctx.stroke();
+  }
+  for (const px of [x,endX]) {
+    ctx.beginPath();ctx.moveTo(px-half*.74,y);ctx.lineTo(px,y-half*.8);
+    ctx.lineTo(px+half*.74,y);ctx.lineTo(px,y+half*.8);ctx.closePath();ctx.fill();
   }
   ctx.restore();
   return true;

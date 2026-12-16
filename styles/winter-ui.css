@@ -44,6 +44,19 @@
   overflow-wrap: anywhere;
   text-shadow: 3px 3px #3a254d;
 }
+#game-version {
+  display: inline-block;
+  vertical-align: middle;
+  padding: .16em .52em .2em;
+  border: 1px solid #83edd1a6;
+  border-radius: .35em;
+  background: #181531;
+  color: #a3ffe7;
+  font: 700 clamp(12px, .28em, 19px)/1.1 system-ui, sans-serif;
+  letter-spacing: .04em;
+  text-shadow: none;
+  white-space: nowrap;
+}
 #menu[data-formal="true"]:not([data-phase="title"]) h1,
 #menu[data-formal="true"]:not([data-screen="primary"]) h1 { font-size: clamp(1.1rem, 2.5vw, 2rem); }
 #menu[data-formal="true"] h2 { color: #f4eaff; font-weight: 600; margin-bottom: .6rem; }
@@ -111,7 +124,7 @@
   color: #f1ebfc;
   background: linear-gradient(105deg, #221a3a, #121426 64%, #1a1932);
   border-bottom: 1px solid #796596;
-  font: clamp(6px, min(var(--hud-unit, 1.55vw), 2.78vh), 18px)/1.15 system-ui, sans-serif;
+  font: clamp(6px, min(var(--hud-unit, 1.55vw), 2.78vh), 28px)/1.15 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
   overflow: hidden;
@@ -253,7 +266,19 @@
   image-rendering: pixelated;
 }
 #result-content .actions { clear: both; }
-#flight-hud { background: linear-gradient(103deg,#291742,#14132c 62%,#2d193f); border-color: #d59867; }
+#flight-hud {
+  background: linear-gradient(103deg,#251438,#100f24 54%,#1e1439);
+  border-color: #d59867;
+  font-weight: 550;
+}
+#flight-levels b { font-weight: 800; letter-spacing: .025em; }
+#flight-levels b:first-child { color: #ffbb6b; }
+#flight-levels b:nth-child(2) { color: #8ce4ff; }
+#flight-levels b:last-child { color: #96ffc7; }
+#flight-stage { font-weight: 730; color: #fff5e8; }
+#flight-hits { color: #ffcdcb; }
+#flight-goal { color: #bffae4; }
+#flight-score { color: #ffe48e; }
 #flight-status { font-size: .92em; color: #ffe397; }
 @media (max-height: 440px) and (min-width: 651px) {
   #menu[data-formal="true"][data-phase="title"][data-screen="primary"] .panel { padding: 15px 22px; }

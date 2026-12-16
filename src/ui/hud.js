@@ -54,7 +54,16 @@ export function drawHud(snapshot, mode, fallback, highScore = 0) {
   setText('flight-score', 'SCORE ' + stats.score.toLocaleString('ja-JP'));
   // Only campaign runs qualify for the active version's leaderboard.
   const high = mode === 'campaign' ? Math.max(highScore, stats.score) : highScore;
-  setText('flight-levels', 'F' + stats.levels.F + ' R' + stats.levels.R + ' V' + stats.levels.V);
+  const levels = document.getElementById('flight-levels');
+  const weapons = ['F', 'R', 'V'];
+  const loadout = weapons.map(k => k + stats.levels[k]);
+  if (levels.textContent !== loadout.join(' ')) {
+    levels.replaceChildren(...loadout.map((level, i) => {
+      const token = document.createElement('b');
+      token.textContent = (i ? ' ' : '') + level;
+      return token;
+    }));
+  }
   const label = tutorial ? '課題 ' + (tutorial.index + 1) + '　' + stage.name
     : '第' + stage.stage + '面　' + (stage.phase === 'boss' && stage.boss
       ? 'BOSS ' + stage.boss.hp + '/' + stage.boss.maxHp + '　P' + stage.boss.phase
@@ -66,8 +75,8 @@ export function drawHud(snapshot, mode, fallback, highScore = 0) {
   const deficit = Math.max(0, 200000 - stats.score);
   setText('flight-goal', mode === 'campaign' && stage.stage === 1
     ? (stage.phase === 'transition' ? ['第2面進出', transferGrade].filter(Boolean).join('　') :
-      (deficit ? '20万まで ' + deficit.toLocaleString('ja-JP') + '点' : '進出条件　20万点 ○') +
-      '／被弾2以下 ' + (stats.hits <= 2 ? '○' : '超過'))
+      (deficit ? '20万まで ' + deficit.toLocaleString('ja-JP') + '点' : '20万点 ○') +
+      '　被弾2以下 ' + (stats.hits <= 2 ? '○' : '超過'))
     : mode === 'campaign' ? '' : modeNames[mode]);
   const timers = [['ボム',stats.bombUntil], ['無敵',stats.hurtUntil], ['凍結',stats.freezeUntil]]
     .filter(([,end]) => tick < end).map(([name]) => name);

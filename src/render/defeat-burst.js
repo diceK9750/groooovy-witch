@@ -36,7 +36,7 @@ export function drawDefeatBurst(ctx, effect, tick, reduced=false, glow=true) {
   } else {
     // Four separate arcs resemble the white segmented rings in the reference.
     for(let i=0;i<4;i++){
-      const a=i*Math.PI/2+effect.seed*.013;
+      const a=i*Math.PI/2+effect.seed*.013+.74*t;
       ctx.beginPath();ctx.arc(x,y,rr,a+.13,a+1.28);ctx.stroke();
     }
     ctx.globalAlpha=opacity*.72;
@@ -44,8 +44,11 @@ export function drawDefeatBurst(ctx, effect, tick, reduced=false, glow=true) {
     for(let i=0;i<4;i++){
       const a=effect.seed*.17+i*Math.PI/2;
       const d=r*(.29+.78*t);
-      const q=Math.max(1,Math.round(3*opacity));
-      ctx.fillRect(x+Math.cos(a)*d-q/2,y+Math.sin(a)*d-q/2,q,q);
+      const q=Math.max(1,Math.round(4*opacity));
+      ctx.save();ctx.translate(x+Math.cos(a)*d,y+Math.sin(a)*d);ctx.rotate(a);
+      ctx.fillStyle=i%2?'#ffe491':'#fcffff';
+      ctx.beginPath();ctx.moveTo(-q*2,0);ctx.lineTo(q,-q*.58);
+      ctx.lineTo(q*2.4,0);ctx.lineTo(q,q*.58);ctx.fill();ctx.restore();
     }
   }
   ctx.restore();

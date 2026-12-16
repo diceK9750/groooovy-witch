@@ -120,7 +120,7 @@ export function drawGrandMagic(g,view,budget,reduced,glow) {
     g.restore();
     return 0;
   }
-  g.globalAlpha = power*(.28+.41*spread);
+  g.globalAlpha = power*(.19+.27*spread);
   g.fillStyle = '#100637';
   g.fillRect(0,56,960,484);
   const cx = x+(480-x)*spread, cy = y+(298-y)*spread;
@@ -139,7 +139,7 @@ export function drawGrandMagic(g,view,budget,reduced,glow) {
   }
   g.lineJoin = 'round';
   g.lineCap = 'round';
-  g.globalAlpha = power*(.88-.38*spread+.14*wave);
+  g.globalAlpha = power*(.79-.39*spread+.12*wave);
   seal(g,radius,t*.011,false);
   g.globalAlpha = power*.7;
   for (let j=0;j<4;j++) {
@@ -155,6 +155,10 @@ export function drawGrandMagic(g,view,budget,reduced,glow) {
   g.globalAlpha = power*(1-beat)*.83;
   ring(g,shock,2.5,pearl);
   ring(g,shock*.94,1,gold);
+  for (let i=0;i<8;i++) {
+    const a=i*tau/8+t*.009;
+    ring(g,shock*.97,3,i%2 ? ice : rose,a,a+.42);
+  }
   const orbit = 58+434*spread;
   for (let j=0;j<4;j++) {
     const left = j%2;

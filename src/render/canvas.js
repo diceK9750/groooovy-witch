@@ -113,7 +113,7 @@ export function createRenderer(canvas, artBank) {
     }
   }
 
-  function stageWarnings(snapshot) {
+  function stageWarnings(snapshot, bossDrawn = false) {
     ctx.save();
     ctx.strokeStyle = '#ffd59b';
     ctx.fillStyle = '#ffda99';
@@ -170,6 +170,7 @@ export function createRenderer(canvas, artBank) {
       }
     }
     for (const enemy of snapshot.enemies) {
+      if (bossDrawn && enemy.boss) continue;
       const warning = enemy.signal;
       if (!warning) continue;
       ctx.strokeStyle = '#ffbf6870';
@@ -246,10 +247,10 @@ export function createRenderer(canvas, artBank) {
         ctx.beginPath();
         ctx.rect(0, hudHeight, width, height - hudHeight);
         ctx.clip();
-        stageWarnings(snapshot);
+        stageWarnings(snapshot, referencePresentation(snapshot));
         ctx.restore();
         stageLabels(snapshot, true, art.info().defeat?.frame != null, options?.domHud);
-        art.drawDefeat();
+        art.drawDefeat(options);
         return;
       }
       ctx.fillStyle = '#132234';

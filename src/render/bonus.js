@@ -49,20 +49,14 @@ export function drawStageCue(g,view,reduced) {
 }
 
 function awardTitle(g,b,x,y,tick,reduced) {
-  const [name,color,path] = styles[b.kind];
+  const [name,color] = styles[b.kind];
   const age=tick-b.tick;
   const enter=reduced?0:(1-Math.min(1,age/20))**2;
   g.save();
   g.globalAlpha=Math.min(1,(84-age)/12);
   g.translate(x,y);
-  lettering(g,name,-14-22*enter,-11,26,160,color);
-  lettering(g,'BONUS',-23+14*enter,13,17,75,'#fff8ea');
-  lettering(g,'+'+b.points,57+24*enter,12,23,79,color);
-  g.translate(-79,12);
-  g.fillStyle='#201336';
-  const crest=new Path2D(path);
-  g.lineWidth=4;g.strokeStyle='#201336';g.stroke(crest);
-  g.fillStyle=color;g.fill(crest,'evenodd');
+  lettering(g,name,-12*enter,-9,22,157,color);
+  lettering(g,'+'+b.points,10*enter,12,18,98,'#fff7cc');
   g.restore();
 }
 

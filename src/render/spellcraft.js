@@ -36,7 +36,7 @@ export function createSpellcraft(ctx) {
         const dx = view.position.x - target.x, dy = view.position.y - target.y;
         const fraction = Math.min(1, (target.radius ?? 12) / (Math.hypot(dx,dy) || 1));
         const point = { x: target.x + dx*fraction, y: target.y + dy*fraction };
-        add(event, point, 8, 12, 4, colorFor(event.weapon[0]) ?? colors.bomb);
+        add(event, point, 8, enhanced ? 18 : 12, 4, colorFor(event.weapon[0]) ?? colors.bomb);
       } else if (!target.boss) {
         const mid = target.radius >= 17;
         const hit = view.events.findLast(e => e.type === 'damage' && e.objectId === event.objectId);
@@ -78,9 +78,15 @@ export function createSpellcraft(ctx) {
         const angle = b.seed * .687 + j * 2.39996;
         const distance = b.radius * (1-(1-t)**2) * (.55+((j*17+b.seed)%13)/27) * (reduced ? .5 : 1);
         const x = b.x + Math.cos(angle)*distance, y = b.y + Math.sin(angle)*distance;
+        if (!reduced && b.duration === 8 && b.radius === 18) {
+          const line = 8 * (1-t);
+          ctx.strokeStyle = b.color;
+          ctx.beginPath(); ctx.moveTo(x,y);
+          ctx.lineTo(x + Math.cos(angle)*line, y + Math.sin(angle)*line); ctx.stroke();
+        }
         gleam(ctx,x,y,1 + Math.round((1-t)*(j%3+1)),b.color);
       }
-      if (!reduced && b.label && labels < 3) {
+      if (!reduced && b.label && labels < 2) {
         labels++;
         ctx.font = 'bold 13px monospace';
         ctx.strokeStyle = '#221337';
