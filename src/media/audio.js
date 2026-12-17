@@ -133,7 +133,8 @@ export function createGameAudio({
       : name === 'contact' ? [soundFiles.kill[0], 1, 8] : soundFiles[name];
     if (tick < (cooldowns.get(name) ?? -1)) return;
     cooldowns.set(name, tick + gap);
-    const buffer = tones.get(id) ?? samples.get(id);
+    const buffer = (name === 'rear' && variant === 1 ? tones.get('iceBolt') : null)
+      ?? tones.get(id) ?? samples.get(id);
     if (!available || !buffer || context.state !== 'running') {
       if (wait && !failed) pendingCue = { name, tick, session };
       else { metrics.cues++; metrics.dropped++; }

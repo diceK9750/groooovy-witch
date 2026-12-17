@@ -265,7 +265,7 @@ const bounceOrb = (old, radius, outgoing, familyShape) => {
   return { ...rest, radius, angles:[-65,65], range:bounceRange(radius),
     reflect:true, repeatReflect:true, bounceAngle:outgoing, familyShape };
 };
-export const stageRules = {
+export const g8StageRules = {
   ...g7StageRules,
   balanceVersion: 'step07-r4-r1-gameplay-8-rear-vertical-approx1',
   weapons: {
@@ -277,6 +277,26 @@ export const stageRules = {
     V2: bounceOrb(g7StageRules.weapons.V2,22,45,'vertical-orb2'),
     V3: { ...g7StageRules.weapons.V3, familyShape:'vertical-energy' },
   },
+};
+
+// Flight & Magic has its own scoring board. Never retune archived runs.
+const rear = g8StageRules.weapons;
+const assist = w => ({ radius:w.radius, range:w.range, speed:w.speed });
+export const stageRules = {
+  ...g8StageRules,
+  balanceVersion: 'step07-flight-magic-24-1',
+  playerSpeed: 420,
+  weapons: {
+    ...rear,
+    R1: { ...rear.R1, period:8, speed:720, range:960, radius:5, assistShot:assist(rear.R1) },
+    R2: { ...rear.R2, period:9, speed:730, range:1050, radius:6,
+      angles:[148,160,180,200,212], assistShot:assist(rear.R2) },
+    R3: { ...rear.R3, period:7, speed:800, range:980, radius:7,
+      morphDistance:96, assistShot:assist(rear.R3) },
+  },
+  // Only normal shots are captured. Damage uses the original radius and shared volley cap.
+  v3Attraction: { ...g8StageRules.v3Attraction, focused:true, duration:18,
+    pullRadius:140, eraseRadius:50, pullSpeed:440, pullRate:30, minPullFactor:.50 },
 };
 
 const hundredths = value => {

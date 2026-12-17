@@ -26,7 +26,24 @@ function pullStep(vx, vy, x, y, effect, cfg, rear) {
   };
 }
 
-function gravityCaptureWithin(shot, pulses, cfg, tick) {
+// Use the same swept sector for prediction and removal. A large erase
+// radius must not silently turn the caster's back into a permanent shield.
+function gravityContact(from, to, effect, radius, cfg) {
+  const a = rel(from, effect), b = rel(to, effect);
+  if (cfg.focused) {
+    const edge = -cfg.rearOffset;
+    if (a.x < edge && b.x < edge) return false;
+    if (a.x < edge || b.x < edge) {
+      const y = a.y + (b.y-a.y) * (edge-a.x) / (b.x-a.x);
+      const clipped = a.x < edge ? a : b;
+      clipped.x = edge;
+      clipped.y = y;
+    }
+  }
+  return circleTime(a, b, radius + cfg.eraseRadius) !== Infinity;
+}
+
+function gravityCaptureWithin(shot, pulses, cfg, tick, guard) {
   const rear = cfg.rearOffset ?? cfg.eraseRadius;
   let x = shot.x;
   let y = shot.y;
@@ -39,6 +56,7 @@ function gravityCaptureWithin(shot, pulses, cfg, tick) {
     for (const effect of pulses) {
       if (n >= effect.until) continue;
       const pulled = pullStep(vx, vy, x, y, effect, cfg, rear);
+      if (guard && !pulled) return false;
       if (pulled) {
         vx = pulled.vx;
         vy = pulled.vy;
@@ -48,12 +66,45 @@ function gravityCaptureWithin(shot, pulses, cfg, tick) {
     const nextY = y + vy / hz;
     for (const effect of pulses) {
       if (n + 1 >= effect.until) continue;
-      if (circleTime(rel({ x, y }, effect), rel({ x: nextX, y: nextY }, effect), shot.radius + cfg.eraseRadius) !== Infinity) return true;
+      if (gravityContact({ x, y }, { x:nextX, y:nextY }, effect, shot.radius, cfg)) return true;
     }
+    if (guard && ellipseCircleContact(guard, guard, {x,y}, {x:nextX,y:nextY}, shot.radius, hitbox)) return false;
     x = nextX;
     y = nextY;
   }
   return false;
+}
+
+// A normal shot commits to one stationary orb only after simulating its
+// entire path to erasure. Later volleys must not redirect it or stack forces.
+function focusGravity(shot, pulses, cfg, tick, player) {
+  if (shot.gravityId !== undefined) {
+    const orb = pulses.find(p => p.id === shot.gravityId);
+    if (orb) {
+      const velocity = pullStep(shot.vx, shot.vy, shot.x, shot.y, orb, cfg, cfg.rearOffset);
+      if (velocity) Object.assign(shot, velocity);
+    }
+    return;
+  }
+  const front = player.x + hitbox.rx + shot.radius;
+  if (shot.x < front) return;
+  let best = Infinity, target = null, velocity = null;
+  // Resolve equal distances in favour of the newest, longest-lived orb.
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const orb = pulses[i];
+    if (orb.x < front || tick + 1 >= orb.until) continue;
+    const d2 = (shot.x-orb.x)**2 + (shot.y-orb.y)**2;
+    if (d2 >= best || d2 > cfg.pullRadius**2) continue;
+    const step = pullStep(shot.vx, shot.vy, shot.x, shot.y, orb, cfg, cfg.rearOffset);
+    if (!step || !gravityCaptureWithin(shot, [orb], cfg, tick, player)) continue;
+    best = d2;
+    target = orb;
+    velocity = step;
+  }
+  if (target) {
+    shot.gravityId = target.id;
+    Object.assign(shot, velocity);
+  }
 }
 
 export function normalShotCap(rate, rules) {
@@ -252,7 +303,9 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
         effects.push({ ...pulse, kind: 'pulse', id: pulse.volleyId, until: tick + 6 });
       } else {
         effects.push({ ...pulse, kind: 'pulse', id: pulse.volleyId, pullRadius: rules.v3Attraction.pullRadius,
-          until: tick + rules.v3Attraction.duration });
+          until: tick + rules.v3Attraction.duration,
+          ...(rules.v3Attraction.focused && { eraseRadius:rules.v3Attraction.eraseRadius,
+            rearOffset:rules.v3Attraction.rearOffset, born:tick }) });
       }
     }
     // V3 body electricity is distinct from the existing forward gravity orb.
@@ -293,10 +346,15 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
           hostile = hostile.filter(shot => {
             if (shot.kind !== 'normal') return true;
             for (const effect of pulses) {
-              if (circleTime(rel(shot.from ?? shot, effect), rel(shot, effect), shot.radius + eraseRadius) !== Infinity) {
-                emit('enemy-shot-erased', { objectId: shot.id, source: effect.weapon });
+              if (gravityContact(shot.from ?? shot, shot, effect, shot.radius, cfg)) {
+                emit('enemy-shot-erased', { objectId: shot.id, source: effect.weapon,
+                  ...(cfg.focused && { orbId:effect.id, x:effect.x, y:effect.y }) });
                 return false;
               }
+            }
+            if (cfg.focused) {
+              focusGravity(shot, pulses, cfg, tick, position);
+              return true;
             }
             const inRange = pulses.some(effect => {
               const dist = Math.hypot(effect.x - shot.x, effect.y - shot.y);

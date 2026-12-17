@@ -278,7 +278,17 @@ export function createBattleArt(ctx, bank) {
   }
 
   function projectiles(view, reduced) {
+    // Let the black core sit above the electricity. Overlapping pulses keep
+    // their independent physical lifetimes but need just one rim at rest.
+    let well;
     for (const effect of view.effects) {
+      if (effect.eraseRadius) {
+        if (well && (effect.x !== well.x || effect.y !== well.y)) {
+          drawFamilyEffect(ctx, well, reduced, view.tick);
+        }
+        well = effect;
+        continue;
+      }
       if (drawFamilyEffect(ctx,effect,reduced,view.tick)) continue;
       if (effect.kind === 'beam') {
         if (drawFrontBeam(ctx,effect,view.tick,reduced)) continue;
@@ -326,6 +336,7 @@ export function createBattleArt(ctx, bank) {
         ellipse(effect.x, effect.y, effect.radius, effect.radius, '#bdc2f0c7');
       }
     }
+    if (well) drawFamilyEffect(ctx, well, reduced, view.tick);
     for (const shot of view.shots) {
       if (drawFrontShot(ctx,shot,view.tick,reduced) || drawFamilyShot(ctx,shot,view.tick,reduced)) continue;
       drawTrail(ctx, shot, reduced);
@@ -463,6 +474,13 @@ export function createBattleArt(ctx, bank) {
     const { x, y, radius: r, kind } = shot;
     const ice = kind === 'freeze';
     ctx.save(); ctx.translate(x, y);
+    if (shot.gravityId !== undefined && !reduced) {
+      ctx.save();
+      ctx.rotate(Math.atan2(shot.vy,shot.vx));
+      ctx.strokeStyle = '#80ffce'; ctx.lineWidth = 2;
+      ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(-r-10,0);ctx.stroke();
+      ctx.restore();
+    }
     if (ice && !reduced) {
       ctx.save(); ctx.rotate(Math.atan2(shot.vy, shot.vx));
       ctx.fillStyle = '#83eaff9e';

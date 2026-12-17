@@ -1,3 +1,5 @@
+import { g8StageRules, stageRules } from './stages.js';
+
 // Presentation-only candidate. Frame dimensions include atlas transparency.
 // Reference: user-supplied PS and Cross Edition screenshots. The visible
 // character occupies roughly 7–9% of screen width; ordinary enemy sizes vary.
@@ -9,7 +11,8 @@ export const enemyFrames = Object.freeze({
   E08:96,E09:110,E10:128,E11:100,E12:144,E13:86,E14:80,E15:76,
 });
 export function referencePresentation(view) {
-  return Boolean(view.tutorial) || view.balanceVersion==='step07-r4-r1-gameplay-8-rear-vertical-approx1';
+  return Boolean(view.tutorial) || view.balanceVersion === g8StageRules.balanceVersion ||
+    view.balanceVersion === stageRules.balanceVersion;
 }
 export function enemyFrame(actor, enhanced) {
   // Rectangular bosses and obstacles retain their existing sprite dimensions.

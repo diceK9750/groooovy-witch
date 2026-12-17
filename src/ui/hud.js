@@ -1,4 +1,4 @@
-import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, stageRules } from '../../data/stages.js';
+import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, g8StageRules, stageRules } from '../../data/stages.js';
 import { modeNames, stageOneAssessment } from '../../data/ui.js';
 
 export const setText = (id, value) => {
@@ -10,11 +10,12 @@ export const setText = (id, value) => {
 export function opportunity(view) {
   const { combat, stage, position, enemies = [], items = [] } = view;
   if (stage.phase !== 'road') return '';
-  if ([stageRules, g7StageRules, g6StageRules, g5StageRules, g4StageRules, g3StageRules, g2StageRules, g1StageRules].some(rules => view.balanceVersion === rules.balanceVersion)) {
+  if ([stageRules, g8StageRules, g7StageRules, g6StageRules, g5StageRules, g4StageRules, g3StageRules, g2StageRules, g1StageRules].some(rules => view.balanceVersion === rules.balanceVersion)) {
     if (stage.stage === 2 && stage.phaseTick >= 3395 && stage.phaseTick < 3595) return '上ENE 下RATE';
     const pair = stage.warnings?.find(w => w.kind === 'E01' && w.direction === 'T');
     if (pair) {
-      const bouncing = combat.levels.V === 1 || (view.balanceVersion === stageRules.balanceVersion && combat.levels.V === 2);
+      const bouncing = combat.levels.V === 1 || ((view.balanceVersion === stageRules.balanceVersion ||
+        view.balanceVersion === g8StageRules.balanceVersion) && combat.levels.V === 2);
       const aim = pair.x - (bouncing ? 68 : 0);
       return Math.abs(position.x-aim) <= 28 ? '↕ 上下星' : (position.x < aim ? '星の列 →' : '← 星の列');
     }

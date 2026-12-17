@@ -3,10 +3,12 @@ const tau=2*Math.PI;
 function disk(ctx,x,y,r,color) {
   ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
 }
-function starLance(ctx,shot) {
+function starLance(ctx,shot,faceted=false) {
   const p=1-Math.max(0,Math.min(1,shot.starRemaining/shot.starDistance));
   const star=[[-1,0],[-.25,-.25],[0,-1],[.25,-.25],[1,0],[.25,.25],[0,1],[-.25,.25]];
-  const lance=[[-2.6,0],[-.8,-.24],[.4,-.42],[1.2,-.27],[1.5,0],[1.2,.27],[.4,.42],[-.8,.24]];
+  const lance=faceted
+    ? [[-.61,0],[.24,-.59],[1.45,-.26],[2.72,-.39],[2.25,0],[2.72,.39],[1.45,.26],[.24,.59]]
+    : [[-2.6,0],[-.8,-.24],[.4,-.42],[1.2,-.27],[1.5,0],[1.2,.27],[.4,.42],[-.8,.24]];
   for (const [scale,color] of [[1,'#273b95'],[.87,'#38c8ff'],[.60,'#f1fdff']]) {
     ctx.fillStyle=color;ctx.beginPath();
     for (let i=0;i<8;i++) {
@@ -17,10 +19,132 @@ function starLance(ctx,shot) {
     ctx.closePath();ctx.fill();
   }
 }
+// Bright core at the collision centre, translucent wakes behind it.
+// All geometry is local to the shot; the direction is its actual velocity.
+function frost(ctx, shot, tick, reduced) {
+  const r = shot.radius;
+  const ice = shot.familyShape === 'rear-ice';
+  ctx.rotate(Math.atan2(shot.vy, shot.vx));
+  const tail = ice ? 23 : 33;
+  if (!reduced) {
+    for (const side of [-1, 1]) {
+      ctx.fillStyle = ice ? '#5de4ff9c' : '#c5acff96';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-tail, side * (ice ? r * .9 : r * .3));
+      ctx.lineTo(-r, side * r * .8);
+      ctx.fill();
+    }
+    if (ice) {
+      const drift = (tick + shot.id * 3) % 12;
+      disk(ctx, -10-drift, (shot.id%2 ? 1 : -1) * (3 + drift*.3), 1.2, '#deffff');
+    }
+  }
+  disk(ctx, 0, 0, r + 1, '#172865');
+  disk(ctx, 0, 0, r, ice ? '#239eff' : '#9778ee');
+  ctx.fillStyle = ice ? '#9ffaff' : '#daeeff';
+  ctx.beginPath();
+  ctx.moveTo(r, 0); ctx.lineTo(-1, -r*.92); ctx.lineTo(-r*2.1, 0);
+  ctx.lineTo(-1, r*.92); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(r*.94, 0); ctx.lineTo(-2, -r*.66); ctx.lineTo(-r*1.9, 0);
+  ctx.lineTo(-2, r*.28); ctx.closePath(); ctx.fill();
+  if (ice) {
+    ctx.fillStyle = '#487bde';
+    ctx.beginPath(); ctx.moveTo(-r*1.7, 0); ctx.lineTo(-1, r*.83);
+    ctx.lineTo(r*.75, 0); ctx.lineTo(-2, r*.27); ctx.closePath(); ctx.fill();
+  } else {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-r*3, -1, r*3, 2);
+  }
+}
+
+function crystal(ctx, shot, tick, reduced) {
+  const r = shot.radius;
+  const birth = Math.max(0, shot.starRemaining / shot.starDistance);
+  const flight = 1 - birth;
+  if (flight > 0) {
+    const tail = (reduced ? 25 : 42) * flight;
+    // The unfaceted glow is the wake. The bright point travels at the hit centre.
+    for (const side of [-1, 1]) {
+      ctx.fillStyle = side < 0 ? '#53dfff8c' : '#5551e1a8';
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(tail, side*r*.72);
+      ctx.lineTo(tail*.54,0); ctx.fill();
+    }
+    ctx.strokeStyle = '#a6f9ff'; ctx.lineWidth = 1.5;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(tail*.8,0);ctx.stroke();
+  }
+  disk(ctx, 0, 0, r+1, '#191654');
+  disk(ctx, 0, 0, r, '#3984fd');
+  starLance(ctx, shot, true);
+  if (flight > .5) {
+    ctx.fillStyle = '#75ddff';
+    ctx.beginPath(); ctx.moveTo(-r,0); ctx.lineTo(2,r*.84); ctx.lineTo(22*flight,0); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-r+1,-1,30*flight,2);
+  }
+  if (birth > 0 && !reduced) {
+    ctx.rotate(tick*.12);
+    ctx.strokeStyle = '#98faff';ctx.lineWidth = 1.5;
+    for (const start of [0,Math.PI]) {
+      ctx.beginPath();ctx.arc(0,0,r+birth*7,start,start+1.9);ctx.stroke();
+    }
+  }
+  disk(ctx, 0, 0, 2+birth*2, '#ffffff');
+}
+
+function gravityWell(ctx, effect, tick, reduced) {
+  const { x, y, radius:r, eraseRadius, pullRadius } = effect;
+  ctx.translate(x,y);
+  const spin = reduced ? .4 : tick*.075;
+  // Indicate the attracting sector without drawing a shield around the caster.
+  const edge = Math.acos(-effect.rearOffset/pullRadius);
+  ctx.strokeStyle = '#65ffd36e'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(0,0,pullRadius,-edge,edge); ctx.stroke();
+  if (!reduced) {
+    for (let i=0;i<6;i++) {
+      const u = ((tick-effect.born + i*4) % 24)/24;
+      const d = pullRadius - (pullRadius-eraseRadius)*u;
+      const a = (i%2 ? -1 : 1) * (.19 + (i%3)*.48 + u*.23);
+      ctx.strokeStyle = '#97ffe9a0'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(d*Math.cos(a),d*Math.sin(a));
+      ctx.lineTo((d+8)*Math.cos(a-.035),(d+8)*Math.sin(a-.035)); ctx.stroke();
+    }
+  }
+  ctx.strokeStyle = '#65ecac'; ctx.lineWidth = 1.5;
+  const limit = Math.acos(-effect.rearOffset/eraseRadius);
+  ctx.beginPath();ctx.arc(0,0,eraseRadius,-limit,limit);ctx.stroke();
+  disk(ctx,0,0,r,'#033231bd');
+  disk(ctx,0,0,r*.8,'#008f699d');
+  for (let i=0;i<3;i++) {
+    const a=spin+i*tau/3;
+    ctx.save();ctx.rotate(a);
+    ctx.strokeStyle = '#83ffbd';ctx.lineWidth = 3;
+    ctx.beginPath();ctx.moveTo(r*.97,0);
+    ctx.bezierCurveTo(r*.72,r*.73,-r*.38,r*.76,-r*.37,0);ctx.stroke();
+    if (!reduced) disk(ctx,r*.97,0,2.3,'#ffffff');
+    ctx.restore();
+  }
+  disk(ctx,0,0,r*.57,'#efffff');
+  disk(ctx,0,0,r*.51,'#020512');
+  ctx.strokeStyle='#26cba1';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(0,0,r*.35,spin,spin+3.8);ctx.stroke();
+  ctx.strokeStyle='#66ffd3';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.ellipse(0,0,r*.94,r*.24,-.34,0,Math.PI);ctx.stroke();
+  ctx.fillStyle='#70ffc5';
+  ctx.fillRect(-8,-1,16,2);ctx.fillRect(-1,-7,2,14);
+  disk(ctx,0,0,3.6,'#73ffc7');disk(ctx,0,0,2.5,'#ffffff');
+}
+
 export function drawFamilyShot(ctx,shot,tick=0,reduced=false) {
   if (!['rear-bolt','rear-ice','rear-morph','rear-assist','vertical-orb1','vertical-orb2','vertical-energy'].includes(shot.familyShape)) return false;
   ctx.save();ctx.translate(shot.x,shot.y);
-  if (shot.familyShape==='rear-morph') {
+  if (shot.familyShape==='rear-morph' && shot.starDistance>48) {
+    crystal(ctx, shot, tick, reduced);
+  } else if ((shot.familyShape==='rear-bolt' || shot.familyShape==='rear-ice') && shot.radius>4) {
+    frost(ctx, shot, tick, reduced);
+  } else if (shot.familyShape==='rear-morph') {
     starLance(ctx,shot);
     const p=Math.max(0,Math.min(1,shot.starRemaining/shot.starDistance));
     if (p>.08) {
@@ -90,7 +214,9 @@ export function drawFamilyEffect(ctx,effect,reduced=false,tick=0) {
   if (effect.familyShape!=='vertical-energy'||!['body-wave','pulse'].includes(effect.kind)) return false;
   ctx.save();
   const {x,y,radius:r}=effect;
-  if (effect.kind==='pulse') {
+  if (effect.kind==='pulse' && effect.eraseRadius) {
+    gravityWell(ctx, effect, tick, reduced);
+  } else if (effect.kind==='pulse') {
     if (effect.pullRadius) {
       ctx.strokeStyle='#58c4a44d';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,effect.pullRadius,0,tau);ctx.stroke();
     }

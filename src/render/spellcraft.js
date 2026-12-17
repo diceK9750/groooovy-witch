@@ -21,6 +21,9 @@ export function createSpellcraft(ctx) {
   function observe(event, view, previous) {
     const enhanced=referencePresentation(view);
     const colorFor=family=>enhanced&&family==='V'?'#71efad':colors[family];
+    if (event.type === 'enemy-shot-erased' && event.orbId !== undefined) {
+      add(event, event, 7, 16, 3, '#acffda');
+    }
     if (event.type === 'stage-phase') { bursts = []; lastKill = null; }
     if (event.type === 'fire') {
       const family = event.weapon[0], power = Number(event.weapon[1]);
@@ -36,7 +39,10 @@ export function createSpellcraft(ctx) {
         const dx = view.position.x - target.x, dy = view.position.y - target.y;
         const fraction = Math.min(1, (target.radius ?? 12) / (Math.hypot(dx,dy) || 1));
         const point = { x: target.x + dx*fraction, y: target.y + dy*fraction };
-        add(event, point, 8, enhanced ? 18 : 12, 4, colorFor(event.weapon[0]) ?? colors.bomb);
+        if (event.weapon === 'R1') {
+          add(event, point, 9, 19, 5, '#89e8ff');
+          add(event, point, 5, 8, 2, '#ffffff');
+        } else add(event, point, 8, enhanced ? 18 : 12, 4, colorFor(event.weapon[0]) ?? colors.bomb);
       } else if (!target.boss) {
         const mid = target.radius >= 17;
         const hit = view.events.findLast(e => e.type === 'damage' && e.objectId === event.objectId);

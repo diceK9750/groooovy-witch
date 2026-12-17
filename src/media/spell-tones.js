@@ -62,5 +62,11 @@ export function spellTones(context) {
       }
     });
   }
+  // Short falling glass overtone for the rear bolt. Reuse one buffer per context.
+  render('iceBolt', .145, note => {
+    note(0, .12, pitch(75), .48, 380, .26);
+    note(.012, .13, pitch(87), .23, 115, .33);
+    note(.004, .08, pitch(63), .28, 96);
+  });
   return tones;
 }

@@ -26,14 +26,15 @@ export function fireWeapon(position, weapon, volleyId, nextId, config = combat.w
     ...(config.familyShape && { familyShape:config.familyShape }),
     ...(config.rearStar && angle === 180 && {
       x:origin.x+config.rearStar, remaining:config.range+config.rearStar,
-      starRemaining:config.rearStar, starDistance:config.rearStar }),
+      starRemaining:config.morphDistance ?? config.rearStar, starDistance:config.morphDistance ?? config.rearStar }),
     ...(config.repeatReflect && {
       y:Math.max(hudHeight+config.radius,Math.min(height-config.radius,origin.y+(config.offsets?.[index]??0))),
       repeatReflect:true, bounceAngle:config.bounceAngle, bounceCount:0 }),
   }));
   if (config.assist) {
+    const front = config.assistShot ?? config;
     shots.push({ ...origin, id: nextId(), weapon, volleyId, angle: 0,
-      damage: config.assist, radius: config.radius, remaining: config.range, reflect: false, ...velocity(0, config.speed),
+      damage: config.assist, radius: front.radius, remaining: front.range, reflect: false, ...velocity(0, front.speed),
       ...(config.familyShape && { familyShape:'rear-assist' }) });
   }
   const pulse = config.pulse && { x: origin.x + config.pulse.offset, y: origin.y, radius: config.pulse.radius, volleyId, weapon,

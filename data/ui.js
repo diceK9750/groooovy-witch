@@ -1,6 +1,6 @@
-import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
+import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, g8StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
 
-export const uiVersion = 'step07-ui-mobile-v2-3';
+export const uiVersion = 'step07-ui-flight-magic-v2-4';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',
@@ -29,7 +29,7 @@ const firstStageRanks = [
 ];
 
 export function stageOneAssessment(version, mode, stage, cleared, score) {
-  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, g5StageRules.balanceVersion, g6StageRules.balanceVersion, g7StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
+  if (![g1StageRules.balanceVersion, g2StageRules.balanceVersion, g3StageRules.balanceVersion, g4StageRules.balanceVersion, g5StageRules.balanceVersion, g6StageRules.balanceVersion, g7StageRules.balanceVersion, g8StageRules.balanceVersion, r3eStageRules.balanceVersion, r3fStageRules.balanceVersion, r3fCombat1StageRules.balanceVersion, r3fCombat2StageRules.balanceVersion, stageRules.balanceVersion].includes(version) || mode !== 'campaign' || stage !== 1 || !cleared) return '';
   return '第1面評価　' + firstStageRanks.find(([minimum]) => score >= minimum)[1];
 }
 
@@ -49,9 +49,9 @@ export const trainingMagic = {
   F2: { name: 'フレアスプレッド', feature: '大きな三日月弾が正面へ直進。Lv1より上下の幅が広い。', use: '少し上下にずれた敵にも当てやすい。' },
   F3: { name: 'ソーラーレイ', feature: 'Lv2の三日月弾から太い赤橙の貫通ビームへ。並んだ敵をまとめて攻撃。', use: '前方の列・大型敵に。壁などで止まる。' },
   R1: { name: '後方魔法', feature: '白い細長い直線弾を後ろへ。前にも小さな補助弾が出る。', use: '背後から近づく敵に。' },
-  R2: { name: 'フロストスプレッド', feature: '青白い弾が後方へ3方向に拡散。前方補助弾も出る。', use: '背後に広がる敵の編隊に。' },
+  R2: { name: 'フロストスプレッド', feature: '青白い氷晶を後方へ5方向に発射。前方補助弾も出る。', use: '背後に広がる敵の編隊に。' },
   R3: { name: 'クリスタルランス', feature: '前方で生じた青白い星が後ろへ流れ、貫通する氷の槍に変わる。', use: '後ろに並んだ敵に。障害物で止まる。' },
   V1: { name: '上下の反射弾', feature: '緑と白の丸い弾が上下端で何度も反射し、前へ進む。', use: '斜め上下と反射後の敵に。' },
   V2: { name: 'アストラウォール', feature: '大きな丸い弾が上下端で反射。反射後はLv1より前へ進みやすい。', use: '斜め上下から前方まで広く攻撃。' },
-  V3: { name: 'グラビティオーブ', feature: '緑の上下エネルギーと自機周囲の電撃、前方の黒い重力球。', use: '周囲の敵に電撃、前の球で通常弾を消す。万能の盾ではない。' },
+  V3: { name: 'グラビティオーブ', feature: '緑の上下エネルギーと自機周囲の電撃、前方の黒い重力球。', use: '前の球で通常弾を吸い込む。特殊弾とレーザーは避けよう。' },
 };
