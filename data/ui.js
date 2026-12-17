@@ -1,6 +1,6 @@
 import { g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules } from './stages.js';
 
-export const uiVersion = 'step07-ui-boss-04-v2-2';
+export const uiVersion = 'step07-ui-mobile-v2-3';
 
 export const modeNames = {
   campaign: '本編', tutorial: 'チュートリアル', 'practice-1': '第1面練習',

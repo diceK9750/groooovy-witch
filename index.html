@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GROOOOVY WITCH!!! v2.2</title>
+  <title>GROOOOVY WITCH!!! v2.3</title>
   <meta name="theme-color" content="#170f2c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,12 +13,14 @@
   <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles/engine.css">
   <link rel="stylesheet" href="./styles/winter-ui.css">
+  <link rel="stylesheet" href="./styles/mobile.css">
 </head>
 <body>
   <main id="surface">
     <div id="view">
       <canvas id="canvas" aria-label="ルーチェのゲーム画面"></canvas>
       <div id="field" aria-hidden="true"></div>
+      <div id="move-target" aria-hidden="true" hidden></div>
       <div id="hud" aria-label="ゲーム情報"></div>
       <div id="flight-hud" hidden aria-label="戦闘情報">
         <div>
@@ -44,8 +46,9 @@
       <strong id="guide-action" role="status" aria-live="polite"></strong>
       <div id="guide-detail"></div>
     </aside>
+    <div id="move-area" aria-hidden="true" hidden></div>
     <div id="touch-controls" hidden>
-      <div id="pad" class="touch-control" aria-label="移動パッド">✛</div>
+      <div id="pad" class="touch-control" aria-label="移動パッド"><span id="pad-knob" aria-hidden="true">✛</span></div>
       <button id="vertical" class="touch-control" aria-label="上下攻撃入力" type="button">↕</button>
       <button id="rear" class="touch-control" aria-label="後方攻撃入力" type="button">←</button>
       <button id="front" class="touch-control" aria-label="前方攻撃入力" type="button">→</button>
@@ -54,7 +57,7 @@
     <button id="pause" type="button" hidden>ポーズ</button>
     <section id="menu" aria-labelledby="heading">
       <div class="panel">
-        <h1 id="heading">GROOOOVY WITCH!!! <small id="game-version">v2.2</small></h1>
+        <h1 id="heading">GROOOOVY WITCH!!! <small id="game-version">v2.3</small></h1>
         <p class="edition" hidden></p>
         <p id="status" role="status"></p>
         <p id="save-notice" role="status" hidden></p>
@@ -105,7 +108,7 @@
           <option value="pc">キーボード・ゲームパッド</option>
           <option value="touch">タッチ</option>
         </select>
-        <p id="tutorial-mode-note" hidden>入力方式を変更すると、移動の課題を最初からやり直します。</p>
+        <p id="tutorial-mode-note" hidden>入力方式や移動方法を変えると、移動の課題を最初からやり直します。</p>
         <p id="fixture-setting">
           <label for="fixture">モード</label>
           <select id="fixture">
@@ -117,9 +120,35 @@
           </select>
         </p>
         <fieldset id="touch-settings" hidden>
-          <legend>タッチ操作</legend>
-          <label>サイズ <input id="size" type="range" min="75" max="150" value="100"> <output id="size-value">100%</output></label>
-          <label>不透明度 <input id="opacity" type="range" min="30" max="100" value="65"> <output id="opacity-value">65%</output></label>
+          <legend>タッチ移動</legend>
+          <div class="move-choice">
+            <label for="move-method">移動方法</label>
+            <select id="move-method" data-mobile="method" aria-describedby="move-tip">
+              <option value="drag">相対ドラッグ</option>
+              <option value="stick">360°スティック</option>
+              <option value="follow">位置追従</option>
+              <option value="legacy">従来の操作</option>
+            </select>
+            <button type="button" id="try-move">移動を練習</button>
+          </div>
+          <p id="move-tip"></p>
+          <div class="move-options">
+            <label data-for="drag">感度 <input id="sensitivity" data-mobile="sensitivity" type="range" step="5"><output for="sensitivity"></output></label>
+            <label data-for="stick"><input id="floating" data-mobile="floating" type="checkbox">触れた場所にスティックを出す</label>
+            <label data-for="stick">スティック径 <input id="stick-size" data-mobile="stickSize" type="range" step="5"><output for="stick-size"></output></label>
+            <label data-for="stick">遊び <input id="deadzone" data-mobile="deadzone" type="range"><output for="deadzone"></output></label>
+            <label data-for="follow">指から上へ <input id="lift" data-mobile="lift" type="range" step="4"><output for="lift"></output></label>
+            <label data-for="drag follow"><input id="marker" data-mobile="marker" type="checkbox">目標位置を表示</label>
+          </div>
+          <details id="hand-options">
+            <summary>左右の配置・ボタンの見た目</summary>
+            <div class="move-options">
+              <label><input id="left-hand" data-mobile="leftHand" type="checkbox">左手で攻撃する</label>
+              <label>操作部サイズ <input id="size" data-mobile="size" type="range" value="100"><output id="size-value" for="size"></output></label>
+              <label>不透明度 <input id="opacity" data-mobile="opacity" type="range" value="65"><output id="opacity-value" for="opacity"></output></label>
+            </div>
+          </details>
+          <p id="mobile-warning" role="status" hidden></p>
         </fieldset>
         <details id="media-settings">
           <summary>音声・演出</summary>

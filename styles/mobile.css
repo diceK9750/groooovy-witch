@@ -1,0 +1,62 @@
+/* The movement surface sits behind the original attack controls. */
+#move-area {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#move-target {
+  position: absolute;
+  pointer-events: none;
+  width: clamp(11px, 2.6cqh, 18px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 2px solid var(--mint);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1.5px #150d2b, inset 0 0 0 1px #150d2b;
+}
+#pad.analog {
+  border: 2px solid #b2fff4;
+  background: #171b36b0;
+  box-shadow: 0 0 0 2px #19132e;
+  pointer-events: auto;
+}
+#pad.analog::before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: var(--deadzone);
+  aspect-ratio: 1;
+  border: 1px solid #98f3ecaa;
+}
+#pad.analog #pad-knob {
+  position: relative;
+  pointer-events: none;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #88ffe2;
+  border: 2px solid #20213d;
+}
+#pad-knob { pointer-events: none; }
+#touch-settings { min-inline-size: 0; border: 1px solid #72619d; border-radius: 7px; padding: 8px 12px; }
+#touch-settings legend { font-weight: 700; color: var(--gold); padding: 0 .5em; }
+.move-choice, .move-options { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.move-choice select { flex: 1; min-width: 0; font: inherit; }
+#menu[data-formal="true"] #try-move { background: #99f3df; color: #201438; font-weight: 700; }
+#move-tip, #mobile-warning { margin: .4em 0; font-size: .89em; color: var(--mint); }
+#mobile-warning { color: #ffc284; }
+.move-options label { min-height: 44px; font-size: .92em; }
+.move-options input { accent-color: var(--mint); }
+.move-options input[type="range"] { min-width: 72px; width: clamp(76px, 22vw, 156px); }
+.move-options input[type="checkbox"] { width: 19px; height: 19px; }
+.move-options output { color: var(--gold); min-width: 3em; text-align: end; font-variant-numeric: tabular-nums; }
+#hand-options { border-top: 1px solid #ffffff26; }
+#hand-options summary { cursor: pointer; line-height: 44px; color: var(--lilac); }
+@media (max-width: 550px) {
+  .move-choice label { width: 100%; }
+  #touch-settings { padding: 6px; }
+  .move-choice { gap: 4px; }
+  .move-choice select, #try-move { padding-inline: 6px; font-size: 14px; }
+}

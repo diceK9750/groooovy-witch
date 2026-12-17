@@ -11,6 +11,8 @@ import { createPracticeRun, createStageRun } from './game/stage-run.js';
 import { createTutorialRun } from './game/tutorial.js';
 import { controlKeys, createGamepad, createKeyboard, resolveInput } from './input/pc.js';
 import { createTouch } from './input/touch.js';
+import { mobileSettings } from './storage/mobile.js';
+import { bindMobile, playHint, touchFeedback } from './ui/mobile.js';
 import { createRenderer } from './render/canvas.js';
 import { createArtBank } from './media/assets.js';
 import { createGameAudio, musicFor } from './media/audio.js';
@@ -54,7 +56,7 @@ const sound = createGameAudio();
 const renderer = createRenderer(byId('canvas'), artBank);
 const keyboard = createKeyboard();
 const gamepad = createGamepad();
-const touch = createTouch();
+const moveArea = byId('move-area');
 const captured = new Set();
 const state = createRunState(clearInputs);
 const clock = createClock({ tick, draw, onStall: () => setReason('stall', true) });
@@ -81,7 +83,11 @@ byId('copy-result').addEventListener('click', () => exporter.copy());
 byId('png-result').addEventListener('click', () => exporter.png());
 window.addEventListener('storage', event => { if (event.key === recordsKey) saves.reloadRecords(); });
 let visualOptions;
-let layout;
+let layout, surfaceRect;
+const mobile = mobileSettings(saves.settings());
+const prefs = mobile.values;
+const touch = createTouch(prefs);
+const feedback = touchFeedback(touch, prefs);
 let pad;
 let inputMode = saves.settings().mode;
 let runMode = diagnosticEntry ? 'diagnostic' : 'campaign';
@@ -94,7 +100,7 @@ let storageStatus;
 let settingsTimer;
 const changedSettings = new Set();
 const settingFields = {
-  'mode':'mode', 'size':'size', 'opacity':'opacity', 'music-volume':'music', 'sound-volume':'effects',
+  'mode':'mode', 'music-volume':'music', 'sound-volume':'effects',
   'music-mute':'muteMusic', 'sound-mute':'muteEffects', 'reduced-art':'reduced', 'no-glow':'noGlow',
 };
 let bombPending = false;
@@ -142,8 +148,6 @@ fullscreenHelp.addEventListener('close', () => fullscreenToggle.focus({ preventS
 let pixelRatio;
 let frameTime;
 
-[size.min, size.max] = engine.touch.size;
-[opacity.min, opacity.max] = engine.touch.opacity;
 const useTouch = () => inputMode === 'touch';
 const running = () => state.phase === 'running';
 const production = () => runMode !== 'diagnostic' || runFixture === 'stages';
@@ -165,7 +169,7 @@ function flushSettings() {
   if (settingsTimer === undefined) return;
   clearTimeout(settingsTimer);
   settingsTimer = undefined;
-  saves.writeSettings({ schemaVersion: 1, mode:inputMode, size:Number(size.value), opacity:Number(opacity.value),
+  saves.writeSettings({ ...saves.settings(), mode:inputMode,
     music:Number(musicVolume.value), effects:Number(soundVolume.value), muteMusic:musicMute.checked,
     muteEffects:soundMute.checked, reduced:reduced.checked, noGlow:noGlow.checked }, false, [...changedSettings]);
   changedSettings.clear();
@@ -187,6 +191,11 @@ for (const control of mediaControls) control.addEventListener('input', () => {
   scheduleSettings(control);
 });
 applySettings(saves.settings());
+const resetMobile = bindMobile(mobile, name => {
+  if (name === 'method') changeInputMode(true);
+  else resize();
+});
+byId('try-move').addEventListener('click', () => startRequested('tutorial', 0));
 if (production()) artBank.load().then(loaded => {
   if (!loaded) return;
   for (const id of ['title-character', 'result-character']) {
@@ -233,14 +242,19 @@ function resumeRun() {
 function clearInputs() {
   keyboard.clear();
   gamepad.clear();
+  clearTouch();
+  bombPending = false;
+  attackHeld = 0;
+  clock.reset();
+}
+
+function clearTouch() {
   touch.clear();
   for (const id of captured) {
     if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
   }
   captured.clear();
-  bombPending = false;
-  attackHeld = 0;
-  clock.reset();
+  if (useTouch()) attackHeld = 0;
 }
 
 function place(element, left, top, width, height) {
@@ -268,7 +282,12 @@ function resize() {
   syncVisibleViewport();
   const area = surface.getBoundingClientRect();
   if (area.width <= 0 || area.height <= 0) return;
-  layout = layoutFor(area.width, area.height, Number(size.value));
+  // Browser chrome can fire duplicate resize notifications. Only a real
+  // change in the mapping invalidates the current fingers.
+  if (surfaceRect && useTouch() && ['width','height','left','top'].some(k => area[k] !== surfaceRect[k])) clearTouch();
+  surfaceRect = area;
+  layout = layoutFor(area.width, area.height, Number(size.value), useTouch() ? prefs : undefined);
+  feedback.arrange(layout);
   const { left, top, width, height } = layout.view;
   place(view, left, top, width, height);
   pixelRatio = devicePixelRatio;
@@ -283,7 +302,6 @@ function resize() {
   hudStyle.setProperty('--pause-space', pauseSpace + 'px');
   hudStyle.setProperty('--hud-unit', (width - pauseSpace) / 54 + 'px');
   guideOverlay.style.setProperty('--guide-right', Math.max(0, area.width - p.left + 4) + 'px');
-  for (const range of [size, opacity]) byId(range.id + '-value').value = range.value + '%';
   touches.style.opacity = Number(opacity.value) / 100;
   setReason('portrait', useTouch() && innerHeight > innerWidth);
   setReason('layout', useTouch() && !layout.fits);
@@ -302,7 +320,7 @@ function padSnapshot() {
 
 function tick() {
   const touchInput = useTouch() ? touch.snapshot(layout) : null;
-  const input = resolveInput(keyboard.snapshot(), pad, touchInput, inputMode, bombPending);
+  const input = resolveInput(keyboard.snapshot(), pad, touchInput, inputMode, useTouch() ? touch.takeBomb() : bombPending);
   attackHeld = input.attack;
   bombPending = false;
   const progress = runMode === 'tutorial' ? simulation.advance(input, inputMode) : simulation.advance(input);
@@ -437,7 +455,7 @@ function drawTutorialGuide(snapshot, active, title, formal) {
   const tutorial = snapshot.tutorial;
   const show = formal && active && !title && Boolean(tutorial);
   setHidden(guideOverlay, !show);
-  const guidance = show ? tutorialGuide(tutorial, inputMode, snapshot) : null;
+  const guidance = show ? tutorialGuide(tutorial, inputMode, snapshot, prefs) : null;
   if (show) {
     const { completed, total } = tutorial.goal;
     setText('guide-progress', '課題 ' + (tutorial.index + 1) + '/' + lessons.length + '　' + tutorial.short +
@@ -465,8 +483,8 @@ function drawTutorialGuide(snapshot, active, title, formal) {
 
 function draw() {
   if (pixelRatio !== devicePixelRatio) {
-    pixelRatio = devicePixelRatio;
-    renderer.resize(layout.view, pixelRatio);
+    if (useTouch()) clearTouch();
+    resize();
   }
   const snapshot = observed ?? simulation.snapshot();
   const formal = !diagnosticEntry;
@@ -503,6 +521,7 @@ function draw() {
   if (menu.dataset.phase !== state.phase) menu.dataset.phase = state.phase;
   if (menu.dataset.formal !== String(formal)) menu.dataset.formal = String(formal);
   setHidden(touches, !active || !useTouch());
+  feedback.draw(active && useTouch(), layout);
   setHidden(pause, !active);
   setHidden(start, !title);
   setHidden(fullscreenToggle, !formal || active || result || installedMode());
@@ -514,13 +533,18 @@ function draw() {
   showPadRecovery(!active && !confirmation && Boolean(pad?.disconnected));
   setHidden(byId('fixture-setting'), formal || !title);
   setHidden(byId('media-settings'), !formal && !stage);
-  setHidden(byId('touch-settings'), !useTouch() && !formal);
+  setHidden(byId('touch-settings'), !useTouch());
+  setHidden(byId('try-move'), !title || !formal || !useTouch());
+  const touchSettings = byId('touch-settings');
+  if (touchSettings.disabled !== result) touchSettings.disabled = result;
   mode.disabled = result;
   byId('reset-settings').disabled = result;
   setHidden(byId('pad-warning'), useTouch() || !pad?.warning);
   const blocked = state.reasons.some(reason => !clearable.includes(reason));
   resume.disabled = blocked;
   start.disabled = blocked;
+  const tryMove = byId('try-move');
+  if (tryMove.disabled !== blocked) tryMove.disabled = blocked;
   screens.update(state.phase, !formal, blocked);
   setHidden(byId('hub-actions'), !formal);
   for (const id of ['open-tutorial','open-practice']) setHidden(byId(id), !title);
@@ -544,11 +568,11 @@ function draw() {
         : '課題をもう一度試すには「最初から」を押してください。')
       : snapshot.tutorial.kind === 'pause' && state.phase === 'paused' && state.reasons.includes('manual')
         ? '「再開」を押すと課題達成！'
-        : tutorialGuide(snapshot.tutorial, inputMode, snapshot).action);
+        : tutorialGuide(snapshot.tutorial, inputMode, snapshot, prefs).action);
     setText('instructions', tutorialInstruction || (useTouch()
-      ? 'パッドまたは画面をタッチして移動。↕・←・→は長押し、★はタップ。'
+      ? playHint(prefs)
       : 'WASD / 矢印で移動。J/Z 後、K/X 上下、L/C 前、Space/V ボム、Esc ポーズ。'));
-    const padLabel = useTouch() ? 'タッチ' : 'キーボード' + (pad?.disconnected ? '／パッド切断'
+    const padLabel = useTouch() ? byId('move-method').selectedOptions[0].text : 'キーボード' + (pad?.disconnected ? '／パッド切断'
       : pad?.connected ? '＋標準パッド' : pad?.warning ? '／非標準パッド' : '／標準パッド未接続');
     setText('control-summary', protagonistName + '　' + padLabel + '　BGM ' + (musicMute.checked ? 'ミュート' : musicVolume.value + '%') +
       '　SE ' + (soundMute.checked ? 'ミュート' : soundVolume.value + '%'));
@@ -626,7 +650,7 @@ function startTrial() {
   runId = runMode === 'campaign' ? createRecordId() : undefined;
   resultInfo = undefined;
   unlockedThisRun = false;
-  if (runMode === 'tutorial') simulation = createTutorialRun(tutorialIndex, inputMode);
+  if (runMode === 'tutorial') simulation = createTutorialRun(tutorialIndex, inputMode, prefs.method);
   else if (runMode.startsWith('practice-')) simulation = createPracticeRun(Number(runMode.at(-1)));
   else if (runMode === 'campaign') simulation = createStageRun();
   else simulation = runFixture === 'stages' ? createStageRun()
@@ -711,7 +735,8 @@ byId('accept').addEventListener('click', () => {
   if (action === 'settings') {
     saves.writeSettings(defaults, true);
     applySettings(defaults);
-    changeInputMode();
+    resetMobile();
+    changeInputMode(true);
     confirmOpener?.focus();
   }
   if (action === 'records') {
@@ -747,11 +772,11 @@ fixture.addEventListener('change', () => {
     if (production()) artBank.load();
   }
 });
-function changeInputMode() {
+function changeInputMode(restartMove = false) {
   const changedMode = inputMode !== mode.value;
   inputMode = mode.value;
-  if (changedMode && state.phase === 'paused' && runMode === 'tutorial' && tutorialIndex === 0) {
-    simulation = createTutorialRun(tutorialIndex, inputMode);
+  if ((changedMode || restartMove) && state.phase === 'paused' && runMode === 'tutorial' && tutorialIndex === 0) {
+    simulation = createTutorialRun(tutorialIndex, inputMode, prefs.method);
     simulation.setPaused(true, state.reasons);
     observed = undefined;
   }
@@ -765,10 +790,7 @@ mode.addEventListener('change', () => {
   changeInputMode();
   scheduleSettings(mode);
 });
-for (const range of [size, opacity]) range.addEventListener('input', () => {
-  resize();
-  scheduleSettings(range);
-});
+
 
 window.addEventListener('keydown', event => {
   if (fullscreenHelp.open) return;
@@ -799,34 +821,43 @@ window.addEventListener('keydown', event => {
 window.addEventListener('keyup', event => keyboard.up(event.code));
 
 function pointerPoint(event) {
-  const rect = surface.getBoundingClientRect();
-  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  return { x: event.clientX - surfaceRect.left, y: event.clientY - surfaceRect.top };
 }
 
 surface.addEventListener('pointerdown', event => {
   if (!running() || !useTouch() || event.pointerType !== 'touch') return;
-  if (event.target !== field && event.target !== pause && !touches.contains(event.target)) return;
+  if (event.target !== field && event.target !== moveArea && event.target !== pause && !touches.contains(event.target)) return;
   event.preventDefault();
-  const role = touch.start(event.pointerId, pointerPoint(event), layout);
+  const role = touch.start(event.pointerId, pointerPoint(event), layout, (observed ?? simulation.snapshot()).position);
+  if (role === 'ignored') return;
   if (role === 'pause') {
     setReason('manual', true);
     return;
   }
-  if (role === 'bomb') bombPending = true;
-  surface.setPointerCapture(event.pointerId);
-  captured.add(event.pointerId);
+  try {
+    surface.setPointerCapture(event.pointerId);
+    captured.add(event.pointerId);
+  } catch {
+    touch.end(event.pointerId, true);
+  }
 });
 surface.addEventListener('pointermove', event => {
-  if (captured.has(event.pointerId)) touch.move(event.pointerId, pointerPoint(event), layout);
+  if (!captured.has(event.pointerId)) return;
+  const position = (observed ?? simulation.snapshot()).position;
+  const samples = event.getCoalescedEvents?.();
+  if (samples?.length) {
+    for (const sample of samples) touch.move(event.pointerId, pointerPoint(sample), layout, position);
+  } else touch.move(event.pointerId, pointerPoint(event), layout, position);
 });
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   surface.addEventListener(type, event => {
-    touch.end(event.pointerId);
-    captured.delete(event.pointerId);
+    if (type === 'lostpointercapture' && event.target !== surface) return;
+    if (!captured.delete(event.pointerId)) return;
+    touch.end(event.pointerId, type !== 'pointerup');
   });
 }
 surface.addEventListener('contextmenu', event => {
-  if (running() && useTouch() && (event.target === field || touches.contains(event.target))) event.preventDefault();
+  if (running() && useTouch() && (event.target === field || event.target === moveArea || touches.contains(event.target))) event.preventDefault();
 });
 
 window.addEventListener('blur', () => setReason('blur', true));
@@ -838,6 +869,7 @@ window.addEventListener('pagehide', () => {
 window.addEventListener('pageshow', () => setReason('pagehide', false));
 document.addEventListener('visibilitychange', () => setReason('hidden', document.hidden));
 function onFullscreenChange() {
+  if (useTouch()) clearTouch();
   const fullscreen = nativeFullscreen();
   if (!fullscreen && previousFullscreen && state.phase !== 'title') setReason('fullscreen', true);
   previousFullscreen = fullscreen;
@@ -845,6 +877,10 @@ function onFullscreenChange() {
 }
 document.addEventListener('fullscreenchange', onFullscreenChange);
 document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+window.addEventListener('orientationchange', () => {
+  if (useTouch()) clearTouch();
+  resize();
+});
 window.addEventListener('resize', resize);
 window.visualViewport?.addEventListener('resize', resize);
 window.visualViewport?.addEventListener('scroll', resize);

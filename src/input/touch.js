@@ -1,6 +1,6 @@
 import { engine } from '../../data/engine.js';
 import { pointCircle, pointRect, segmentDistanceSquared } from '../core/collision.js';
-import { boundedTarget, zero } from '../game/player.js';
+import { boundedTarget, clamp, zero } from '../game/player.js';
 
 const contains = (point, circle) => pointCircle(point, circle, circle.radius);
 const plans = [
@@ -35,46 +35,130 @@ function retained(point, buttons) {
     });
 }
 
-export function createTouch() {
+// A near miss inside the action cluster must not start a new chase or drag.
+// Existing movement may still cross this area without changing its role.
+function betweenButtons(point, layout) {
+  const [vertical, rear, front] = layout.attacks;
+  const margin = engine.touch.separation / 2;
+  const reach = Math.abs(front.x - rear.x) / 2;
+  return Math.abs(point.x - vertical.x) + Math.abs(point.y - rear.y) <= reach + margin ||
+    layout.attacks.some(b => pointCircle(point, b, b.radius + margin)) ||
+    pointCircle(point, layout.bomb, layout.bomb.radius + margin);
+}
+
+function analogVector(point, center, radius, dead) {
+  const x = point.x - center.x, y = point.y - center.y;
+  const d = Math.hypot(x, y) / radius;
+  if (d <= dead) return zero;
+  const gain = Math.min(1, (d - dead) / (1 - dead)) / (d * radius);
+  return { x: x * gain, y: y * gain };
+}
+
+function drag(finger, point, layout, position, sensitivity) {
+  const bounds = engine.player.bounds;
+  // Retain sub-grid motion, but never accumulate travel beyond the arena.
+  // Reversing one axis must not cancel the still-pending target on the other.
+  for (const axis of ['x', 'y']) {
+    const step = point[axis] - finger.point[axis];
+    if (!step) continue;
+    const dim = axis === 'x' ? 'width' : 'height';
+    const sign = Math.sign(step);
+    if (finger.sign[axis] === -sign) finger.goal[axis] = position[axis];
+    finger.sign[axis] = sign;
+    const next = finger.goal[axis] + step * engine.world[dim] / layout.view[dim] * sensitivity / 100;
+    finger.goal[axis] = axis === 'x' ? clamp(next, bounds.left, bounds.right)
+      : clamp(next, bounds.top, bounds.bottom);
+  }
+}
+
+function follow(point, view, lift) {
+  const target = logicalPoint(point, view);
+  // Ease the lift out near the bottom so that the last row remains reachable.
+  target.y -= Math.min(lift, Math.max(0, engine.player.bounds.bottom - target.y));
+  return boundedTarget(target);
+}
+
+export function createTouch(options = { method: 'legacy' }) {
   const pointers = new Map();
-  const has = role => [...pointers.values()].some(pointer => pointer.role === role);
   const attackAt = (point, layout) => layout.attacks.find(button => contains(point, button));
+  let owner, sequence = 0, pendingBomb = null;
+  // A press keeps its role until release. Only a new press can become owner.
+  function beginMove(id, point, layout, position) {
+    if (owner) return null;
+    const { method, floating } = options;
+    const pad = contains(point, layout.pad);
+    const wide = pointRect(point, layout.movement ?? layout.field);
+    let role;
+    if (method === 'legacy') {
+      if (pad) role = 'pad';
+      else if (pointRect(point, layout.field)) role = 'move';
+    } else if (method === 'stick' && !floating) {
+      if (pad) role = 'stick';
+    } else if (wide && !betweenButtons(point, layout)) role = method;
+    if (!role) return null;
+    owner = { id, role, point, start: point, sequence: ++sequence };
+    if (role === 'drag') {
+      owner.goal = { ...position };
+      owner.sign = { x: 0, y: 0 };
+    }
+    return owner;
+  }
+
   return {
-    start(id, point, layout) {
+    start(id, point, layout, position = engine.player.initial) {
       if (pointers.has(id)) return 'ignored';
-      let role = 'ignored';
+      if (pointRect(point, layout.pause)) return 'pause';
       const attack = attackAt(point, layout);
-      if (pointRect(point, layout.pause)) role = 'pause';
-      else if (contains(point, layout.bomb)) role = 'bomb';
-      else if (attack) role = 'attack';
-      else if (contains(point, layout.pad)) role = has('pad') ? 'ignored' : 'pad';
-      else if (pointRect(point, layout.field) && !has('move')) role = 'move';
-      pointers.set(id, { role, point, bit: attack?.bit ?? 0 });
-      return role;
+      let finger;
+      if (contains(point, layout.bomb)) {
+        if ([...pointers.values()].some(f => f.role === 'bomb')) return 'ignored';
+        pendingBomb = id;
+        finger = { role: 'bomb' };
+      } else if (attack) finger = { role: 'attack', bit: attack.bit };
+      else finger = beginMove(id, point, layout, position);
+      if (!finger) return 'ignored';
+      pointers.set(id, finger);
+      return finger.role;
     },
-    move(id, point, layout) {
+    move(id, point, layout, position) {
       const finger = pointers.get(id);
       if (!finger) return;
+      if (finger.role === 'drag') drag(finger, point, layout, position, options.sensitivity);
       finger.point = point;
       if (finger.role !== 'attack') return;
       if (contains(point, layout.bomb) || pointRect(point, layout.pause)) finger.bit = 0;
       else finger.bit = attackAt(point, layout)?.bit ?? (retained(point, layout.attacks) ? finger.bit : 0);
     },
-    end: id => pointers.delete(id),
-    clear: () => pointers.clear(),
-    snapshot(layout) {
-      let mover;
-      let pad;
-      let attack = 0;
-      for (const finger of pointers.values()) {
-        if (finger.role === 'attack') attack |= finger.bit;
-        if (finger.role === 'move') mover = finger;
-        if (finger.role === 'pad') pad = finger;
-      }
-      const target = mover && !pad ? boundedTarget(logicalPoint({
-        x: mover.point.x, y: mover.point.y - engine.touch.offset,
-      }, layout.view)) : null;
-      return { attack, motion: pad ? padDirection(pad.point, layout.pad) : zero, target };
+    end(id, cancel = false) {
+      if (cancel && id === pendingBomb) pendingBomb = null;
+      if (owner?.id === id) owner = null;
+      pointers.delete(id);
     },
+    clear() {
+      pointers.clear();
+      owner = pendingBomb = null;
+    },
+    takeBomb() {
+      const bomb = pendingBomb !== null;
+      pendingBomb = null;
+      return bomb;
+    },
+    snapshot(layout) {
+      let attack = 0, motion = zero, target = null;
+      for (const f of pointers.values()) if (f.role === 'attack') attack |= f.bit;
+      if (owner) {
+        const { role, point, start } = owner;
+        if (role === 'drag') target = boundedTarget(owner.goal);
+        if (role === 'follow') target = follow(point, layout.view, options.lift);
+        if (role === 'stick') motion = analogVector(point, options.floating ? start : layout.pad,
+          layout.pad.radius, options.deadzone / 100);
+        if (role === 'pad') motion = padDirection(point, layout.pad);
+        if (role === 'move') target = boundedTarget(logicalPoint({
+          x: point.x, y: point.y - engine.touch.offset,
+        }, layout.view));
+      }
+      return { attack, motion, target, touchPress: owner?.sequence ?? 0 };
+    },
+    stickOrigin() { return options.floating && owner?.role === 'stick' ? owner.start : null; },
   };
 }

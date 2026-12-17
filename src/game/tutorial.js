@@ -17,8 +17,11 @@ const targets = {
   R1: [[270,350]], R2: [[270,274],[270,350],[270,426]], R3: [[330,350],[185,350]],
   V1: [[536,230],[536,470],[668,190],[619,410]], V2: [[536,230],[536,470],[709,180],[667,410]], V3: [[480,230],[480,470],[436,350]],
 };
-const makeObjectives = (lesson, inputMode) => {
-  if (lesson.kind === 'move') return [...(inputMode === 'touch' ? [{key:'pad'},{key:'field'}] : [{key:'pc'}]), {key:'dodge'}];
+const makeObjectives = (lesson, inputMode, method) => {
+  if (lesson.kind === 'move') {
+    const touch = method === 'legacy' ? [{key:'pad'},{key:'field'}] : [{key:'steer'},{key:'regrip'}];
+    return [...(inputMode === 'touch' ? touch : [{key:'pc'}]), {key:'dodge'}];
+  }
   if (lesson.kind === 'weapon') return [1,2,3].flatMap(level => [
     ...(level > 1 ? [{key:'upgrade',family:lesson.family,level}] : []),
     {key:'shoot',family:lesson.family,level},
@@ -28,7 +31,7 @@ const makeObjectives = (lesson, inputMode) => {
   return [{key:'resume'}];
 };
 
-export function createTutorialRun(index, inputMode) {
+export function createTutorialRun(index, inputMode, method = 'legacy') {
   const lesson = lessons[index];
   if (!lesson) throw new RangeError('Unknown tutorial lesson');
   // No campaign rules are modified: practice crystals persist and contact is harmless.
@@ -36,7 +39,8 @@ export function createTutorialRun(index, inputMode) {
   const run = createCombat({ id:'tutorial-v2-' + (index + 1), tutorial:true,
     initial:{ position:anchor, ene:lesson.kind === 'bomb' ? stageRules.ene.bombCost : 0 },
     spawns:[], maxTicks:keep }, undefined, rules);
-  const objectives = makeObjectives(lesson,inputMode);
+  const objectives = makeObjectives(lesson,inputMode,method);
+  let firstPress = 0;
   const passed = [];
   let current = 0, complete = false, manualPause = false, resumed = false;
   let marker = null, feedback = null, feedbackDetail = '', releaseNeeded = false, moveDistance = 0, idleTicks = 0;
@@ -114,7 +118,15 @@ export function createTutorialRun(index, inputMode) {
       run.advance({ ...input, attack, bomb:useBomb && Boolean(input.bomb) });
       view = run.snapshot();
       const events = view.events;
-      if (['pad','field','pc'].includes(g.key)) {
+      if (g.key === 'steer' || g.key === 'regrip') {
+        if (activeMode === 'touch' && input.touchPress && input.touchPress !== firstPress) {
+          moveDistance += movement(before.position, view.position);
+          if (moveDistance >= 32) {
+            firstPress = input.touchPress;
+            done(g.key === 'steer' ? '移動できた！' : '置き直し成功！');
+          }
+        }
+      } else if (['pad','field','pc'].includes(g.key)) {
         const method = activeMode === 'pc' ? 'pc' : input.target ? 'field' : 'pad';
         if (activeMode === inputMode && method === g.key) moveDistance += movement(before.position,view.position);
         if (moveDistance >= 32) done('移動できた！');
