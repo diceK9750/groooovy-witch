@@ -39,6 +39,24 @@ export function createGameAudio({
   const voices = new Set();
   const samples = new Map();
   let tones = new Map();
+  const pendingTones = new Map();
+
+  // Keep synthesis out of the first gesture. A cue needed before its
+  // scheduled frame is rendered immediately, with the same PCM samples.
+  function tone(id) {
+    const fill = pendingTones.get(id);
+    if (fill) {
+      pendingTones.delete(id);
+      fill();
+    }
+    return tones.get(id);
+  }
+
+  function prepareTone() {
+    if (!pendingTones.size) return;
+    tone(pendingTones.keys().next().value);
+    if (pendingTones.size) requestAnimationFrame(prepareTone);
+  }
   let boundaryAwards = [];
   const cooldowns = new Map();
   const settings = { music: .35, effects: .50, muteMusic: false, muteEffects: false };
@@ -133,8 +151,8 @@ export function createGameAudio({
       : name === 'contact' ? [soundFiles.kill[0], 1, 8] : soundFiles[name];
     if (tick < (cooldowns.get(name) ?? -1)) return;
     cooldowns.set(name, tick + gap);
-    const buffer = (name === 'rear' && variant === 1 ? tones.get('iceBolt') : null)
-      ?? tones.get(id) ?? samples.get(id);
+    const buffer = (name === 'rear' && variant === 1 ? tone('iceBolt') : null)
+      ?? tone(id) ?? samples.get(id);
     if (!available || !buffer || context.state !== 'running') {
       if (wait && !failed) pendingCue = { name, tick, session };
       else { metrics.cues++; metrics.dropped++; }
@@ -181,7 +199,9 @@ export function createGameAudio({
     const pending = pendingCue;
     if (!samples.size && !activating) {
       if (context.createBuffer) {
-        tones = spellTones(context);
+        const staged = typeof requestAnimationFrame === 'function';
+        tones = spellTones(context, staged && pendingTones);
+        if (staged) requestAnimationFrame(prepareTone);
         for (const buffer of tones.values()) soundBytes += bytes(buffer);
       }
       speech.load(decode).then(({failed:voiceError, buffers}) => {

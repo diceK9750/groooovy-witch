@@ -10,7 +10,7 @@ const motifs = {
   eneMax:   [68,71,80,83],   // tremolo celesta
 };
 
-export function spellTones(context) {
+export function spellTones(context, queue) {
   const tones = new Map();
   function render(name,seconds,write) {
     const buffer = context.createBuffer(1,Math.ceil(seconds*hz),hz);
@@ -25,8 +25,12 @@ export function spellTones(context) {
           metal*Math.sin(phase*3.006)*Math.exp(-t*14));
       }
     }
-    write(note,pcm);
-    for (let i=0;i<pcm.length;i++) pcm[i] = Math.tanh(pcm[i]*1.3);
+    const fill = () => {
+      write(note,pcm);
+      for (let i=0;i<pcm.length;i++) pcm[i] = Math.tanh(pcm[i]*1.3);
+    };
+    if (queue) queue.set(name, fill);
+    else fill();
     tones.set(name,buffer);
   }
   for (const [kind,notes] of Object.entries(motifs)) {
