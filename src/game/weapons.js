@@ -1,3 +1,5 @@
+import { rearPath } from './rear-flight.js';
+import { stageRules } from '../../data/stages.js';
 import { combat } from '../../data/combat.js';
 import { engine } from '../../data/engine.js';
 import { circleTime, isRectangle, shotTime } from './combat-collision.js';
@@ -11,7 +13,7 @@ function velocity(degrees, speed) {
   return { vx: x * speed / hz, vy: y * speed / hz };
 }
 
-export function fireWeapon(position, weapon, volleyId, nextId, config = combat.weapons[weapon], rearLancePierces = false) {
+export function fireWeapon(position, weapon, volleyId, nextId, config = combat.weapons[weapon], rearLancePierces = false, enemies = []) {
   const origin = { x: position.x + (config.muzzleX ?? 0), y: position.y };
   if (config.beamWidth) {
     return { shots: [], beam: { ...origin, weapon, volleyId, width: config.beamWidth, endX: origin.x + config.range,
@@ -24,6 +26,7 @@ export function fireWeapon(position, weapon, volleyId, nextId, config = combat.w
     ...(rearLancePierces && weapon === 'R3' && angle === 180 && { hitIds: [] }),
     ...(config.frontShape && { frontShape:config.frontShape }),
     ...(config.familyShape && { familyShape:config.familyShape }),
+    ...(config.pulse?.central && { tidal:true }),
     ...(config.rearStar && angle === 180 && {
       x:origin.x+config.rearStar, remaining:config.range+config.rearStar,
       starRemaining:config.morphDistance ?? config.rearStar, starDistance:config.morphDistance ?? config.rearStar }),
@@ -31,18 +34,54 @@ export function fireWeapon(position, weapon, volleyId, nextId, config = combat.w
       y:Math.max(hudHeight+config.radius,Math.min(height-config.radius,origin.y+(config.offsets?.[index]??0))),
       repeatReflect:true, bounceAngle:config.bounceAngle, bounceCount:0 }),
   }));
+  if (config.castAhead) {
+    // Charge in front even beside the right edge; only the small
+    // auxiliary projectile below travels forwards.
+    let ahead = Math.min(config.castAhead, width - config.radius - position.x);
+    const baseline = Math.min(origin.y, height - (weapon === 'R3' ? 27 : 15));
+    // Do not materialize the head on the far side of a solid. Cast the
+    // entire cluster on the near side, then sweep each flight step normally.
+    for (const wall of enemies) {
+      if (!wall.indestructible) continue;
+      for (const [i, shot] of shots.entries()) {
+        const to = { x:position.x + ahead, y:baseline + (config.offsets?.[i] ?? 0) };
+        const t = Math.min(
+          shotTime(shot, { from:position, to, start:0, end:0 }, wall),
+          shotTime(shot, { from:position, to, start:1, end:1 }, wall),
+        );
+        if (t !== Infinity) ahead = Math.max(0, ahead * t - .01);
+      }
+    }
+    for (const [lane, shot] of shots.entries()) {
+      shot.x = position.x + ahead;
+      shot.y = baseline + (config.offsets?.[lane] ?? 0);
+      shot.remaining = config.range + ahead;
+      shot.lane = lane;
+      shot.age = 0;
+      Object.assign(shot, rearPath(config, lane)[0]);
+    }
+  }
   if (config.assist) {
     const front = config.assistShot ?? config;
     shots.push({ ...origin, id: nextId(), weapon, volleyId, angle: 0,
       damage: config.assist, radius: front.radius, remaining: front.range, reflect: false, ...velocity(0, front.speed),
       ...(config.familyShape && { familyShape:'rear-assist' }) });
   }
-  const pulse = config.pulse && { x: origin.x + config.pulse.offset, y: origin.y, radius: config.pulse.radius, volleyId, weapon,
+  const pulse = config.pulse && {
+    x: config.pulse.central ? width / 2 : origin.x + config.pulse.offset,
+    y: config.pulse.central ? (height + hudHeight) / 2 : origin.y,
+    radius: config.pulse.radius, volleyId, weapon,
     ...(config.familyShape && { familyShape:config.familyShape }) };
   return { shots, pulse };
 }
 
-export function moveShot(shot) {
+export function moveShot(shot, config = stageRules.weapons[shot.weapon]) {
+  if (shot.lane !== undefined) {
+    const path = rearPath(config, shot.lane);
+    const step = path[Math.min(shot.age++, path.length - 1)];
+    shot.vx = step.vx;
+    shot.vy = step.vy;
+  }
   const distance = Math.hypot(shot.vx, shot.vy);
   const fraction = Math.min(1, shot.remaining / distance);
   const from = { x: shot.x, y: shot.y };
@@ -115,7 +154,7 @@ export function shotContact(shot, paths, enemies) {
   return null;
 }
 
-// Rear lances travel along one straight segment. Order swept contacts before
+// Each tick of a lance follows one swept segment. Order contacts before
 // applying damage so an earlier obstacle still shields later targets.
 export function lanceContacts(shot, segment, enemies) {
   const contacts = [];
@@ -124,7 +163,9 @@ export function lanceContacts(shot, segment, enemies) {
     const time = shotTime(shot, segment, enemy);
     if (time !== Infinity) contacts.push({ enemy, time });
   }
-  return contacts.sort((a, b) => a.time - b.time || a.enemy.id - b.enemy.id);
+  return contacts.sort((a, b) => a.time - b.time ||
+    (shot.lane !== undefined && Number(b.enemy.indestructible) - Number(a.enemy.indestructible)) ||
+    a.enemy.id - b.enemy.id);
 }
 
 function beamMeasure(beam) {

@@ -28,8 +28,8 @@ function pullStep(vx, vy, x, y, effect, cfg, rear) {
 
 // Use the same swept sector for prediction and removal. A large erase
 // radius must not silently turn the caster's back into a permanent shield.
-function gravityContact(from, to, effect, radius, cfg) {
-  const a = rel(from, effect), b = rel(to, effect);
+function gravityContact(from, to, effect, radius, cfg, previous = effect) {
+  const a = rel(from, previous), b = rel(to, effect);
   if (cfg.focused) {
     const edge = -cfg.rearOffset;
     if (a.x < edge && b.x < edge) return false;
@@ -41,6 +41,50 @@ function gravityContact(from, to, effect, radius, cfg) {
     }
   }
   return circleTime(a, b, radius + cfg.eraseRadius) !== Infinity;
+}
+
+// V3 follows the current player centre in simulation time, even when the
+// player turns, stops or changes weapon. Never move past a nearby target.
+function approach(orb, player, speed) {
+  const dx = player.x - orb.x, dy = player.y - orb.y;
+  const d = Math.hypot(dx, dy), step = speed / hz;
+  if (d <= step) return { x:player.x, y:player.y };
+  return { x:orb.x + dx * step / d, y:orb.y + dy * step / d };
+}
+
+// Predict against the moving centre, limited by this cast's remaining life.
+// Reconsider on every tick: steering away can break a pending capture.
+function attractToMovingWell(shot, orb, cfg, tick, player) {
+  let center = orb, first;
+  let { x, y, vx, vy } = shot;
+  for (let n = tick; n + 1 < orb.until && n < shot.endTick; n++) {
+    const step = pullStep(vx, vy, x, y, center, cfg, cfg.rearOffset);
+    if (!step) break;
+    first ??= step;
+    vx = step.vx; vy = step.vy;
+    const next = { x:x + vx / hz, y:y + vy / hz };
+    const moved = approach(center, player, cfg.followSpeed);
+    if (gravityContact({ x,y }, next, moved, shot.radius, cfg, center)) {
+      if (shot.gravityId === undefined) {
+        shot.gravityId = orb.id;
+        shot.drift = { vx:shot.vx, vy:shot.vy };
+      }
+      Object.assign(shot, first);
+      return;
+    }
+    if (outOfField(next, shot.radius) ||
+        ellipseCircleContact(player, player, { x,y }, next, shot.radius, hitbox)) break;
+    center = moved;
+    x = next.x; y = next.y;
+  }
+  releaseDrift(shot);
+}
+
+function releaseDrift(shot) {
+  if (!shot.drift) return;
+  Object.assign(shot, shot.drift);
+  delete shot.gravityId;
+  delete shot.drift;
 }
 
 function gravityCaptureWithin(shot, pulses, cfg, tick, guard) {
@@ -252,10 +296,12 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     }
     const volleyId = nextId();
     volleys.set(volleyId, new Map());
-    const fired = fireWeapon(position, weapon, volleyId, nextId, config, rules.rearLancePierces);
+    const fired = fireWeapon(position, weapon, volleyId, nextId, config, rules.rearLancePierces, enemies);
     shots.push(...fired.shots);
     nextFireTick = tick + config.period;
-    emit('fire', { weapon, volleyId });
+    emit('fire', { weapon, volleyId, ...(config.pulse?.central && { tidal:true }), ...(config.castAhead && {
+      castX:fired.shots[0].x, castY:fired.shots[0].y - (config.offsets?.[0] ?? 0),
+    }) });
     return fired;
   }
 
@@ -282,7 +328,41 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       }
       effects.push({ ...beam, kind: 'beam', id: beam.volleyId, until: tick + 3 });
     }
-    if (fired?.pulse) {
+    const attraction = rules.v3Attraction;
+    if (attraction?.followSpeed) {
+      // Overlapping casts sustain one continuous well. Refresh the 18-tick
+      // lifetime and damage budget only on an actual volley, never per frame.
+      let orb = effects.find(e => e.kind === 'pulse');
+      if (orb) {
+        orb.from = { x:orb.x, y:orb.y };
+        Object.assign(orb, approach(orb, position, attraction.followSpeed));
+      }
+      if (fired?.pulse) {
+        if (!orb) {
+          orb = { ...fired.pulse, kind:'pulse', id:fired.pulse.volleyId, born:tick,
+            pullRadius:attraction.pullRadius, eraseRadius:attraction.eraseRadius,
+            rearOffset:attraction.rearOffset, moving:true };
+          effects.push(orb);
+        }
+        orb.volleyId = fired.pulse.volleyId;
+        orb.until = tick + attraction.duration;
+      }
+      if (orb) {
+        for (const enemy of enemies) {
+          if (enemy.hp <= 0 || enemy.indestructible) continue;
+          const a = rel(enemy.from, orb.from ?? orb), b = rel(enemy, orb);
+          const when = isRectangle(enemy)
+            ? circleRectTime(a, b, orb.radius, enemy.width / 2, enemy.height / 2)
+            : circleTime(a, b, enemy.radius + orb.radius);
+          if (when === Infinity) continue;
+          const blocked = enemies.some(wall => wall.indestructible && isRectangle(wall) &&
+            circleRectTime(rel(orb, wall), rel(enemy, wall), 0, wall.width / 2, wall.height / 2) !== Infinity);
+          if (!blocked) hit(enemy, orb.weapon, orb.volleyId, rules.weapons.V3.damage);
+        }
+      } else {
+        for (const shot of hostile) releaseDrift(shot);
+      }
+    } else if (fired?.pulse) {
       const pulse = fired.pulse;
       for (const enemy of enemies) {
         if (enemy.indestructible) continue;
@@ -308,7 +388,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
             rearOffset:rules.v3Attraction.rearOffset, born:tick }) });
       }
     }
-    // V3 body electricity is distinct from the existing forward gravity orb.
+    // V3 body electricity is distinct from the gravity orb.
     // One active wave follows the caster for its provisional duration, using
     // the same volley ID/cap as all other V3 hits. No additional bullet erasure.
     if (rules.v3BodyWave) {
@@ -346,11 +426,16 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
           hostile = hostile.filter(shot => {
             if (shot.kind !== 'normal') return true;
             for (const effect of pulses) {
-              if (gravityContact(shot.from ?? shot, shot, effect, shot.radius, cfg)) {
+              if (gravityContact(shot.from ?? shot, shot, effect, shot.radius, cfg, effect.from)) {
                 emit('enemy-shot-erased', { objectId: shot.id, source: effect.weapon,
-                  ...(cfg.focused && { orbId:effect.id, x:effect.x, y:effect.y }) });
+                  ...(cfg.focused && { orbId:effect.id, x:effect.x, y:effect.y }),
+                  ...(effect.moving && { tidal:true }) });
                 return false;
               }
+            }
+            if (cfg.followSpeed) {
+              attractToMovingWell(shot, pulses[0], cfg, tick, position);
+              return true;
             }
             if (cfg.focused) {
               focusGravity(shot, pulses, cfg, tick, position);
@@ -392,7 +477,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
       }
     }
     shots = shots.filter(shot => {
-      const { paths, expired } = moveShot(shot);
+      const { paths, expired } = moveShot(shot, rules.weapons[shot.weapon]);
       if (shot.hitIds) {
         for (const { enemy } of lanceContacts(shot, paths[0], enemies)) {
           if (enemy.indestructible || tick < enemy.invulnerableUntil) return false;
@@ -407,7 +492,7 @@ export function createCombat(fixture = combatFixtures.trial, seed = engine.diagn
     });
     const live = new Set(shots.map(shot => shot.volleyId));
     if (rules.v3BodyWave) for (const effect of effects) {
-      if (effect.kind === 'body-wave') live.add(effect.volleyId);
+      if (effect.kind === 'body-wave' || effect.moving) live.add(effect.volleyId);
     }
     for (const key of volleys.keys()) if (!live.has(key)) volleys.delete(key);
   }

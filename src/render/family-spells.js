@@ -1,4 +1,6 @@
 // New procedural effects based on user observations. No original assets copied.
+import { drawAurora, drawFork, drawWell } from './aurora.js';
+
 const tau=2*Math.PI;
 function disk(ctx,x,y,r,color) {
   ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
@@ -138,6 +140,14 @@ function gravityWell(ctx, effect, tick, reduced) {
 }
 
 export function drawFamilyShot(ctx,shot,tick=0,reduced=false) {
+  if (shot.tidal) {
+    drawFork(ctx, shot, tick, reduced);
+    return true;
+  }
+  if (shot.lane !== undefined) {
+    drawAurora(ctx, shot, tick, reduced);
+    return true;
+  }
   if (!['rear-bolt','rear-ice','rear-morph','rear-assist','vertical-orb1','vertical-orb2','vertical-energy'].includes(shot.familyShape)) return false;
   ctx.save();ctx.translate(shot.x,shot.y);
   if (shot.familyShape==='rear-morph' && shot.starDistance>48) {
@@ -215,7 +225,8 @@ export function drawFamilyEffect(ctx,effect,reduced=false,tick=0) {
   ctx.save();
   const {x,y,radius:r}=effect;
   if (effect.kind==='pulse' && effect.eraseRadius) {
-    gravityWell(ctx, effect, tick, reduced);
+    if (effect.moving) drawWell(ctx, effect, tick, reduced);
+    else gravityWell(ctx, effect, tick, reduced);
   } else if (effect.kind==='pulse') {
     if (effect.pullRadius) {
       ctx.strokeStyle='#58c4a44d';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,effect.pullRadius,0,tau);ctx.stroke();

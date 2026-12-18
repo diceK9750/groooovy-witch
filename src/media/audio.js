@@ -145,9 +145,10 @@ export function createGameAudio({
     if (track) startTrack(epoch);
   }
 
-  function cue(name, tick, variant = 1, wait = false, delay = 0) {
+  function cue(name, tick, variant = 1, wait = false, delay = 0, magic = '') {
     if (!name || settings.muteEffects) return;
     const [id, priority, gap] = tones.has(name) ? [name, 7, 0]
+      : name === 'absorb' ? [soundFiles.rate[0], 1, 9]
       : name === 'contact' ? [soundFiles.kill[0], 1, 8] : soundFiles[name];
     if (tick < (cooldowns.get(name) ?? -1)) return;
     cooldowns.set(name, tick + gap);
@@ -174,9 +175,15 @@ export function createGameAudio({
     // Keep the first attack clear and leave space for melody and pickup cues.
     const weight = firing ? (tick-lastShot <= 13 ? .43 : .68) : name === 'contact' ? .42 : 1;
     if (firing) lastShot = tick;
-    level.gain.value = voiceLevel * weight * (tones.has(name) ? (name.startsWith('wave') ? 1.52 : 1.22) : 1);
+    level.gain.value = voiceLevel * (name === 'absorb' ? .31 : weight) * (tones.has(name) ? (name.startsWith('wave') ? 1.52 : 1.22) : 1);
     source.buffer = buffer;
     source.playbackRate.value = variant;
+    // Articulate the existing sample instead of layering more voices.
+    if (magic && source.playbackRate.exponentialRampToValueAtTime) {
+      const end = magic === 'R1' ? 1.34 : magic === 'R2' ? 1.63 : magic === 'R3' ? .77 : .71;
+      source.playbackRate.setValueAtTime(variant, context.currentTime);
+      source.playbackRate.exponentialRampToValueAtTime(end, context.currentTime + .088);
+    }
     source.connect(level).connect(soundBus);
     const voice = { source, priority };
     source.onended = () => {
@@ -186,7 +193,10 @@ export function createGameAudio({
       speech.pump();
     };
     voices.add(voice);
-    if (name === 'contact') {
+    if (name === 'absorb') {
+      level.gain.setTargetAtTime(0, context.currentTime + .056, .011);
+      source.start(context.currentTime, 0, .13);
+    } else if (name === 'contact') {
       level.gain.setTargetAtTime(0, context.currentTime + .019, .006);
       source.start(context.currentTime, 0, .09);
     } else source.start(context.currentTime + delay);
@@ -326,11 +336,15 @@ export function createGameAudio({
           bossKilled ||= Boolean(bossKill && view.stage.cleared[view.stage.stage - 1]);
           continue;
         }
+        if (event.type === 'enemy-shot-erased' && event.tidal) {
+          cue('absorb', view.tick, 1.57, false, 0, 'V3');
+          continue;
+        }
         let name = basicCue[event.type];
         if (event.type === 'fire') name = families[event.weapon[0]];
         if (event.type === 'damage' && event.weapon !== 'bomb' &&
             !view.events.some(e => e.type === 'kill' && e.objectId === event.objectId)) {
-          cue('contact', view.tick, 1.68);
+          cue('contact', view.tick, event.weapon === 'R3' ? 1.28 : event.weapon === 'V3' ? 1.12 : 1.68);
         }
         if (event.type === 'pickup') {
           name = event.kind === 'RATE' ? 'rate'
@@ -345,7 +359,7 @@ export function createGameAudio({
             : bossKill ? .72 : victim?.radius >= 17 ? .83
             : name === 'kill' ? [1, 1.12246, 1.25992, 1.49831][run]
             : event.type === 'fire' ? [1, 1, 1.12246, 1.33484][Number(event.weapon[1])] : 1;
-          cue(name, view.tick, variant);
+          cue(name, view.tick, variant, false, 0, event.castX !== undefined || event.tidal ? event.weapon : '');
         }
       }
       return bossKilled;

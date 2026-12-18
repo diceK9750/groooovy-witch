@@ -49,6 +49,29 @@ export function drawFrontShot(ctx,shot,tick=0,reduced=false) {
   return true;
 }
 
+// The beam length is dynamic, but its gradient and round caps are constant.
+// Reuse a single strip at 4x, retaining the existing silhouette and colours.
+let rayTexture;
+function rayFill(width) {
+  const size = width * 4;
+  if (rayTexture?.height === size) return rayTexture;
+  rayTexture = document.createElement('canvas');
+  rayTexture.width = size + 4;
+  rayTexture.height = size;
+  const paint = rayTexture.getContext('2d', { willReadFrequently:true });
+  const flame=paint.createLinearGradient(0,0,0,size);
+  for(const [offset,color] of [[0,'#80213e'],[.14,'#f73325'],[.36,'#ff991c'],[.5,'#fff2a1'],
+    [.64,'#ffad28'],[.86,'#ec3e23'],[1,'#80213e']])flame.addColorStop(offset,color);
+  paint.lineWidth = size;
+  paint.lineCap = 'round';
+  paint.strokeStyle = flame;
+  paint.beginPath();
+  paint.moveTo(size / 2, size / 2);
+  paint.lineTo(size / 2 + 4, size / 2);
+  paint.stroke();
+  return rayTexture;
+}
+
 export function drawFrontBeam(ctx,effect,tick=0,reduced=false) {
   if (effect.frontShape !== 'front-ray') return false;
   ctx.save();
@@ -56,11 +79,14 @@ export function drawFrontBeam(ctx,effect,tick=0,reduced=false) {
   const {x,y,endX,width}=effect;
   const half=width/2;
   // Keep the original round caps. All flowing highlights stay inside the ray.
-  const flame=ctx.createLinearGradient(0,y-half,0,y+half);
-  for(const [offset,color] of [[0,'#80213e'],[.14,'#f73325'],[.36,'#ff991c'],[.5,'#fff2a1'],
-    [.64,'#ffad28'],[.86,'#ec3e23'],[1,'#80213e']])flame.addColorStop(offset,color);
-  ctx.lineWidth=width;ctx.strokeStyle=flame;
-  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(endX,y);ctx.stroke();
+  if (endX > x) {
+    const texture = rayFill(width);
+    const size = texture.height, cap = size / 2;
+    ctx.drawImage(texture,0,0,cap,size,x-half,y-half,half,width);
+    ctx.drawImage(texture,cap,0,4,size,x,y-half,endX-x,width);
+    ctx.drawImage(texture,cap+4,0,cap,size,endX,y-half,half,width);
+  }
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(endX,y);
   ctx.lineWidth=width*.21;ctx.strokeStyle='#fffbd4';ctx.stroke();
   if (!reduced) {
     for(const side of [-1,1]) {

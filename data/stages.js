@@ -282,7 +282,7 @@ export const g8StageRules = {
 // Flight & Magic has its own scoring board. Never retune archived runs.
 const rear = g8StageRules.weapons;
 const assist = w => ({ radius:w.radius, range:w.range, speed:w.speed });
-export const stageRules = {
+export const flightStageRules = {
   ...g8StageRules,
   balanceVersion: 'step07-flight-magic-24-1',
   playerSpeed: 420,
@@ -297,6 +297,21 @@ export const stageRules = {
   // Only normal shots are captured. Damage uses the original radius and shared volley cap.
   v3Attraction: { ...g8StageRules.v3Attraction, focused:true, duration:18,
     pullRadius:140, eraseRadius:50, pullSpeed:440, pullRate:30, minPullFactor:.50 },
+};
+
+// v2.5. Flight & Magic keeps its own board and exact replay physics.
+const flight = flightStageRules.weapons;
+export const stageRules = {
+  ...flightStageRules,
+  balanceVersion: 'step07-magic-masterpiece-25-1',
+  weapons: {
+    ...flight,
+    R1: { ...flight.R1, castAhead:52 },
+    R2: { ...flight.R2, castAhead:67, offsets:[8,4,0,-4,-8] },
+    R3: { ...flight.R3, castAhead:56 },
+    V3: { ...flight.V3, pulse:{ radius:flight.V3.pulse.radius, central:true } },
+  },
+  v3Attraction: { ...flightStageRules.v3Attraction, followSpeed:147 },
 };
 
 const hundredths = value => {

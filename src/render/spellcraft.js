@@ -28,6 +28,10 @@ export function createSpellcraft(ctx) {
     if (event.type === 'fire') {
       const family = event.weapon[0], power = Number(event.weapon[1]);
       const { x, y } = view.position;
+      if (event.castX !== undefined) {
+        add(event, { x:event.castX, y:event.castY }, 5, 6 + power * 2, power + 1, colorFor(family));
+        return;
+      }
       const muzzles = enhanced&&event.weapon==='R3' ? [[48,-9],[48,9]] : family === 'V' ? [[0,-41],[0,13]] : [[family === 'R' ? -29 : 27,0]];
       for (const [dx,dy] of muzzles) add(event, { x:x+dx, y:y+dy }, 6, 6+power*2, power+1, colorFor(family));
     }

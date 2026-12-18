@@ -1,4 +1,4 @@
-import { g8StageRules, stageRules } from './stages.js';
+import { g8StageRules, flightStageRules, stageRules } from './stages.js';
 
 // Presentation-only candidate. Frame dimensions include atlas transparency.
 // Reference: user-supplied PS and Cross Edition screenshots. The visible
@@ -12,7 +12,7 @@ export const enemyFrames = Object.freeze({
 });
 export function referencePresentation(view) {
   return Boolean(view.tutorial) || view.balanceVersion === g8StageRules.balanceVersion ||
-    view.balanceVersion === stageRules.balanceVersion;
+    view.balanceVersion === flightStageRules.balanceVersion || view.balanceVersion === stageRules.balanceVersion;
 }
 export function enemyFrame(actor, enhanced) {
   // Rectangular bosses and obstacles retain their existing sprite dimensions.
