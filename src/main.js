@@ -108,6 +108,12 @@ let attackHeld = 0;
 let confirmation = null;
 let confirmOpener;
 let shownPhase;
+// On a cold launch the DOM can accept input before the browser has
+// presented the title. Keep that gesture, including fullscreen and audio.
+let launchKeys = null;
+let titlePresented = !window.PerformanceObserver?.supportedEntryTypes?.includes('paint') ||
+  !window.requestIdleCallback || window.self !== window.top;
+let titleSubmitted = false;
 let fullscreenWarning = '';
 const fullscreenRoot = document.documentElement;
 const nativeFullscreen = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
@@ -240,6 +246,7 @@ function resumeRun() {
 }
 
 function clearInputs() {
+  launchKeys?.clear();
   keyboard.clear();
   gamepad.clear();
   clearTouch();
@@ -636,7 +643,23 @@ function frame(now) {
       else if (pad.edges.includes(2)) bombPending = true;
     } else navigatePad(pad.edges);
   }
+  if (launchKeys && titlePresented) {
+    const held = launchKeys;
+    launchKeys = null;
+    menu.inert = false;
+    startTrial();
+    if (running() && !useTouch()) for (const code of held) keyboard.down(code, false);
+  }
   clock.frame(now, running());
+  if (!titlePresented) {
+    if (performance.getEntriesByName('first-contentful-paint', 'paint').length) titlePresented = true;
+    else if (!titleSubmitted) {
+      titleSubmitted = true;
+      // Some browsers expose Paint Timing but suppress its entries. In that
+      // case the first idle rendering opportunity can also release the title.
+      requestIdleCallback(() => { titlePresented = true; });
+    }
+  }
   requestAnimationFrame(frame);
 }
 
@@ -666,7 +689,7 @@ function startTrial() {
 }
 
 function startRequested(requested, index = 0) {
-  if (state.phase !== 'title' || start.disabled || confirmation) return;
+  if (launchKeys || state.phase !== 'title' || start.disabled || confirmation) return;
   if (requested === 'practice-2' && !saves.board().stageTwo) return;
   runMode = diagnosticEntry ? 'diagnostic' : requested;
   runFixture = diagnosticEntry ? fixture.value : 'stages';
@@ -674,7 +697,11 @@ function startRequested(requested, index = 0) {
   fullscreenWarning = '';
   // Native fullscreen is optional. Installed iPhone web apps already omit browser chrome.
   if (navigator.userActivation?.isActive && nativeAvailable()) void requestGameFullscreen();
-  startTrial();
+  if (titlePresented || diagnosticEntry) startTrial();
+  else {
+    launchKeys = new Set();
+    menu.inert = true;
+  }
 }
 start.addEventListener('click', () => startRequested('campaign'));
 function nextLesson() {
@@ -794,6 +821,15 @@ mode.addEventListener('change', () => {
 
 window.addEventListener('keydown', event => {
   if (fullscreenHelp.open) return;
+  if (launchKeys) {
+    // Hold continuous inputs only. Never replay a bomb or a pause.
+    if (!useTouch() && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey &&
+        controlKeys.has(event.code) && !['Space', 'KeyV', 'Escape'].includes(event.code)) {
+      launchKeys.add(event.code);
+      event.preventDefault();
+    }
+    return;
+  }
   if (!running()) {
     if (event.repeat && (event.code === 'Enter' || event.code === 'Space') &&
         event.target.matches('button, summary, input[type=checkbox]')) event.preventDefault();
@@ -818,7 +854,10 @@ window.addEventListener('keydown', event => {
   if (action === 'pause') setReason('manual', true);
   if (action === 'bomb') bombPending = true;
 });
-window.addEventListener('keyup', event => keyboard.up(event.code));
+window.addEventListener('keyup', event => {
+  launchKeys?.delete(event.code);
+  keyboard.up(event.code);
+});
 
 function pointerPoint(event) {
   return { x: event.clientX - surfaceRect.left, y: event.clientY - surfaceRect.top };
