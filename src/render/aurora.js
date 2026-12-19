@@ -1,5 +1,172 @@
-import { stageRules } from '../../data/stages.js';
+import { masterpieceStageRules } from '../../data/stages.js';
 import { rearPath } from '../game/rear-flight.js';
+
+// Current spells. Archived playbacks below retain their original paths.
+export function drawLight(ctx, shot) {
+  const { x, y, age, radius, band } = shot;
+  const [width, height] = band ?? [radius * 2, radius * 2];
+  const line = shot.weapon === 'R2';
+  ctx.save();
+  ctx.translate(x, y);
+  // Outer falloff is light only. The white stroke follows the actual hit band.
+  ctx.lineCap = 'round';
+  const dx = (width - height) / 2;
+  ctx.beginPath();
+  ctx.moveTo(-dx, 0);
+  ctx.lineTo(dx + .01, 0);
+  for (const [size, color] of [[height+9,'#254dff28'], [height+5,'#337aff68'],
+    [height+2,line ? '#499aff' : '#8ce2ff'], [height,'#c3f5ff'], [height*.67,'#ffffff']]) {
+    ctx.lineWidth = size;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// One star changes shape in place as it travels left. The brightest part
+// stays at the swept collision centre. The tapered edges are translucent.
+export function drawLance(ctx, shot) {
+  const t = Math.max(0, Math.min(1, (shot.age - 4) / 10));
+  const u = t*t*(3 - 2*t);
+  const r = shot.radius;
+  const tip = r + 34*u, tail = r + 15*u;
+  const shoulder = r*(.27 + .59*u);
+  ctx.save();
+  ctx.translate(shot.x, shot.y);
+  ctx.beginPath();
+  ctx.moveTo(-tip, 0);
+  ctx.lineTo(-r*.32, -shoulder);
+  ctx.lineTo(0, -r);
+  ctx.lineTo(r*(.32+1.03*u), -r*(.27+.45*u));
+  ctx.lineTo(tail, 0);
+  ctx.lineTo(r*(.32+1.03*u), r*(.27+.45*u));
+  ctx.lineTo(0, r);
+  ctx.lineTo(-r*.32, shoulder);
+  ctx.closePath();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#30d6ff42';
+  ctx.stroke();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#5ff4ff';
+  ctx.stroke();
+  ctx.fillStyle = '#83effff0';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-tip + 2, 0);
+  ctx.lineTo(0, -r*(1-.23*u));
+  ctx.lineTo(tail*.88, 0);
+  ctx.lineTo(0, r*(1-.23*u));
+  ctx.closePath();
+  ctx.fillStyle = '#d2ffff';
+  if (u > 0) {
+    ctx.globalAlpha = u;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  ctx.beginPath();
+  ctx.moveTo(-tip*.84, 0);
+  ctx.lineTo(-3, -3-u*4);
+  ctx.lineTo(0, -r*(.88-.18*u));
+  ctx.lineTo(4+9*u, -3);
+  ctx.lineTo(tail*.87, 0);
+  ctx.lineTo(4+9*u, 3);
+  ctx.lineTo(0, r*(.88-.18*u));
+  ctx.lineTo(-3, 3+u*3);
+  ctx.closePath();
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+}
+
+let veil, gravity;
+function layer(width, height) {
+  const image = document.createElement('canvas');
+  image.width = width * 2;
+  image.height = height * 2;
+  const p = image.getContext('2d');
+  p.scale(2,2);
+  p.translate(width/2,height/2);
+  return p;
+}
+
+function makeVeil() {
+  const p = layer(212,1080);
+  // Two soft green edges, open in the middle. This light has no collision.
+  for (const direction of [-1,1]) {
+    p.save();
+    p.scale(1,direction);
+    for (const side of [-1,1]) {
+      p.save();
+      p.scale(side,1);
+      p.lineJoin = 'round';
+      p.beginPath();
+      p.moveTo(45,0);
+      p.bezierCurveTo(45,45,98,90,37,250);
+      p.bezierCurveTo(19,297,29,430,34,540);
+      for (const [width,color] of [[70,'#45fa8820'],[49,'#0aee5f27'],
+        [35,'#02b44334'],[21,'#009c4530'],[9,'#00bf4e30']]) {
+        p.lineWidth = width;
+        p.strokeStyle = color;
+        p.stroke();
+      }
+      p.restore();
+    }
+    p.restore();
+  }
+  return p.canvas;
+}
+function makeGravity() {
+  const p = layer(196,196);
+  const g = p.createRadialGradient(0,0,0,0,0,98);
+  for (const [at,c] of [[0,'#03031cff'],[.31,'#040221fa'],[.48,'#080534eb'],
+    [.62,'#0d0b4fc4'],[.81,'#140e6a52'],[1,'#181a7300']]) g.addColorStop(at,c);
+  p.fillStyle = g;
+  p.fillRect(-98,-98,196,196);
+  const core = p.createRadialGradient(0,0,0,0,0,17);
+  for (const [at,c] of [[0,'#ffffff'],[.28,'#ffffff'],[.43,'#dafff5'],[.63,'#84ffe59c'],[1,'#86ffe000']]) core.addColorStop(at,c);
+  p.fillStyle = core;
+  p.fillRect(-17,-17,34,34);
+  return p.canvas;
+}
+export function drawVeil(ctx, effect) {
+  if (effect.kind === 'pulse') {
+    gravity ??= makeGravity();
+    ctx.drawImage(gravity,effect.x-98,effect.y-98,196,196);
+  } else {
+    veil ??= makeVeil();
+    ctx.drawImage(veil,effect.x-106,effect.y-540,212,1080);
+  }
+}
+export function drawWave(ctx, shot) {
+  const [w,h] = shot.band;
+  ctx.save();
+  ctx.translate(shot.x,shot.y);
+  ctx.scale(1,Math.sign(shot.vy));
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(3-w/2,-h/4);
+  ctx.quadraticCurveTo(0,h*.69,w/2-3,-h/4);
+  ctx.strokeStyle = '#05a25eb0'; ctx.lineWidth = 7; ctx.stroke();
+  ctx.strokeStyle = '#95ffbeba'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = '#ebfff4'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore();
+}
+
+// This flash stays by the caster. Only the moving beads can hit.
+export function drawCast(ctx, position) {
+  ctx.save();
+  ctx.translate(position.x + 31, position.y);
+  ctx.beginPath();
+  ctx.moveTo(0,-31);
+  ctx.quadraticCurveTo(21,0,0,31);
+  for (const [width,color] of [[19,'#184ff422'],[12,'#3558ff49'],[6,'#339eff96'],[2,'#9cf4ffdc']]) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 
 const tau = Math.PI * 2;
 const heads = new Map();
@@ -24,7 +191,7 @@ function makeHead(weapon, r) {
 }
 
 function ribbon(ctx, shot, length, width, color) {
-  const path = rearPath(stageRules.weapons[shot.weapon], shot.lane);
+  const path = rearPath(masterpieceStageRules.weapons[shot.weapon], shot.lane);
   const count = Math.min(shot.age, length);
   if (!count) return;
   ctx.beginPath();

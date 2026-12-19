@@ -301,7 +301,7 @@ export const flightStageRules = {
 
 // v2.5. Flight & Magic keeps its own board and exact replay physics.
 const flight = flightStageRules.weapons;
-export const stageRules = {
+export const masterpieceStageRules = {
   ...flightStageRules,
   balanceVersion: 'step07-magic-masterpiece-25-1',
   weapons: {
@@ -312,6 +312,27 @@ export const stageRules = {
     V3: { ...flight.V3, pulse:{ radius:flight.V3.pulse.radius, central:true } },
   },
   v3Attraction: { ...flightStageRules.v3Attraction, followSpeed:147 },
+};
+
+// Keep v2.5 inputs, collision paths and scores on their original rules.
+// The luminous points are the projectiles. No second forward shot.
+const magic = masterpieceStageRules.weapons;
+function rearCast(weapon, offsets, distance, radius = weapon.radius) {
+  const { assistShot, assist, ...shot } = weapon;
+  return { ...shot, straight:true, castAhead:distance, radius, offsets,
+    angles:offsets.map(() => 180), familyShape:shot.rearStar ? 'ice-lance' : 'light-line' };
+}
+export const stageRules = {
+  ...masterpieceStageRules,
+  balanceVersion: 'step07-attack-fidelity-26-1',
+  weapons: {
+    ...magic,
+    R1: rearCast(magic.R1, [0], 52),
+    R2: rearCast(magic.R2, [-62,-31,0,31,62], 84),
+    R3: rearCast(magic.R3, [0], 82, 18),
+    V3: { ...magic.V3, familyShape:'green-veil' },
+  },
+  v3Attraction: { ...masterpieceStageRules.v3Attraction, followSpeed:63 },
 };
 
 const hundredths = value => {

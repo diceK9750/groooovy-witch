@@ -35,16 +35,18 @@ export function fireWeapon(position, weapon, volleyId, nextId, config = combat.w
       repeatReflect:true, bounceAngle:config.bounceAngle, bounceCount:0 }),
   }));
   if (config.castAhead) {
-    // Charge in front even beside the right edge; only the small
-    // auxiliary projectile below travels forwards.
+    // Clip a formation at the playfield boundary, never shift the aim.
     let ahead = Math.min(config.castAhead, width - config.radius - position.x);
     const baseline = Math.min(origin.y, height - (weapon === 'R3' ? 27 : 15));
+    const birthY = i => config.straight
+      ? Math.max(hudHeight + config.radius, Math.min(height - config.radius, origin.y + config.offsets[i]))
+      : baseline + (config.offsets?.[i] ?? 0);
     // Do not materialize the head on the far side of a solid. Cast the
     // entire cluster on the near side, then sweep each flight step normally.
     for (const wall of enemies) {
       if (!wall.indestructible) continue;
       for (const [i, shot] of shots.entries()) {
-        const to = { x:position.x + ahead, y:baseline + (config.offsets?.[i] ?? 0) };
+        const to = { x:position.x + ahead, y:birthY(i) };
         const t = Math.min(
           shotTime(shot, { from:position, to, start:0, end:0 }, wall),
           shotTime(shot, { from:position, to, start:1, end:1 }, wall),
@@ -54,7 +56,7 @@ export function fireWeapon(position, weapon, volleyId, nextId, config = combat.w
     }
     for (const [lane, shot] of shots.entries()) {
       shot.x = position.x + ahead;
-      shot.y = baseline + (config.offsets?.[lane] ?? 0);
+      shot.y = birthY(lane);
       shot.remaining = config.range + ahead;
       shot.lane = lane;
       shot.age = 0;
@@ -81,6 +83,13 @@ export function moveShot(shot, config = stageRules.weapons[shot.weapon]) {
     const step = path[Math.min(shot.age++, path.length - 1)];
     shot.vx = step.vx;
     shot.vy = step.vy;
+    if (shot.familyShape === 'light-line' && shot.age > 3) {
+      // The field sweep and the bright line share the same dimensions.
+      const t = Math.min(1, (shot.age - 3) / 6);
+      const diameter = 2 * shot.radius;
+      const length = shot.weapon === 'R1' ? 52 : 58;
+      shot.band = [diameter + (length - diameter) * t, diameter + (4 - diameter) * t];
+    }
   }
   const distance = Math.hypot(shot.vx, shot.vy);
   const fraction = Math.min(1, shot.remaining / distance);

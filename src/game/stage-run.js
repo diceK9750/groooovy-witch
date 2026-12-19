@@ -1,4 +1,4 @@
-import { bosses, g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, g8StageRules, flightStageRules, legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
+import { bosses, g1StageRules, g2StageRules, g3StageRules, g4StageRules, g5StageRules, g6StageRules, g7StageRules, g8StageRules, flightStageRules, masterpieceStageRules, legacyStageRules, r3dStageRules, r3eStageRules, r3fCombat1StageRules, r3fCombat2StageRules, r3fStageRules, stageRules, stageSchedule, stages, roadTicksFor } from '../../data/stages.js';
 import { canEnterStageTwo } from './combat-rules.js';
 import { createCombat } from './combat.js';
 import { updateBoss, updateEnemy } from './stage-actors.js';
@@ -160,6 +160,7 @@ export function createStageReplay(version) {
   if (version === g6StageRules.balanceVersion) return createStageSimulation(g6StageRules);
   if (version === g7StageRules.balanceVersion) return createStageSimulation(g7StageRules);
   if (version === g8StageRules.balanceVersion) return createStageSimulation(g8StageRules);
+  if (version === masterpieceStageRules.balanceVersion) return createStageSimulation(masterpieceStageRules);
   if (version === flightStageRules.balanceVersion) return createStageSimulation(flightStageRules);
   if (version === stageRules.balanceVersion) return createStageRun();
   throw new RangeError('Unsupported campaign replay version: ' + version);
@@ -194,6 +195,7 @@ export function createPracticeReplay(stage, version) {
   if (version === g6StageRules.balanceVersion) return createPracticeSimulation(stage, g6StageRules);
   if (version === g7StageRules.balanceVersion) return createPracticeSimulation(stage, g7StageRules);
   if (version === g8StageRules.balanceVersion) return createPracticeSimulation(stage, g8StageRules);
+  if (version === masterpieceStageRules.balanceVersion) return createPracticeSimulation(stage, masterpieceStageRules);
   if (version === flightStageRules.balanceVersion) return createPracticeSimulation(stage, flightStageRules);
   if (version === stageRules.balanceVersion) return createPracticeRun(stage);
   throw new RangeError('Unsupported practice replay version: ' + version);

@@ -1,4 +1,5 @@
 // Presentation only. Event IDs seed a bounded spray without consuming simulation randomness.
+import { stageRules } from '../../data/stages.js';
 import { eventActor, referencePresentation } from '../../data/presentation.js';
 const colors = { F: '#ffad47', R: '#73efff', V: '#f298ff', bomb: '#ffdf78' };
 
@@ -28,6 +29,7 @@ export function createSpellcraft(ctx) {
     if (event.type === 'fire') {
       const family = event.weapon[0], power = Number(event.weapon[1]);
       const { x, y } = view.position;
+      if (view.balanceVersion === stageRules.balanceVersion && (event.castX !== undefined || event.tidal)) return;
       if (event.castX !== undefined) {
         add(event, { x:event.castX, y:event.castY }, 5, 6 + power * 2, power + 1, colorFor(family));
         return;

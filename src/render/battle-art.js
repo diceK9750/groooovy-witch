@@ -3,6 +3,7 @@ import { drawGrandMagic } from './grand-magic.js';
 import { playerFrame, enemyFrame, eventActor, referencePresentation } from '../../data/presentation.js';
 import { defeatTicks, defeatRadius, drawDefeatBurst } from './defeat-burst.js';
 import { drawFrontShot, drawFrontBeam } from './front-spells.js';
+import { drawCast } from './aurora.js';
 import { drawFamilyShot, drawFamilyEffect } from './family-spells.js';
 import { createBadges, drawStageCue } from './bonus.js';
 import { createFlight, drawTerraces } from './lumina-flight.js';
@@ -278,6 +279,7 @@ export function createBattleArt(ctx, bank) {
   }
 
   function projectiles(view, reduced) {
+    if (view.shots.some(s => s.familyShape === 'light-line' && s.age <= 5)) drawCast(ctx, view.position);
     // Let the black core sit above the electricity. Overlapping pulses keep
     // their independent physical lifetimes but need just one rim at rest.
     let well;

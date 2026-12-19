@@ -524,7 +524,7 @@ function draw() {
     if (element.dataset.active !== pressed) element.dataset.active = pressed;
   });
 
-  setHidden(menu, active);
+  setHidden(menu, active || launchKeys !== null);
   if (menu.dataset.phase !== state.phase) menu.dataset.phase = state.phase;
   if (menu.dataset.formal !== String(formal)) menu.dataset.formal = String(formal);
   setHidden(touches, !active || !useTouch());
@@ -700,7 +700,10 @@ function startRequested(requested, index = 0) {
   if (titlePresented || diagnosticEntry) startTrial();
   else {
     launchKeys = new Set();
+    // An accepted click may precede the first paint. Do not rasterize
+    // the outgoing menu over the field during that handoff.
     menu.inert = true;
+    menu.hidden = true;
   }
 }
 start.addEventListener('click', () => startRequested('campaign'));

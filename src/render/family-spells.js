@@ -1,5 +1,5 @@
 // New procedural effects based on user observations. No original assets copied.
-import { drawAurora, drawFork, drawWell } from './aurora.js';
+import { drawAurora, drawFork, drawWell, drawLight, drawLance, drawVeil, drawWave } from './aurora.js';
 
 const tau=2*Math.PI;
 function disk(ctx,x,y,r,color) {
@@ -140,6 +140,9 @@ function gravityWell(ctx, effect, tick, reduced) {
 }
 
 export function drawFamilyShot(ctx,shot,tick=0,reduced=false) {
+  if (shot.familyShape === 'light-line') { drawLight(ctx,shot); return true; }
+  if (shot.familyShape === 'ice-lance') { drawLance(ctx,shot); return true; }
+  if (shot.familyShape === 'green-veil') { drawWave(ctx,shot); return true; }
   if (shot.tidal) {
     drawFork(ctx, shot, tick, reduced);
     return true;
@@ -221,6 +224,10 @@ export function drawFamilyShot(ctx,shot,tick=0,reduced=false) {
 }
 
 export function drawFamilyEffect(ctx,effect,reduced=false,tick=0) {
+  if (effect.familyShape === 'green-veil' && ['pulse','body-wave'].includes(effect.kind)) {
+    drawVeil(ctx, effect);
+    return true;
+  }
   if (effect.familyShape!=='vertical-energy'||!['body-wave','pulse'].includes(effect.kind)) return false;
   ctx.save();
   const {x,y,radius:r}=effect;
