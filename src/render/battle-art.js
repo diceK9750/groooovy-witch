@@ -8,6 +8,7 @@ import { drawFamilyShot, drawFamilyEffect } from './family-spells.js';
 import { createBadges, drawStageCue } from './bonus.js';
 import { createFlight, drawTerraces } from './lumina-flight.js';
 import { createSpellcraft, drawTrail } from './spellcraft.js';
+import { stageRules } from '../../data/stages.js';
 import { engine } from '../../data/engine.js';
 import { artFrames } from '../../data/asset-frames.js';
 import { attackFamily } from '../../data/combat.js';
@@ -251,11 +252,41 @@ export function createBattleArt(ctx, bank) {
     ctx.restore();
   }
 
+  // Grand magic clears the whole field, even in reduced motion. Keep the
+  // corners behind actors and bullets, and hide them when the effect ends.
+  function magicCorners(view, reduced) {
+    const { bombStart, bombUntil } = view.combat;
+    if (view.balanceVersion !== stageRules.balanceVersion ||
+        bombStart == null || view.tick < bombStart || view.tick >= bombUntil) return;
+    const length = 12 + 46 * (bombUntil - view.tick) / (bombUntil - bombStart);
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (const dx of [-1, 1]) {
+      for (const dy of [-1, 1]) {
+        const x = dx > 0 ? 4 : width - 4;
+        const y = dy > 0 ? hudHeight + 4 : height - 4;
+        ctx.moveTo(x + dx * length, y);
+        ctx.lineTo(x + dx * 6, y);
+        ctx.lineTo(x, y + dy * 6);
+        ctx.lineTo(x, y + dy * length);
+      }
+    }
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#462049b0';
+    ctx.stroke();
+    ctx.lineWidth = !reduced && stageRules.bomb.pulses[view.tick - bombStart] ? 3 : 2;
+    ctx.strokeStyle = '#ffdf8d';
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawEffects(view, reduced, glow, boss) {
     const cap = reduced ? 100 : 400;
     // Boss shatter sprites contain at most 29 clusters. Other overlays cap at 9.
     visibleParticles = defeat?.frame != null ? 29 : 0;
     visibleParticles += drawGrandMagic(ctx, view, cap-visibleParticles, reduced, glow);
+    magicCorners(view, reduced);
     for (const item of effects) {
       const clusters = item.kind==='reference-defeat'&&reduced ? 3 : 9;
       if (visibleParticles + clusters > cap) continue;
@@ -279,6 +310,7 @@ export function createBattleArt(ctx, bank) {
   }
 
   function projectiles(view, reduced) {
+    const precision = view.balanceVersion === stageRules.balanceVersion;
     if (view.shots.some(s => s.familyShape === 'light-line' && s.age <= 5)) drawCast(ctx, view.position);
     // Let the black core sit above the electricity. Overlapping pulses keep
     // their independent physical lifetimes but need just one rim at rest.
@@ -286,14 +318,14 @@ export function createBattleArt(ctx, bank) {
     for (const effect of view.effects) {
       if (effect.eraseRadius) {
         if (well && (effect.x !== well.x || effect.y !== well.y)) {
-          drawFamilyEffect(ctx, well, reduced, view.tick);
+          drawFamilyEffect(ctx, well, reduced, view.tick, precision);
         }
         well = effect;
         continue;
       }
-      if (drawFamilyEffect(ctx,effect,reduced,view.tick)) continue;
+      if (drawFamilyEffect(ctx,effect,reduced,view.tick, precision)) continue;
       if (effect.kind === 'beam') {
-        if (drawFrontBeam(ctx,effect,view.tick,reduced)) continue;
+        if (drawFrontBeam(ctx,effect,view.tick,reduced, precision)) continue;
         const ends = [effect, { x: effect.endX, y: effect.y }];
         line(ends, effect.width, '#661f4cea');
         line(ends, effect.width * .74, '#ff7435');
@@ -338,9 +370,9 @@ export function createBattleArt(ctx, bank) {
         ellipse(effect.x, effect.y, effect.radius, effect.radius, '#bdc2f0c7');
       }
     }
-    if (well) drawFamilyEffect(ctx, well, reduced, view.tick);
+    if (well) drawFamilyEffect(ctx, well, reduced, view.tick, precision);
     for (const shot of view.shots) {
-      if (drawFrontShot(ctx,shot,view.tick,reduced) || drawFamilyShot(ctx,shot,view.tick,reduced)) continue;
+      if (drawFrontShot(ctx,shot,view.tick,reduced, precision) || drawFamilyShot(ctx,shot,view.tick,reduced, precision)) continue;
       drawTrail(ctx, shot, reduced);
       const size = shot.band ?? pointArtSize[shot.weapon] ?? [shot.radius * 2, shot.radius * 2];
       const angle = shot.band ? 0 : Math.atan2(shot.vy, shot.vx) + (shot.weapon[0] === 'R' ? Math.PI : 0);

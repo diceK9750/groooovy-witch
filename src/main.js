@@ -496,6 +496,10 @@ function draw() {
   const snapshot = observed ?? simulation.snapshot();
   const formal = !diagnosticEntry;
   renderer.draw(snapshot, { ...visualOptions, now: frameTime, domHud: formal });
+  updateInterface(snapshot, formal);
+}
+
+function updateInterface(snapshot, formal) {
   const active = running();
   const title = state.phase === 'title';
   const result = state.phase === 'result';
@@ -928,6 +932,9 @@ window.visualViewport?.addEventListener('resize', resize);
 window.visualViewport?.addEventListener('scroll', resize);
 new ResizeObserver(resize).observe(surface);
 resize();
+// Settle title text and controls before the first animation frame. Otherwise
+// a press and release spanning that frame can land on different elements.
+if (layout && !diagnosticEntry) updateInterface(simulation.snapshot(), true);
 window.gwDiagnostics = Object.freeze({
   snapshot: () => ({
     ...simulation.snapshot(), phase: state.phase, reasons: state.reasons, mode: inputMode, runMode,

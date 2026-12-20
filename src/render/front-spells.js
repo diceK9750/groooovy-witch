@@ -1,11 +1,63 @@
 // Original artwork drawn procedurally; no pixels or assets copied from the PS game.
-// Candidate only. The F2 visible envelope shares its simulation band dimensions.
-export function drawFrontShot(ctx,shot,tick=0,reduced=false) {
+// Keep the hot core on the swept circle. Only translucent fire trails behind it.
+function bolt(ctx, radius, flicker) {
+  ctx.beginPath();
+  ctx.moveTo(-32 - 4 * flicker, -3);
+  ctx.quadraticCurveTo(-19, -2, -12, -6);
+  ctx.quadraticCurveTo(radius + 2, -10, radius + 2, 0);
+  ctx.quadraticCurveTo(radius + 2, 10, -13, 6);
+  ctx.lineTo(-27 + 4 * flicker, 5);
+  ctx.lineTo(-19, 1);
+  ctx.closePath();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#68132dcc';
+  ctx.stroke();
+  ctx.fillStyle = '#ff5626be';
+  ctx.fill();
+  ctx.fillStyle = '#ffa829dd';
+  ctx.beginPath();
+  ctx.moveTo(-24, 0);
+  ctx.lineTo(-4, -5);
+  ctx.lineTo(3, 0);
+  ctx.lineTo(-4, 5);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+  ctx.strokeStyle = '#ffcc39';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = '#fffde2';
+  ctx.fill();
+}
+
+// The crescent is inscribed in a rectangular band. Give the two open
+// corners a short rim so a grazing hit reads even on bright scenery.
+function crescentEdges(ctx) {
+  ctx.fillStyle = '#ff9f302b';
+  ctx.fillRect(-22, -20, 44, 40);
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (const side of [-1, 1]) {
+    ctx.moveTo(-20, side * 19);
+    ctx.quadraticCurveTo(9, side * 20, 21, side * 16);
+    ctx.quadraticCurveTo(21, side * 11, 17, side * 8);
+  }
+  ctx.strokeStyle = '#671931a8';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.strokeStyle = '#ffe7a4c9';
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+}
+
+export function drawFrontShot(ctx,shot,tick=0,reduced=false,precision=false) {
   if (!['front-bolt','front-crescent'].includes(shot.frontShape)) return false;
   ctx.save();
   ctx.translate(shot.x,shot.y);
   const flicker = reduced ? 0 : Math.sin(tick*.45 + shot.x*.017);
-  if (shot.frontShape === 'front-bolt') {
+  if (precision && shot.frontShape === 'front-bolt') {
+    bolt(ctx, shot.radius, flicker);
+  } else if (shot.frontShape === 'front-bolt') {
     ctx.fillStyle='#ff7a23a3';
     ctx.beginPath();ctx.moveTo(-32-5*flicker,-5);ctx.lineTo(0,0);
     ctx.lineTo(-27+4*flicker,5);ctx.lineTo(-17,0);ctx.fill();
@@ -23,6 +75,7 @@ export function drawFrontShot(ctx,shot,tick=0,reduced=false) {
   } else {
     const w=shot.band[0]/2,h=shot.band[1]/2;
     ctx.scale(w/22,h/20);
+    if (precision) crescentEdges(ctx);
     ctx.lineWidth=2.3;
     ctx.strokeStyle='#ffaf49b0';
     ctx.beginPath();ctx.moveTo(-21,-14);
@@ -72,7 +125,7 @@ function rayFill(width) {
   return rayTexture;
 }
 
-export function drawFrontBeam(ctx,effect,tick=0,reduced=false) {
+export function drawFrontBeam(ctx,effect,tick=0,reduced=false,precision=false) {
   if (effect.frontShape !== 'front-ray') return false;
   ctx.save();
   ctx.lineCap='round';
@@ -85,6 +138,21 @@ export function drawFrontBeam(ctx,effect,tick=0,reduced=false) {
     ctx.drawImage(texture,0,0,cap,size,x-half,y-half,half,width);
     ctx.drawImage(texture,cap,0,4,size,x,y-half,endX-x,width);
     ctx.drawImage(texture,cap+4,0,cap,size,endX,y-half,half,width);
+  }
+  if (precision) {
+    // endX is clipped by combat. Keep the terminal arc inside its round cap.
+    ctx.lineWidth = 1.75;
+    ctx.strokeStyle = '#481533';
+    ctx.beginPath();
+    ctx.arc(x, y, half, Math.PI/2, Math.PI*1.5);
+    ctx.arc(endX, y, half, -Math.PI/2, Math.PI/2);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#fffac3';
+    ctx.beginPath();
+    ctx.arc(endX, y, half-2, -Math.PI/2, Math.PI/2);
+    ctx.stroke();
   }
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(endX,y);
   ctx.lineWidth=width*.21;ctx.strokeStyle='#fffbd4';ctx.stroke();

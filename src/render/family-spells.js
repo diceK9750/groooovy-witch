@@ -139,7 +139,32 @@ function gravityWell(ctx, effect, tick, reduced) {
   disk(ctx,0,0,3.6,'#73ffc7');disk(ctx,0,0,2.5,'#ffffff');
 }
 
-export function drawFamilyShot(ctx,shot,tick=0,reduced=false) {
+// The crescent points along the current velocity, including the shallower
+// second-level rebound. Everything stays within the collision circle.
+function reflection(ctx, shot) {
+  const r = shot.radius, large = shot.familyShape === 'vertical-orb2';
+  ctx.rotate(Math.atan2(shot.vy, shot.vx));
+  disk(ctx, 0, 0, r, '#07384a');
+  disk(ctx, 0, 0, r-2, large ? '#15b898' : '#35ef8e');
+  disk(ctx, r*.1, 0, r*.67, large ? '#8bffda' : '#eeffed');
+  disk(ctx, -r*.21, 0, r*.43, large ? '#15b898' : '#36d881');
+  ctx.lineCap = 'round';
+  ctx.lineWidth = large ? 3 : 2;
+  ctx.strokeStyle = '#fcffea';
+  ctx.beginPath();
+  ctx.arc(0, 0, r*.72, -1.03, 1.03);
+  ctx.stroke();
+  if (large) {
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#c5ffda';
+    ctx.beginPath();
+    ctx.arc(0, 0, r*.82, 1.55, tau-1.55);
+    ctx.stroke();
+    disk(ctx, r*.02, 0, r*.26, '#f1fff7');
+  }
+}
+
+export function drawFamilyShot(ctx,shot,tick=0,reduced=false,precision=false) {
   if (shot.familyShape === 'light-line') { drawLight(ctx,shot); return true; }
   if (shot.familyShape === 'ice-lance') { drawLance(ctx,shot); return true; }
   if (shot.familyShape === 'green-veil') { drawWave(ctx,shot); return true; }
@@ -199,6 +224,8 @@ export function drawFamilyShot(ctx,shot,tick=0,reduced=false) {
     for (const [width,color] of [[6,'#06483e'],[4,'#37f588'],[2,'#f2fff7']]) {
       ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
     }
+  } else if (precision) {
+    reflection(ctx, shot);
   } else {
     const r=shot.radius;
     disk(ctx,0,0,r,shot.familyShape==='vertical-orb1'?'#169c57':'#087c69');
@@ -223,9 +250,43 @@ export function drawFamilyShot(ctx,shot,tick=0,reduced=false) {
   ctx.restore();return true;
 }
 
-export function drawFamilyEffect(ctx,effect,reduced=false,tick=0) {
+function gravityBounds(ctx, effect) {
+  const { x, y, radius, eraseRadius, pullRadius, rearOffset } = effect;
+  ctx.save();
+  ctx.translate(x, y);
+  if (effect.kind === 'body-wave') {
+    // The broad veil is decorative. Mark just the close-range damage.
+    ctx.strokeStyle = '#adffd7a8';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, tau);
+    ctx.stroke();
+  } else if (effect.moving) {
+    // Erasure is clipped at the rear. The outer broken line is the
+    // attraction limit, not a guarantee a particular bullet will be caught.
+    const mouth = Math.acos(-rearOffset / eraseRadius);
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#74ffcfce';
+    ctx.beginPath();
+    const endY = eraseRadius * Math.sin(mouth);
+    ctx.moveTo(-rearOffset, 6 - endY);
+    ctx.arc(0, 0, eraseRadius, -mouth, mouth);
+    ctx.lineTo(-rearOffset, endY - 6);
+    ctx.stroke();
+    const reach = Math.acos(-rearOffset / pullRadius);
+    ctx.setLineDash([7, 9]);
+    ctx.strokeStyle = '#9ff9ff78';
+    ctx.beginPath();
+    ctx.arc(0, 0, pullRadius, -reach, reach);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+export function drawFamilyEffect(ctx,effect,reduced=false,tick=0,precision=false) {
   if (effect.familyShape === 'green-veil' && ['pulse','body-wave'].includes(effect.kind)) {
     drawVeil(ctx, effect);
+    if (precision) gravityBounds(ctx, effect);
     return true;
   }
   if (effect.familyShape!=='vertical-energy'||!['body-wave','pulse'].includes(effect.kind)) return false;
