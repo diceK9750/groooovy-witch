@@ -3,7 +3,7 @@ import { rearPath } from '../game/rear-flight.js';
 
 // Current spells. Archived playbacks below retain their original paths.
 export function drawLight(ctx, shot) {
-  const { x, y, age, radius, band } = shot;
+  const { x, y, radius, band } = shot;
   const [width, height] = band ?? [radius * 2, radius * 2];
   const line = shot.weapon === 'R2';
   ctx.save();
@@ -14,8 +14,8 @@ export function drawLight(ctx, shot) {
   ctx.beginPath();
   ctx.moveTo(-dx, 0);
   ctx.lineTo(dx + .01, 0);
-  for (const [size, color] of [[height+9,'#254dff28'], [height+5,'#337aff68'],
-    [height+2,line ? '#499aff' : '#8ce2ff'], [height,'#c3f5ff'], [height*.67,'#ffffff']]) {
+  for (const [size, color] of [[height+9,'#254dff28'], [height+5,'#183a9aa8'],
+    [height+2,line ? '#499aff' : '#59bded'], [height,'#c3f5ff'], [height*.67,'#ffffff']]) {
     ctx.lineWidth = size;
     ctx.strokeStyle = color;
     ctx.stroke();
@@ -23,16 +23,21 @@ export function drawLight(ctx, shot) {
   ctx.restore();
 }
 
-// One star changes shape in place as it travels left. The brightest part
-// stays at the swept collision centre. The tapered edges are translucent.
+// Ages 1–4 share one star, ages 14+ one lance. Cache only the eleven
+// distinct shapes. The physics radius remains the radius of the bright core.
+const lances = new Map();
 export function drawLance(ctx, shot) {
-  const t = Math.max(0, Math.min(1, (shot.age - 4) / 10));
+  const phase = Math.max(0, Math.min(10, shot.age - 4));
+  const key = shot.radius * 11 + phase;
+  if (!lances.has(key)) lances.set(key, makeLance(shot.radius, phase / 10));
+  ctx.drawImage(lances.get(key), shot.x - 56, shot.y - 22, 112, 44);
+}
+
+function makeLance(r, t) {
   const u = t*t*(3 - 2*t);
-  const r = shot.radius;
   const tip = r + 34*u, tail = r + 15*u;
   const shoulder = r*(.27 + .59*u);
-  ctx.save();
-  ctx.translate(shot.x, shot.y);
+  const ctx = layer(112, 44);
   ctx.beginPath();
   ctx.moveTo(-tip, 0);
   ctx.lineTo(-r*.32, -shoulder);
@@ -76,7 +81,23 @@ export function drawLance(ctx, shot) {
   ctx.closePath();
   ctx.fillStyle = '#ffffff';
   ctx.fill();
-  ctx.restore();
+  // Fade the projected facets past the circular hit area. Their extent
+  // remains visible even when the lance is travelling at full speed.
+  const fade = ctx.createRadialGradient(0, 0, 0, 0, 0, tip + 4);
+  fade.addColorStop(0, '#fff');
+  fade.addColorStop((r - 1) / (tip + 4), '#fff');
+  fade.addColorStop((r + 1) / (tip + 4), '#ffffff98');
+  fade.addColorStop(1, '#ffffff86');
+  const ice = ctx.createRadialGradient(0, 0, r * .8, 0, 0, r + 4);
+  ice.addColorStop(0, '#33edff00');
+  ice.addColorStop(1, '#31c3ff94');
+  ctx.globalCompositeOperation = 'source-atop';
+  ctx.fillStyle = ice;
+  ctx.fillRect(-56, -22, 112, 44);
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.fillStyle = fade;
+  ctx.fillRect(-56, -22, 112, 44);
+  return ctx.canvas;
 }
 
 let veil, gravity;
@@ -116,11 +137,13 @@ function makeVeil() {
   }
   return p.canvas;
 }
-function makeGravity() {
+function makeGravity(radius) {
   const p = layer(196,196);
   const g = p.createRadialGradient(0,0,0,0,0,98);
-  for (const [at,c] of [[0,'#03031cff'],[.31,'#040221fa'],[.48,'#080534eb'],
-    [.62,'#0d0b4fc4'],[.81,'#140e6a52'],[1,'#181a7300']]) g.addColorStop(at,c);
+  // Keep the dark centre distinct from its falloff at the damage radius.
+  const edge = radius / 98;
+  for (const [at,c] of [[0,'#03031cff'],[edge*.78,'#040221fa'],[edge-.025,'#101350fb'],
+    [edge,'#548eabef'],[edge+.025,'#181e69bb'],[.64,'#14177572'],[1,'#181a7300']]) g.addColorStop(at,c);
   p.fillStyle = g;
   p.fillRect(-98,-98,196,196);
   const core = p.createRadialGradient(0,0,0,0,0,17);
@@ -131,7 +154,7 @@ function makeGravity() {
 }
 export function drawVeil(ctx, effect) {
   if (effect.kind === 'pulse') {
-    gravity ??= makeGravity();
+    gravity ??= makeGravity(effect.radius);
     ctx.drawImage(gravity,effect.x-98,effect.y-98,196,196);
   } else {
     veil ??= makeVeil();
